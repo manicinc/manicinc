@@ -47,7 +47,7 @@ export async function generateMetadata(
     title,
     description,
     keywords: project.tags ?? [],
-    authors: project.team?.map((person) => ({ name: person.name, url: person.link })) ?? [{name: 'Your Agency Name'}], // Set a default author
+    authors: project.team?.map((person) => ({ name: person.name, url: person.link })) ?? [{name: 'Manic Agency'}],
     alternates: {
       canonical: pageUrl,
     },
@@ -55,7 +55,7 @@ export async function generateMetadata(
       title,
       description,
       url: pageUrl,
-      siteName: 'Your Agency Name', // Set your site name
+      siteName: 'Manic Agency',
       images: [{ url: absoluteImageUrl, width: 1200, height: 630, alt: title }],
       type: 'article',
       publishedTime: project.date ? new Date(project.date).toISOString() : undefined,
