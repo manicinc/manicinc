@@ -39,7 +39,7 @@ export async function generateMetadata(
   const description = project.description || `Details for the project "${project.title}".`;
   // Ensure absolute URL for images - IMPORTANT for OG tags
   const imageUrl = project.image || (project.images && project.images[0]) || '/default-og-image.png'; // Add a default OG image path
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com'; // Replace with your actual site URL
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://manic.agency';
   const absoluteImageUrl = imageUrl.startsWith('http') ? imageUrl : `${siteUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
   const pageUrl = `${siteUrl}/projects/${params.category}/${params.slug}`;
 
