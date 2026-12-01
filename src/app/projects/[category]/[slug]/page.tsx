@@ -47,7 +47,11 @@ export async function generateMetadata(
     title,
     description,
     keywords: project.tags ?? [],
-    authors: project.team?.map((person) => ({ name: person.name, url: person.link })) ?? [{name: 'Manic Agency'}],
+    // parseTeam returns [] for a missing or invalid team, and [] is not nullish,
+    // so test the length: a page with no team still names Manic Agency.
+    authors: project.team?.length
+      ? project.team.map((person) => ({ name: person.name, url: person.link }))
+      : [{ name: 'Manic Agency' }],
     alternates: {
       canonical: pageUrl,
     },
