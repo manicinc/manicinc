@@ -39,7 +39,7 @@ import "@/app/styles/blogs.css"; // Modularized blog specific styles
 
 // Props for the page component and metadata function
 type PageProps = {
-    params: { category: string; slug: string };
+    params: Promise<{ category: string; slug: string }>;
     // searchParams?: { [key: string]: string | string[] | undefined };
 };
 
@@ -59,7 +59,8 @@ export async function generateMetadata(
     { params }: PageProps,
     parent: ResolvingMetadata // Access to parent metadata resolved promise
 ): Promise<Metadata> {
-    const post = getPostBySlug(params.slug) as BlogPostExtended | undefined;
+    const { slug } = await params;
+    const post = getPostBySlug(slug) as BlogPostExtended | undefined;
 
     if (!post) {
         return { title: 'Post Not Found' };
@@ -131,7 +132,7 @@ export async function generateMetadata(
 
 // --- Page Component ---
 export default async function BlogPostPage({ params }: PageProps) {
-    const { category, slug } = params;
+    const { category, slug } = await params;
     // Ensure getPostBySlug fetches all needed fields (author, contributors, lastModified etc.)
     const post = getPostBySlug(slug) as BlogPostExtended | undefined;
 

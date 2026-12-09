@@ -17,10 +17,10 @@ import { getRelatedPostsForProject } from '@/lib/getRelatedContent';
 // based on the getAllProjects.ts code you provided.
 
 interface PageProps {
-  params: {
+  params: Promise<{
     category: string;
     slug: string;
-  };
+  }>;
 }
 
 // --- SEO Metadata Generation ---
@@ -28,7 +28,8 @@ interface PageProps {
 export async function generateMetadata(
   { params }: PageProps
 ): Promise<Metadata> {
-  const project = await getProjectBySlug(params.category, params.slug); // Fetch data needed for metadata
+  const { category, slug } = await params;
+  const project = await getProjectBySlug(category, slug); // Fetch data needed for metadata
 
   if (!project) {
       // Optionally set metadata for not found page or redirect
@@ -41,7 +42,7 @@ export async function generateMetadata(
   const imageUrl = project.image || (project.images && project.images[0]) || '/default-og-image.png'; // Add a default OG image path
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://manic.agency';
   const absoluteImageUrl = imageUrl.startsWith('http') ? imageUrl : `${siteUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
-  const pageUrl = `${siteUrl}/projects/${params.category}/${params.slug}`;
+  const pageUrl = `${siteUrl}/projects/${category}/${slug}`;
 
   return {
     title,
@@ -88,8 +89,9 @@ export async function generateStaticParams() {
 
 // --- Page Component (Server Component) ---
 export default async function ProjectDetailPage({ params }: PageProps) {
+  const { category, slug } = await params;
   // Fetch the specific project data (including TOC via your helper)
-  const project = await getProjectBySlug(params.category, params.slug);
+  const project = await getProjectBySlug(category, slug);
 
   // Handle project not found
   if (!project) {
@@ -113,7 +115,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         { name: 'Home', url: '/' },
         { name: 'Projects', url: '/projects' },
         { name: project.category?.replace(/-/g, ' ') || 'Category', url: `/projects/${project.category}` },
-        { name: project.title || 'Project', url: `/projects/${params.category}/${params.slug}` }
+        { name: project.title || 'Project', url: `/projects/${category}/${slug}` }
       ]} />
       
       {/* Software Application structured data for SEO */}
