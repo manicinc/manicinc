@@ -8,42 +8,15 @@ import { HeroFeedItem } from '@/types/common';
 import { BlogPost } from '@/types/blog';
 import { Project } from '@/types/project';
 import { HeroSection } from '@/components/HeroSection';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import type { ContactSectionProps } from '@/components/ContactSection';
-import type { NewsletterSectionProps } from '@/components/NewsletterSection';
 
-const Services = dynamic(() => import('@/components/Services/Services'), {
-    ssr: false,
-    loading: () => null
-});
-
-const Intro = dynamic(() => import('@/components/Intro/Intro'), {
-    ssr: false,
-    loading: () => null
-});
-
-// Lazy load below-fold components for better performance
-const ContactSection = dynamic<ContactSectionProps>(
-    () => import('@/components/ContactSection').then((mod) => mod.default),
-    {
-        ssr: false,
-        loading: () => <div className="skeleton h-96" />,
-    }
-);
-
-const NewsletterSection = dynamic<NewsletterSectionProps>(
-    () => import('@/components/NewsletterSection').then((mod) => mod.default),
-    {
-        ssr: false,
-        loading: () => <div className="skeleton h-64" />,
-    }
-);
-
-const EnhancedTracking = dynamic(() => import('@/components/EnhancedTracking'), {
-    ssr: false,
-    loading: () => null
-});
+import {
+    Services,
+    Intro,
+    ContactSection,
+    NewsletterSection,
+    EnhancedTracking,
+} from './HomeClientSections';
 
 import HomePageSkeleton from '@/components/Skeletons/HomePageSkeleton';
 import InView from '@/components/InView';

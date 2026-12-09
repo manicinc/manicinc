@@ -559,16 +559,7 @@ const Services: React.FC = () => {
               }}
             >
               {/* Text Styling */}
-              <p className="
-                mx-auto
-                text-center
-                text-lg md:text-xl
-                font-serif
-                text-amber-800
-                dark:text-amber-200
-                tracking-wider
-                mb-0
-              ">
+              <p className="mx-auto text-center text-lg md:text-xl font-serif text-amber-800 dark:text-amber-200 tracking-wider mb-0">
                 with us...
               </p>
 
@@ -576,13 +567,7 @@ const Services: React.FC = () => {
               <Image
                 src={curve}
                 alt="decorative element"
-                className="
-                  w-20 md:w-24            // Slightly adjusted size
-                  mx-auto                 // Center the image
-                  mt-[-8px] md:mt-[-10px] // Fine-tuned negative margin for overlap
-                  opacity-65              // Slightly adjusted opacity
-                  dark:opacity-50         // Different opacity for dark mode?
-                "
+                className="w-20 md:w-24 // Slightly adjusted size mx-auto // Center the image mt-[-8px] md:mt-[-10px] // Fine-tuned negative margin for overlap opacity-65 // Slightly adjusted opacity dark:opacity-50 // Different opacity for dark mode?"
                 width={96}
                 height={24}
               />
