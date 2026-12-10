@@ -147,15 +147,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             // Apply themed prose classes. Adjust if you have a separate theme for projects vs blog.
-            className="prose prose-lg dark:prose-invert max-w-none
-                       prose-headings:font-heading-blog prose-headings:text-[color:var(--text-heading)] prose-headings:mt-10 prose-headings:mb-4 prose-headings:border-b prose-headings:border-[color:var(--bg-tertiary)] prose-headings:pb-2
-                       prose-p:font-body-blog prose-p:text-justify prose-p:leading-relaxed
-                       prose-a:text-[color:var(--accent-secondary)] hover:prose-a:text-[color:var(--accent-highlight)] prose-a:border-b prose-a:border-dotted prose-a:border-[color:var(--accent-secondary)] hover:prose-a:border-[color:var(--accent-highlight)] prose-a:transition-colors
-                       prose-strong:font-semibold prose-strong:text-[color:var(--text-primary)]
-                       prose-blockquote:border-l-4 prose-blockquote:border-accent-muted1 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-[color:var(--text-secondary)]
-                       prose-code:font-mono prose-code:bg-[color:var(--bg-secondary)] prose-code:text-[color:var(--text-secondary)] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-[--radius-base] prose-code:text-sm
-                       prose-pre:bg-[color:var(--bg-code)] prose-pre:text-[color:var(--text-code)] prose-pre:border prose-pre:border-[color:var(--bg-tertiary)] prose-pre:rounded-[--radius-lg] prose-pre:p-4 prose-pre:text-sm
-                       prose-li:my-1 prose-ul:list-['⚜_'] prose-ul:ml-1 prose-ol:list-roman prose-ol:ml-1" // Example list styling
+            className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-heading-blog prose-headings:text-[color:var(--text-heading)] prose-headings:mt-10 prose-headings:mb-4 prose-headings:border-b prose-headings:border-[color:var(--bg-tertiary)] prose-headings:pb-2 prose-p:font-body-blog prose-p:text-justify prose-p:leading-relaxed prose-a:text-[color:var(--accent-secondary)] hover:prose-a:text-[color:var(--accent-highlight)] prose-a:border-b prose-a:border-dotted prose-a:border-[color:var(--accent-secondary)] hover:prose-a:border-[color:var(--accent-highlight)] prose-a:transition-colors prose-strong:font-semibold prose-strong:text-[color:var(--text-primary)] prose-blockquote:border-l-4 prose-blockquote:border-accent-muted1 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-[color:var(--text-secondary)] prose-code:font-mono prose-code:bg-[color:var(--bg-secondary)] prose-code:text-[color:var(--text-secondary)] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-[--radius-base] prose-code:text-sm prose-pre:bg-[color:var(--bg-code)] prose-pre:text-[color:var(--text-code)] prose-pre:border prose-pre:border-[color:var(--bg-tertiary)] prose-pre:rounded-[--radius-lg] prose-pre:p-4 prose-pre:text-sm prose-li:my-1 prose-ul:list-['⚜_'] prose-ul:ml-1 prose-ol:list-roman prose-ol:ml-1" // Example list styling
         >
             {markdownContent}
         </ReactMarkdown>

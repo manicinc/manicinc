@@ -84,8 +84,7 @@ export default function DirectThemeToggle({ className = '', size = 'md' }: Theme
         )}
 
         {/* Subtle glow on hover */}
-        <span className="absolute inset-0 rounded-md opacity-0 transition-opacity duration-200
-                       bg-accent-primary/10 hover:opacity-30"></span>
+        <span className="absolute inset-0 rounded-md opacity-0 transition-opacity duration-200 bg-accent-primary/10 hover:opacity-30"></span>
       </button>
 
       <style jsx>{`

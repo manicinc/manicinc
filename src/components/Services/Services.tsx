@@ -289,7 +289,8 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
 
             {/* ROTATING HAND */}
              <path d={` M ${centerX}, ${centerY + 2} L ${centerX - 0.8}, ${centerY + 0.5} L ${centerX - 0.4}, ${centerY - 2} L ${centerX}, ${centerY - (faceRadius + 2)} L ${centerX + 0.4}, ${centerY - 2} L ${centerX + 0.8}, ${centerY + 0.5} Z `}
-                fill="url(#darkGoldGradient)" stroke="#3A1E00" strokeWidth="0.3" className="stopwatch-hand-rotate" />
+                fill="url(#darkGoldGradient)" stroke="#3A1E00" strokeWidth="0.3" className="stopwatch-hand-rotate"
+                style={{ transformOrigin: `${centerX}px ${centerY}px` }} />
 
             {/* Center Pin */}
             <circle cx={centerX} cy={centerY} r="2.5" fill="#B45309" />
@@ -362,8 +363,9 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        /* transform-origin is set inline on the hand: an interpolated value
+           here stalls the Next 15 styled-jsx compile, so this block stays static. */
         .stopwatch-hand-rotate {
-            transform-origin: ${centerX}px ${centerY}px;
             animation: rotateHand 60s linear infinite;
         }
 
@@ -559,16 +561,7 @@ const Services: React.FC = () => {
               }}
             >
               {/* Text Styling */}
-              <p className="
-                mx-auto
-                text-center
-                text-lg md:text-xl
-                font-serif
-                text-amber-800
-                dark:text-amber-200
-                tracking-wider
-                mb-0
-              ">
+              <p className="mx-auto text-center text-lg md:text-xl font-serif text-amber-800 dark:text-amber-200 tracking-wider mb-0">
                 with us...
               </p>
 
@@ -576,13 +569,7 @@ const Services: React.FC = () => {
               <Image
                 src={curve}
                 alt="decorative element"
-                className="
-                  w-20 md:w-24            // Slightly adjusted size
-                  mx-auto                 // Center the image
-                  mt-[-8px] md:mt-[-10px] // Fine-tuned negative margin for overlap
-                  opacity-65              // Slightly adjusted opacity
-                  dark:opacity-50         // Different opacity for dark mode?
-                "
+                className="w-20 md:w-24 // Slightly adjusted size mx-auto // Center the image mt-[-8px] md:mt-[-10px] // Fine-tuned negative margin for overlap opacity-65 // Slightly adjusted opacity dark:opacity-50 // Different opacity for dark mode?"
                 width={96}
                 height={24}
               />

@@ -28,17 +28,18 @@ export async function generateStaticParams() {
 
 
 // Rest of your TagPage component...
-export default function TagPage({ params }: { params: { tag: string } }) {
+export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
+    const { tag } = await params;
     const posts: BlogPost[] = getAllPosts().filter((post: BlogPost) =>
-      post.tags?.map((t: string) => String(t).toLowerCase().trim()).includes(params.tag.toLowerCase())
+      post.tags?.map((t: string) => String(t).toLowerCase().trim()).includes(tag.toLowerCase())
     );
  
-   if (posts.length === 0 && params.tag !== 'undefined') { // Check if tag actually exists
-      console.warn(`No posts found for tag: ${params.tag}, rendering 404.`);
+   if (posts.length === 0 && tag !== 'undefined') { // Check if tag actually exists
+      console.warn(`No posts found for tag: ${tag}, rendering 404.`);
       return notFound();
    }
     // Make sure params.tag is decoded if it contains special characters from the URL
-    const displayTag = decodeURIComponent(params.tag);
+    const displayTag = decodeURIComponent(tag);
  
   return (
     <main className="blog-container">

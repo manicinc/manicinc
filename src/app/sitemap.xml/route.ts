@@ -10,6 +10,10 @@ function formatDate(date: string) {
   return date ? new Date(date).toISOString() : new Date().toISOString();
 }
 
+// Next 15 no longer caches GET route handlers by default; a static export
+// needs the handler marked static.
+export const dynamic = 'force-static';
+
 export async function GET() {
   // Get all content
   const allPosts: BlogPost[] = getAllPosts();

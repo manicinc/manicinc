@@ -46,8 +46,8 @@ export async function generateStaticParams(): Promise<Params[]> {
 
 
 // Page component
-export default function BlogCategoryPage({ params }: { params: Params }) {
-  const { category } = params;
+export default async function BlogCategoryPage({ params }: { params: Promise<Params> }) {
+  const { category } = await params;
 
   // Filter posts for the current category (case-insensitive)
   const postsInCategory = getAllPosts().filter(

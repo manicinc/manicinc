@@ -9,9 +9,9 @@ import ProjectCategoryClient from './ProjectCategoryClient';
 
 // Interface for the props this page component receives
 interface ProjectCategoryPageProps {
-    params: {
+    params: Promise<{
         category: string;
-    };
+    }>;
 }
 
 // Optional: generateStaticParams to pre-build pages
@@ -25,7 +25,8 @@ export async function generateStaticParams() {
 
 // Optional: generateMetadata
 export async function generateMetadata({ params }: ProjectCategoryPageProps): Promise<Metadata> {
-    const categoryName = params.category.replace(/-/g, ' ');
+    const { category } = await params;
+    const categoryName = category.replace(/-/g, ' ');
     return {
         title: `Projects: ${categoryName}`,
         description: `View projects in the ${categoryName} category.`,
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: ProjectCategoryPageProps): Pr
 
 // Main Page Component (Server Component)
 export default async function ProjectCategoryPage({ params }: ProjectCategoryPageProps) {
-    const { category } = params;
+    const { category } = await params;
     
     // Fetch data inside the page component using the category from params
     const projectsInCategory: Project[] = await getProjectsByCategory(category);
