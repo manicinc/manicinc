@@ -38,7 +38,8 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
                 isMenuOpen ? styles.mobileMenuOpen : ''
             }`}
             // Apply inert attribute when closed for accessibility
-            {...(isMenuOpen ? {} : { inert: "", "aria-hidden": "true" })}
+            inert={!isMenuOpen}
+            aria-hidden={isMenuOpen ? undefined : "true"}
         >
             {/* Inner container for padding and scrolling */}
             <div className={styles.mobileMenuContent}>
