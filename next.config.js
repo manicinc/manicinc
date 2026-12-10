@@ -222,43 +222,4 @@ const nextConfig = {
   },
 };
 
-// DIAG-BEGIN: TEMPORARY build-stall diagnostics, removed before the final head.
-const DIAG = process.env.DIAG_VARIANT || '';
-if (DIAG) {
-  const fs = require('fs');
-  const dir = process.env.DIAG_DIR || __dirname;
-  const beat = setInterval(() => {
-    try { fs.appendFileSync(path.join(dir, 'diag-heartbeat.log'), Math.round(Date.now() / 1000) + ' pid=' + process.pid + '\n'); } catch (e) {}
-  }, 1000);
-  beat.unref();
-  const orig = nextConfig.webpack;
-  nextConfig.webpack = (config, ctx) => {
-    const c = orig(config, ctx);
-    const name = c.name || (ctx.isServer ? 'server' : 'client');
-    c.plugins.push({
-      apply(compiler) {
-        compiler.hooks.thisCompilation.tap('DiagActive', (compilation) => {
-          const active = new Map();
-          let phase = 'building';
-          compilation.hooks.buildModule.tap('DiagActive', (m) => { active.set(m, Date.now()); });
-          compilation.hooks.succeedModule.tap('DiagActive', (m) => { active.delete(m); });
-          compilation.hooks.failedModule.tap('DiagActive', (m) => { active.delete(m); });
-          compilation.hooks.seal.tap('DiagActive', () => { phase = 'sealing'; });
-          compilation.hooks.afterSeal.tap('DiagActive', () => { phase = 'sealed'; });
-          const t = setInterval(() => {
-            const now = Date.now();
-            const lines = ['phase=' + phase + ' active=' + active.size + ' modules=' + compilation.modules.size];
-            for (const [m, at] of active) {
-              if (now - at > 3000) lines.push(Math.round((now - at) / 1000) + 's ' + String(m.identifier()).slice(-260) + ' layer=' + m.layer);
-            }
-            try { fs.writeFileSync(path.join(dir, 'diag-active-' + name + '.log'), lines.join('\n') + '\n'); } catch (e) {}
-          }, 2000);
-          t.unref();
-        });
-      },
-    });
-    return c;
-  };
-}
 module.exports = withBundleAnalyzer(nextConfig);
-// DIAG-END

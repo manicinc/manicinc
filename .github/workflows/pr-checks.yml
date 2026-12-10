@@ -14,12 +14,7 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    # DIAG: temporary matrix, removed before the final head.
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [baseline, stub-services, no-style, no-comments, no-interp, old-classnames, seg1, seg2, seg3, seg4, seg5, seg6]
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,15 +44,10 @@ jobs:
       # public/ and write the sitemap, which only the deploy needs.
       # A placeholder form id, so the page renders the EmailOctopus branch the
       # deploy renders, not the "form unavailable" fallback.
-      - name: DIAG install gdb
-        if: matrix.variant == 'baseline'
-        run: (sudo apt-get update -qq && sudo apt-get install -y -qq gdb) >/dev/null 2>&1 || echo "no gdb"
-
       - name: Build (static export, type check included)
-        run: bash scripts/diag-build.sh
+        run: npx next build
         env:
           NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID: pr-check-form-id
-          DIAG_VARIANT: ${{ matrix.variant }}
 
       - name: Tests
         run: node --test tests/static-export-mail-routes.test.mjs

@@ -289,7 +289,8 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
 
             {/* ROTATING HAND */}
              <path d={` M ${centerX}, ${centerY + 2} L ${centerX - 0.8}, ${centerY + 0.5} L ${centerX - 0.4}, ${centerY - 2} L ${centerX}, ${centerY - (faceRadius + 2)} L ${centerX + 0.4}, ${centerY - 2} L ${centerX + 0.8}, ${centerY + 0.5} Z `}
-                fill="url(#darkGoldGradient)" stroke="#3A1E00" strokeWidth="0.3" className="stopwatch-hand-rotate" />
+                fill="url(#darkGoldGradient)" stroke="#3A1E00" strokeWidth="0.3" className="stopwatch-hand-rotate"
+                style={{ transformOrigin: `${centerX}px ${centerY}px` }} />
 
             {/* Center Pin */}
             <circle cx={centerX} cy={centerY} r="2.5" fill="#B45309" />
@@ -362,8 +363,9 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        /* transform-origin is set inline on the hand: an interpolated value
+           here stalls the Next 15 styled-jsx compile, so this block stays static. */
         .stopwatch-hand-rotate {
-            transform-origin: ${centerX}px ${centerY}px;
             animation: rotateHand 60s linear infinite;
         }
 
