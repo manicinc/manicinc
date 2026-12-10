@@ -222,4 +222,43 @@ const nextConfig = {
   },
 };
 
-module.exports = withBundleAnalyzer(nextConfig);
+// DIAG-BEGIN: TEMPORARY build-stall diagnostics, removed before the final head.
+const DIAG = process.env.DIAG_VARIANT || '';
+if (DIAG) {
+  const fs = require('fs');
+  const dir = process.env.DIAG_DIR || __dirname;
+  const beat = setInterval(() => {
+    try { fs.appendFileSync(path.join(dir, 'diag-heartbeat.log'), Math.round(Date.now() / 1000) + ' pid=' + process.pid + '\n'); } catch (e) {}
+  }, 1000);
+  beat.unref();
+  if (DIAG === 'worker') nextConfig.experimental = { ...(nextConfig.experimental || {}), webpackBuildWorker: true };
+  if (DIAG === 'nocsschunk') nextConfig.experimental = { ...(nextConfig.experimental || {}), cssChunking: false };
+  const orig = nextConfig.webpack;
+  nextConfig.webpack = (config, ctx) => {
+    const c = DIAG === 'nooptim' ? config : orig(config, ctx);
+    const name = c.name || (ctx.isServer ? 'server' : 'client');
+    if (DIAG === 'nominify') c.optimization.minimize = false;
+    if (ctx.webpack.ProgressPlugin) {
+      let lastKey = '';
+      let lastAt = 0;
+      c.plugins.push(new ctx.webpack.ProgressPlugin({
+        activeModules: true,
+        handler: (pct, msg, ...args) => {
+          const key = msg + '|' + (args[0] || '') + '|' + (args[1] || '');
+          const now = Date.now();
+          if (key === lastKey && now - lastAt < 500) return;
+          lastKey = key;
+          lastAt = now;
+          try {
+            fs.appendFileSync(path.join(dir, 'diag-progress.log'),
+              new Date(now).toISOString().slice(11, 23) + ' pid=' + process.pid + ' [' + name + '] ' + (pct * 100).toFixed(1) + '% ' + msg + ' :: ' + args.join(' | ').slice(-400) + '\n');
+          } catch (e) {}
+        },
+      }));
+    }
+    return c;
+  };
+}
+if (DIAG === 'nowebpack') delete nextConfig.webpack;
+module.exports = DIAG === 'nowebpack' ? nextConfig : withBundleAnalyzer(nextConfig);
+// DIAG-END
