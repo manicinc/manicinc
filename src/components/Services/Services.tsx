@@ -588,7 +588,7 @@ const Services: React.FC = () => {
                       return (
                           <motion.div
                               key={service.id}
-                              ref={(el: HTMLDivElement | null) => (cardRefs.current[index] = el)}
+                              ref={(el: HTMLDivElement | null) => { cardRefs.current[index] = el; }}
                               initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.4, delay: index * 0.06 + 0.15 }}
                               viewport={{ once: true, margin: "-40px" }}
