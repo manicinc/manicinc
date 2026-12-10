@@ -118,7 +118,7 @@ export function ImageGrid({
       return (
         <div className="grid-item">
           <ImageRenderer
-            src={imgProps.src || ''}
+            src={typeof imgProps.src === 'string' ? imgProps.src : ''}
             alt={imgProps.alt || ''}
             className="grid-image"
             size="full"
@@ -140,9 +140,8 @@ export function ImageGrid({
     ) {
       return (
         <div className="grid-item">
-          {React.cloneElement(child, {
-            ...child.props,
-            className: `${child.props.className || ''} grid-image`,
+          {React.cloneElement(child as React.ReactElement<{ className?: string; size?: string }>, {
+            className: `${(child.props as { className?: string }).className || ''} grid-image`,
             size: 'full'
           })}
         </div>

@@ -587,7 +587,7 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
 
         // Override 'img' for Custom Image Handling (Zoom, Effects, Borders, Captions)
         img: ({ src, alt }: ImgProps) => {
-            if (!src) return <AsciiArtPlaceholder className="mx-auto my-8" />;
+            if (!src || typeof src !== 'string') return <AsciiArtPlaceholder className="mx-auto my-8" />;
 
             const altString = typeof alt === 'string' ? alt : '';
             let altText = altString;

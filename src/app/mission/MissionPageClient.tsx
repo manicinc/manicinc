@@ -75,11 +75,11 @@ const missionHeroArt = [
 ];
 
 // --- Framer Motion Variants ---
-const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } };
+const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } } };
 const quickFade = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.4 } } };
 const staggerContainer = { hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
-const cardHover = { scale: 1.03, y: -4, transition: { type: "spring", stiffness: 350, damping: 15 } };
-const iconHover = { scale: 1.15, rotate: -5, transition: { type: "spring", stiffness: 400, damping: 10 } };
+const cardHover = { scale: 1.03, y: -4, transition: { type: "spring" as const, stiffness: 350, damping: 15 } };
+const iconHover = { scale: 1.15, rotate: -5, transition: { type: "spring" as const, stiffness: 400, damping: 10 } };
 
 
 // --- Page Component ---

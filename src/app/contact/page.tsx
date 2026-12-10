@@ -30,7 +30,7 @@ const ContactPage = () => {
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9, rotateX: -10 }}
                         animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-                        transition={{ duration: 0.8, type: "spring" }}
+                        transition={{ duration: 0.8, type: "spring" as const }}
                         className="invitation-card relative"
                     >
                         <div className="absolute inset-0">
@@ -123,7 +123,7 @@ const ContactPage = () => {
                                     <motion.div 
                                         className="card-content"
                                         whileHover={{ scale: 1.05, rotateY: 5 }}
-                                        transition={{ type: "spring", stiffness: 300 }}
+                                        transition={{ type: "spring" as const, stiffness: 300 }}
                                     >
                                         <div className="card-corner top-left">♠</div>
                                         <div className="card-corner top-right">♠</div>

@@ -89,7 +89,7 @@
     "embla-carousel-react": "^8.5.2",
     "eslint": "8.47.0",
     "eslint-config-next": "^14.2.0",
-    "framer-motion": "^11.0.3",
+    "framer-motion": "^12.43.0",
     "gray-matter": "^4.0.3",
     "katex": "^0.18.2",
     "lottie-react": "^2.4.1",
@@ -99,8 +99,8 @@
     "postcss": "^8.5.23",
     "prism-react-renderer": "^2.4.1",
     "prismjs": "^1.30.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-intersection-observer": "^9.16.0",
     "react-markdown": "^9.0.1",
     "react-syntax-highlighter": "^15.6.6",
@@ -126,14 +126,14 @@
     "@types/aos": "^3.0.7",
     "@types/katex": "^0.16.7",
     "@types/node": "20.11.0",
-    "@types/react": "18.2.0",
-    "@types/react-dom": "18.2.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "sass": "^1.70.0",
     "typescript": "5.4.5"
   },
   "overrides": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "react": "$react",
+    "react-dom": "$react-dom"
   },
   "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
 }

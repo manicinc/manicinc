@@ -237,7 +237,7 @@ const GlitchAnimation: React.FC<GlitchAnimationProps> = ({
     // Tracks the most recently committed resize scale so burst toggles preserve
     // it instead of resetting to the unscaled base config.
     const lastScaleRef = useRef<number>(1);
-    const animationFrameRef = useRef<number>();
+    const animationFrameRef = useRef<number | undefined>(undefined);
     const lastRegenerateTimeRef = useRef<number>(0);
     const containerRef = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(true);

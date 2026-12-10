@@ -366,7 +366,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
             )}
 
             {/* --- Mobile TOC Overlay --- */}
-            <div ref={mobileOverlayRef} id="mobile-toc-overlay" className={`mobile-toc-overlay ${isMobileTocOpen ? 'visible' : ''}`} role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title" {...(!isMobileTocOpen ? { inert: "true" } : {})}>
+            <div ref={mobileOverlayRef} id="mobile-toc-overlay" className={`mobile-toc-overlay ${isMobileTocOpen ? 'visible' : ''}`} role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title" inert={!isMobileTocOpen}>
                 <div className="mobile-toc-header"> {/* ... title and close button ... */}
                     <h2 id="mobile-toc-title" className="mobile-toc-title">Sections</h2>
                     <button onClick={toggleMobileToc} className="mobile-toc-close" aria-label="Close Table of Contents"><X size={24} /></button>

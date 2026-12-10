@@ -29,7 +29,7 @@ const barVariants = (targetY: number, delay: number = 0) => ({
     height: 18 - targetY, // Calculate height based on final Y
     opacity: 1,
     fill: "var(--accent-highlight)",
-    transition: { duration: 0.4, ease: "easeOut", delay }
+    transition: { duration: 0.4, ease: "easeOut" as const, delay }
   },
   active: {
     y: targetY,

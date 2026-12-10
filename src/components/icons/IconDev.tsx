@@ -20,7 +20,7 @@ const pathVariants = {
     pathLength: 1,
     opacity: 1,
     stroke: "var(--accent-highlight)", // Change color on hover
-    transition: { duration: 0.5, ease: "easeInOut" }
+    transition: { duration: 0.5, ease: "easeInOut" as const }
   },
   active: { // State when the card is active
     pathLength: 1,

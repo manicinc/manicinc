@@ -30,7 +30,7 @@ const StylizedStopwatch: React.FC<{ className?: string }> = ({ className }) => (
         xmlns="http://www.w3.org/2000/svg"
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.1, ease: "backOut" }}
+        transition={{ duration: 0.8, delay: 0.1, ease: "backOut" as const }}
     >
         {/* Outer Ring */}
         <circle cx="32" cy="32" r="28" stroke="var(--text-secondary)" strokeWidth="1.5" opacity="0.6" />
@@ -58,7 +58,7 @@ const StylizedStopwatch: React.FC<{ className?: string }> = ({ className }) => (
             strokeWidth="1.5" strokeLinecap="round"
             style={{ transformOrigin: 'center center' }}
             animate={{ rotate: 360 }}
-            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" as const }}
         />
         {/* Center Pin */}
         <circle cx="32" cy="32" r="1.5" fill="var(--accent-primary)" /> {/* Use theme accent */}
@@ -108,7 +108,7 @@ const DecryptingText: React.FC<{ text: string; isDecrypting: boolean; className?
 };
 
 // --- Framer Motion Variants (No changes needed) ---
-const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.6, -0.05, 0.01, 0.99] } } };
+const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.6, -0.05, 0.01, 0.99] as const } } };
 const staggerContainer = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
 
 // --- ASCII Art Sets (Keep as is, ensure AsciiArtPlaceholder handles them) ---
@@ -570,7 +570,7 @@ const ProcessPage = () => {
                                <motion.div
                                    className="md:col-span-1"
                                    initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
-                                   transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }} viewport={{ once: true }}
+                                   transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" as const }} viewport={{ once: true }}
                                >
                                    {/* ASCII Placeholder for AI/Data Flow */}
                                    {/* You can provide a relevant artSet here if you have one */}

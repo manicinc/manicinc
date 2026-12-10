@@ -50,7 +50,7 @@ function getSharedObserver(options: IntersectionObserverInit): IntersectionObser
 }
 
 export function useSharedInView(
-  ref: RefObject<Element>,
+  ref: RefObject<Element | null>,
   options: UseInViewOptions = {}
 ): boolean {
   const [inView, setInView] = useState(false);
