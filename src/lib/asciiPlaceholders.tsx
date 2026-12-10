@@ -49,10 +49,10 @@ export const AsciiArtPlaceholder: React.FC<AsciiArtPlaceholderProps> = ({
     const [isGlitching, setIsGlitching] = useState<boolean>(false);
     const [mounted, setMounted] = useState<boolean>(false);
 
-    const charAnimationFrameRef = useRef<number>();
-    const glitchTimeoutRef = useRef<NodeJS.Timeout>();
-    const glitchIntervalRef = useRef<NodeJS.Timeout>(); // To stop the glitch duration
-    const artCycleIntervalRef = useRef<NodeJS.Timeout>();
+    const charAnimationFrameRef = useRef<number | undefined>(undefined);
+    const glitchTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
+    const glitchIntervalRef = useRef<NodeJS.Timeout | undefined>(undefined); // To stop the glitch duration
+    const artCycleIntervalRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
     const artSource = artSet && artSet.length > 0 ? artSet : placeholders;
 

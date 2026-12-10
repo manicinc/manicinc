@@ -26,7 +26,7 @@ interface IconCalendarProps extends Omit<React.SVGProps<SVGSVGElement>, 'childre
 }
 
 // --- CORRECTED createIcon Helper ---
-const createIcon = (pathData: string | JSX.Element, viewBox = "0 0 24 24") => {
+const createIcon = (pathData: string | React.JSX.Element, viewBox = "0 0 24 24") => {
     const IconComponent = React.forwardRef<SVGSVGElement, CreatedIconProps>(({
         size = "1em",
         className,

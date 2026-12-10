@@ -14,7 +14,7 @@ const Logo: React.FC<LogoProps> = ({
   className,
   children,
   ...props
-}): JSX.Element => {
+}): React.JSX.Element => {
   className = clsx(
     className,
     'black',

@@ -18,7 +18,7 @@ interface HeaderProps {
   icon: React.ComponentType<{ className?: string }>;
   expanded: boolean;
   onToggle: () => void;
-  toggleRef: React.RefObject<HTMLButtonElement>;
+  toggleRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 const Header: React.FC<HeaderProps> = ({

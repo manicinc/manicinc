@@ -108,7 +108,7 @@ const BackgroundArtSVG = React.memo(() => {
     }), []);
 
     const elements = useMemo(() => {
-        const items: JSX.Element[] = [];
+        const items: React.JSX.Element[] = [];
         for (let i = 0; i < config.lines; i++) {
             // Use seeded random for deterministic but varied positions
             const seed = i * 7 + 1;

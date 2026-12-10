@@ -283,7 +283,7 @@ export const ContactHoverAnimation = ({ className = "" }) => (
 );
 
 // Helper to create forwardRef components for icons
-const createIcon = (pathData: string | JSX.Element, viewBox = "0 0 24 24", strokeWidth = 1.5) =>
+const createIcon = (pathData: string | React.JSX.Element, viewBox = "0 0 24 24", strokeWidth = 1.5) =>
     React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>((props, ref) => (
         <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
             {typeof pathData === 'string' ? <path d={pathData} /> : pathData}
