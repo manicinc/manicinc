@@ -4,6 +4,12 @@ on:
   push:
     branches: [ master ] # Or main
 
+# One deploy at a time. A running deploy is never cancelled halfway; while it runs, only the newest
+# waiting push is kept, so a burst of merges builds and deploys twice, not once per merge.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
