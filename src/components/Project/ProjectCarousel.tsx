@@ -61,7 +61,7 @@ const slideVariants = {
 };
 
 const transitionConfig = {
-  x: { type: "spring", stiffness: 300, damping: 35 }, // Tweaked spring physics
+  x: { type: "spring" as const, stiffness: 300, damping: 35 }, // Tweaked spring physics
   opacity: { duration: 0.3 },
   scale: { duration: 0.3 }
 };

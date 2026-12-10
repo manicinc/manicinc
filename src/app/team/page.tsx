@@ -392,11 +392,11 @@ const mapArtSet = [
 ];
 
 // --- Framer Motion Variants ---
-const fadeIn = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } };
-const quickFadeIn = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.4, ease: "easeOut" } } };
+const fadeIn = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } } };
+const quickFadeIn = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.4, ease: "easeOut" as const } } };
 const staggerContainer = { hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
-const cardHover = { scale: 1.04, rotate: -1, transition: { type: "spring", stiffness: 300, damping: 15 } };
-const exploreHover = { scale: 1.05, y: -3, transition: { type: "spring", stiffness: 400, damping: 10 } };
+const cardHover = { scale: 1.04, rotate: -1, transition: { type: "spring" as const, stiffness: 300, damping: 15 } };
+const exploreHover = { scale: 1.05, y: -3, transition: { type: "spring" as const, stiffness: 400, damping: 10 } };
 
 // --- Main Page Component ---
 const TeamsPage = () => {

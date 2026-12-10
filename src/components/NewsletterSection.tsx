@@ -262,7 +262,7 @@ export default function NewsletterSection({
                           <motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            transition={{ delay: 0.7 + index * 0.1, type: "spring" }}
+                            transition={{ delay: 0.7 + index * 0.1, type: "spring" as const }}
                             className="w-2 h-2 rounded-full bg-accent-sage"
                           />
                         </div>

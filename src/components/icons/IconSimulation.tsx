@@ -19,7 +19,7 @@ const faceVariants = (delay: number = 0) => ({
     initial: { opacity: 0, scale: 0.8, originX: '12px', originY: '12px', stroke: "var(--accent-primary)" },
     hover: { opacity: 1, scale: 1, stroke: "var(--accent-highlight)" },
     active: { opacity: 1, scale: 1, stroke: "var(--accent-highlight)" },
-    transition: { duration: 0.4, ease: "backOut", delay }
+    transition: { duration: 0.4, ease: "backOut" as const, delay }
 });
 
 const lineVariants = (delay: number = 0) => ({

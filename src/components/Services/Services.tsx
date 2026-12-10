@@ -191,7 +191,7 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
         className="stopwatch-wrapper" // Apply base jitter and intermittent glitch here
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.5, ease: "backOut" }}
+        transition={{ duration: 0.8, delay: 0.5, ease: "backOut" as const }}
     >
       {/* Apply base jitter animation to the SVG */}
       <svg
@@ -498,13 +498,13 @@ const Services: React.FC = () => {
 
   const wordVariant = {
     hidden: { opacity: 0, y: 8, filter: 'blur(1px)' }, // Start state
-    visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { type: 'spring', damping: 14, stiffness: 100 } }, // Entrance
+    visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { type: 'spring' as const, damping: 14, stiffness: 100 } }, // Entrance
     hover: { // Hover state for individual words
         y: [0, -4, 0],
         rotate: [-1.5, 1.5, 0],
         scale: [1, 1.03, 1],
         color: 'var(--accent-highlight)', // Example color change on word hover
-        transition: { duration: 0.35, ease: "backInOut" }
+        transition: { duration: 0.35, ease: "backInOut" as const }
     },
     tap: { // Tap effect for word
         scale: 0.97
@@ -520,7 +520,7 @@ const Services: React.FC = () => {
   const ctaText = "Peek Behind the Curtain: Explore Our Process".split(/(\s+)/); // Split text into words and spaces
 
 
-  const fadeIn = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } };
+  const fadeIn = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
   const staggerContainer = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.07, delayChildren: 0.1 } } }; // Slightly faster stagger
 
   return (
@@ -557,7 +557,7 @@ const Services: React.FC = () => {
               transition={{
                 duration: 0.7, // Control animation speed
                 delay: 0.9,    // Start slightly after the stopwatch finishes appearing (adjust as needed)
-                ease: "easeOut" // Smoother easing
+                ease: "easeOut" as const // Smoother easing
               }}
             >
               {/* Text Styling */}
@@ -705,7 +705,7 @@ const Services: React.FC = () => {
                   initial="hidden" // Use the existing fadeIn variant name
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.1 }} // Trigger early
-                  transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }} // Slower duration
+                  transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" as const }} // Slower duration
                   variants={{
                       hidden: { opacity: 0, y: 30 },
                       visible: { opacity: 1, y: 0 },
