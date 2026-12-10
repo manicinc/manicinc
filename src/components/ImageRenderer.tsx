@@ -118,7 +118,7 @@ export function ImageGrid({
       return (
         <div className="grid-item">
           <ImageRenderer
-            src={imgProps.src || ''}
+            src={typeof imgProps.src === 'string' ? imgProps.src : ''}
             alt={imgProps.alt || ''}
             className="grid-image"
             size="full"

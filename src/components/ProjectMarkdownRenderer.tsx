@@ -251,7 +251,7 @@ export function ProjectMarkdownRenderer({ children: rawMarkdown, className = "" 
 
         img: ({ node, src, alt, ...props }: ImgProps) => {
             // (Keep the existing image parsing logic and ZoomableImage rendering from previous response)
-            if (!src) return <AsciiArtPlaceholder className="mx-auto my-8" />;
+            if (!src || typeof src !== 'string') return <AsciiArtPlaceholder className="mx-auto my-8" />;
             const altString = typeof alt === 'string' ? alt : '';
             let imageSize: 'small' | 'medium' | 'large' | 'full' = 'large';
             let imageAlign: 'left' | 'center' | 'right' = 'center';
