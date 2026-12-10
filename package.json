@@ -91,7 +91,7 @@
     "eslint-config-next": "^14.2.0",
     "framer-motion": "^12.43.0",
     "gray-matter": "^4.0.3",
-    "katex": "^0.18.2",
+    "katex": "0.18.10",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.471.1",
     "next": "^15.5.29",
@@ -116,7 +116,7 @@
     "schema-dts": "^1.1.5",
     "server-only": "^0.0.1",
     "sharp": "^0.35.5",
-    "swiper": "^11.2.6",
+    "swiper": "^14.5.0",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^3.4.1",
     "tailwindcss-animate": "^1.0.7"
@@ -133,7 +133,15 @@
   },
   "overrides": {
     "react": "$react",
-    "react-dom": "$react-dom"
+    "react-dom": "$react-dom",
+    "katex": "$katex",
+    "prismjs": "$prismjs"
+  },
+  "pnpm": {
+    "overrides": {
+      "katex": "$katex",
+      "prismjs": "$prismjs"
+    }
   },
   "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
 }
