@@ -2,8 +2,8 @@
 # TEMPORARY build-stall diagnostics. Removed before the final head.
 set -uo pipefail
 VARIANT="${DIAG_VARIANT:-baseline}"
-LIMIT="${DIAG_LIMIT:-330}"
-DUMPS="${DIAG_DUMPS:-100 130 160 220}"
+LIMIT="${DIAG_LIMIT:-240}"
+DUMPS="${DIAG_DUMPS:-80 190}"
 ROOT="$PWD"
 mkdir -p "$ROOT/diag-reports"
 export NEXT_TELEMETRY_DISABLED=1
@@ -12,7 +12,8 @@ export DIAG_DIR="$ROOT"
 export NODE_OPTIONS="--max-old-space-size=6144 --report-on-signal --report-signal=SIGUSR2 --report-directory=$ROOT/diag-reports"
 
 ARGS="--debug"
-[ "$VARIANT" = "turbopack" ] && ARGS="--debug --turbopack"
+node scripts/diag-patch.js "$VARIANT" || exit 3
+git --no-pager diff --stat | tail -n 3
 
 echo "DIAG variant=$VARIANT args=$ARGS node=$(node -v) cpus=$(nproc) mem=$(free -m | awk '/Mem:/{print $2}')MB"
 START=$SECONDS
@@ -37,6 +38,8 @@ dump() {
   top -H -b -n 1 -w 180 2>/dev/null | sed -n '7,30p'
   echo "--- progress tail"
   tail -n 12 "$ROOT/diag-progress.log" 2>/dev/null | cut -c1-600
+  echo "--- modules still building (age, identifier)"
+  for af in "$ROOT"/diag-active-*.log; do [ -f "$af" ] && { echo "[$af]"; sed 's#/home/runner/work/manicinc/manicinc/##g; s#node_modules/next/dist/build/webpack/loaders/##g' "$af" | cut -c1-500; }; done
   echo "--- heartbeat tail (event loop alive when recent); now=$(date +%s)"
   tail -n 4 "$ROOT/diag-heartbeat.log" 2>/dev/null
   echo "--- trace summary"
@@ -51,10 +54,14 @@ dump() {
     node "$ROOT/scripts/diag-report.js" report "$ROOT/diag-reports/$f" 2>&1 | cut -c1-400
   done
   if [ "${1:-}" = "gdb" ] && command -v gdb >/dev/null 2>&1; then
-    top_pid="$(ps -eo pid,pcpu,comm --sort=-pcpu | awk '$3 ~ /node|next/ {print $1; exit}')"
+    hot="$(ps -eLo pid,tid,pcpu,comm --sort=-pcpu | awk '$4 ~ /libuv|tokio|node|next/ {print $1" "$2; exit}')"
+    top_pid="${hot%% *}"; top_tid="${hot##* }"
     if [ -n "$top_pid" ]; then
-      echo "--- gdb native stacks of pid $top_pid"
-      sudo timeout 60 gdb -p "$top_pid" -batch -ex "set pagination off" -ex "thread apply all bt 22" 2>&1 | grep -v '^\[New LWP\|^warning\|^Reading\|^Loaded' | cut -c1-260 | head -n 260
+      echo "--- gdb native stack of pid $top_pid hot thread $top_tid"
+      sudo timeout 90 gdb -p "$top_pid" -batch -ex "set pagination off" -ex "thread apply all bt 45" > "$ROOT/diag-gdb.txt" 2>&1
+      awk -v t="LWP $top_tid)" 'index($0, t) {p=1} p {print} p && /^$/ {exit}' "$ROOT/diag-gdb.txt" | cut -c1-300
+      echo "--- gdb output size: $(wc -l < "$ROOT/diag-gdb.txt") lines; errors:"
+      grep -i "ptrace\|No such\|not permitted\|error" "$ROOT/diag-gdb.txt" | head -n 5
     fi
   fi
   echo "::endgroup::"

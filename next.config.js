@@ -231,34 +231,34 @@ if (DIAG) {
     try { fs.appendFileSync(path.join(dir, 'diag-heartbeat.log'), Math.round(Date.now() / 1000) + ' pid=' + process.pid + '\n'); } catch (e) {}
   }, 1000);
   beat.unref();
-  if (DIAG === 'worker') nextConfig.experimental = { ...(nextConfig.experimental || {}), webpackBuildWorker: true };
-  if (DIAG === 'nocsschunk') nextConfig.experimental = { ...(nextConfig.experimental || {}), cssChunking: false };
   const orig = nextConfig.webpack;
   nextConfig.webpack = (config, ctx) => {
-    const c = DIAG === 'nooptim' ? config : orig(config, ctx);
+    const c = orig(config, ctx);
     const name = c.name || (ctx.isServer ? 'server' : 'client');
-    if (DIAG === 'nominify') c.optimization.minimize = false;
-    if (ctx.webpack.ProgressPlugin) {
-      let lastKey = '';
-      let lastAt = 0;
-      c.plugins.push(new ctx.webpack.ProgressPlugin({
-        activeModules: true,
-        handler: (pct, msg, ...args) => {
-          const key = msg + '|' + (args[0] || '') + '|' + (args[1] || '');
-          const now = Date.now();
-          if (key === lastKey && now - lastAt < 500) return;
-          lastKey = key;
-          lastAt = now;
-          try {
-            fs.appendFileSync(path.join(dir, 'diag-progress.log'),
-              new Date(now).toISOString().slice(11, 23) + ' pid=' + process.pid + ' [' + name + '] ' + (pct * 100).toFixed(1) + '% ' + msg + ' :: ' + args.join(' | ').slice(-400) + '\n');
-          } catch (e) {}
-        },
-      }));
-    }
+    c.plugins.push({
+      apply(compiler) {
+        compiler.hooks.thisCompilation.tap('DiagActive', (compilation) => {
+          const active = new Map();
+          let phase = 'building';
+          compilation.hooks.buildModule.tap('DiagActive', (m) => { active.set(m, Date.now()); });
+          compilation.hooks.succeedModule.tap('DiagActive', (m) => { active.delete(m); });
+          compilation.hooks.failedModule.tap('DiagActive', (m) => { active.delete(m); });
+          compilation.hooks.seal.tap('DiagActive', () => { phase = 'sealing'; });
+          compilation.hooks.afterSeal.tap('DiagActive', () => { phase = 'sealed'; });
+          const t = setInterval(() => {
+            const now = Date.now();
+            const lines = ['phase=' + phase + ' active=' + active.size + ' modules=' + compilation.modules.size];
+            for (const [m, at] of active) {
+              if (now - at > 3000) lines.push(Math.round((now - at) / 1000) + 's ' + String(m.identifier()).slice(-260) + ' layer=' + m.layer);
+            }
+            try { fs.writeFileSync(path.join(dir, 'diag-active-' + name + '.log'), lines.join('\n') + '\n'); } catch (e) {}
+          }, 2000);
+          t.unref();
+        });
+      },
+    });
     return c;
   };
 }
-if (DIAG === 'nowebpack') delete nextConfig.webpack;
-module.exports = DIAG === 'nowebpack' ? nextConfig : withBundleAnalyzer(nextConfig);
+module.exports = withBundleAnalyzer(nextConfig);
 // DIAG-END
