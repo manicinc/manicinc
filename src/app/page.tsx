@@ -181,9 +181,7 @@ export default function HomePage() {
             {/* Wrap the parts that need data (or the whole initial view) in Suspense */}
             <Suspense fallback={<HomePageSkeleton />}>
 
-                {/* Render the component that will fetch/await internally */}
-                {/* Add the comment to suppress the TypeScript error for the async Server Component */}
-                {/* @ts-expect-error Server Component */}
+                {/* Render the component that will fetch/await internally (React 19 types accept async Server Components) */}
                 <HeroSectionWithData />
 
                 {/* Gate heavy sections to mount only when in-view */}
