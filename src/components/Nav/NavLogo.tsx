@@ -46,7 +46,7 @@ const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => { // Use isB
                         onClick={toggleMenu} // Uses toggleMenu prop
                     >
                         {/* Renders LookingGlassLogo when isBlog is true */}
-                        <LookingGlassLogo />
+                        <span className="inline-flex" style={{ fontSize: '0.75em' }}><LookingGlassLogo /></span>
                     </Link>
 
                     {/* Blog tagline */}

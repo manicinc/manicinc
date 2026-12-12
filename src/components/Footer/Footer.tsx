@@ -42,13 +42,15 @@ const Footer = () => {
                     <div className="md:col-span-1">
                         <h3 className={`footer-heading ${isBlog ? 'blog-footer-heading' : ''}`}>Connect</h3>
                         {/* Social Icons */}
-                        <div className="flex flex-wrap gap-x-5 gap-y-3 text-xl text-[color:var(--text-secondary)] mb-8">
+                        <div className="flex flex-wrap gap-x-5 gap-y-3 text-xl text-[color:var(--text-primary)] mb-4">
                             <a href="https://discord.gg/DzNgXdYm" aria-label="Discord" className={`footer-icon-link no-underline ${isBlog ? 'blog-footer-icon' : ''}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} /></a>
                             <a href="https://github.com/manicinc" aria-label="GitHub" className={`footer-icon-link no-underline ${isBlog ? 'blog-footer-icon' : ''}`} target="_blank" rel="noopener noreferrer"><Github size={20} /></a>
                             <a href="https://www.linkedin.com/company/manic-agency-llc/" aria-label="LinkedIn" className={`footer-icon-link no-underline ${isBlog ? 'blog-footer-icon' : ''}`} target="_blank" rel="noopener noreferrer"><Linkedin size={20} /></a>
                             <a href="https://x.com/manicagency" aria-label="Twitter" className={`footer-icon-link no-underline ${isBlog ? 'blog-footer-icon' : ''}`} target="_blank" rel="noopener noreferrer"><Twitter size={20} /></a>
                             <a href="https://instagram.com/manic.agency" aria-label="Instagram" className={`footer-icon-link no-underline ${isBlog ? 'blog-footer-icon' : ''}`} target="_blank" rel="noopener noreferrer"><Instagram size={20} /></a>
                         </div>
+
+                        <a href="mailto:team@manic.agency" className="email-link inline-block mb-8">team@manic.agency</a>
 
                         {/* Theme Toggle */}
                         <div className="mt-4">
@@ -73,10 +75,7 @@ const Footer = () => {
 
                     {/* COPYRIGHT TEXT */}
                     <p className={`
-                        mt-4 text-xs opacity-70
-                        ${isBlog
-                            ? 'font-meta-blog text-[color:var(--text-secondary)]'
-                            : 'font-meta-blog text-[color:var(--text-muted)]'}
+                        mt-4 text-sm font-meta-blog text-[color:var(--text-primary)]
                     `}>
                         © {currentYear} Manic Agency LLC | All Rights Reserved
                     </p>
@@ -151,15 +150,15 @@ const Footer = () => {
                 }
                 .footer-heading {
                     font-family: var(--font-meta-blog);
-                    font-size: 0.8rem;
+                    font-size: 0.875rem;
                     font-weight: 700;
                     letter-spacing: 0.05em;
                     text-transform: uppercase;
-                    color: var(--accent-highlight);
+                    color: var(--text-heading, var(--text-primary));
                     margin-bottom: 0.9rem;
                 }
                 .blog-footer-heading {
-                    color: var(--accent-secondary);
+                    color: var(--text-heading, var(--text-primary));
                     font-family: var(--font-heading-blog-orig); /* Or --font-heading-blog */
                     font-size: 0.9rem;
                     letter-spacing: 0.03em;
@@ -170,8 +169,8 @@ const Footer = () => {
                     margin: 0;
                     /* space-y: 0.6rem; Use Tailwind space-y-* on the ul instead */
                     font-family: var(--font-body);
-                    font-size: 0.875rem;
-                    opacity: 0.9;
+                    font-size: 1rem;
+                    opacity: 1;
                 }
                 /* Ensure extra breathing room between heading and links on tight columns */
                 .footer-heading + .footer-list { margin-top: 0.4rem; }
@@ -181,10 +180,10 @@ const Footer = () => {
                 }
                 .blog-footer-list {
                     font-family: var(--font-body-blog);
-                    font-size: 0.85rem;
+                    font-size: 1rem;
                 }
                 .footer-link, .email-link {
-                    color: var(--text-secondary);
+                    color: var(--text-primary);
                     text-decoration: none !important;
                     transition: color var(--transition-fast);
                     border-bottom: 1px solid transparent;
@@ -192,15 +191,15 @@ const Footer = () => {
                     text-underline-offset: 4px; /* Control underline offset */
                 }
                 .footer-link:hover, .email-link:hover {
-                    color: var(--accent-highlight);
-                    border-bottom-color: var(--accent-highlight);
+                    color: var(--text-heading, var(--text-primary));
+                    border-bottom-color: var(--accent-primary);
                 }
                 .blog-footer-link:hover {
                     color: var(--accent-secondary);
                     border-bottom-color: var(--accent-secondary);
                 }
                 .footer-icon-link {
-                    color: var(--text-secondary);
+                    color: var(--text-primary);
                     transition: color var(--transition-fast), transform var(--transition-fast);
                     text-decoration: none !important;
                     display: inline-block;

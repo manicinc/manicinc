@@ -3,9 +3,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import LookingGlassLogo from '../Nav/LookingGlassLogo/LookingGlassLogo';
+import ManicAgencyLogo from '../Nav/ManicAgencyLogo';
 
 const FooterBranding = () => {
   const pathname = usePathname();
@@ -17,17 +17,8 @@ const FooterBranding = () => {
       <LookingGlassLogo scale={0.85} /> {/* Slightly smaller for footer */}
     </div>
   ) : () => (
-    <Link href="/" aria-label="Manic Agency Home" className="block footer-logo standard-logo-wrapper group logo-glitch">
-       <Image
-        src="/logo-transparent.png"
-        alt="Manic Agency Logo"
-        width={80}
-        height={80}
-        sizes="80px"
-        loading="lazy"
-        decoding="async"
-        className="mx-auto transition-transform duration-300 ease-out group-hover:scale-105"
-       />
+    <Link href="/" aria-label="Manic Agency Home" className="inline-block footer-logo">
+       <ManicAgencyLogo />
     </Link>
   );
 
@@ -41,23 +32,21 @@ const FooterBranding = () => {
         <BrandLogo />
       </div>
       
-      {/* Brand name with conditional styling */}
-      <h3 className={`
+      {/* Brand name: the blog's Looking Glass mark has no wordmark; the Manic logo already spells the name */}
+      {isBlog && <h3 className={`
         text-lg font-bold mb-1 
         transition-colors duration-300
         ${isBlog 
-          ? 'font-script-blog text-[color:var(--accent-highlight)] hover:text-[color:var(--accent-secondary)]' 
+          ? 'font-script-blog text-[color:var(--text-heading,var(--text-primary))]' 
           : 'font-display text-[color:var(--text-primary)] hover:text-[color:var(--accent-primary)]'}
       `}>
         {brandName}
-      </h3>
+      </h3>}
       
       {/* Tagline with conditional styling */}
       <p className={`
-        text-xs opacity-80 tracking-wide
-        ${isBlog 
-          ? 'font-meta-blog italic text-[color:var(--accent-secondary)]' 
-          : 'font-mono text-[color:var(--text-muted)]'}
+        text-sm tracking-wide text-[color:var(--text-primary)]
+        ${isBlog ? 'font-meta-blog italic' : 'font-mono'}
       `}>
         {tagline}
       </p>

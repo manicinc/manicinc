@@ -9,7 +9,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    min-height: 72px; /* Increased to fit links comfortably */
+    min-height: 56px; /* Compact header */
     transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, min-height 0.4s ease;
     /* Premium subtle glass gradient */
     background-image:
@@ -27,10 +27,10 @@
     z-index: 10002; /* Highest z-index to ensure navbar stays on top */
 }
 @media (max-width: 768px) {
-  .navContainer { min-height: 60px; }
+  .navContainer { min-height: 52px; }
 }
 @media (max-width: 480px) {
-  .navContainer { min-height: 56px; }
+  .navContainer { min-height: 52px; }
 }
 
 .navContainer > :global(.container) {
@@ -473,11 +473,15 @@
 }
 
 /* Set active text colors to match hover colors */
-.navLink[data-nav-id="services"].navActive .linkText { color: var(--accent-vibrant); text-shadow: var(--text-shadow-vibrant); }
-.navLink[data-nav-id="projects"].navActive .linkText { color: var(--accent-secondary); text-shadow: 0 0 6px rgba(var(--accent-secondary-rgb), 0.5); }
-.navLink[data-nav-id="open-source"].navActive .linkText { color: var(--accent-cool); } /* Keep glitch off for active */
-.navLink[data-nav-id="blog"].navActive .linkText,
-.navLink[data-nav-id="about"].navActive .linkText { color: var(--accent-highlight); text-shadow: 0 0 8px rgba(var(--accent-highlight-rgb), 0.6); }
+.navLink.navActive .linkText,
+.navLink[data-nav-id].navActive .linkText {
+    color: var(--text-heading, var(--text-primary)) !important;
+    text-shadow: none !important;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
 
 /* Hide SVG and stop its animation when link is active */
 .navActive .hoverAnimationSvg {
@@ -719,7 +723,7 @@
     z-index: 110; /* Above mobile menu */
     width: 60px; /* Increased width for better touch target */
     height: 100%; /* Full height of nav bar */
-    min-height: 56px; /* Match mobile nav minimum height */
+    min-height: 52px; /* Match the compact mobile header */
     border-radius: 0; /* Remove radius for full-height appearance */
     margin-right: -0.75rem; /* Compensate for container padding on mobile */
     /* Subtle shadow */
@@ -935,6 +939,19 @@
 :global(.light) .mobileNavLink[data-nav-id="projects"].navActive { background-color: rgba(var(--accent-secondary-rgb), 0.1); border-color: rgba(var(--accent-secondary-rgb), 0.2); }
 :global(.light) .mobileNavLink[data-nav-id="open-source"].navActive { background-color: rgba(var(--accent-cool-rgb), 0.1); border-color: rgba(var(--accent-cool-rgb), 0.2); }
 :global(.light) .mobileNavLink[data-nav-id="blog"].navActive { background-color: rgba(var(--accent-highlight-rgb), 0.1); border-color: rgba(var(--accent-highlight-rgb), 0.2); }
+
+/* Active mobile links: the same dark text and accent underline as desktop (no tinted box or section accent). */
+.mobileNavLink.navActive,
+.mobileNavLink[data-nav-id].navActive,
+:global(.light) .mobileNavLink[data-nav-id].navActive {
+    color: var(--text-heading, var(--text-primary)) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
 
 
 /* --- Mobile Contact Button --- */
