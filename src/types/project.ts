@@ -75,7 +75,7 @@ export interface Project {
   technologies?: string[];  // Optional list of technologies used
   languages?: string[];     // Optional list of primary programming languages used (often derived from GitHub)
   stats?: Stat[];           // Optional array of key-value statistics
-  status?: 'completed' | 'ongoing' | 'concept' | 'archived'; // Development status
+  status?: 'completed' | 'ongoing' | 'concept' | 'archived' | 'coming-soon'; // Development status
   draft?: boolean;          // If true, should not be listed publicly (treated as "Coming Soon" or hidden)
   featured?: boolean;       // If true, eligible for featuring on homepages/lists
   sortOrder?: number;       // Optional number for custom sorting, especially among featured projects (lower numbers first)

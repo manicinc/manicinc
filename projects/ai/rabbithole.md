@@ -258,10 +258,9 @@ rabbithole/
 
 RabbitHole connects with other tools we've built:
 
-- **[Voice Chat Assistant](/projects/ai/voice-chat-assistant)** — Voice-first AI coding assistant.
-- **[SynthStack](/projects/ai/synthstack)** — AI-native SaaS boilerplate for Vue, Quasar, and Nuxt.
 - **[Hackbase](/projects/ai/hackbase)** — Founders launchpad platform.
 - **[DomainHQ](/projects/ai/domainhq)** — AI-powered domain intelligence platform.
+- **[Term Social](/projects/ai/term-social)** — 21 live market terminals in one network.
 
 ## Open Source
 
