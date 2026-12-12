@@ -58,8 +58,8 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
     const [isMounted, setIsMounted] = useState(false); // Track client-side mounting
 
     // UI State - lazy initial state for filter panel
-    // Open by default on the server and the first client render (same HTML); the saved choice is read after mount.
-    const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(true);
+    // Collapsed on the server and the first client render (same HTML); a saved choice is read after mount.
+    const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false); // collapsed by default so posts lead the page
     const [showAllTags, setShowAllTags] = useState(false);
 
     // Effect runs only on the client, AFTER mount
