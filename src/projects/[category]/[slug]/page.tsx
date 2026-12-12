@@ -137,6 +137,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             case 'completed': return <span className={`${baseClass} bg-[rgba(var(--accent-secondary-rgb),0.1)] text-[color:var(--accent-secondary)] border-[color:var(--accent-secondary)]`}><CheckCircle className="mr-1.5" size={14} /> Completed</span>;
             case 'ongoing': return <span className={`${baseClass} bg-[rgba(var(--accent-alert-rgb),0.1)] text-[color:var(--accent-alert)] border-[color:var(--accent-alert)]`}><Loader2 className="mr-1.5 animate-spin" size={14} /> Ongoing</span>;
             case 'concept': return <span className={`${baseClass} bg-[rgba(var(--accent-primary-rgb),0.1)] text-[color:var(--accent-primary)] border-[color:var(--accent-primary)]`}><Lightbulb className="mr-1.5" size={14} /> Concept</span>;
+            case 'coming-soon': return <span className={`${baseClass} bg-[rgba(var(--accent-primary-rgb),0.1)] text-[color:var(--accent-primary)] border-[color:var(--accent-primary)]`}><Clock className="mr-1.5" size={14} /> Coming soon</span>;
             default: return null;
         }
     };
