@@ -73,7 +73,7 @@ export default function BlogIndexPage() {
                 <BlogAnalytics postType="list" />
                 <EnhancedTracking enableElementTracking pageType="blog" />
                 
-                <main className="blog-main-content-area">
+                <div className="blog-main-content-area">
                     <div className="blog-list-main-container">
                         <header className="blog-list-page-header">
                             {/* Use metadata title, but keep h1 for semantics */}
@@ -94,7 +94,7 @@ export default function BlogIndexPage() {
                         background="accent"
                         className="mt-16"
                     />
-                </main>
+                </div>
             </div>
         </BlogNewsletterWrapper>
     );

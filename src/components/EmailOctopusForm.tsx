@@ -51,7 +51,18 @@ export default function EmailOctopusForm({
       cleanup();
 
       // Set up MutationObserver to detect success message injection
+      // The embed brings its own h1 title; the page already has its h1 and the
+      // section its own title, so the embed's title becomes an h2 and is hidden.
+      const demoteHeadings = () => {
+        container.querySelectorAll('h1').forEach((h1) => {
+          const h2 = document.createElement('h2');
+          for (const attr of Array.from(h1.attributes)) h2.setAttribute(attr.name, attr.value);
+          h2.innerHTML = h1.innerHTML;
+          h1.replaceWith(h2);
+        });
+      };
       const observer = new MutationObserver((mutations) => {
+        demoteHeadings();
         for (const m of mutations) {
           for (const node of Array.from(m.addedNodes)) {
             if (!(node instanceof HTMLElement)) continue;
@@ -163,9 +174,10 @@ export default function EmailOctopusForm({
 
       {/* Container for the EmailOctopus script */}
       <div ref={containerRef} className="emailoctopus-script-container" />
+      <style>{`.emailoctopus-script-container h1, .emailoctopus-script-container h2 { display: none !important; } .emailoctopus-script-container, .emailoctopus-script-container form { max-width: 100%; box-sizing: border-box; } .emailoctopus-script-container * { max-width: 100%; box-sizing: border-box; }`}</style>
 
       {/* Privacy notice */}
-      <p className="mt-4 text-xs text-text-muted text-center">
+      <p className="mt-4 text-sm text-text-muted text-center">
         We respect your privacy. Unsubscribe at any time.
         {' '}
         <a href="/privacy" className="text-accent-burgundy hover:text-accent-highlight underline">

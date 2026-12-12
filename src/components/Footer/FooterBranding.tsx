@@ -54,7 +54,7 @@ const FooterBranding = () => {
       
       {/* Tagline with conditional styling */}
       <p className={`
-        text-xs opacity-80 tracking-wide
+        text-sm opacity-80 tracking-wide
         ${isBlog 
           ? 'font-meta-blog italic text-[color:var(--accent-secondary)]' 
           : 'font-mono text-[color:var(--text-muted)]'}

@@ -103,7 +103,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                  {/* Placeholder text specific for draft state */}
                  {isDraft && (
                      <div className="draft-content-placeholder">
-                         <p className="card-description placeholder">// Transmission Pending //</p>
+                         <p className="card-description placeholder">Description coming soon.</p>
                      </div>
                  )}
              </div>
@@ -196,9 +196,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
         /* Banners Styling (Sharp) */
         .card-banners { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 15; /* Above overlay */ display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; filter: none !important; opacity: 1 !important; }
-        .status-banner { padding: 2px 6px; font-size: 0.55rem; border-radius: 2px; }
+        .status-banner { padding: 2px 6px; font-size: 0.78rem; border-radius: 2px; }
         .status-chip { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3; padding: 2px 8px; border-radius: 3px; color: var(--text-primary); background: rgba(var(--accent-highlight-rgb), 0.2); border: 1px solid var(--accent-highlight); }
-        .open-source-banner { padding: 2px 6px; font-size: 0.6rem; border-radius: 2px; background: linear-gradient(45deg, rgba(var(--accent-highlight-rgb), 0.7), rgba(var(--accent-secondary-rgb), 0.8)); color: var(--bg-primary); border-color: rgba(var(--bg-primary-rgb), 0.4); text-shadow: 1px 1px 1px rgba(0,0,0,0.5); box-shadow: 0 0 5px var(--accent-highlight), 1px 1px 0px rgba(0, 0, 0, 0.3); }
+        .open-source-banner { padding: 2px 6px; font-size: 0.78rem; border-radius: 2px; background: linear-gradient(45deg, rgba(var(--accent-highlight-rgb), 0.7), rgba(var(--accent-secondary-rgb), 0.8)); color: var(--bg-primary); border-color: rgba(var(--bg-primary-rgb), 0.4); text-shadow: 1px 1px 1px rgba(0,0,0,0.5); box-shadow: 0 0 5px var(--accent-highlight), 1px 1px 0px rgba(0, 0, 0, 0.3); }
         .open-source-banner .icon { margin-right: 0.2rem; vertical-align: -1px; }
 
         /* Image Wrapper */
@@ -212,12 +212,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         .card-content { padding: 0.4rem 0.6rem; flex-grow: 1; display: flex; flex-direction: column; gap: 0.2rem; }
         .project-title { font-size: 1rem; line-height: 1.25; margin-bottom: 0.1rem; font-weight: 600; font-family: var(--font-display); color: var(--text-heading); }
         .card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.15rem; }
-        .category-tag { font-family: var(--font-mono); font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 5px; border-radius: 2px; background-color: var(--accent-primary); color: var(--bg-primary); border: 1px solid rgba(var(--bg-primary-rgb), 0.3); box-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.2); font-weight: 600; line-height: 1.2; }
-        .year-tag { font-family: var(--font-mono); font-size: 0.55rem; text-transform: uppercase; padding: 1px 4px; border-radius: 2px; background-color: rgba(var(--bg-tertiary-rgb), 0.6); color: var(--text-secondary); line-height: 1.2; }
-        .card-description { font-family: var(--font-body); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 0.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+        .category-tag { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 5px; border-radius: 2px; background-color: var(--accent-primary); color: var(--bg-primary); border: 1px solid rgba(var(--bg-primary-rgb), 0.3); box-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.2); font-weight: 600; line-height: 1.2; }
+        .year-tag { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; padding: 1px 4px; border-radius: 2px; background-color: rgba(var(--bg-tertiary-rgb), 0.6); color: var(--text-secondary); line-height: 1.2; }
+        .card-description { font-family: var(--font-body); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 0.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
 
         /* Stats */
-        .card-stats { display: flex; gap: 0.4rem; margin: 0.15rem 0; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); flex-wrap: wrap; }
+        .card-stats { display: flex; gap: 0.4rem; margin: 0.15rem 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); flex-wrap: wrap; }
         .stat-item { display: inline-flex; align-items: center; gap: 0.2rem; background-color: rgba(var(--bg-tertiary-rgb), 0.35); padding: 1px 4px; border-radius: 2px; border: 1px solid rgba(var(--accent-highlight-rgb), 0.15); }
         .stat-item .icon { color: var(--accent-highlight); opacity: 0.6; width: 9px; height: 9px; margin-right: 1px; }
 
@@ -233,11 +233,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
              filter: none; /* Ensure no independent blur */
              opacity: 1; /* Rely on parent wrapper opacity */
              color: var(--text-muted); /* Use a readable muted color */
-             font-size: 0.75rem; font-style: italic;
+             font-size: 0.78rem; font-style: italic;
         }
 
         /* Text Shadow Glow Utility */
-         .text-shadow-glow { text-shadow: 0 0 8px rgba(var(--accent-primary-rgb), 0.5), 0 0 15px rgba(var(--accent-highlight-rgb), 0.3); }
+         .text-shadow-glow { text-shadow: none; }
          /* Remove glow from blurred draft titles */
          .project-card.is-draft .project-title { text-shadow: none; }
 

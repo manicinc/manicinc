@@ -59,7 +59,7 @@ const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => { // Use isB
                 <>
                     <Link
                         href="/"
-                        aria-label="Manic Agency Home"
+                        aria-label="Manic Agency"
                         title="Manic Agency Home"
                         className={`${styles.logoLink} ${styles.logoLinkDefault} flex-shrink-0`}
                         onClick={toggleMenu} // Uses toggleMenu prop
@@ -73,12 +73,6 @@ const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => { // Use isB
                 </>
             )}
 
-            {/* Main site tagline - Position absolutely to not affect layout but appear under Services */}
-            {!isBlog && (
-                <div className={`hidden lg:block ${styles.taglineOverlap}`}>
-                    <MainTagline />
-                </div>
-            )}
         </div>
     );
 };

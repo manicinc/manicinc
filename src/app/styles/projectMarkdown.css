@@ -173,7 +173,7 @@
     border: none;
     padding: 0.3rem 0.6rem;
     border-radius: var(--radius-base);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     cursor: pointer;
     opacity: 0; /* Hidden by default */
     transition: opacity var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
@@ -390,3 +390,8 @@
 .light .project-mark {
     background-color: rgba(var(--accent-highlight-rgb), 0.25);
 }
+/* A fenced block without a language renders as <pre><code>; keep its line
+   breaks and indentation, and scroll it sideways inside the block. */
+.project-prose pre { max-width: 100%; overflow-x: auto; }
+.project-prose pre code,
+.project-prose pre .project-inline-code { display: block; white-space: pre; word-wrap: normal; overflow-wrap: normal; padding: 1rem 1.2rem; margin: 0; border-radius: var(--radius-lg); }

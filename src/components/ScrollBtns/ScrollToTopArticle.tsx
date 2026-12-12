@@ -34,7 +34,7 @@ export default function ScrollToTopArticle() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 40 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed right-4 bottom-10 md:right-12 md:bottom-12 z-40 border border-pink-400 bg-black/60 p-2 text-xs font-mono text-pink-400 transition hover:brightness-125 hover:shadow-pink-500/40 hover:shadow-lg"
+          className="fixed right-4 bottom-10 md:right-12 md:bottom-12 z-40 border border-pink-400 bg-black/60 p-2 text-sm font-mono text-pink-400 transition hover:brightness-125 hover:shadow-pink-500/40 hover:shadow-lg"
         >
           ▲ Top
         </motion.button>

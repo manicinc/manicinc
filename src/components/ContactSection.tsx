@@ -213,7 +213,7 @@ const ContactSection = ({ onNewsletterSignup }: ContactSectionProps = {}) => {
                             <h4 className="font-display text-lg font-semibold text-text-primary">
                               {location.city}
                             </h4>
-                            <span className="text-xs font-mono text-accent-sage">
+                            <span className="text-sm font-mono text-accent-sage">
                               {location.status}
                             </span>
                           </div>
@@ -225,7 +225,7 @@ const ContactSection = ({ onNewsletterSignup }: ContactSectionProps = {}) => {
                             </div>
                             <div className="flex items-center gap-2">
                               <CoordinatesIcon />
-                              <span className="font-mono text-xs">{location.coordinates}</span>
+                              <span className="font-mono text-sm">{location.coordinates}</span>
                             </div>
                           </div>
                         </div>
@@ -384,11 +384,11 @@ const NetworkMap = () => (
     {/* Nodes */}
     <circle cx="50" cy="75" r="15" fill="url(#node-gradient)"/>
     <circle cx="50" cy="75" r="5" fill="var(--accent-burgundy)"/>
-    <text x="50" y="95" textAnchor="middle" className="text-xs fill-text-secondary">LA</text>
+    <text x="50" y="95" textAnchor="middle" className="text-sm fill-text-secondary">LA</text>
     
     <circle cx="250" cy="75" r="15" fill="url(#node-gradient)"/>
     <circle cx="250" cy="75" r="5" fill="var(--accent-sage)"/>
-    <text x="250" y="95" textAnchor="middle" className="text-xs fill-text-secondary">Digital</text>
+    <text x="250" y="95" textAnchor="middle" className="text-sm fill-text-secondary">Digital</text>
     
     {/* Pulse Animation */}
     <circle cx="50" cy="75" r="5" fill="none" stroke="var(--accent-burgundy)" strokeWidth="1" opacity="0.5" className="animate-ping"/>

@@ -61,7 +61,7 @@ export default function RelatedContent({ posts, projects, title }: RelatedConten
           >
             <span style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
+              fontSize: '0.78rem',
               color: 'var(--accent-secondary)',
               textTransform: 'uppercase',
               letterSpacing: '0.05em'
@@ -118,7 +118,7 @@ export default function RelatedContent({ posts, projects, title }: RelatedConten
           >
             <span style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
+              fontSize: '0.78rem',
               color: 'var(--accent-primary)',
               textTransform: 'uppercase',
               letterSpacing: '0.05em'

@@ -132,7 +132,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
     // --- Status Renderer ---
     const renderStatus = () => {
-        const baseClass = "flex items-center text-xs font-semibold font-meta-blog py-1 px-2.5 rounded-pill border"; // Use meta font
+        const baseClass = "flex items-center text-sm font-semibold font-meta-blog py-1 px-2.5 rounded-pill border"; // Use meta font
         switch (status) {
             case 'completed': return <span className={`${baseClass} bg-[rgba(var(--accent-secondary-rgb),0.1)] text-[color:var(--accent-secondary)] border-[color:var(--accent-secondary)]`}><CheckCircle className="mr-1.5" size={14} /> Completed</span>;
             case 'ongoing': return <span className={`${baseClass} bg-[rgba(var(--accent-alert-rgb),0.1)] text-[color:var(--accent-alert)] border-[color:var(--accent-alert)]`}><Loader2 className="mr-1.5 animate-spin" size={14} /> Ongoing</span>;
@@ -182,7 +182,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                                 {description}
                             </p>
                             {/* Date/Modified */}
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[color:var(--text-muted)] font-meta-blog">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[color:var(--text-muted)] font-meta-blog">
                                 <span className='flex items-center whitespace-nowrap'><Calendar className="mr-1.5 text-[color:var(--accent-primary)] opacity-70" size={14} /> Published: {displayDate}</span>
                                 {displayModifiedDate && (<span className='flex items-center whitespace-nowrap'><Clock className="mr-1.5" size={14} /> Updated: {displayModifiedDate}</span>)}
                             </div>
@@ -353,13 +353,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 .sidebar-detail-item { margin-bottom: 1.25rem; }
                 .sidebar-detail-label {
                     font-family: var(--font-meta-blog); /* Lato */
-                    font-size: 0.75rem; font-weight: 700;
+                    font-size: 0.78rem; font-weight: 700;
                     color: var(--text-muted); text-transform: uppercase;
                     letter-spacing: 0.5px; margin-bottom: 0.5rem;
                     display: flex; align-items: center;
                 }
                 .sidebar-tag {
-                    font-family: var(--font-meta-blog); font-size: 0.75rem;
+                    font-family: var(--font-meta-blog); font-size: 0.78rem;
                     background: var(--bg-tertiary); color: var(--text-secondary);
                     padding: 0.15rem 0.6rem; border-radius: var(--radius-pill);
                     border: 1px solid transparent;

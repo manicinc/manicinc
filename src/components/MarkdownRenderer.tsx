@@ -679,7 +679,8 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
         td: ({ node, children, isHeader, ...props }: TableCellProps) => <td className="md-td" {...props}>{children}</td>,
 
         // Override Headings for styling
-        h1: ({ node, children, level, ...props }: HeadingProps) => <h1 className="md-h1" {...props}>{children}</h1>,
+        // The page title is the only h1; a "#" heading inside a post renders as h2 with the h1 look.
+        h1: ({ node, children, level, ...props }: HeadingProps) => <h2 className="md-h1" {...props}>{children}</h2>,
         h2: ({ node, children, level, ...props }: HeadingProps) => <h2 className="md-h2" {...props}>{children}</h2>,
         h3: ({ node, children, level, ...props }: HeadingProps) => <h3 className="md-h3" {...props}>{children}</h3>,
         h4: ({ node, children, level, ...props }: HeadingProps) => <h4 className="md-h4" {...props}>{children}</h4>,

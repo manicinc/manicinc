@@ -1,4 +1,5 @@
 // src/app/privacy/page.tsx
+import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CookieManageButton from '@/components/CookieManageButton';
@@ -71,15 +72,6 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-accent-sage/10 border border-accent-sage/20 mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L4 7V11C4 16 7 20 12 21C17 20 20 16 20 11V7L12 2Z" stroke="currentColor" strokeWidth="1.5"/>
-              <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            <span className="text-sm font-mono text-accent-sage uppercase tracking-wider">
-              Data Protection
-            </span>
-          </div>
           
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-text-primary mb-4">
             Privacy Policy
@@ -110,30 +102,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Quick Navigation - FIXED */}
-      <nav className="sticky top-[60px] z-40 bg-bg-primary/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-4 overflow-x-auto scrollbar-none">
-            <span className="text-sm font-mono text-text-secondary whitespace-nowrap">Navigate:</span>
-            {[
-              { href: '#overview', label: 'Overview' },
-              { href: '#data-collection', label: 'Data Collection' },
-              { href: '#data-usage', label: 'Usage' },
-              { href: '#cookies', label: 'Cookies' },
-              { href: '#your-rights', label: 'Your Rights' },
-              { href: '#security', label: 'Security' },
-              { href: '#contact', label: 'Contact' }
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm text-text-secondary hover:text-accent-sage transition-colors whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <InPageNav label="Privacy policy sections" items={[{ href: '#overview', label: 'Overview' }, { href: '#data-collection', label: 'Data Collection' }, { href: '#data-usage', label: 'Usage' }, { href: '#cookies', label: 'Cookies' }, { href: '#your-rights', label: 'Your Rights' }, { href: '#security', label: 'Security' }, { href: '#contact', label: 'Contact' }]} />
 
       {/* Content */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -396,7 +365,7 @@ export default function PrivacyPolicyPage() {
                     <p className="text-sm text-text-secondary mb-3">{cookie.desc}</p>
                     <div className="flex flex-wrap gap-2">
                       {cookie.examples.map((example, i) => (
-                        <span key={i} className="px-3 py-1 bg-bg-primary rounded-full text-xs text-text-secondary">
+                        <span key={i} className="px-3 py-1 bg-bg-primary rounded-full text-sm text-text-secondary">
                           {example}
                         </span>
                       ))}

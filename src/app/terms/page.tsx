@@ -1,4 +1,5 @@
 // src/app/terms/page.tsx
+import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -70,15 +71,6 @@ export default function TermsOfServicePage() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-accent-burgundy/10 border border-accent-burgundy/20 mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-              <path d="M8 6H16M8 10H16M8 14H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            </svg>
-            <span className="text-sm font-mono text-accent-burgundy uppercase tracking-wider">
-              Legal Agreement
-            </span>
-          </div>
           
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-text-primary mb-4">
             Terms of Service
@@ -109,29 +101,7 @@ export default function TermsOfServicePage() {
       </section>
 
       {/* Table of Contents - FIXED */}
-      <nav className="sticky top-[60px] z-40 bg-bg-primary/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-4 overflow-x-auto scrollbar-none">
-            <span className="text-sm font-mono text-text-secondary whitespace-nowrap">Quick Navigation:</span>
-            {[
-              { href: '#agreement', label: 'Agreement' },
-              { href: '#intellectual-property', label: 'IP Rights' },
-              { href: '#user-conduct', label: 'User Conduct' },
-              { href: '#privacy', label: 'Privacy' },
-              { href: '#disclaimers', label: 'Disclaimers' },
-              { href: '#contact', label: 'Contact' }
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm text-text-secondary hover:text-accent-burgundy transition-colors whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <InPageNav label="Terms sections" items={[{ href: '#agreement', label: 'Agreement' }, { href: '#intellectual-property', label: 'IP Rights' }, { href: '#user-conduct', label: 'User Conduct' }, { href: '#privacy', label: 'Privacy' }, { href: '#disclaimers', label: 'Disclaimers' }, { href: '#contact', label: 'Contact' }]} />
 
       {/* Content */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

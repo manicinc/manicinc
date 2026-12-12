@@ -76,7 +76,7 @@ export function ConfigDebug() {
       </button>
 
       {showDebug && (
-        <div className="absolute bottom-12 right-0 bg-black text-white p-4 rounded-lg shadow-xl w-80 text-xs font-mono">
+        <div className="absolute bottom-12 right-0 bg-black text-white p-4 rounded-lg shadow-xl w-80 text-sm font-mono">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-bold">Configuration Status</h3>
             <button 
@@ -115,7 +115,7 @@ export function ConfigDebug() {
               </div>
             </div>
 
-            <div className="text-gray-400 text-xs pt-2 border-t border-gray-700">
+            <div className="text-gray-400 text-sm pt-2 border-t border-gray-700">
               <div>🔧 In development: Configs show as missing</div>
               <div>🚀 In production: GitHub Secrets are loaded</div>
               <div>📖 See README.md for setup instructions</div>

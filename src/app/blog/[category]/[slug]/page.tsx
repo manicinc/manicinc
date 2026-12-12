@@ -15,7 +15,6 @@ import Footer from '@/components/Footer/Footer'; // If rendered here, otherwise 
 import BlogSidebarClient from '@/app/blog/BlogSidebarClient'; // Sidebar TOC
 import ShareButtons from '@/components/ShareButtonsClient'; // Share buttons
 import GiscusClient from '@/components/Blog/GiscusClient'; // Giscus comments
-import DisqusComments from '@/components/Blog/DisqusComments'; // Add import for Disqus
 import { AsciiArtPlaceholder } from '@/lib/asciiPlaceholders'; // Fallback image
 import { CustomMarkdownRenderer } from '@/components/MarkdownRenderer'; // Markdown rendering
 import BlogPageClient from './BlogPageClient'; // Client wrapper for reading mode etc.
@@ -145,7 +144,6 @@ export default async function BlogPostPage({ params }: PageProps) {
     
     // Generate post URL and identifier for comments
     const postUrl = `/blog/${category}/${slug}`;
-    const postIdentifier = `blog-${category}-${slug}`;
     
     // Get related projects for internal linking
     const relatedProjects = getRelatedProjectsForPost(post, 3);
@@ -194,7 +192,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     )}
 
                     {/* Main Content Area */}
-                    <main className="blog-main-content-area">
+                    <div className="blog-main-content-area">
                         <article className="blog-post-container" id="post-content-top" >
                             {/* === Enhanced Post Header === */}
                             <header className="post-header">
@@ -329,21 +327,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                             {relatedProjects.length > 0 && (
                                 <RelatedContent 
                                     projects={relatedProjects}
-                                    title="// Related Projects //"
+                                    title="Related projects"
                                 />
                             )}
 
                             {/* Comments Sections */}
                             <section className="post-comments" aria-labelledby="comments-heading">
                                 <h2 id="comments-heading" className="comments-title">Join the Discussion</h2>
-                                
-                                {/* Disqus Comments (added before Giscus) */}
-                                <DisqusComments 
-                                    postTitle={post.title || 'Untitled Post'} 
-                                    postUrl={postUrl}
-                                    postIdentifier={postIdentifier}
-                                    className="mb-8"
-                                />
                                 
                                 {/* Giscus Comments */}
                                 <div className="mt-8">
@@ -363,7 +353,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                                 />
                             </section>
                         </article>
-                    </main> {/* End blog-main-content-area */}
+                    </div> {/* End blog-main-content-area */}
                 </div> {/* End blog-layout-container */}
             </BlogPageClient>
         </BlogNewsletterWrapper>

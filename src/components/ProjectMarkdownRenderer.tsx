@@ -200,7 +200,8 @@ export function ProjectMarkdownRenderer({ children: rawMarkdown, className = "" 
     const markdownComponents = useMemo((): Components => ({
         // Keep all Heading, p, a, hr, ul, ol, li overrides applying project-* classes
 
-        h1: ({ node, children, ...props }: HeadingProps) => <h1 className="project-h1" {...props}>{children}</h1>,
+        // The page title is the only h1; a "#" heading in a project file renders as h2 with the h1 look.
+        h1: ({ node, children, ...props }: HeadingProps) => <h2 className="project-h1" {...props}>{children}</h2>,
         h2: ({ node, children, ...props }: HeadingProps) => <h2 className="project-h2" {...props}>{children}</h2>,
         h3: ({ node, children, ...props }: HeadingProps) => <h3 className="project-h3" {...props}>{children}</h3>,
         h4: ({ node, children, ...props }: HeadingProps) => <h4 className="project-h4" {...props}>{children}</h4>,

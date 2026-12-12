@@ -145,7 +145,13 @@ async function run() {
     try {
       await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
       await page.waitForTimeout(mode.startsWith('nojs') ? 200 : 1200);
-      if (mode.startsWith('js')) await page.evaluate(PAGE_HELPERS);
+      if (mode.startsWith('js')) {
+        await page.evaluate(PAGE_HELPERS);
+        // The consent bar is answered first (its own checks live with it); the
+        // layout checks below are about the page under it.
+        const no = page.getByRole('button', { name: /^(reject all|essential only)$/i }).first();
+        if (await no.isVisible().catch(() => false)) { await no.click().catch(() => {}); await page.waitForTimeout(300); }
+      }
       await fn(page, errors);
       if (!mode.startsWith('prehydration')) for (const e of [...new Set(errors)]) fail(route, mode, e);
     } catch (e) {
@@ -300,7 +306,7 @@ async function run() {
   if (posts[0]) {
     await visit(ctx2560, posts[0], 'js-2560', async (page) => {
       const gap = await page.evaluate(() => {
-        const toc = [...document.querySelectorAll('aside, nav')].find((e) => e.querySelector('.toc-list') && window.__qa.shown(e));
+        const toc = [...document.querySelectorAll('.blog-sidebar, aside, nav')].find((e) => e.querySelector('.toc-list') && window.__qa.shown(e));
         const art = document.querySelector('article');
         if (!toc || !art) return null; return art.getBoundingClientRect().left - toc.getBoundingClientRect().right;
       });

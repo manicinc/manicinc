@@ -9,8 +9,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Rabbit, ArrowUp, FileText, FolderGit2, RefreshCw } from 'lucide-react'; // Corrected Icons
 import AsciiArtPlaceholder from "../lib/asciiPlaceholders"; // Ensure path is correct
 import { HeroFeedItem } from "@/types/common"; // Ensure path is correct
-// Use lazy-loaded motion for better performance
-import { motion } from '@/components/LazyMotion';
 import { useCookieConsent } from '@/hooks/useCookieConsent';
 
 
@@ -213,7 +211,6 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     const handleDecodeClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, urlPath: string | null, isDraft: boolean) => { if (isDraft || !urlPath) { e.preventDefault(); return; } e.preventDefault(); if (decryptingLink === urlPath) return; setDecryptingLink(urlPath); setTimeout(() => { router.push(urlPath); setTimeout(() => setDecryptingLink(null), 150); }, 400); }, [decryptingLink, router]);
     // Content is visible in the server HTML: no hide-until-hydration and no staggered fade-in.
     const animationClass = (_delay = 'delay-0') => '';
-    const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } } };
 
     // --- Render ---
     const displayItems = featuredItems;
@@ -226,24 +223,15 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
 
             <div className="hero-container">
                 <div className="hero-content-main compact-top">
+                    {/* What the agency does, first, as the page's one h1. */}
+                    <h1 className="hero-headline">Manic Agency designs and builds AI software, apps and websites.</h1>
+                    <p className="mania-title mania-glitch-text">
+                        <span data-text="[ Mania-Driven Development ]">[ Mania-Driven Development ]</span>
+                    </p>
                     {/* Quote Display */}
-                    <div className={`quote-wrapper ${animationClass('delay-100')}`} onClick={handleQuoteClick} title="System Transmission // Click to Cycle" >
+                    <div className={`quote-wrapper ${animationClass('delay-100')}`} onClick={handleQuoteClick} title="Click for another quote" >
                         <p className={`quote-text ${glitchingQuote ? 'quote-glitch-active' : ''}`} data-text={currentQuote} > {currentQuote} </p>
                     </div>
-                    {/* Heading */}
-                    {/* <div className={`hero-heading-container ${animationClass('delay-200')}`}>
-                        <h1 className="hero-main-heading"> <span className="heading-perspective-wrapper"> <span className="main-heading-glitch main-heading-popout" data-text="mania-driven development"> mania-driven development </span> </span> </h1>
-                    </div> */}
-                        <motion.div 
-                            initial={false}
-                            animate="visible" 
-                            variants={fadeIn} 
-                            className="mt-6"
-                        >
-                                <h2 className="mania-title mania-glitch-text">
-                                    <span data-text="[ Mania-Driven Development ]">[ Mania-Driven Development ]</span>
-                                </h2>
-                            </motion.div>
                 </div>
                 {/* Terminal & Contact */}
                 <div className={`terminal-contact-row compact-row ${animationClass('delay-300')}`}>
@@ -259,7 +247,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                              return (
                                  <div key={item.id || index} className={`featured-item-wrapper item-${index + 1}`}>
                                      <div className={`holographic-card group ${item.type === 'blog' ? 'card-is-blog' : 'card-is-project'} ${isDraft ? 'is-draft' : ''}`}>
-                                          <div className="card-header"> {item.type === 'blog' ? <FileText size={14} className="icon" /> : <FolderGit2 size={14} className="icon" />} <span className="card-type-label">{item.type === 'blog' ? 'Log Entry' : 'Project File'}</span> {item.category && <div className="card-category-badge">{item.category.replace(/-/g, ' ')}</div>} </div>
+                                          <div className="card-header"> {item.type === 'blog' ? <FileText size={14} className="icon" /> : <FolderGit2 size={14} className="icon" />} <span className="card-type-label">{item.type === 'blog' ? 'Blog post' : 'Project'}</span> {item.category && <div className="card-category-badge">{item.category.replace(/-/g, ' ')}</div>} </div>
                                           <div className="card-image-container"> 
                                             <div className="image-link-wrapper"> 
                                               <Link prefetch={false} href={url} aria-label={item.title} onClick={(e) => handleDecodeClick(e, url, isDraft)} className={`card-image-link ${isDraft ? 'draft-disabled' : ''}`} aria-disabled={isDraft} tabIndex={isDraft ? -1 : 0}> 
@@ -383,10 +371,12 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                 padding: 2rem 1rem !important;
                 }
                  .hero-content-main.compact-top { margin-bottom: 1.5rem; margin-top: 0; text-align: center; }
+                 .hero-headline { font-family: var(--font-display); font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.15; font-weight: 700; color: var(--text-heading); max-width: 22ch; margin: 0 auto 0.75rem; letter-spacing: -0.01em; text-wrap: balance; }
+                 .hero-content-main .mania-title { margin-bottom: 1rem !important; }
 
                 /* --- Minimal Quote Styling --- */
                  .quote-wrapper { display: block; margin-bottom: 1.5rem; cursor: pointer; background: none; border: none; padding: 0; user-select: none; max-width: 65ch; margin-left: auto; margin-right: auto; min-height: 1.6em; position: relative; text-align: center; }
-                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.9rem); line-height: 1.6; color: var(--text-secondary); opacity: 0.65; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); }
+                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.9rem); line-height: 1.6; color: var(--text-secondary); opacity: 1; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); }
                  .quote-wrapper:hover .quote-text:not(.quote-glitch-active) { opacity: 0.9; color: var(--accent-highlight); text-shadow: 0 0 8px rgba(var(--accent-highlight-rgb), 0.3); animation-play-state: paused; }
                  @keyframes subtle-flicker { 0%, 100% { opacity: 0.6; filter: brightness(0.9); } 30% { opacity: 0.65; filter: brightness(1); } 70% { opacity: 0.55; filter: brightness(0.95); } }
                  /* Glitch Effect */
@@ -419,10 +409,10 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                   @media (min-width: 768px) { .terminal-container { width: 400px; max-width: 400px; margin: 0; flex-shrink: 0; } }
                   .terminal-header { display: flex; align-items: center; height: 1.1rem; margin-bottom: 0.3rem; padding: 0 0.15rem; }
                   .terminal-buttons { display: flex; gap: 0.35rem; } .terminal-button { width: 0.55rem; height: 0.55rem; border-radius: 50%; opacity: 0.9; } .terminal-button.red { background-color: #ff5f57; } .terminal-button.yellow { background-color: #febc2e; } .terminal-button.green { background-color: #28c840; }
-                  .terminal-label { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-left: auto; opacity: 0.8; padding-right: 0.2rem; }
+                  .terminal-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-left: auto; opacity: 0.8; padding-right: 0.2rem; }
                   .ellipsis-anim::after { content: '.'; animation: ellipsis-anim 1.5s infinite steps(3, end); display: inline-block; vertical-align: bottom; overflow: hidden; width: 1.2em; }
                   @keyframes ellipsis-anim { 0% { width: 0.3em; } 33% { width: 0.6em; } 66%, 100% { width: 0.9em; } }
-                  .terminal-text-area { display: flex; align-items: baseline; font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.45; color: var(--accent-terminal-text, var(--accent-primary)); padding: 0.3rem 0.4rem 0.15rem 0.4rem; min-height: 1.9rem; width: 100%; overflow: hidden; background: rgba(var(--bg-primary-rgb), 0.3); border-radius: 2px; border: 1px solid rgba(var(--accent-terminal-border, var(--accent-secondary-rgb)), 0.2); }
+                  .terminal-text-area { display: flex; align-items: baseline; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.45; color: var(--accent-terminal-text, var(--accent-primary)); padding: 0.3rem 0.4rem 0.15rem 0.4rem; min-height: 1.9rem; width: 100%; overflow: hidden; background: rgba(var(--bg-primary-rgb), 0.3); border-radius: 2px; border: 1px solid rgba(var(--accent-terminal-border, var(--accent-secondary-rgb)), 0.2); }
                   .terminal-prompt { color: var(--accent-terminal-prompt, var(--accent-secondary)); margin-right: 0.3rem; flex-shrink: 0; }
                   .terminal-text { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; position: relative; vertical-align: baseline; }
                   /* Slowed from 0.08s to 0.4s and applied to text only (was triggering
@@ -443,99 +433,24 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                   .contact-btn-glow { position: absolute; inset: -2px; z-index: 1; background: radial-gradient(circle, rgba(var(--accent-highlight-rgb), 0.5) 0%, transparent 70%); filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
                   .contact-btn:hover .contact-btn-glow { opacity: 0.6; }
 
-                 /* --- Featured Items (V6 Styles) - Fixed 3-card responsive layout --- */
-                 .featured-items-area.compact-area { 
-                   margin-top: 1.5rem; 
-                   gap: 1rem; 
-                   min-height: 270px; 
-                   display: grid; 
-                   grid-template-columns: repeat(3, 1fr); 
-                   position: relative; 
+                 /* --- Latest items: one column on phones, two from 640 px, three from 1024 px,
+                    upright, inside a 1280 px column so wide screens do not stretch them. --- */
+                 .featured-items-area.compact-area {
+                   margin: 1.5rem auto 0;
+                   gap: 1.25rem;
+                   display: grid;
+                   grid-template-columns: minmax(0, 1fr);
+                   position: relative;
                    width: 100%;
-                   max-width: 100%;
+                   max-width: 1280px;
+                   padding: 0 1rem;
+                   box-sizing: border-box;
                  }
-                 .featured-item-wrapper { 
-                   transition: transform 0.3s ease-out; 
-                   position: relative; 
-                   width: 100%;
-                 }
-                 
-                 /* Large screens - 3 cards in a row with transforms */
-                 .item-1 { 
-                   grid-column: 1; 
-                   transform: rotate(-0.8deg) translateY(-3px) translateX(-2px); 
-                   z-index: 3; 
-                 } 
-                 .item-2 { 
-                   grid-column: 2; 
-                   transform: rotate(0.5deg) translateY(-5px) translateX(1px); 
-                   z-index: 2; 
-                 } 
-                 .item-3 { 
-                   grid-column: 3; 
-                   transform: rotate(-0.3deg) translateY(-2px) translateX(2px); 
-                   z-index: 1; 
-                 } 
-                 .item-4, .item-5, .item-6 { 
-                   display: none; 
-                 }
-                 
-                 /* Medium screens (tablets) - 3 cards in a row, reduced transforms */
-                 @media (max-width: 1024px) { 
-                   .featured-items-area.compact-area { 
-                     grid-template-columns: repeat(3, 1fr); 
-                     gap: 0.8rem; 
-                   } 
-                   .item-1 { 
-                     transform: rotate(-0.3deg) translateY(-2px) translateX(-1px); 
-                   } 
-                   .item-2 { 
-                     transform: rotate(0.2deg) translateY(-3px) translateX(0px); 
-                   } 
-                   .item-3 { 
-                     transform: rotate(-0.1deg) translateY(-1px) translateX(1px); 
-                   } 
-                 }
-                 
-                 /* Small tablets - 3 cards in a row, minimal transforms */
-                 @media (max-width: 768px) { 
-                   .featured-items-area.compact-area { 
-                     grid-template-columns: repeat(3, 1fr); 
-                     gap: 0.6rem; 
-                     margin-top: 1rem;
-                   } 
-                   .featured-item-wrapper { 
-                     transform: none !important; 
-                   }
-                   .item-1, .item-2, .item-3 { 
-                     transform: none !important; 
-                   }
-                 }
-                 
-                 /* Mobile screens - 3 cards in a row, very compact */
-                 @media (max-width: 640px) { 
-                   .featured-items-area.compact-area { 
-                     grid-template-columns: repeat(3, 1fr); 
-                     gap: 0.4rem; 
-                     margin-top: 0.8rem;
-                   } 
-                   .featured-item-wrapper { 
-                     grid-column: auto !important; 
-                     grid-row: auto !important; 
-                     transform: none !important; 
-                     z-index: auto !important; 
-                   }
-                 }
-                 
-                 /* Very small mobile - still 3 cards but smaller gap */
-                 @media (max-width: 480px) { 
-                   .featured-items-area.compact-area { 
-                     grid-template-columns: repeat(3, 1fr); 
-                     gap: 0.3rem; 
-                     margin-top: 0.6rem;
-                   } 
-                 }
-                 
+                 @media (min-width: 640px) { .featured-items-area.compact-area { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+                 @media (min-width: 1024px) { .featured-items-area.compact-area { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+                 .featured-item-wrapper { position: relative; width: 100%; }
+                 .item-4, .item-5, .item-6 { display: none; }
+
                  .holographic-card {
                    min-height: 250px;
                    /* Solid semi-transparent fill replaces backdrop-filter — the
@@ -583,63 +498,9 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  .holographic-card:hover { box-shadow: 0 10px 25px rgba(var(--shadow-color), 0.25), inset 0 0 8px rgba(var(--bg-primary-rgb), 0.1), 0 0 15px rgba(var(--accent-highlight-rgb), 0.1); transform: var(--card-transform, translateY(-3px)) scale(1.015); }
                  .card-header { padding: 0.3rem 0.5rem; display: flex; align-items: center; gap: 0.35rem; border-bottom: 1px solid rgba(var(--text-primary-rgb), 0.05); background: rgba(var(--bg-secondary-rgb), 0.25); }
                  .card-header .icon { width: 14px; height: 14px; flex-shrink: 0; } 
-                 .card-type-label { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; } 
-                 .card-category-badge { padding: 0.1rem 0.4rem; font-size: 0.55rem; font-weight: 600; border-radius: 3px; text-transform: capitalize; margin-left: auto; }
+                 .card-type-label { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; } 
+                 .card-category-badge { padding: 0.1rem 0.4rem; font-size: 0.78rem; font-weight: 600; border-radius: 3px; text-transform: capitalize; margin-left: auto; }
                  
-                 /* Responsive card content sizing */
-                 @media (max-width: 768px) {
-                   .card-header { 
-                     padding: 0.25rem 0.4rem; 
-                     gap: 0.3rem; 
-                   }
-                   .card-header .icon { 
-                     width: 12px; 
-                     height: 12px; 
-                   }
-                   .card-type-label { 
-                     font-size: 0.55rem; 
-                   }
-                   .card-category-badge { 
-                     padding: 0.05rem 0.3rem; 
-                     font-size: 0.5rem; 
-                   }
-                 }
-                 
-                 @media (max-width: 640px) {
-                   .card-header { 
-                     padding: 0.2rem 0.35rem; 
-                     gap: 0.25rem; 
-                   }
-                   .card-header .icon { 
-                     width: 11px; 
-                     height: 11px; 
-                   }
-                   .card-type-label { 
-                     font-size: 0.5rem; 
-                   }
-                   .card-category-badge { 
-                     padding: 0.05rem 0.25rem; 
-                     font-size: 0.45rem; 
-                   }
-                 }
-                 
-                 @media (max-width: 480px) {
-                   .card-header { 
-                     padding: 0.15rem 0.3rem; 
-                     gap: 0.2rem; 
-                   }
-                   .card-header .icon { 
-                     width: 10px; 
-                     height: 10px; 
-                   }
-                   .card-type-label { 
-                     font-size: 0.45rem; 
-                   }
-                   .card-category-badge { 
-                     padding: 0.03rem 0.2rem; 
-                     font-size: 0.4rem; 
-                   }
-                 }
                  .card-is-blog .card-header .icon { color: var(--accent-secondary); } .card-is-blog .card-category-badge { background-color: rgba(var(--accent-secondary-rgb), 0.2); color: var(--accent-secondary); border: 1px solid rgba(var(--accent-secondary-rgb), 0.3); }
                  .card-is-blog .card-image-container { border-color: rgba(var(--accent-secondary-rgb), 0.2); }
                  .card-is-project .card-header .icon { color: var(--accent-primary); } .card-is-project .card-category-badge { background-color: rgba(var(--accent-primary-rgb), 0.2); color: var(--accent-primary); border: 1px solid rgba(var(--accent-primary-rgb), 0.3); }
@@ -659,68 +520,17 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  .group:hover .card-image-container::after { opacity: 1; }
                  .draft-overlay { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(var(--bg-primary-rgb), 0.88); backdrop-filter: blur(1.5px); color: var(--accent-alert); text-align: center; font-family: var(--font-mono); opacity: 0; animation: fade-in-draft-overlay 0.4s ease forwards; border-top: 1px dashed rgba(var(--accent-alert-rgb), 0.4); }
                  @keyframes fade-in-draft-overlay { from { opacity: 0; } to { opacity: 1; } }
-                 .draft-overlay-text { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; text-shadow: 0 0 4px var(--accent-alert); }
-                 .draft-overlay-subtext { font-size: 0.65rem; opacity: 0.8; letter-spacing: 0.05em; }
+                 .draft-overlay-text { font-size: 0.78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; text-shadow: 0 0 4px var(--accent-alert); }
+                 .draft-overlay-subtext { font-size: 0.78rem; opacity: 0.8; letter-spacing: 0.05em; }
                  .card-content-area { padding: 0.6rem 0.7rem 0.7rem 0.7rem; flex-grow: 1; display: flex; flex-direction: column; }
-                 .card-title { font-size: 0.95rem; line-height: 1.25; margin-bottom: 0.25rem; font-weight: 600; color: var(--text-heading); }
+                 .card-title { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.35rem; font-weight: 600; color: var(--text-heading); }
                  .card-title a { color: inherit; text-decoration: none; }
                  .draft-title { color: var(--text-muted); }
-                 .card-excerpt { font-size: 0.8rem; line-height: 1.45; margin-bottom: 0.6rem; color: var(--text-secondary); max-height: 4.35em; overflow: hidden; position: relative; mask-image: linear-gradient(to bottom, black 70%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%); }
+                 .card-excerpt { font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.6rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
                  
-                 /* Responsive card content area */
-                 @media (max-width: 768px) {
-                   .card-content-area { 
-                     padding: 0.5rem 0.6rem 0.6rem 0.6rem; 
-                   }
-                   .card-title { 
-                     font-size: 0.85rem; 
-                     line-height: 1.2; 
-                     margin-bottom: 0.2rem; 
-                   }
-                   .card-excerpt { 
-                     font-size: 0.75rem; 
-                     line-height: 1.4; 
-                     margin-bottom: 0.5rem; 
-                     max-height: 3.5em; 
-                   }
-                 }
-                 
-                 @media (max-width: 640px) {
-                   .card-content-area { 
-                     padding: 0.4rem 0.5rem 0.5rem 0.5rem; 
-                   }
-                   .card-title { 
-                     font-size: 0.8rem; 
-                     line-height: 1.15; 
-                     margin-bottom: 0.15rem; 
-                   }
-                   .card-excerpt { 
-                     font-size: 0.7rem; 
-                     line-height: 1.35; 
-                     margin-bottom: 0.4rem; 
-                     max-height: 3em; 
-                   }
-                 }
-                 
-                 @media (max-width: 480px) {
-                   .card-content-area { 
-                     padding: 0.35rem 0.4rem 0.4rem 0.4rem; 
-                   }
-                   .card-title { 
-                     font-size: 0.75rem; 
-                     line-height: 1.1; 
-                     margin-bottom: 0.1rem; 
-                   }
-                   .card-excerpt { 
-                     font-size: 0.65rem; 
-                     line-height: 1.3; 
-                     margin-bottom: 0.3rem; 
-                     max-height: 2.6em; 
-                   }
-                 }
                  .draft-excerpt { filter: blur(1.2px); opacity: 0.65; mask-image: none; -webkit-mask-image: none; color: var(--text-muted); }
                  .card-link-wrapper { padding-top: 0.3rem; border-top: 1px solid rgba(var(--accent-primary-rgb), 0.1); text-align: right; margin-top: auto; }
-                 .decrypt-link { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary); transition: color 0.2s ease, letter-spacing 0.2s ease; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+                 .decrypt-link { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-primary); transition: color 0.2s ease, letter-spacing 0.2s ease; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
                  .group\/link:hover .decrypt-link { color: var(--accent-highlight); letter-spacing: 0.07em; }
                  .decrypting-text { display: inline-flex; align-items: center; color: var(--accent-highlight); font-style: italic; }
                  .decrypt-spinner { width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; animation: spin 1s linear infinite; }

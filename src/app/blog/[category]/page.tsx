@@ -72,7 +72,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
       
       {/* Assume Nav is handled by layout.tsx - REMOVE duplicate Nav */}
       {/* Use the same container class as the main blog list page */}
-      <main className="blog-list-main-container">
+      <div className="blog-list-main-container">
 
         {/* Use the same header structure and classes as the main blog list page */}
         <header className="blog-list-page-header">
@@ -163,7 +163,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
           />
         </div>
 
-      </main>
+      </div>
     </BlogNewsletterWrapper>
   );
 }

@@ -196,15 +196,15 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
 
                   {/* Subscriber Benefits */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center gap-2 text-xs text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-text-secondary">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-primary"></div>
                       <span>Early access to research insights</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-text-secondary">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-secondary"></div>
                       <span>Exclusive technical deep-dives</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-text-secondary">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-highlight"></div>
                       <span>Direct channel to our collective</span>
                     </div>
@@ -240,7 +240,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
 
                     <button
                       onClick={handleClose}
-                      className="w-full px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                      className="w-full px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                       style={{
                         color: 'var(--text-secondary)',
                         borderColor: 'var(--border)'
@@ -259,7 +259,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </div>
 
                   {/* Footer */}
-                  <p className="text-xs text-text-secondary mt-3">
+                  <p className="text-sm text-text-secondary mt-3">
                     Stay curious, digital pioneer.
                   </p>
                 </>
@@ -319,7 +319,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                     <div className="flex gap-1.5">
                       <button
                         onClick={handleClose}
-                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
                           color: 'var(--text-secondary)',
                           borderColor: 'var(--border)'
@@ -337,7 +337,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                       </button>
                       <button
                         onClick={handleNeverShow}
-                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
                           color: 'var(--text-secondary)',
                           borderColor: 'var(--border)'
@@ -357,7 +357,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </div>
 
                   {/* Footer */}
-                  <p className="text-xs text-text-secondary mt-3">
+                  <p className="text-sm text-text-secondary mt-3">
                     No spam, unsubscribe anytime.
                   </p>
                 </>

@@ -373,7 +373,7 @@ const MinimapNav: React.FC<MinimapNavProps> = ({ toc }) => {
             padding: 0.4rem 0.8rem;
             border-radius: var(--radius-base);
             border: 1px solid rgba(var(--accent-highlight-rgb), 0.4);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-family: var(--font-mono);
             font-weight: 600;
             white-space: nowrap;
