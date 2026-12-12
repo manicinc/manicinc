@@ -170,7 +170,8 @@ export const AsciiArtPlaceholder: React.FC<AsciiArtPlaceholderProps> = ({
 
     // --- Render Logic (Unchanged) ---
     if (!mounted || !baseArt) { /* ... loading state ... */
-         return ( <div className={`ascii-placeholder loading ${className}`} style={outerStyle} aria-busy="true" aria-label="Loading Content Interface..."> <div className="ascii-inner-wrapper" style={innerStyle}> <div className="ascii-loading-text"> <span>[INITIALIZING...]</span> </div> </div> </div> );
+         // Decorative: before the art is ready the box is empty, with no placeholder text.
+         return ( <div className={`ascii-placeholder loading ${className}`} style={outerStyle} aria-hidden="true"> <div className="ascii-inner-wrapper" style={innerStyle} /> </div> );
     }
     return (
         <div className={`ascii-placeholder ${animate && isGlitching ? 'glitching' : ''} ${className}`} style={outerStyle} aria-hidden="true" >

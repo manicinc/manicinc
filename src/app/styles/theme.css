@@ -5,7 +5,7 @@
 /* Set initial background colors for immediate application */
 html {
   background-color: #fbf6ef; /* Light theme as default */
-  color: #4a3f35;
+  color: #2b231d;
 }
 
 /* DARK MODE CRITICAL OVERRIDES - HIGHEST SPECIFICITY */
@@ -13,11 +13,6 @@ html.dark,
 html[class*="dark"] {
   background-color: #22182b !important; /* Dark background color with !important */
   color: #f5f0e6 !important;
-}
-
-/* Prevent content flash */
-html:not([data-theme-loaded="true"]) body {
-  opacity: 0;
 }
 
 /* Prevent theme transition during initial load */
@@ -56,17 +51,18 @@ html:not([data-theme-loaded="true"]) * {
   --color-light-parchment: #fbf6ef;
   --color-light-paper: #f5ede1;
   --color-light-cream: #ede4d6;
-  --color-light-ink: #3a2f25;
+  --color-light-ink: #2b231d; /* 14:1 on parchment: body text at 12:1 or better */
   --color-light-sepia: #7a6d60;
-  --color-ink-rgb: 58, 47, 37;
+  --color-ink-rgb: 43, 35, 29;
 
   /* --- LIGHT THEME Accent Colors --- */
-  --color-light-burgundy: #b66880;
-  --color-light-sage: #7ea196;
-  --color-light-gold: #b88e62;
+  /* Accents are also used as text, so each reads at 7:1 or better on parchment and paper. */
+  --color-light-burgundy: #70334a;
+  --color-light-sage: #284f44;
+  --color-light-gold: #5a4124;
   --color-light-rose: #d4bbc9;
   --color-light-blue: #b5c7d8;
-  --color-light-alert: #d07676;
+  --color-light-alert: #8f2f2f;
 
   /* --- LIGHT THEME VARIABLES (Default) --- */
   --bg-primary: var(--color-light-parchment);
@@ -82,26 +78,26 @@ html:not([data-theme-loaded="true"]) * {
   /* --- Text Colors --- */
   --text-primary: var(--color-light-ink);
   --text-primary-rgb: var(--color-ink-rgb);
-  --text-secondary: #8a7d70;
-  --text-secondary-rgb: 138, 125, 112;
-  --text-muted: #c0b2a3;
+  --text-secondary: #4f4338;
+  --text-secondary-rgb: 79, 67, 56;
+  --text-muted: #524538;
   --text-heading: var(--color-light-ink);
-  --text-code: #635548;
+  --text-code: #4f4338;
   --text-on-accent: #ffffff;
 
   /* --- Accent Colors --- */
-  --accent-primary: var(--color-light-burgundy);
-  --accent-primary-rgb: 182, 104, 128;
+  --accent-primary: #61431f;
+  --accent-primary-rgb: 97, 67, 31;
   --accent-secondary: var(--color-light-sage);
-  --accent-secondary-rgb: 126, 161, 150;
-  --accent-highlight: var(--color-light-gold);
-  --accent-highlight-rgb: 184, 142, 98;
+  --accent-secondary-rgb: 40, 79, 68;
+  --accent-highlight: #155043;
+  --accent-highlight-rgb: 21, 80, 67;
   --accent-muted1: var(--color-light-rose);
   --accent-muted1-rgb: 212, 187, 201;
   --accent-muted2: var(--color-light-blue);
   --accent-muted2-rgb: 181, 199, 216;
   --accent-alert: var(--color-light-alert);
-  --accent-alert-rgb: 208, 118, 118;
+  --accent-alert-rgb: 143, 47, 47;
 
   /* --- Background Overlays --- */
   --bg-overlay-start: rgba(251, 246, 239, 0.8);
@@ -517,7 +513,7 @@ html[class*="dark"] body * {
   left: 0;
   background: red;
   color: white;
-  font-size: 10px;
+  font-size: 14px;
   z-index: 9999;
   padding: 2px;
 }

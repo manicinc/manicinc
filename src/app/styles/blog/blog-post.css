@@ -5,9 +5,7 @@
 
 /* Post Header */
 .blog-post-container {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 2200px;
-  contain: layout paint style;
+  contain: layout style;
 }
 
 .blog-post-container h2[id],

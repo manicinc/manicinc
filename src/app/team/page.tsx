@@ -402,11 +402,11 @@ const exploreHover = { scale: 1.05, y: -3, transition: { type: "spring" as const
 const TeamsPage = () => {
     return (
         <div className={`min-h-screen ${styles.pageWrapper}`}>
-            <main className={styles.contentContainer}>
+            <div className={styles.contentContainer}>
 
                 <motion.section
                     className={`py-16 md:py-20 lg:py-28 text-center relative overflow-hidden ${styles.documentSection}`}
-                    initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}
+                    initial={false} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}
                 >
                     <div className={styles.heroBackgroundShapes}>
                         <div className={styles.shape1}></div>
@@ -415,7 +415,7 @@ const TeamsPage = () => {
                     <div className="container mx-auto px-4 relative z-10">
                     <motion.div
                       className="md:col-span-1 mb-10 md:mb-0 md:pr-8"
-                      initial={{ opacity: 0, filter: 'blur(5px)' }} whileInView={{ opacity: 1, filter: 'blur(0px)' }}
+                      initial={false} whileInView={{ opacity: 1, filter: 'blur(0px)' }}
                       transition={{ duration: 0.8, delay: 0.2 }} viewport={{ once: true }} >
                       <div className="flex flex-col md:flex-row gap-4">
                           <div className="w-full md:w-1/2">
@@ -445,7 +445,7 @@ const TeamsPage = () => {
                      <div className="container mx-auto px-4 relative z-10">
                         <motion.div
                             className={styles.teamGrid}
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}
                         >
                             {executives.map((exec) => (
                                 <motion.div
@@ -473,7 +473,7 @@ const TeamsPage = () => {
                                           <Sparkles className="w-5 h-5 absolute top-0 right-0 text-[color:var(--accent-highlight)] opacity-60 animate-pulse"/>
                                       </div>
                                       <p className="font-mono text-sm font-medium text-[color:var(--text-secondary)]">Extended Network</p>
-                                      <p className="text-xs text-[color:var(--text-muted)] mt-1">Collaborators & Future Allies</p>
+                                      <p className="text-sm text-[color:var(--text-muted)] mt-1">Collaborators & Future Allies</p>
                                       <Link href="/contact" className={styles.placeholderCTA}>
                                           Inquire Within &rarr;
                                       </Link>
@@ -485,7 +485,7 @@ const TeamsPage = () => {
 
                 <section className={`py-12 md:py-16 lg:py-20 ${styles.documentSection}`}>
                 <div className="container mx-auto px-4">
-                    <motion.div className="max-w-3xl mx-auto text-center mb-10 md:mb-12" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                    <motion.div className="max-w-3xl mx-auto text-center mb-10 md:mb-12" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                         <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Operational Nexus</motion.h2>
                         <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>
                             Manic operates in multiple hemispheres, with a seamless collaborative workflow ensnared within a collective consciousness.
@@ -494,7 +494,7 @@ const TeamsPage = () => {
 
                     <motion.div
                         className={styles.locationAsciiWrapper}
-                        initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+                        initial={false} whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5 }}
                     >
                         <ThreeBodyNexusSVG className={styles.locationMapSvg} />
@@ -511,7 +511,7 @@ const TeamsPage = () => {
 
                 <section className={`py-10 md:py-12 lg:py-16 text-center ${styles.documentSection}`}>
                      <div className="container mx-auto px-4">
-                          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                          <motion.div initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                               <motion.h2 variants={fadeIn} className={`${styles.sectionTitle} mb-8 md:mb-10`}>Continue the Journey</motion.h2>
                               <motion.div variants={staggerContainer} className={`${styles.exploreGrid}`}>
                                    <motion.div variants={fadeIn} whileHover={exploreHover}>
@@ -538,7 +538,7 @@ const TeamsPage = () => {
                            </motion.div>
                        </div>
                    </section>
-            </main>
+            </div>
         </div>
     );
 };

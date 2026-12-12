@@ -6,6 +6,7 @@ import { Inter, Playfair_Display, IBM_Plex_Mono } from 'next/font/google';
 import { Nav } from "@/components/Nav";
 import Footer from "@/components/Footer/Footer";
 import LayoutClient from "./LayoutClient"; 
+import StyledJsxRegistry from "./StyledJsxRegistry";
 import { ThemeProvider } from '@/context/ThemeContext';
 import { CookieProvider } from '@/context/CookieProvider';
 import DynamicFavicon from '@/components/Base/DynamicFavicon';
@@ -83,29 +84,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ${ibmPlexMono.variable}
         `} suppressHydrationWarning>
       <head>
-        {/* Preconnect to critical domains for faster loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <link rel="preconnect" href="https://www.googletagmanager.com" />
-        )}
+        {/* Preconnect only to hosts every visitor needs. Analytics hosts load after consent. */}
         <link rel="preconnect" href="https://eocampaign1.com" />
-        <link rel="preconnect" href="https://images.weserv.nl" />
-        <link rel="preconnect" href="https://static.cloudflareinsights.com" />
-        
-        {/* Image preloading moved to individual pages for better performance */}
-        
-        {/* DNS prefetch for external domains */}
-        <link rel="dns-prefetch" href="https://cdn.sender.net" />
-        <link rel="dns-prefetch" href="https://api.github.com" />
-        <link rel="dns-prefetch" href="https://www.clarity.ms" />
-        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        
+
+        {/* With JavaScript off, nothing reveals content that animates in, so show it as it is. */}
+        <noscript dangerouslySetInnerHTML={{ __html: '<style>[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important;filter:none!important}</style>' }} />
+
         {/* Critical CSS for fast initial paint */}
         <style dangerouslySetInnerHTML={{ __html: `
           /* Critical CSS - Inline in <head> for fast initial paint */
-          *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9;--header-height:72px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+          *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043;--header-height:72px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
         ` }} />
         
         {/* Content Security Policy - Conditional for dev vs production */}
@@ -116,10 +104,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             content="default-src * 'unsafe-eval' 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; connect-src *; frame-src *;" 
           />
         ) : (
-          // Production - Secure CSP for GitHub Pages + Cloudflare + EmailOctopus + Clarity + reCAPTCHA + GitHub API
+          // Production: GitHub Pages behind Cloudflare. EmailOctopus and its reCAPTCHA (www.recaptcha.net),
+          // Giscus comments, and the analytics hosts that load only after consent.
           <meta 
             httpEquiv="Content-Security-Policy" 
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.clarity.ms https://*.clarity.ms https://cdn.sender.net https://app.sender.net https://api.sender.net *.sender.net https://vercel.live https://*.vercel.app https://cdnjs.cloudflare.com https://ajax.cloudflare.com https://va.vercel-scripts.com https://*.vercel-scripts.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://cdn.sender.net https://cdnjs.cloudflare.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob: https://www.google.com https://www.gstatic.com https://cdn.sender.net https://app.sender.net https://eocampaign1.com https://*.eocampaign1.com; font-src 'self' https://fonts.gstatic.com https://www.gstatic.com https://cdn.sender.net https://cdnjs.cloudflare.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://api.github.com https://*.github.com https://cdn.sender.net https://app.sender.net https://api.sender.net *.sender.net https://vercel.live https://cloudflare.com https://*.cloudflare.com https://va.vercel-scripts.com https://*.vercel-scripts.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://cdn.sender.net https://app.sender.net https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;" 
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;" 
           />
         )}
         
@@ -168,7 +157,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 document.documentElement.style.setProperty('color', '#f5f0e6', 'important');
               } else {
                 document.documentElement.style.setProperty('background-color', '#fbf6ef', 'important');
-                document.documentElement.style.setProperty('color', '#4a3f35', 'important');
+                document.documentElement.style.setProperty('color', '#2b231d', 'important');
               }
               
               // 6. Store for React
@@ -194,7 +183,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             if (document && document.documentElement) {
               document.documentElement.classList.add('light');
               document.documentElement.style.setProperty('background-color', '#fbf6ef', 'important');
-              document.documentElement.style.setProperty('color', '#4a3f35', 'important');
+              document.documentElement.style.setProperty('color', '#2b231d', 'important');
             }
           }
         })();
@@ -206,6 +195,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <WebSiteSchema />
         <LocalBusinessSchema />
         
+        <StyledJsxRegistry>
         <DOMErrorBoundary fallback={<ErrorFallback />}>
           <ThemeProvider>
             <CookieProvider>
@@ -225,6 +215,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </CookieProvider>
           </ThemeProvider>
         </DOMErrorBoundary>
+        </StyledJsxRegistry>
       </body>
     </html>
   );

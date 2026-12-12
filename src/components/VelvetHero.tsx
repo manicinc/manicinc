@@ -19,7 +19,7 @@ export default function VelvetHero() {
       
       <div className={styles.heroContent}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className={styles.heroText}
@@ -38,7 +38,7 @@ export default function VelvetHero() {
         </motion.div>
         
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className={styles.heroActions}

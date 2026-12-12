@@ -156,12 +156,12 @@ export default function ProjectCategoryClient({ category, projects }: ProjectCat
 
     return (
         <div className={`min-h-screen ${styles.pageWrapper}`}>
-            <main className={styles.contentContainer}>
+            <div className={styles.contentContainer}>
                 
                 {/* Header Section */}
                 <motion.section
                     className={`py-12 md:py-16 lg:py-20 ${styles.headerSection}`}
-                    initial="hidden"
+                    initial={false}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={staggerContainer}
@@ -204,7 +204,7 @@ export default function ProjectCategoryClient({ category, projects }: ProjectCat
                             /* Projects Grid */
                             <motion.div
                                 className={styles.projectsGrid}
-                                initial="hidden"
+                                initial={false}
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.1 }}
                                 variants={staggerContainer}
@@ -233,7 +233,7 @@ export default function ProjectCategoryClient({ category, projects }: ProjectCat
                             /* Empty State */
                             <motion.div
                                 className={styles.emptyState}
-                                initial="hidden"
+                                initial={false}
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.3 }}
                                 variants={staggerContainer}
@@ -273,7 +273,7 @@ export default function ProjectCategoryClient({ category, projects }: ProjectCat
                         )}
                     </div>
                 </section>
-            </main>
+            </div>
         </div>
     );
 }
