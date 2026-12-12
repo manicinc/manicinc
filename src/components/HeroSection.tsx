@@ -7,18 +7,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Rabbit, ArrowUp, FileText, FolderGit2, RefreshCw } from 'lucide-react'; // Corrected Icons
-import dynamic from 'next/dynamic';
 import AsciiArtPlaceholder from "../lib/asciiPlaceholders"; // Ensure path is correct
 import { HeroFeedItem } from "@/types/common"; // Ensure path is correct
 // Use lazy-loaded motion for better performance
 import { motion } from '@/components/LazyMotion';
 import { useCookieConsent } from '@/hooks/useCookieConsent';
 
-// Lazy load GlitchAnimation for better initial performance
-const GlitchAnimation = dynamic(() => import('./GlitchAnimation'), {
-    ssr: false,
-    loading: () => <div className="hero-bg-effects-placeholder" />
-});
+
 
 // --- Dynamic Quote System ---
 const LOCAL_STORAGE_KEY = 'manicAgencyHeroVisitData';
@@ -82,8 +77,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
             console.error("Error writing to localStorage:", e);
         }
     }, [canUseFunctional]);
-    const [currentQuote, setCurrentQuote] = useState<string>(" "); // Start blank
-    const currentQuoteRef = useRef<string>(" "); // Ref to track current quote for click handler
+    const [currentQuote, setCurrentQuote] = useState<string>("Console ready."); // Rendered by the server: no blank first paint
+    const currentQuoteRef = useRef<string>("Console ready."); // Ref to track current quote for click handler
     const [mounted, setMounted] = useState(false);
     const [glitchingQuote, setGlitchingQuote] = useState(false);
     const [decryptingLink, setDecryptingLink] = useState<string | null>(null);
@@ -174,15 +169,12 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
             // Note: Storage operations are consent-aware through helper functions
         }
 
-        // Set the initial quote after a short delay
-        const initialDelay = setTimeout(() => {
-            triggerQuoteChange(initialQuote || getRandomQuote(allGeneralQuotes)); // Ensure a quote is set
-        }, 300); // Delay helps ensure DOM is ready for glitch
+        // The server-rendered quote stays on load (no swap or glitch after paint); a click cycles quotes.
+        void initialQuote;
 
         // **NO INTERVAL TIMER IS SET HERE**
 
         return () => {
-            clearTimeout(initialDelay);
             if (glitchTimeoutRef.current) clearTimeout(glitchTimeoutRef.current);
         };
     // **CRITICAL FIX: Only depend on 'mounted' to prevent infinite loops**
@@ -195,7 +187,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     }, [triggerQuoteChange]); // No need to depend on currentQuote anymore
 
     // --- Terminal Logic ---
-    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setIsDecryptingTerminal(true); const targetFilename = abbreviateText(files[currentIndex]); let currentIteration = 0; const maxIterations = 8; const decryptionSpeed = 60; decryptIntervalRef.current = setInterval(() => { if (currentIteration >= maxIterations) { clearInterval(decryptIntervalRef.current!); setTerminalText(targetFilename); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; } else { setTerminalText( targetFilename.split('').map((char, index) => { const revealThreshold = (currentIteration / maxIterations); const randomFactor = Math.random(); if (['_', '.', '…'].includes(char) || randomFactor < revealThreshold) { return char; } else { return "!<>-_#%*?/$".charAt(Math.floor(Math.random() * 10)); } }).join('') ); currentIteration++; } }, decryptionSpeed); }; cycleToNextFile(); cycleIntervalRef.current = setInterval(cycleToNextFile, 4000); }, [featuredItems]);
+    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setIsDecryptingTerminal(true); const targetFilename = abbreviateText(files[currentIndex]); let currentIteration = 0; const maxIterations = 0; const decryptionSpeed = 60; decryptIntervalRef.current = setInterval(() => { if (currentIteration >= maxIterations) { clearInterval(decryptIntervalRef.current!); setTerminalText(targetFilename); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; } else { setTerminalText( targetFilename.split('').map((char, index) => { const revealThreshold = (currentIteration / maxIterations); const randomFactor = Math.random(); if (['_', '.', '…'].includes(char) || randomFactor < revealThreshold) { return char; } else { return "!<>-_#%*?/$".charAt(Math.floor(Math.random() * 10)); } }).join('') ); currentIteration++; } }, decryptionSpeed); }; cycleToNextFile(); cycleIntervalRef.current = setInterval(cycleToNextFile, 6000); }, [featuredItems]);
     useEffect(() => {
         if (!mounted) return;
         const cleanup = () => {
@@ -209,31 +201,17 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
             setIsDecryptingTerminal(false);
             return cleanup;
         }
-        let t1: NodeJS.Timeout, t2: NodeJS.Timeout, t3: NodeJS.Timeout;
-        setTerminalText(abbreviateText("link_init..."));
         setIsDecryptingTerminal(false);
-        t1 = setTimeout(() => {
-            setIsDecryptingTerminal(true);
-            setTerminalText(abbreviateText("scanning_signals..."));
-            t2 = setTimeout(() => {
-                setTerminalText(abbreviateText("receiving_data..."));
-                t3 = setTimeout(() => {
-                    setIsDecryptingTerminal(false);
-                    startTitleCycle();
-                }, 700);
-            }, 900);
-        }, 1200);
+        startTitleCycle();
         return () => {
             cleanup();
-            clearTimeout(t1);
-            clearTimeout(t2);
-            clearTimeout(t3);
         };
     }, [mounted, featuredItems, startTitleCycle]);
 
     // --- Other Logic ---
     const handleDecodeClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, urlPath: string | null, isDraft: boolean) => { if (isDraft || !urlPath) { e.preventDefault(); return; } e.preventDefault(); if (decryptingLink === urlPath) return; setDecryptingLink(urlPath); setTimeout(() => { router.push(urlPath); setTimeout(() => setDecryptingLink(null), 150); }, 400); }, [decryptingLink, router]);
-    const animationClass = (delay = 'delay-0') => mounted ? `fade-in-up ${delay}` : 'opacity-0';
+    // Content is visible in the server HTML: no hide-until-hydration and no staggered fade-in.
+    const animationClass = (_delay = 'delay-0') => '';
     const fadeIn = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } } };
 
     // --- Render ---
@@ -242,7 +220,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     return (
         <div id="hero-section" className="hero-wrapper themed hero-bottom-fade">
             {/* Backgrounds */}
-            <div className="hero-bg-effects"> <GlitchAnimation width="100%" height="100%" /> <div className="noise-overlay"></div> </div>
+            <div className="hero-bg-effects"> <div className="noise-overlay"></div> </div>
             <div className="mesh-gradient-overlay"></div>
 
             <div className="hero-container">
@@ -256,7 +234,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                         <h1 className="hero-main-heading"> <span className="heading-perspective-wrapper"> <span className="main-heading-glitch main-heading-popout" data-text="mania-driven development"> mania-driven development </span> </span> </h1>
                     </div> */}
                         <motion.div 
-                            initial="hidden" 
+                            initial={false}
                             animate="visible" 
                             variants={fadeIn} 
                             className="mt-6"
@@ -407,7 +385,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
 
                 /* --- Minimal Quote Styling --- */
                  .quote-wrapper { display: block; margin-bottom: 1.5rem; cursor: pointer; background: none; border: none; padding: 0; user-select: none; max-width: 65ch; margin-left: auto; margin-right: auto; min-height: 1.6em; position: relative; text-align: center; }
-                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.9rem); line-height: 1.6; color: var(--text-secondary); opacity: 0.65; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); animation: subtle-flicker 18s infinite ease-in-out alternate; }
+                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.9rem); line-height: 1.6; color: var(--text-secondary); opacity: 0.65; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); }
                  .quote-wrapper:hover .quote-text:not(.quote-glitch-active) { opacity: 0.9; color: var(--accent-highlight); text-shadow: 0 0 8px rgba(var(--accent-highlight-rgb), 0.3); animation-play-state: paused; }
                  @keyframes subtle-flicker { 0%, 100% { opacity: 0.6; filter: brightness(0.9); } 30% { opacity: 0.65; filter: brightness(1); } 70% { opacity: 0.55; filter: brightness(0.95); } }
                  /* Glitch Effect */

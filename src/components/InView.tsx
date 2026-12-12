@@ -9,29 +9,8 @@ type InViewProps = {
   once?: boolean;
 };
 
-export default function InView({ children, rootMargin = '200px', once = true }: InViewProps) {
-  const ref = React.useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    if (!ref.current || visible) return;
-    const el = ref.current;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            if (once) obs.disconnect();
-          }
-        });
-      },
-      { root: null, rootMargin, threshold: 0.01 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [rootMargin, once, visible]);
-
-  return <div ref={ref}>{visible ? children : null}</div>;
+// Sections render in the server HTML at once. Hiding them until they scroll into view left a blank band on
+// the home page and broke in-page links (the Services link had no target until the section mounted).
+export default function InView({ children }: InViewProps) {
+  return <div>{children}</div>;
 }
-
-
