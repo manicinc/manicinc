@@ -240,9 +240,9 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
 
                     <button
                       onClick={handleClose}
-                      className="w-full px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                      className="w-full px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                       style={{
-                        color: 'var(--text-secondary)',
+                        color: 'var(--text-primary)',
                         borderColor: 'var(--border)'
                       }}
                       onMouseEnter={(e) => {
@@ -319,9 +319,9 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                     <div className="flex gap-1.5">
                       <button
                         onClick={handleClose}
-                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
-                          color: 'var(--text-secondary)',
+                          color: 'var(--text-primary)',
                           borderColor: 'var(--border)'
                         }}
                         onMouseEnter={(e) => {
@@ -337,9 +337,9 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                       </button>
                       <button
                         onClick={handleNeverShow}
-                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-xs"
+                        className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
-                          color: 'var(--text-secondary)',
+                          color: 'var(--text-primary)',
                           borderColor: 'var(--border)'
                         }}
                         onMouseEnter={(e) => {

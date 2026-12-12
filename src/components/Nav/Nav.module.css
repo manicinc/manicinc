@@ -723,7 +723,7 @@
     z-index: 110; /* Above mobile menu */
     width: 60px; /* Increased width for better touch target */
     height: 100%; /* Full height of nav bar */
-    min-height: 56px; /* Match mobile nav minimum height */
+    min-height: 52px; /* Match the compact mobile header */
     border-radius: 0; /* Remove radius for full-height appearance */
     margin-right: -0.75rem; /* Compensate for container padding on mobile */
     /* Subtle shadow */
@@ -939,6 +939,19 @@
 :global(.light) .mobileNavLink[data-nav-id="projects"].navActive { background-color: rgba(var(--accent-secondary-rgb), 0.1); border-color: rgba(var(--accent-secondary-rgb), 0.2); }
 :global(.light) .mobileNavLink[data-nav-id="open-source"].navActive { background-color: rgba(var(--accent-cool-rgb), 0.1); border-color: rgba(var(--accent-cool-rgb), 0.2); }
 :global(.light) .mobileNavLink[data-nav-id="blog"].navActive { background-color: rgba(var(--accent-highlight-rgb), 0.1); border-color: rgba(var(--accent-highlight-rgb), 0.2); }
+
+/* Active mobile links: the same dark text and accent underline as desktop (no tinted box or section accent). */
+.mobileNavLink.navActive,
+.mobileNavLink[data-nav-id].navActive,
+:global(.light) .mobileNavLink[data-nav-id].navActive {
+    color: var(--text-heading, var(--text-primary)) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
 
 
 /* --- Mobile Contact Button --- */
