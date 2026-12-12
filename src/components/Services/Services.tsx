@@ -444,6 +444,12 @@ const Services: React.FC = () => {
   const rafRef = useRef<number | null>(null); // RAF throttle
   const isInView = useSharedInView(sectionRef, { once: true, rootMargin: "-10% 0px" });
 
+  useEffect(() => { // A fresh load of /#services: scroll once laid out (the native hash jump lands past the section)
+    if (typeof window === 'undefined' || window.location.hash !== '#services') return;
+    const t = setTimeout(() => document.getElementById('services')?.scrollIntoView({ block: 'start' }), 200);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => { // Grid leave handler
       if (gridLeaveTimeoutRef.current) clearTimeout(gridLeaveTimeoutRef.current);
       if (!isHoveringGrid) {
