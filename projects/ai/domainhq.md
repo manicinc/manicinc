@@ -1,6 +1,6 @@
 ---
 title: DomainHQ.ai — AI-Powered Domain Sales Intelligence
-description: Make data-driven domain investment decisions with AI valuations, 100K+ historical sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.
+description: Make data-driven domain investment decisions with AI valuations, 320,000+ recorded sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.
 date: 2026-01-06
 category: ai
 tags: [ai, domain-names, domain-investing, domain-valuation, sales-intelligence, deal-scoring, auction-tracking, domain-appraisal, saas]
@@ -152,7 +152,7 @@ team:
 
 ## What is DomainHQ?
 
-DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **100,000+ historical sales** and real-time market intelligence.
+DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **320,000+ recorded sales** and real-time market intelligence.
 
 The domain aftermarket is a **$4+ billion industry** where pricing remains remarkably opaque. Traditional appraisal tools rely on outdated algorithms and ignore crucial context like brand sentiment, SEO value, and comparable sales patterns. DomainHQ changes that.
 
@@ -230,7 +230,7 @@ Need domains? Let AI help.
 
 ### 📈 Historical Sales Database
 
-**100,000+ verified sales** with full metadata:
+**320,000+ recorded sales** with full metadata:
 
 - Domain name and TLD
 - Sale price (normalized to USD)
@@ -332,7 +332,7 @@ We've been using DomainHQ internally for 18 months. Now it's ready for everyone.
 ## Get Started
 
 1. **Free Account** — [Sign up at domainhq.ai](https://domainhq.ai) (no credit card required)
-2. **Explore Sales** — Browse 100K+ historical transactions
+2. **Explore Sales** — Browse 320,000+ recorded sales
 3. **Run Valuations** — Get AI appraisals for any domain
 4. **Set Alerts** — Never miss an auction in your niche
 
