@@ -13,7 +13,7 @@ images: [
 ]
 featured: false
 draft: false
-status: ongoing
+status: coming-soon
 license: MIT
 stats:
   - label: "AI Debate Agents"
@@ -371,9 +371,8 @@ Not anymore. HackBase gives you:
 
 HackBase connects with other tools we've built:
 
-- **[SynthStack](/projects/ai/synthstack)** — AI-native SaaS boilerplate to build your validated idea
 - **[DomainHQ](/projects/ai/domainhq)** — Domain portfolio management for your brand acquisitions
-- **[Voice Chat Assistant](/projects/ai/voice-chat-assistant)** — Voice-first AI coding assistant
+- **[Term Social](/projects/ai/term-social)** — 21 live market terminals in one network.
 - **[RabbitHole](/projects/ai/rabbithole)** — Deploy autonomous agents across Slack, Discord, Telegram, and 34 more channels
 
 ## Open Source

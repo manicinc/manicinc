@@ -327,7 +327,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
     } = project;
 
     // --- Prepare Derived Variables for Display ---
-    const displayStatus = status === 'ongoing' || status === 'concept' ? status : null; // Only show 'ongoing' or 'concept'
+    const displayStatus = status === 'ongoing' || status === 'concept' || status === 'coming-soon' ? status : null; // Only show 'ongoing' or 'concept'
     const projectYear = date ? new Date(date).getFullYear() : null;
     const displayDescription = longDescription || description || "No detailed description available."; // Prefer long description
     const imageSources = useMemo(() => {
@@ -407,7 +407,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                                 <div className="meta-info mb-3">
                                     {category && <span className="category-badge">{category}</span>}
                                     {projectYear && <span className="year-badge"><Clock size={11} className="icon"/>{projectYear}</span>}
-                                    {displayStatus && <span className={`status-badge status-${displayStatus}`}>{displayStatus}</span>}
+                                    {displayStatus && <span className={`status-badge status-${displayStatus}`}>{displayStatus.replace('-', ' ')}</span>}
                                     {github && stars > 0 && <span className="meta-chip github-stat" title={`${stars.toLocaleString()} Stars`}> <Star size={12} className="icon"/> {stars.toLocaleString()} </span> }
                                     {github && forks > 0 && <span className="meta-chip github-stat" title={`${forks.toLocaleString()} Forks`}> <GitFork size={12} className="icon"/> {forks.toLocaleString()} </span> }
                                 </div>

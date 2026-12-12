@@ -24,7 +24,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const isDraft = draft === true;
   const hasGithub = !!github;
   const isOpenSource = hasGithub;
-  const displayStatus = !isDraft && (status === 'ongoing' || status === 'concept') ? status : null;
+  const displayStatus = !isDraft && (status === 'ongoing' || status === 'concept' || status === 'coming-soon') ? status : null;
   const projectYear = date ? new Date(date).getFullYear() : null;
   const githubStars = hasGithub ? getStatValue(project, 'Stars') : 0;
   const githubForks = hasGithub ? getStatValue(project, 'Forks') : 0;
@@ -51,7 +51,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <div className="card-banners">
             {!isDraft && (
                 <>
-                    {displayStatus && ( <span className={`status-banner status-${displayStatus}`} title={`Status: ${displayStatus}`}>{displayStatus}</span> )}
+                    {displayStatus && ( <span className={`status-banner status-${displayStatus}`} title={`Status: ${displayStatus.replace('-', ' ')}`}>{displayStatus.replace('-', ' ')}</span> )}
                     {isOpenSource && ( <span className="open-source-banner" title="Open Source Repository"> <Github size={11} className="icon" strokeWidth={2}/> OSS </span> )}
                 </>
             )}
