@@ -2,7 +2,8 @@
 // serves it (/projects -> projects.html, unknown paths -> 404.html, 404).
 //
 // What it checks, on every exported route:
-//   - with JavaScript off the page shows its content (no hide-until-script);
+//   - with JavaScript off, and before the app's scripts run, the page shows
+//     its content (no hide-until-hydration);
 //   - one h1 per page, and it is on the first screen of a 390 px phone;
 //   - no text under 14 px (rendered size, so SVG text counts as drawn);
 //   - nothing cut off at the right edge of a 390 px screen;
@@ -144,9 +145,9 @@ async function run() {
     try {
       await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
       await page.waitForTimeout(mode.startsWith('nojs') ? 200 : 1200);
-      if (!mode.startsWith('nojs')) await page.evaluate(PAGE_HELPERS);
+      if (mode.startsWith('js')) await page.evaluate(PAGE_HELPERS);
       await fn(page, errors);
-      for (const e of [...new Set(errors)]) fail(route, mode, e);
+      if (!mode.startsWith('prehydration')) for (const e of [...new Set(errors)]) fail(route, mode, e);
     } catch (e) {
       fail(route, mode, `did not finish: ${String(e.message).slice(0, 160)}`);
     } finally {
@@ -154,27 +155,40 @@ async function run() {
     }
   }
 
-  // 1. JavaScript off, 390 px: every route shows its content.
-  {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  // 1. Before scripts: with JavaScript off, and with JavaScript on but the
+  //    app's bundles never arriving (the moment before hydration), every route
+  //    shows its content. With JavaScript off nothing can reveal text later, so
+  //    no text anywhere may start hidden or faded; before hydration, none on
+  //    the first screen.
+  const measureHidden = (firstScreenOnly) => {
+    const body = getComputedStyle(document.body).opacity;
+    const main = document.querySelector('main') || document.body;
+    let chars = 0; const faded = []; const seen = new Set();
+    const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const txt = tw.currentNode.textContent.trim(); const el = tw.currentNode.parentElement;
+      if (!el || txt.length < 2 || el.closest('script,style,noscript,[aria-hidden="true"]')) continue;
+      const rect = el.getBoundingClientRect(); if (rect.width < 3 || rect.height < 3) continue;
+      if (firstScreenOnly && rect.top + scrollY > innerHeight) continue;
+      let o = 1; let gone = false;
+      for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none') { gone = true; break; } o *= parseFloat(s.opacity || '1'); }
+      if (gone) continue;
+      if (o > 0.5) chars += txt.length;
+      else if (o < 0.35 && !seen.has(el)) { seen.add(el); faded.push(`"${txt.replace(/\s+/g, ' ').slice(0, 40)}" at opacity ${o.toFixed(2)}`); }
+    }
+    return { body, chars, faded };
+  };
+  for (const mode of ['nojs-390', 'prehydration-390']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: mode !== 'nojs-390' });
+    if (mode === 'prehydration-390') await ctx.route('**/_next/static/chunks/**', (r) => r.abort());
     for (const route of routes) {
-      await visit(ctx, route, 'nojs-390', async (page) => {
-        const r = await page.evaluate(() => {
-          const body = getComputedStyle(document.body).opacity;
-          const main = document.querySelector('main') || document.body;
-          let chars = 0;
-          const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-          while (tw.nextNode()) {
-            const el = tw.currentNode.parentElement; if (!el) continue;
-            const rect = el.getBoundingClientRect(); if (rect.width < 3 || rect.height < 3) continue;
-            let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none') { o = 0; break; } o *= parseFloat(s.opacity || '1'); }
-            if (o > 0.5) chars += tw.currentNode.textContent.trim().length;
-          }
-          return { body, chars };
-        }).catch(() => ({ body: 'n/a', chars: 0 }));
-        if (parseFloat(r.body) < 1) fail(route, 'nojs-390', `body opacity ${r.body}`);
-        if (r.chars < 80) fail(route, 'nojs-390', `only ${r.chars} characters of visible text in main`);
-        await snap(page, route, 'nojs-390');
+      await visit(ctx, route, mode, async (page, errors) => {
+        errors.length = 0; // aborted bundles are the point of this mode
+        const r = await page.evaluate(measureHidden, mode === 'prehydration-390').catch(() => ({ body: 'n/a', chars: 0, faded: [] }));
+        if (parseFloat(r.body) < 1) fail(route, mode, `body opacity ${r.body}`);
+        if (r.chars < 80) fail(route, mode, `only ${r.chars} characters of visible text in main`);
+        if (r.faded.length) fail(route, mode, `${r.faded.length} text runs start hidden, e.g. ${r.faded.slice(0, 4).join('; ')}`);
+        if (mode === 'nojs-390') await snap(page, route, mode);
       });
     }
     await ctx.close();
