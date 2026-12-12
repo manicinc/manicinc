@@ -1,0 +1,73 @@
+/* Blog readability pass, loaded after every other blog stylesheet.
+   Headings and excerpts in solid text colour with no glow, no dashed heading underlines,
+   no automatic hyphenation, body text and quotes at 18 px on phones, and a tighter gap
+   under a post's cover image. Colours come from the theme variables, so light and dark both hold. */
+
+.blog-list-title,
+.post-title {
+  color: var(--text-heading, var(--text-primary)) !important;
+  text-shadow: none !important;
+}
+
+.blog-excerpt {
+  color: var(--text-primary) !important;
+  font-size: 1.125rem !important;
+  line-height: 1.6 !important;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  color: var(--text-heading, var(--text-primary)) !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+  background-image: none !important;
+}
+
+.blog-content h1 a,
+.blog-content h2 a,
+.blog-content h3 a,
+.blog-content h4 a,
+.blog-content h1 span,
+.blog-content h2 span {
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+  background-image: none !important;
+}
+
+.blog-content,
+.blog-content p,
+.blog-content li,
+.blog-content blockquote,
+.lead-paragraph,
+.standard-blockquote,
+.blog-excerpt {
+  -webkit-hyphens: manual !important;
+  hyphens: manual !important;
+}
+
+.post-featured-image-container {
+  margin-bottom: 2rem !important;
+}
+
+.blog-content > :first-child {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .blog-content p,
+  .blog-content li,
+  .lead-paragraph {
+    font-size: 1.125rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .standard-blockquote,
+  .blog-content blockquote {
+    font-size: 1.125rem !important;
+    line-height: 1.6 !important;
+  }
+}

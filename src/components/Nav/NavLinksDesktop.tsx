@@ -74,7 +74,7 @@ const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isBlog, isActivePath,
             {/* Blog Link (Currently always shown after non-blog links or About link) */}
             {/* If this should *also* only show on blog pages, wrap it like the "About" link */}
             <Link href="/blog" legacyBehavior>
-                <a className={`${styles.navLink} ${styles.navLinkBlog} ${isActivePath('/blog') ? styles.navActive : ''}`} data-nav-id="blog" onClick={closeMenu}>
+                <a className={`${styles.navLink} ${styles.navLinkBlog} ${isActivePath('/blog') && !isActivePath('/blog/tutorials/contribute') ? styles.navActive : ''}`} data-nav-id="blog" onClick={closeMenu}>
                     <span className={styles.linkText} data-text="Blog">Blog</span>
                     <BlogHoverAnimation className={styles.hoverAnimationSvg} />
                 </a>

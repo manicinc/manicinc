@@ -42,6 +42,9 @@
 /* Mobile and responsive overrides - must be last */
 @import './blog/blog-mobile.css';
 
+/* Readability pass: loaded last so it wins */
+@import './blog/blog-readability.css';
+
 /* ============================================
    CUSTOM CSS VARIABLES FOR BLOGS
    Define blog-specific variables here

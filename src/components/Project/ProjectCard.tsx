@@ -51,7 +51,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <div className="card-banners">
             {!isDraft && (
                 <>
-                    {displayStatus && ( <span className={`status-banner status-${displayStatus}`} title={`Status: ${displayStatus.replace('-', ' ')}`}>{displayStatus.replace('-', ' ')}</span> )}
                     {isOpenSource && ( <span className="open-source-banner" title="Open Source Repository"> <Github size={11} className="icon" strokeWidth={2}/> OSS </span> )}
                 </>
             )}
@@ -82,6 +81,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                  <div className="card-meta">
                      {category && <span className="category-tag">{category}</span>}
                      {projectYear && <span className="year-tag">{projectYear}</span>}
+                     {displayStatus && <span className={`status-chip status-${displayStatus}`}>{displayStatus.replace('-', ' ')}</span>}
                  </div>
                  <h3 className={`project-title ${!isDraft ? 'text-shadow-glow' : ''}`}>{title}</h3>
                  {/* Description */}
@@ -197,6 +197,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         /* Banners Styling (Sharp) */
         .card-banners { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 15; /* Above overlay */ display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; filter: none !important; opacity: 1 !important; }
         .status-banner { padding: 2px 6px; font-size: 0.55rem; border-radius: 2px; }
+        .status-chip { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3; padding: 2px 8px; border-radius: 3px; color: var(--text-primary); background: rgba(var(--accent-highlight-rgb), 0.2); border: 1px solid var(--accent-highlight); }
         .open-source-banner { padding: 2px 6px; font-size: 0.6rem; border-radius: 2px; background: linear-gradient(45deg, rgba(var(--accent-highlight-rgb), 0.7), rgba(var(--accent-secondary-rgb), 0.8)); color: var(--bg-primary); border-color: rgba(var(--bg-primary-rgb), 0.4); text-shadow: 1px 1px 1px rgba(0,0,0,0.5); box-shadow: 0 0 5px var(--accent-highlight), 1px 1px 0px rgba(0, 0, 0, 0.3); }
         .open-source-banner .icon { margin-right: 0.2rem; vertical-align: -1px; }
 

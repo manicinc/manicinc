@@ -154,6 +154,12 @@
 .lookingGlassWrapper:hover .hourHand { transform: rotate(45deg) scale(1.1); transition-delay: 0.1s; }
 .lookingGlassWrapper:hover .minuteHand { transform: rotate(180deg) scale(0.9); transition-delay: 0.25s; }
 
+/* Light theme: a darker teal so the name reads on the cream ground (the mint is kept for the dark theme). */
+:global(html:not(.dark)) .lookingGlassWrapper {
+    --lg-logo-color: #1d6f5f;
+    --lg-logo-color-rgb: 29, 111, 95;
+}
+
 /* --- Text Styling & Effects --- */
 .textGroup {
     transition: filter 0.3s ease-in-out;
@@ -167,7 +173,6 @@
     transition: transform 0.5s ease, text-shadow 0.5s ease, fill 0.4s ease, opacity 0.4s ease;
     transform-origin: center center;
     fill: var(--lg-logo-color);
-    animation: logoTextShimmer 7s ease-in-out infinite alternate;
 }
 .lookingGlassWrapper:hover .logoText {
     transform: scale(1.01);
