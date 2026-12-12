@@ -148,7 +148,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
             animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, x: 100, y: 100 }}
             transition={{ type: 'spring' as const, damping: 25, stiffness: 400 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white dark:bg-gray-900 border border-border rounded-xl p-4 sm:p-6 max-w-xs sm:max-w-sm w-full mx-2 sm:mx-4 shadow-2xl pointer-events-auto z-10"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-[color:var(--bg-primary)] border border-[color:var(--bg-tertiary)] rounded-xl p-4 sm:p-6 max-w-xs sm:max-w-sm w-full mx-2 sm:mx-4 shadow-2xl pointer-events-auto z-10"
           >
             {/* Close Button */}
             <button
@@ -190,21 +190,21 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </h3>
 
                   {/* Thank You Message */}
-                  <p className="text-text-secondary mb-4 text-sm leading-relaxed">
+                  <p className="text-[color:var(--text-primary)] mb-4 text-base leading-relaxed">
                     You&apos;re already part of our digital collective. Thank you for staying connected to the frontier.
                   </p>
 
                   {/* Subscriber Benefits */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--text-primary)]">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-primary"></div>
                       <span>Early access to research insights</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--text-primary)]">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-secondary"></div>
                       <span>Exclusive technical deep-dives</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--text-primary)]">
                       <div className="w-1.5 h-1.5 rounded-full bg-accent-highlight"></div>
                       <span>Direct channel to our collective</span>
                     </div>
@@ -242,7 +242,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                       onClick={handleClose}
                       className="w-full px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                       style={{
-                        color: 'var(--text-secondary)',
+                        color: 'var(--text-primary)',
                         borderColor: 'var(--border)'
                       }}
                       onMouseEnter={(e) => {
@@ -259,7 +259,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </div>
 
                   {/* Footer */}
-                  <p className="text-sm text-text-secondary mt-3">
+                  <p className="text-sm text-[color:var(--text-primary)] mt-3">
                     Stay curious, digital pioneer.
                   </p>
                 </>
@@ -290,7 +290,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </h3>
 
                   {/* Description */}
-                  <p className="text-text-secondary mb-4 text-sm leading-relaxed">
+                  <p className="text-[color:var(--text-primary)] mb-4 text-base leading-relaxed">
                     Get notified when we publish new research and analysis from the digital frontier.
                   </p>
 
@@ -321,7 +321,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                         onClick={handleClose}
                         className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
-                          color: 'var(--text-secondary)',
+                          color: 'var(--text-primary)',
                           borderColor: 'var(--border)'
                         }}
                         onMouseEnter={(e) => {
@@ -339,7 +339,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                         onClick={handleNeverShow}
                         className="flex-1 px-3 py-1.5 border rounded-md transition-all duration-300 text-sm"
                         style={{
-                          color: 'var(--text-secondary)',
+                          color: 'var(--text-primary)',
                           borderColor: 'var(--border)'
                         }}
                         onMouseEnter={(e) => {
@@ -357,7 +357,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   </div>
 
                   {/* Footer */}
-                  <p className="text-sm text-text-secondary mt-3">
+                  <p className="text-sm text-[color:var(--text-primary)] mt-3">
                     No spam, unsubscribe anytime.
                   </p>
                 </>

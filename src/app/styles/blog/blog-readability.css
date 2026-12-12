@@ -66,8 +66,26 @@
   }
 
   .standard-blockquote,
-  .blog-content blockquote {
+  .blog-content blockquote,
+  .blog-content blockquote.standard-blockquote,
+  .blog-content blockquote.standard-blockquote p,
+  .blog-content blockquote p,
+  html body .post-content blockquote,
+  html body .post-content blockquote p,
+  html body .post-content .standard-blockquote,
+  html body .post-content .standard-blockquote p {
     font-size: 1.125rem !important;
     line-height: 1.6 !important;
   }
+}
+
+
+/* Sidebar: every part shows the panel's own background (header, footer and section bar were three different tints). */
+.blog-sidebar .sidebar-header,
+.blog-sidebar .sidebar-footer,
+.blog-sidebar .sidebar-content,
+.blog-sidebar .toc-navigation,
+.blog-sidebar nav {
+  background: transparent !important;
+  background-image: none !important;
 }

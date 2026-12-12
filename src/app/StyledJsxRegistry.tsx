@@ -1,9 +1,8 @@
 'use client';
 
-// Server-renders the <style jsx> rules of client components into the HTML, so a
-// page is styled at first paint and with JavaScript off, instead of the rules
-// arriving with hydration and moving the page (the pattern from the Next.js
-// guide to CSS-in-JS in the App Router).
+// Puts the styled-jsx styles of client components into the server HTML. Without it, the App Router injects them
+// only when scripts run, so the hero, cards and nav showed unstyled for a moment on every load.
+// Pattern from the Next.js docs (App Router, "Styled JSX").
 import React, { useState } from 'react';
 import { useServerInsertedHTML } from 'next/navigation';
 import { StyleRegistry, createStyleRegistry } from 'styled-jsx';

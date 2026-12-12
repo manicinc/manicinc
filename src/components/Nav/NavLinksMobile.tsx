@@ -4,6 +4,7 @@ import Link from 'next/link';
 import ThemeToggle from '../Theme/ThemeToggle';
 import { HourglassIcon } from './Icons'; // Assuming Icons.tsx is in the same dir or adjust path
 import styles from './Nav.module.css';
+import { scrollToServicesOnHome } from './helpers';
 
 interface NavLinksMobileProps {
     id: string; // Add id prop to match aria-controls
@@ -51,7 +52,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
                             <a href="/#services"
                                className={`${styles.mobileNavLink} ${isActivePath('/#services') ? styles.navActive : ''}`}
                                data-nav-id="services"
-                               onClick={closeAndNavigate}>
+                               onClick={(e) => { scrollToServicesOnHome(e); closeAndNavigate(); }}>
                                 <span>Services</span>
                             </a>
                             <Link href="/projects" legacyBehavior>
