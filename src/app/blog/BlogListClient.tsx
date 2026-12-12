@@ -58,19 +58,17 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
     const [isMounted, setIsMounted] = useState(false); // Track client-side mounting
 
     // UI State - lazy initial state for filter panel
-    const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(() => {
-        // Check localStorage for saved preference
-        if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem('blogFilterPanelOpen');
-            return saved !== null ? saved === 'true' : true;
-        }
-        return true;
-    });
+    // Open by default on the server and the first client render (same HTML); the saved choice is read after mount.
+    const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(true);
     const [showAllTags, setShowAllTags] = useState(false);
 
     // Effect runs only on the client, AFTER mount
     useEffect(() => {
         setIsMounted(true);
+        try {
+            const saved = localStorage.getItem('blogFilterPanelOpen');
+            if (saved !== null) setIsFilterPanelOpen(saved === 'true');
+        } catch { /* storage unavailable */ }
         // Read params from the hook *inside* the effect
         const categoryFromUrl = searchParams.get('category');
         const tagsFromUrl = searchParams.getAll('tags');
@@ -166,11 +164,7 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
 
     const displayedTags = showAllTags ? uniqueTags : uniqueTags.slice(0, INITIAL_TAG_LIMIT);
 
-    // Render loading or null before mount? Optional, but can prevent brief "flash" of unfiltered content
-     if (!isMounted) {
-         // Or your specific loading fallback for this section
-         return <div className="loading-fallback">Initializing Filters...</div>;
-     }
+    // The list renders in the server HTML (no "Initializing" placeholder until scripts load).
 
     // Memoize tag and category buttons to prevent unnecessary re-renders
     const CategoryButton = React.memo(({ category, isActive, onClick }: any) => (
