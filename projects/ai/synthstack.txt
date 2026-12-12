@@ -18,7 +18,7 @@ c:I[54062,["4219","static/chunks/app/global-error-480dfbf65a0c07c9.js"],"default
 2:Tc58,
           /* Critical CSS - Inline in <head> for fast initial paint */
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9;--header-height:72px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-        0:{"P":null,"b":"manic-agency-1796928412430","p":"","c":["","projects","ai","synthstack"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","ai","d"],{"children":[["slug","synthstack","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d4d5103a4caedf30.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2941b90ffe4d63aa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/2fbfc4739b639eac.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/d91a1818fefa9fb6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/9906540284f688d4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/302786ecb3d44f0f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","7",{"rel":"stylesheet","href":"/_next/static/css/4a2906c45088084e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_d571dd\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","link",null,{"rel":"preconnect","href":"https://www.googletagmanager.com"}],["$","link",null,{"rel":"preconnect","href":"https://eocampaign1.com"}],["$","link",null,{"rel":"preconnect","href":"https://images.weserv.nl"}],["$","link",null,{"rel":"preconnect","href":"https://static.cloudflareinsights.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.sender.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://api.github.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://www.clarity.ms"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.jsdelivr.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://res.cloudinary.com"}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["projects","$L7",{"children":[["category","ai","d"],"$L8",{"children":[["slug","synthstack","d"],"$L9",{"children":["__PAGE__","$La",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lb",false]],"m":"$undefined","G":["$c",[]],"s":false,"S":true}
+        0:{"P":null,"b":"manic-agency-1797098320463","p":"","c":["","projects","ai","synthstack"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","ai","d"],{"children":[["slug","synthstack","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d4d5103a4caedf30.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2941b90ffe4d63aa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/2fbfc4739b639eac.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/d91a1818fefa9fb6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/9906540284f688d4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/302786ecb3d44f0f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","7",{"rel":"stylesheet","href":"/_next/static/css/4a2906c45088084e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_d571dd\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","link",null,{"rel":"preconnect","href":"https://www.googletagmanager.com"}],["$","link",null,{"rel":"preconnect","href":"https://eocampaign1.com"}],["$","link",null,{"rel":"preconnect","href":"https://images.weserv.nl"}],["$","link",null,{"rel":"preconnect","href":"https://static.cloudflareinsights.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.sender.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://api.github.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://www.clarity.ms"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.jsdelivr.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://res.cloudinary.com"}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["projects","$L7",{"children":[["category","ai","d"],"$L8",{"children":[["slug","synthstack","d"],"$L9",{"children":["__PAGE__","$La",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lb",false]],"m":"$undefined","G":["$c",[]],"s":false,"S":true}
 f:I[42359,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
 10:I[66955,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
 11:I[20531,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
@@ -440,7 +440,7 @@ SynthStack Community Edition is **MIT licensed**. Use it for side projects, clie
 *Ready to build your agency? [Get started with SynthStack →](https://synthstack.app)*
 26:[["$","$L30",null,{"items":[{"name":"Home","url":"/"},{"name":"Projects","url":"/projects"},{"name":"ai","url":"/projects/ai"},{"name":"SynthStack — AI-Native SaaS Boilerplate","url":"/projects/ai/synthstack"}]}],["$","$L31",null,{"project":{"slug":"synthstack","title":"SynthStack — AI-Native SaaS Boilerplate","description":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS.","date":"2026-01-14","category":"ai","content":"$32","longDescription":"$undefined","tags":["ai","saas","boilerplate","vue","quasar","typescript","cross-platform","stripe","directus","supabase","oss"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/synthstack/synthstack-logo-512.png","images":["/assets/projects/synthstack/synthstack-logo-512.png","/assets/projects/synthstack/synthstack-mark-512.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://synthstack.app","github":"https://github.com/manicinc/synthstack","license":"MIT","technologies":["Vue 3","Quasar","TypeScript","Fastify","PostgreSQL","Redis","Directus","Qdrant","Docker"],"languages":["TypeScript","Vue","SQL"],"stats":[{"label":"Tests","value":"920+"},{"label":"Platforms","value":"Web + iOS + Android + Desktop"},{"label":"AI Copilot","value":"GPT-4o + Claude"},{"label":"Billing Tiers","value":"4 + Lifetime"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"toc":[{"level":2,"text":"What is SynthStack?","slug":"what-is-synthstack"},{"level":2,"text":"The Problem We Solve","slug":"the-problem-we-solve"},{"level":2,"text":"Core Features","slug":"core-features"},{"level":3,"text":"🤖 AI Copilot (GPT-4o + Claude)","slug":"-ai-copilot-gpt-4o-claude"},{"level":3,"text":"🔐 Flexible Authentication","slug":"-flexible-authentication"},{"level":3,"text":"💳 Stripe Billing (4 Tiers + Lifetime)","slug":"-stripe-billing-4-tiers-lifetime"},{"level":3,"text":"📝 Directus CMS","slug":"-directus-cms"},{"level":3,"text":"🌐 Cross-Platform Builds","slug":"-cross-platform-builds"},{"level":3,"text":"🔍 Vector Search (Qdrant)","slug":"-vector-search-qdrant"},{"level":3,"text":"🎮 Gamification & Referrals","slug":"-gamification-referrals"},{"level":2,"text":"Development Journey","slug":"development-journey"},{"level":3,"text":"December 7, 2025 — Initial Commit","slug":"december-7-2025-initial-commit"},{"level":3,"text":"December 12, 2025 — Onboarding & CMS","slug":"december-12-2025-onboarding-cms"},{"level":3,"text":"December 25, 2025 — AI Agents & Gamification","slug":"december-25-2025-ai-agents-gamification"},{"level":3,"text":"January 2026 — Cross-Platform & Stabilization","slug":"january-2026-cross-platform-stabilization"},{"level":2,"text":"Technical Architecture","slug":"technical-architecture"},{"level":2,"text":"Getting Started","slug":"getting-started"},{"level":3,"text":"Prerequisites","slug":"prerequisites"},{"level":3,"text":"Quick Start","slug":"quick-start"},{"level":2,"text":"Part of the Manic Ecosystem","slug":"part-of-the-manic-ecosystem"},{"level":2,"text":"Open Source","slug":"open-source"}]}}],"$L33","$L34"]
 35:I[44244,["8670","static/chunks/lucide-icons-c24781e49155b626.js","5764","static/chunks/markdown-78d42fe4936083e8.js","9366","static/chunks/katex-7e951ec100de1951.js","1438","static/chunks/app/projects/%5Bcategory%5D/%5Bslug%5D/page-6b1dd4c17f640b1f.js"],"default"]
-39:I[56865,["8670","static/chunks/lucide-icons-c24781e49155b626.js","5764","static/chunks/markdown-78d42fe4936083e8.js","9366","static/chunks/katex-7e951ec100de1951.js","1438","static/chunks/app/projects/%5Bcategory%5D/%5Bslug%5D/page-6b1dd4c17f640b1f.js"],"default"]
+38:I[56865,["8670","static/chunks/lucide-icons-c24781e49155b626.js","5764","static/chunks/markdown-78d42fe4936083e8.js","9366","static/chunks/katex-7e951ec100de1951.js","1438","static/chunks/app/projects/%5Bcategory%5D/%5Bslug%5D/page-6b1dd4c17f640b1f.js"],"default"]
 36:T254a,
 <div class="rabbithole-hero">
   <img
@@ -1027,320 +1027,8 @@ HackBase is **MIT licensed** and part of the Super Cloud MCP monorepo. Clone it,
 ---
 
 *Ready to validate your idea? [Launch with HackBase →](https://hackbase.io)*
-38:T2d44,
-<div class="domainhq-hero">
-  <img
-    src="/assets/projects/domainhq/logo-full.svg"
-    alt="DomainHQ.ai logo - AI-powered domain sales intelligence platform"
-    class="domainhq-hero__logo"
-    decoding="async"
-    loading="eager"
-  />
-  <h1 class="domainhq-hero__title" aria-label="stop guessing start knowing">stop guessing. start knowing.</h1>
-  <p class="domainhq-hero__subtitle">
-    domain sales intelligence powered by AI. valuations, comparables, and deal scoring—all in one platform.
-  </p>
-  <a class="domainhq-hero__cta" href="https://domainhq.ai" target="_blank" rel="noopener">
-    explore domainhq.ai →
-  </a>
-</div>
-
-<style>
-  .domainhq-hero {
-    display: grid;
-    place-items: center;
-    text-align: center;
-    gap: 1rem;
-    padding: 2.75rem 1rem 3rem;
-    border-radius: 1rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .domainhq-hero__logo {
-    width: clamp(180px, 42vw, 380px);
-    height: auto;
-    opacity: 0.95;
-  }
-  @media (prefers-color-scheme: dark) {
-    .domainhq-hero__logo {
-      filter: brightness(1.1) drop-shadow(0 0 24px rgba(99,102,241,0.25));
-      opacity: 1;
-    }
-  }
-  .domainhq-hero__title {
-    text-transform: lowercase;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    font-size: clamp(1.9rem, 4.8vw, 3.2rem);
-    line-height: 1.05;
-    margin: 0.35rem 0 0.25rem;
-    background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .domainhq-hero__subtitle {
-    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-    color: var(--text-secondary, rgba(255,255,255,0.78));
-    margin: 0.25rem 0 0.9rem;
-    max-width: 56ch;
-  }
-  @media (prefers-color-scheme: light) {
-    .domainhq-hero__subtitle { color: #2a2a2a; }
-  }
-  .domainhq-hero__cta {
-    --h: 52px;
-    display: inline-grid;
-    place-items: center;
-    height: var(--h);
-    padding: 0 1.25rem;
-    border-radius: 999px;
-    font-weight: 800;
-    text-transform: lowercase;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    color: var(--text-primary, #fff);
-    position: relative;
-    isolation: isolate;
-    background:
-      radial-gradient(120% 120% at 0% 0%, rgba(99,102,241,0.18), rgba(139,92,246,0.08)),
-      linear-gradient(90deg, rgba(99,102,241,0.35), rgba(168,85,247,0.35));
-    border: 1px solid rgba(99,102,241,0.35);
-    backdrop-filter: blur(6px);
-    transition:
-      transform .25s ease,
-      box-shadow .25s ease,
-      border-color .25s ease,
-      background .25s ease;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    will-change: transform;
-  }
-  .domainhq-hero__cta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(120deg, rgba(99,102,241,0.9), rgba(139,92,246,0.9), rgba(168,85,247,0.9));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: destination-out;
-    mask-composite: exclude;
-    opacity: .6;
-    transition: opacity .25s ease;
-    z-index: -1;
-  }
-  .domainhq-hero__cta:hover {
-    transform: translateY(-2px) scale(1.02);
-    border-color: rgba(99,102,241,0.7);
-    background:
-      radial-gradient(120% 120% at 100% 0%, rgba(168,85,247,0.2), rgba(139,92,246,0.12)),
-      linear-gradient(90deg, rgba(99,102,241,0.5), rgba(168,85,247,0.5));
-    box-shadow: 0 10px 32px rgba(99,102,241,0.25), 0 2px 8px rgba(168,85,247,0.2);
-  }
-  .domainhq-hero__cta:active { transform: translateY(0) scale(0.99); }
-  @media (prefers-color-scheme: light) {
-    .domainhq-hero__cta {
-      color: #0f0f0f;
-      border-color: rgba(99,102,241,0.25);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-    .domainhq-hero__cta:hover {
-      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
-    }
-  }
-</style>
-
-## What is DomainHQ?
-
-DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **100,000+ historical sales** and real-time market intelligence.
-
-The domain aftermarket is a **$4+ billion industry** where pricing remains remarkably opaque. Traditional appraisal tools rely on outdated algorithms and ignore crucial context like brand sentiment, SEO value, and comparable sales patterns. DomainHQ changes that.
-
-![DomainHQ AI domain valuation dashboard showing real-time deal scoring, historical sales data, and AI-powered appraisals - Domain Intelligence Platform|size=large|align=center|caption=DomainHQ Dashboard](/assets/projects/domainhq/og-image.png)
-
-## The Problem We Solve
-
-Domain investing without data is gambling. Here's what most investors face:
-
-- **Fragmented Data** — Sales scattered across 15+ marketplaces with no unified view
-- **Inaccurate Appraisals** — GoDaddy inflates values; Estibot uses decade-old algorithms
-- **No Comparables** — Finding similar domain sales requires hours of manual research
-- **Missed Deals** — By the time you spot a good auction, it's already over
-- **Gut-Based Pricing** — Sellers ask arbitrary prices; buyers have no negotiation data
-
-DomainHQ solves all of this with AI.
-
-## Core Features
-
-### 💰 AI Valuations with Comparables
-
-Our valuation engine doesn't just spit out a number—it shows its work.
-
-- **Multi-Factor Analysis** — 50+ signals including TLD, length, keywords, brandability
-- **Historical Comparables** — See what similar domains actually sold for
-- **Confidence Scoring** — Know when data is sparse vs. robust
-- **Low/Mid/High Ranges** — Understand the negotiation envelope
-
-**94%+ accuracy** against realized sales in our validation dataset.
-
-### 📊 Multi-Source Data Aggregation
-
-We scrape so you don't have to. Real-time data from:
-
-| Platform | Data Type |
-|----------|-----------|
-| GoDaddy Auctions | Live auctions, expired domains |
-| NameJet | Premium auction inventory |
-| Sedo | European marketplace data |
-| Dynadot | Direct sales, marketplace |
-| Afternic | BIN listings, premium inventory |
-| NameBio | Historical sales database |
-| + 10 more | Specialized TLD registries |
-
-All normalized, deduplicated, and searchable in one interface.
-
-### 🎯 Deal Scoring Algorithm
-
-Every domain gets a **0-100 Deal Score** based on:
-
-- **Value Gap** — How far below AI valuation is the asking price?
-- **Comparable Volume** — Do we have strong evidence for the valuation?
-- **Market Momentum** — Is this TLD/niche trending up or down?
-- **Liquidity Risk** — How long do similar domains take to sell?
-
-High scores surface automatically. Stop scrolling through garbage.
-
-### 📡 Live Auction Tracking
-
-Never miss another deal.
-
-- **Real-Time Bid Monitoring** — See bids as they happen
-- **Ending Soon Alerts** — Push notifications for expiring auctions
-- **Snipe Detection** — Know when last-second bidders are active
-- **Historical Bid Patterns** — Learn when to bid and when to wait
-
-### 🧠 AI Domain Brainstorming
-
-Need domains? Let AI help.
-
-- **Style Preferences** — Brandable, keyword-rich, short, descriptive
-- **Industry Targeting** — Generate for specific verticals
-- **Availability Checking** — Instant WHOIS lookups
-- **Trademark Screening** — Avoid legal landmines
-
-### 📈 Historical Sales Database
-
-**100,000+ verified sales** with full metadata:
-
-- Domain name and TLD
-- Sale price (normalized to USD)
-- Venue and date
-- Buyer/seller info (when available)
-- Domain age at time of sale
-
-Filter, sort, export. Build your own analysis.
-
-## Pricing Tiers
-
-| Feature | Free | Pro ($12/mo) | Elite ($29/mo) |
-|---------|------|--------------|----------------|
-| Historical Sales | 5 pages | 25 pages | Unlimited |
-| AI Brainstorms | 1/day | 3/day | 7/day |
-| AI Valuations | 2/day | 8/day | 25/day |
-| CSV Export | — | ✓ | ✓ |
-| API Access | — | — | ✓ |
-| Live Auction Alerts | — | ✓ | ✓ |
-
-## Use Cases
-
-### For Domain Investors
-
-- **Portfolio Valuation** — Know what your holdings are actually worth
-- **Acquisition Research** — Find underpriced domains before others
-- **Exit Strategy** — Price domains to sell, not to sit
-
-### For Domain Brokers
-
-- **Client Proposals** — Back up recommendations with data
-- **Market Reports** — Generate branded analysis for prospects
-- **Deal Negotiation** — Arm yourself with comparable sales
-
-### For Startups & Businesses
-
-- **Brand Domain Acquisition** — Know what's fair before negotiating
-- **Trademark Clearance** — Avoid buying legally risky domains
-- **Alternative Discovery** — Find available variations when premium is too expensive
-
-## Technical Architecture
-
-```
-domainhq/
-├── api/                        # Express 5.x REST API
-│   ├── routes/                 # 25 endpoint handlers
-│   ├── middleware/             # Auth, rate limiting
-│   └── swagger/                # OpenAPI documentation
-├── lib/
-│   ├── domain-evaluator.ts     # AI valuation engine (41KB)
-│   ├── domain-brainstormer.ts  # Generation with Claude
-│   ├── deal-scorer.ts          # Deal scoring algorithm
-│   └── metrics/                # Specialized scoring modules
-├── scraper/
-│   ├── sources/                # Per-marketplace scrapers
-│   ├── auctions/               # Live auction monitors
-│   └── scheduler/              # Multi-source orchestration
-├── apps/
-│   └── domainhq-ui/            # React 19 + Vite frontend
-└── data/
-    └── namebio.db              # SQLite historical database
-```
-
-**Key Technologies:**
-- **Backend**: Node.js, Express 5, TypeScript 5.9
-- **Database**: SQLite (sales), PostgreSQL (users)
-- **AI**: Anthropic Claude API, custom embeddings
-- **Frontend**: React 19, Vite, TailwindCSS 4
-- **Scraping**: Playwright, Selenium, anti-detection
-- **Payments**: Stripe
-
-## The AI Advantage
-
-Traditional domain appraisals fail because they ignore context. Our AI model considers:
-
-1. **Semantic Meaning** — "cloudbank.ai" isn't just 9 letters; it's two powerful keywords
-2. **Category Detection** — Automatically classify domains into 50+ industry verticals
-3. **TLD Intelligence** — .ai premiums differ from .io premiums
-4. **Market Timing** — What's hot in 2026 isn't what was hot in 2020
-5. **Brandability Scoring** — Pronounceable, memorable, defensible
-
-This isn't simple string matching. It's genuine natural language understanding applied to the domain aftermarket.
-
-## Why We Built DomainHQ
-
-Domain investing was our accidental side hustle. We kept buying domains on gut instinct, overpaying for some, missing obvious deals on others. The existing tools felt stuck in 2015.
-
-So we built what we wished existed:
-
-- A single place to see all marketplace data
-- Valuations that actually correlate with realized sales
-- Alerts that surface deals before they expire
-- AI that generates brandable options when we're stuck
-
-We've been using DomainHQ internally for 18 months. Now it's ready for everyone.
-
-*For a deep dive into the domain valuation landscape and why existing tools fail, read our [full industry analysis](/posts/research/domain-evaluation-landscape-2025).*
-
-## Get Started
-
-1. **Free Account** — [Sign up at domainhq.ai](https://domainhq.ai) (no credit card required)
-2. **Explore Sales** — Browse 100K+ historical transactions
-3. **Run Valuations** — Get AI appraisals for any domain
-4. **Set Alerts** — Never miss an auction in your niche
-
----
-
-*Ready to stop guessing? [Start with DomainHQ →](https://domainhq.ai)*
-33:["$","$L35",null,{"project":"$26:1:props:project","relatedProjects":[{"slug":"rabbithole","title":"RabbitHole.inc — Control Plane for Autonomous Agents","description":"Build, deploy, and manage autonomous AI agents from a single dashboard. Voice-to-config agent creation, encrypted credential vaults, multi-channel publishing, and governance tooling for teams running fleets of AI agents.","date":"2026-02-12","category":"ai","content":"$36","longDescription":"$undefined","tags":["ai","agents","dashboard","rabbithole","deployment","saas","stripe","governance"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":3,"image":"/assets/projects/rabbithole/og-image.png","images":["/assets/projects/rabbithole/og-image.png","/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-512.png","/assets/projects/rabbithole/rabbithole-pro.png","/assets/projects/rabbithole/rabbithole-starter.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://rabbithole.inc","github":"https://github.com/manicinc/rabbithole","license":"MIT","technologies":["Next.js 16","React 19","TypeScript","SCSS","Stripe","NextAuth 5"],"languages":["TypeScript","SCSS"],"stats":[{"label":"Agent Creation","value":"Voice or Text → Config"},{"label":"Pricing","value":"From $19/mo"},{"label":"Channels","value":"Slack, Discord, Telegram, WhatsApp"},{"label":"Runtime","value":"Self-Hosted or Managed"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":7},{"slug":"hackbase","title":"HackBase.io — Founders Launchpad for Indie Makers","description":"Link building intelligence meets Product Hunt. Validate startup ideas with AI-powered debates, discover your founder archetype with HEXACO-60, and launch with confidence.","date":"2026-01-17","category":"ai","content":"$37","longDescription":"$undefined","tags":["ai","saas","indie-hackers","startup","validation","link-building","product-hunt","anthropic","super-cloud-mcp"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/hackbase/hackbase-logo.svg","images":["/assets/projects/hackbase/hackbase-logo.svg","/assets/projects/hackbase/og-home.svg","/assets/projects/hackbase/og-launchpad.svg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://hackbase.io","github":"$undefined","license":"MIT","technologies":["Express.js","React","TypeScript","SQLite","Anthropic Claude","OpenAI","Stripe","Transformers.js","Puppeteer"],"languages":["TypeScript","JavaScript","SQL"],"stats":[{"label":"AI Debate Agents","value":"12 Crucible-Style"},{"label":"Assessment","value":"HEXACO-60 + Archetypes"},{"label":"Social Platforms","value":"8 Brand Checks"},{"label":"Part of","value":"Super Cloud MCP"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":5},{"slug":"domainhq","title":"DomainHQ.ai — AI-Powered Domain Sales Intelligence","description":"Make data-driven domain investment decisions with AI valuations, 100K+ historical sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.","date":"2026-01-06","category":"ai","content":"$38","longDescription":"$undefined","tags":["ai","domain-names","domain-investing","domain-valuation","sales-intelligence","deal-scoring","auction-tracking","domain-appraisal","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/domainhq/logo-full.png","images":["/assets/projects/domainhq/logo-full.png","/assets/projects/domainhq/og-image.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://domainhq.ai","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Historical Sales","value":"100,000+"},{"label":"Data Sources","value":"15+ Platforms"},{"label":"AI Accuracy","value":"94%+"},{"label":"Daily Auctions","value":"5,000+"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":5}]}]
-3a:T34a0,
+33:["$","$L35",null,{"project":"$26:1:props:project","relatedProjects":[{"slug":"rabbithole","title":"RabbitHole.inc — Control Plane for Autonomous Agents","description":"Build, deploy, and manage autonomous AI agents from a single dashboard. Voice-to-config agent creation, encrypted credential vaults, multi-channel publishing, and governance tooling for teams running fleets of AI agents.","date":"2026-02-12","category":"ai","content":"$36","longDescription":"$undefined","tags":["ai","agents","dashboard","rabbithole","deployment","saas","stripe","governance"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":3,"image":"/assets/projects/rabbithole/og-image.png","images":["/assets/projects/rabbithole/og-image.png","/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-512.png","/assets/projects/rabbithole/rabbithole-pro.png","/assets/projects/rabbithole/rabbithole-starter.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://rabbithole.inc","github":"https://github.com/manicinc/rabbithole","license":"MIT","technologies":["Next.js 16","React 19","TypeScript","SCSS","Stripe","NextAuth 5"],"languages":["TypeScript","SCSS"],"stats":[{"label":"Agent Creation","value":"Voice or Text → Config"},{"label":"Pricing","value":"From $19/mo"},{"label":"Channels","value":"Slack, Discord, Telegram, WhatsApp"},{"label":"Runtime","value":"Self-Hosted or Managed"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":7},{"slug":"term-social","title":"Term Social — 21 Live Market Terminals in One Network","description":"Live market tapes across 21 single-screen terminals on 23 term.* domains — domain sales, crypto and stocks, deals, auctions, creators and research — with 24/7 AI TV and radio, daily-reset chat and a daily digest.","date":"2026-12-12","category":"ai","content":"\nTerm Social is a network of 21 live, single-screen market terminals: term.domains for domain sales, term.capital and term.trading for crypto and stocks, term.sale and term.auction for deals and bids, term.press and term.science for news and research, and more, all linked from one hub at [term.social](https://term.social).\n\nEvery terminal shows its tape on one screen: market movers, viral creators, top deals, tech and research, and a live wire, each row linked to its source. MemeTV, radio and a lo-fi channel run alongside 24/7, chat resets daily, and the Daily Terminal Digest sends the day's moves at 12:00 UTC.\n\nBrowsing is free. Paid plans remove ads and open the full history across all 21 terminals.\n\n[Open term.social →](https://term.social)\n","longDescription":"$undefined","tags":["ai","live-data","market-terminal","domains","crypto","deals","auctions","newsletter","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/term-social/term-social-live.jpg","images":["/assets/projects/term-social/term-social-live.jpg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://term.social","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Live Terminals","value":"21"},{"label":"term.* Domains","value":"23"},{"label":"Daily Digest","value":"12:00 UTC"},{"label":"Ad-free Pro","value":"$$9/mo"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":5},{"slug":"hackbase","title":"HackBase.io — Founders Launchpad for Indie Makers","description":"Link building intelligence meets Product Hunt. Validate startup ideas with AI-powered debates, discover your founder archetype with HEXACO-60, and launch with confidence.","date":"2026-01-17","category":"ai","content":"$37","longDescription":"$undefined","tags":["ai","saas","indie-hackers","startup","validation","link-building","product-hunt","anthropic","super-cloud-mcp"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/hackbase/hackbase-logo.svg","images":["/assets/projects/hackbase/hackbase-logo.svg","/assets/projects/hackbase/og-home.svg","/assets/projects/hackbase/og-launchpad.svg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://hackbase.io","github":"$undefined","license":"MIT","technologies":["Express.js","React","TypeScript","SQLite","Anthropic Claude","OpenAI","Stripe","Transformers.js","Puppeteer"],"languages":["TypeScript","JavaScript","SQL"],"stats":[{"label":"AI Debate Agents","value":"12 Crucible-Style"},{"label":"Assessment","value":"HEXACO-60 + Archetypes"},{"label":"Social Platforms","value":"8 Brand Checks"},{"label":"Part of","value":"Super Cloud MCP"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":5}]}]
+39:T34a0,
 # The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ
 
 >>> The domain aftermarket is a billion-dollar industry where pricing remains remarkably opaque. Traditional appraisal tools miss the mark more often than they hit it. We set out to change that.
@@ -1605,7 +1293,7 @@ The domain aftermarket is a billion-dollar industry. It deserves billion-dollar 
 - [GoDaddy Domain Appraisal vs Alternatives](https://domainvalueestimator.com/blog/godaddy-domain-appraisal-vs-alternatives-accuracy-reliability-review) — Domain Value Estimator
 - [How Accurate Are Domain Appraisal Tools?](https://smartbranding.com/how-accurate-are-domain-appraisal-tools/) — Smart Branding
 - [5 Best Domain Appraisal Tools](https://odys.global/resources/best-domain-appraisal-tools/) — ODYS Global
-3b:T3fbb,
+3a:T3fbb,
 # What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization
 
 >>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged bullshit. The data tells a more nuanced story.
@@ -1833,7 +1521,7 @@ The truth incorporates all three perspectives. Traditional SEO provides foundati
 - Parse.io (unverified)
 - Peec (unverified)
 - TaskAGI (Reddit automation)
-- LLMS.txt (llmstxt.org)3c:T36ff,
+- LLMS.txt (llmstxt.org)3b:T36ff,
 # When AI Overthinks: The Inverse Scaling Problem
 *More reasoning tokens, less intelligence*
 
@@ -2028,9 +1716,9 @@ Hubinger, E., van Merwijk, C., Mikulik, V., Skalse, J., & Garrabrant, S. (2019).
 Kahneman, D. (2011). *Thinking, fast and slow*. Farrar, Straus and Giroux.
 Kaplan, J., McCandlish, S., Henighan, T., et al. (2020). Scaling laws for neural language models. *arXiv:2001.08361*.
 McKenzie, I., Lyzhov, A., Pieler, M., et al. (2023). Inverse scaling: When bigger isn't better. *arXiv:2306.09479*.
-Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.34:["$","div",null,{"style":{"maxWidth":"1200px","margin":"0 auto","padding":"0 1rem"},"children":["$","$L39",null,{"posts":[{"slug":"domain-evaluation-landscape-2025","title":"The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ","date":"2026-01-06","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","domain-investing","domain-valuation","market-analysis","founder-story","domainhq","industry-research","sales-data","domain-appraisal","domain-aftermarket"],"excerpt":"A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai.","image":"/assets/projects/domainhq/og-image.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3a","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"reddit-consenus-on-llm-seo","title":"What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization","date":"2025-07-28","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","ai-search","reddit-analysis","seo-strategy","search-optimization","featured"],"excerpt":"After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged bullshit. The data tells a more nuanced story..","image":"/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":11,"content":"$3b","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3c","author":{"name":"Manic Agency"},"contributors":"$undefined"}],"title":"// Related Blog Posts //"}]}]
+Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.34:["$","div",null,{"style":{"maxWidth":"1200px","margin":"0 auto","padding":"0 1rem"},"children":["$","$L38",null,{"posts":[{"slug":"domain-evaluation-landscape-2025","title":"The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ","date":"2026-01-06","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","domain-investing","domain-valuation","market-analysis","founder-story","domainhq","industry-research","sales-data","domain-appraisal","domain-aftermarket"],"excerpt":"A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai.","image":"/assets/projects/domainhq/og-image.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$39","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"reddit-consenus-on-llm-seo","title":"What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization","date":"2025-07-28","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","ai-search","reddit-analysis","seo-strategy","search-optimization","featured"],"excerpt":"After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged bullshit. The data tells a more nuanced story..","image":"/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":11,"content":"$3a","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3b","author":{"name":"Manic Agency"},"contributors":"$undefined"}],"title":"// Related Blog Posts //"}]}]
 2c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
 28:null
-3d:I[80622,[],"IconMark"]
-2a:{"metadata":[["$","title","0",{"children":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","1",{"name":"description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","link","2",{"rel":"author","href":"https://manic.agency"}],["$","meta","3",{"name":"author","content":"Manic Agency"}],["$","meta","4",{"name":"keywords","content":"ai,saas,boilerplate,vue,quasar,typescript,cross-platform,stripe,directus,supabase,oss"}],["$","meta","5",{"name":"creator","content":"Manic Inc"}],["$","meta","6",{"name":"publisher","content":"Manic Inc"}],["$","link","7",{"rel":"canonical","href":"https://manic.agency/projects/ai/synthstack"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","9",{"property":"og:title","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","10",{"property":"og:description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","meta","11",{"property":"og:url","content":"https://manic.agency/projects/ai/synthstack"}],["$","meta","12",{"property":"og:site_name","content":"Manic Agency"}],["$","meta","13",{"property":"og:image","content":"https://manic.agency/assets/projects/synthstack/synthstack-logo-512.png"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"property":"article:published_time","content":"2026-01-14T00:00:00.000Z"}],["$","meta","19",{"property":"article:section","content":"ai"}],["$","meta","20",{"property":"article:tag","content":"ai"}],["$","meta","21",{"property":"article:tag","content":"saas"}],["$","meta","22",{"property":"article:tag","content":"boilerplate"}],["$","meta","23",{"property":"article:tag","content":"vue"}],["$","meta","24",{"property":"article:tag","content":"quasar"}],["$","meta","25",{"property":"article:tag","content":"typescript"}],["$","meta","26",{"property":"article:tag","content":"cross-platform"}],["$","meta","27",{"property":"article:tag","content":"stripe"}],["$","meta","28",{"property":"article:tag","content":"directus"}],["$","meta","29",{"property":"article:tag","content":"supabase"}],["$","meta","30",{"property":"article:tag","content":"oss"}],["$","meta","31",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","32",{"name":"twitter:title","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","33",{"name":"twitter:description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","meta","34",{"name":"twitter:image","content":"https://manic.agency/assets/projects/synthstack/synthstack-logo-512.png"}],["$","link","35",{"rel":"shortcut icon","href":"/favicon-16x16.png"}],["$","link","36",{"rel":"icon","href":"/favicon.ico"}],["$","link","37",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L3d","38",{}]],"error":null,"digest":"$undefined"}
+3c:I[80622,[],"IconMark"]
+2a:{"metadata":[["$","title","0",{"children":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","1",{"name":"description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","link","2",{"rel":"author","href":"https://manic.agency"}],["$","meta","3",{"name":"author","content":"Manic Agency"}],["$","meta","4",{"name":"keywords","content":"ai,saas,boilerplate,vue,quasar,typescript,cross-platform,stripe,directus,supabase,oss"}],["$","meta","5",{"name":"creator","content":"Manic Inc"}],["$","meta","6",{"name":"publisher","content":"Manic Inc"}],["$","link","7",{"rel":"canonical","href":"https://manic.agency/projects/ai/synthstack"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","9",{"property":"og:title","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","10",{"property":"og:description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","meta","11",{"property":"og:url","content":"https://manic.agency/projects/ai/synthstack"}],["$","meta","12",{"property":"og:site_name","content":"Manic Agency"}],["$","meta","13",{"property":"og:image","content":"https://manic.agency/assets/projects/synthstack/synthstack-logo-512.png"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"property":"article:published_time","content":"2026-01-14T00:00:00.000Z"}],["$","meta","19",{"property":"article:section","content":"ai"}],["$","meta","20",{"property":"article:tag","content":"ai"}],["$","meta","21",{"property":"article:tag","content":"saas"}],["$","meta","22",{"property":"article:tag","content":"boilerplate"}],["$","meta","23",{"property":"article:tag","content":"vue"}],["$","meta","24",{"property":"article:tag","content":"quasar"}],["$","meta","25",{"property":"article:tag","content":"typescript"}],["$","meta","26",{"property":"article:tag","content":"cross-platform"}],["$","meta","27",{"property":"article:tag","content":"stripe"}],["$","meta","28",{"property":"article:tag","content":"directus"}],["$","meta","29",{"property":"article:tag","content":"supabase"}],["$","meta","30",{"property":"article:tag","content":"oss"}],["$","meta","31",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","32",{"name":"twitter:title","content":"SynthStack — AI-Native SaaS Boilerplate | Project Details | Manic Agency - AI Agency Los Angeles"}],["$","meta","33",{"name":"twitter:description","content":"Your Agency in a Box. Open-source, cross-platform SaaS boilerplate built with Vue Quasar. Ships for web, iOS, Android, desktop, and PWA from a single codebase with AI Copilot, Stripe billing, and Directus CMS."}],["$","meta","34",{"name":"twitter:image","content":"https://manic.agency/assets/projects/synthstack/synthstack-logo-512.png"}],["$","link","35",{"rel":"shortcut icon","href":"/favicon-16x16.png"}],["$","link","36",{"rel":"icon","href":"/favicon.ico"}],["$","link","37",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L3c","38",{}]],"error":null,"digest":"$undefined"}
 2f:"$2a:metadata"

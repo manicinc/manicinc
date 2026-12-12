@@ -18,7 +18,7 @@ c:I[54062,["4219","static/chunks/app/global-error-480dfbf65a0c07c9.js"],"default
 2:Tc58,
           /* Critical CSS - Inline in <head> for fast initial paint */
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9;--header-height:72px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#4a3f35;--text-primary-rgb:74,63,53;--accent-primary:#d6a574;--accent-highlight:#7de8c9}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-        0:{"P":null,"b":"manic-agency-1796928412430","p":"","c":["","projects","tools","portapack"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","tools","d"],{"children":[["slug","portapack","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d4d5103a4caedf30.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2941b90ffe4d63aa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/2fbfc4739b639eac.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/d91a1818fefa9fb6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/9906540284f688d4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/302786ecb3d44f0f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","7",{"rel":"stylesheet","href":"/_next/static/css/4a2906c45088084e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_d571dd\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","link",null,{"rel":"preconnect","href":"https://www.googletagmanager.com"}],["$","link",null,{"rel":"preconnect","href":"https://eocampaign1.com"}],["$","link",null,{"rel":"preconnect","href":"https://images.weserv.nl"}],["$","link",null,{"rel":"preconnect","href":"https://static.cloudflareinsights.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.sender.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://api.github.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://www.clarity.ms"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.jsdelivr.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://res.cloudinary.com"}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["projects","$L7",{"children":[["category","tools","d"],"$L8",{"children":[["slug","portapack","d"],"$L9",{"children":["__PAGE__","$La",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lb",false]],"m":"$undefined","G":["$c",[]],"s":false,"S":true}
+        0:{"P":null,"b":"manic-agency-1797098320463","p":"","c":["","projects","tools","portapack"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","tools","d"],{"children":[["slug","portapack","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/d4d5103a4caedf30.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2941b90ffe4d63aa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/2fbfc4739b639eac.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/d91a1818fefa9fb6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/9906540284f688d4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/302786ecb3d44f0f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","7",{"rel":"stylesheet","href":"/_next/static/css/4a2906c45088084e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_d571dd\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","link",null,{"rel":"preconnect","href":"https://www.googletagmanager.com"}],["$","link",null,{"rel":"preconnect","href":"https://eocampaign1.com"}],["$","link",null,{"rel":"preconnect","href":"https://images.weserv.nl"}],["$","link",null,{"rel":"preconnect","href":"https://static.cloudflareinsights.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.sender.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://api.github.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://www.clarity.ms"}],["$","link",null,{"rel":"dns-prefetch","href":"https://cdn.jsdelivr.net"}],["$","link",null,{"rel":"dns-prefetch","href":"https://res.cloudinary.com"}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["projects","$L7",{"children":[["category","tools","d"],"$L8",{"children":[["slug","portapack","d"],"$L9",{"children":["__PAGE__","$La",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lb",false]],"m":"$undefined","G":["$c",[]],"s":false,"S":true}
 f:I[42359,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
 10:I[66955,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
 11:I[20531,["7043","static/chunks/framer-motion-dab0a03cdbc71fbe.js","8670","static/chunks/lucide-icons-c24781e49155b626.js","7177","static/chunks/app/layout-48ee4d35ae09060e.js"],"default"]
@@ -315,383 +315,319 @@ SEOStory glues together crawling, AI-driven rewrites, schema generation, and vis
 - Book a walkthrough if you want help implementing the audit-to-report pipeline.
 - Interested in co-building custom playbooks? Say hello at hello@manic.agency.
 
-SEOStory is how we future-proof search visibility while keeping the weird, human voice our clients hire us for. If your rankings slip every time an algorithm blinks, this is the toolkit we recommend running next.36:T31f9,
-# Voice Chat Assistant — The Future of Coding is Conversational
+SEOStory is how we future-proof search visibility while keeping the weird, human voice our clients hire us for. If your rankings slip every time an algorithm blinks, this is the toolkit we recommend running next.36:T2d3c,
+<div class="domainhq-hero">
+  <img
+    src="/assets/projects/domainhq/logo-full.svg"
+    alt="DomainHQ.ai logo - AI-powered domain sales intelligence platform"
+    class="domainhq-hero__logo"
+    decoding="async"
+    loading="eager"
+  />
+  <h1 class="domainhq-hero__title" aria-label="stop guessing start knowing">stop guessing. start knowing.</h1>
+  <p class="domainhq-hero__subtitle">
+    domain sales intelligence powered by AI. valuations, comparables, and deal scoring—all in one platform.
+  </p>
+  <a class="domainhq-hero__cta" href="https://domainhq.ai" target="_blank" rel="noopener">
+    explore domainhq.ai →
+  </a>
+</div>
 
-## Speak Your Code Into Existence
-
-Voice Chat Assistant (VCA) represents a paradigm shift in software development. Instead of typing every character, wrestling with syntax, or context-switching between documentation and your editor—you simply talk. VCA understands your intent, maintains context across sessions, and writes production-ready code that follows your team's patterns.
-
-> "The best code is written by understanding the problem, not by typing faster." — VCA Philosophy
-
-## 🎙️ How It Works
-
-### 1. Just Start Talking
-Press the hotkey or click the mic. Describe what you want to build, fix, or refactor. No special commands or syntax required.
-
-```
-"I need a React component that fetches user data from our API 
-and displays it in a card layout with loading and error states"
-```
-
-### 2. VCA Understands Context
-It knows your codebase, remembers previous conversations, and understands your project structure.
-
-```
-"Make it use our existing useApi hook and follow the same 
-pattern as the ProductCard component"
-```
-
-### 3. Watch the Magic Happen
-VCA writes the code, creates the files, and even handles imports and dependencies.
-
-```typescript
-// components/UserCard.tsx
-import React from 'react';
-import { useApi } from '../hooks/useApi';
-import { Card, CardSkeleton, ErrorState } from '../components/ui';
-import type { User } from '../types/api';
-
-export const UserCard: React.FC<{ userId: string }> = ({ userId }) => {
-  const { data, loading, error } = useApi<User>(`/users/${userId}`);
-  
-  if (loading) return <CardSkeleton />;
-  if (error) return <ErrorState message={error.message} />;
-  
-  return (
-    <Card>
-      <Card.Header>
-        <img src={data.avatar} alt={data.name} />
-        <h3>{data.name}</h3>
-      </Card.Header>
-      <Card.Body>
-        <p>{data.email}</p>
-        <p>{data.role}</p>
-      </Card.Body>
-    </Card>
-  );
-};
-```
-
-## 🚀 Key Features
-
-### Voice-First, But Not Voice-Only
-
-While optimized for voice, VCA supports multiple input modes:
-- **Voice** — Natural conversation for complex requests
-- **Text** — Quick commands and precision edits
-- **Code Selection** — Highlight and describe changes
-- **Mixed Mode** — Combine all three seamlessly
-
-### Context-Aware Intelligence
-
-VCA maintains deep understanding across multiple dimensions:
-
-- **Conversation Memory** — Remembers everything discussed in the session
-- **Code Context** — Understands your entire codebase structure
-- **Pattern Recognition** — Learns your coding style and preferences
-- **Project Awareness** — Knows your dependencies, build tools, and conventions
-
-### Production-Ready Code Generation
-
-Not just snippets—complete, working implementations:
-
-- **Full Components** — Entire features with proper structure
-- **Test Coverage** — Generates tests alongside implementation
-- **Documentation** — Adds JSDoc, comments, and README updates
-- **Refactoring** — Safely restructures existing code
-- **Migration** — Updates code to new patterns or versions
-
-### Integrated Development Workflow
-
-VCA connects with your entire toolchain:
-
-- **Editor Integration** — VSCode, Neovim, JetBrains
-- **Version Control** — Git operations with meaningful commits
-- **Terminal Access** — Run commands, see output, debug
-- **Package Management** — Install dependencies, update versions
-- **CI/CD** — Understand and update pipeline configurations
-
-## 🧠 Intelligent Orchestration
-
-At the heart of VCA lies a modular orchestration runtime that makes intelligent interactions possible:
-
-### Intelligent Orchestration
-- **Multi-Model Support** — Uses the best LLM for each task
-- **Tool Coordination** — Manages complex multi-step operations
-- **Memory Management** — Efficient context window utilization
-- **Streaming Responses** — Real-time feedback as it works
-
-### Safety & Control
-- **Guardrails** — Built-in protections against harmful operations
-- **Permission System** — Fine-grained control over capabilities
-- **Review Mode** — Preview changes before applying
-- **Rollback** — Undo any operation instantly
-
-## 💡 Real-World Use Cases
-
-### Frontend Development
-*"Convert this Figma design into a responsive React component with Tailwind"*
-
-VCA analyzes the design, generates pixel-perfect components with proper responsive breakpoints, and even suggests accessibility improvements.
-
-### Backend APIs
-*"Create a REST API for user management with authentication, validation, and rate limiting"*
-
-Generates complete CRUD endpoints, middleware, database schemas, and even Swagger documentation.
-
-### Debugging & Optimization
-*"This function is slow. Profile it and optimize the performance"*
-
-VCA analyzes the code, identifies bottlenecks, suggests optimizations, and can even run benchmarks to prove improvements.
-
-### Documentation
-*"Document this codebase for new developers"*
-
-Creates comprehensive docs including architecture overviews, setup guides, API references, and inline code comments.
-
-### Testing
-*"Write integration tests for the checkout flow"*
-
-Generates comprehensive test suites that cover happy paths, edge cases, and error scenarios.
-
-## 🎯 Perfect For
-
-### Individual Developers
-- **10x Productivity** — Write code as fast as you can think
-- **Learn Faster** — Get explanations while building
-- **Stay in Flow** — No context switching to Stack Overflow
-- **Reduce Fatigue** — Let VCA handle the boilerplate
-
-### Teams
-- **Consistent Patterns** — Enforces team conventions automatically
-- **Knowledge Sharing** — Capture tribal knowledge in prompts
-- **Onboarding** — New developers productive from day one
-- **Code Reviews** — AI-assisted review suggestions
-
-### Specific Scenarios
-- **Prototyping** — Go from idea to working demo in minutes
-- **Refactoring** — Safely restructure large codebases
-- **Migration** — Update frameworks, libraries, or patterns
-- **Learning** — Understand new technologies by building
-
-## 🛠️ Technical Architecture
-
-### Frontend (Voice UI)
-```typescript
-// Vue 3 + Composition API
-const { startRecording, stopRecording, isRecording } = useVoiceInput();
-const { messages, sendMessage, streamResponse } = useAgentChat();
-const { executeCode, terminalOutput } = useCodeExecution();
-```
-
-### Backend (Orchestration)
-```typescript
-// Express + TypeScript
-app.post('/api/chat', async (req, res) => {
-  const stream = orchestrator.processRequest({
-    input: req.body.message,
-    context: req.body.context,
-    sessionId: req.session.id
-  });
-  
-  for await (const chunk of stream) {
-    res.write(`data: ${JSON.stringify(chunk)}\n\n`);
+<style>
+  .domainhq-hero {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 2.75rem 1rem 3rem;
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
   }
-});
+  .domainhq-hero__logo {
+    width: clamp(180px, 42vw, 380px);
+    height: auto;
+    opacity: 0.95;
+  }
+  @media (prefers-color-scheme: dark) {
+    .domainhq-hero__logo {
+      filter: brightness(1.1) drop-shadow(0 0 24px rgba(99,102,241,0.25));
+      opacity: 1;
+    }
+  }
+  .domainhq-hero__title {
+    text-transform: lowercase;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    font-size: clamp(1.9rem, 4.8vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0.35rem 0 0.25rem;
+    background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .domainhq-hero__subtitle {
+    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    color: var(--text-secondary, rgba(255,255,255,0.78));
+    margin: 0.25rem 0 0.9rem;
+    max-width: 56ch;
+  }
+  @media (prefers-color-scheme: light) {
+    .domainhq-hero__subtitle { color: #2a2a2a; }
+  }
+  .domainhq-hero__cta {
+    --h: 52px;
+    display: inline-grid;
+    place-items: center;
+    height: var(--h);
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-transform: lowercase;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    color: var(--text-primary, #fff);
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 120% at 0% 0%, rgba(99,102,241,0.18), rgba(139,92,246,0.08)),
+      linear-gradient(90deg, rgba(99,102,241,0.35), rgba(168,85,247,0.35));
+    border: 1px solid rgba(99,102,241,0.35);
+    backdrop-filter: blur(6px);
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      border-color .25s ease,
+      background .25s ease;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    will-change: transform;
+  }
+  .domainhq-hero__cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(120deg, rgba(99,102,241,0.9), rgba(139,92,246,0.9), rgba(168,85,247,0.9));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: .6;
+    transition: opacity .25s ease;
+    z-index: -1;
+  }
+  .domainhq-hero__cta:hover {
+    transform: translateY(-2px) scale(1.02);
+    border-color: rgba(99,102,241,0.7);
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(168,85,247,0.2), rgba(139,92,246,0.12)),
+      linear-gradient(90deg, rgba(99,102,241,0.5), rgba(168,85,247,0.5));
+    box-shadow: 0 10px 32px rgba(99,102,241,0.25), 0 2px 8px rgba(168,85,247,0.2);
+  }
+  .domainhq-hero__cta:active { transform: translateY(0) scale(0.99); }
+  @media (prefers-color-scheme: light) {
+    .domainhq-hero__cta {
+      color: #0f0f0f;
+      border-color: rgba(99,102,241,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .domainhq-hero__cta:hover {
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    }
+  }
+</style>
+
+## What is DomainHQ?
+
+DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **320,000+ recorded sales** and real-time market intelligence.
+
+The domain aftermarket is a **$4+ billion industry** where pricing remains remarkably opaque. Traditional appraisal tools rely on outdated algorithms and ignore crucial context like brand sentiment, SEO value, and comparable sales patterns. DomainHQ changes that.
+
+![DomainHQ AI domain valuation dashboard showing real-time deal scoring, historical sales data, and AI-powered appraisals - Domain Intelligence Platform|size=large|align=center|caption=DomainHQ Dashboard](/assets/projects/domainhq/og-image.png)
+
+## The Problem We Solve
+
+Domain investing without data is gambling. Here's what most investors face:
+
+- **Fragmented Data** — Sales scattered across 15+ marketplaces with no unified view
+- **Inaccurate Appraisals** — GoDaddy inflates values; Estibot uses decade-old algorithms
+- **No Comparables** — Finding similar domain sales requires hours of manual research
+- **Missed Deals** — By the time you spot a good auction, it's already over
+- **Gut-Based Pricing** — Sellers ask arbitrary prices; buyers have no negotiation data
+
+DomainHQ solves all of this with AI.
+
+## Core Features
+
+### 💰 AI Valuations with Comparables
+
+Our valuation engine doesn't just spit out a number—it shows its work.
+
+- **Multi-Factor Analysis** — 50+ signals including TLD, length, keywords, brandability
+- **Historical Comparables** — See what similar domains actually sold for
+- **Confidence Scoring** — Know when data is sparse vs. robust
+- **Low/Mid/High Ranges** — Understand the negotiation envelope
+
+**94%+ accuracy** against realized sales in our validation dataset.
+
+### 📊 Multi-Source Data Aggregation
+
+We scrape so you don't have to. Real-time data from:
+
+| Platform | Data Type |
+|----------|-----------|
+| GoDaddy Auctions | Live auctions, expired domains |
+| NameJet | Premium auction inventory |
+| Sedo | European marketplace data |
+| Dynadot | Direct sales, marketplace |
+| Afternic | BIN listings, premium inventory |
+| NameBio | Historical sales database |
+| + 10 more | Specialized TLD registries |
+
+All normalized, deduplicated, and searchable in one interface.
+
+### 🎯 Deal Scoring Algorithm
+
+Every domain gets a **0-100 Deal Score** based on:
+
+- **Value Gap** — How far below AI valuation is the asking price?
+- **Comparable Volume** — Do we have strong evidence for the valuation?
+- **Market Momentum** — Is this TLD/niche trending up or down?
+- **Liquidity Risk** — How long do similar domains take to sell?
+
+High scores surface automatically. Stop scrolling through garbage.
+
+### 📡 Live Auction Tracking
+
+Never miss another deal.
+
+- **Real-Time Bid Monitoring** — See bids as they happen
+- **Ending Soon Alerts** — Push notifications for expiring auctions
+- **Snipe Detection** — Know when last-second bidders are active
+- **Historical Bid Patterns** — Learn when to bid and when to wait
+
+### 🧠 AI Domain Brainstorming
+
+Need domains? Let AI help.
+
+- **Style Preferences** — Brandable, keyword-rich, short, descriptive
+- **Industry Targeting** — Generate for specific verticals
+- **Availability Checking** — Instant WHOIS lookups
+- **Trademark Screening** — Avoid legal landmines
+
+### 📈 Historical Sales Database
+
+**320,000+ recorded sales** with full metadata:
+
+- Domain name and TLD
+- Sale price (normalized to USD)
+- Venue and date
+- Buyer/seller info (when available)
+- Domain age at time of sale
+
+Filter, sort, export. Build your own analysis.
+
+## Pricing Tiers
+
+| Feature | Free | Pro ($12/mo) | Elite ($29/mo) |
+|---------|------|--------------|----------------|
+| Historical Sales | 5 pages | 25 pages | Unlimited |
+| AI Brainstorms | 1/day | 3/day | 7/day |
+| AI Valuations | 2/day | 8/day | 25/day |
+| CSV Export | — | ✓ | ✓ |
+| API Access | — | — | ✓ |
+| Live Auction Alerts | — | ✓ | ✓ |
+
+## Use Cases
+
+### For Domain Investors
+
+- **Portfolio Valuation** — Know what your holdings are actually worth
+- **Acquisition Research** — Find underpriced domains before others
+- **Exit Strategy** — Price domains to sell, not to sit
+
+### For Domain Brokers
+
+- **Client Proposals** — Back up recommendations with data
+- **Market Reports** — Generate branded analysis for prospects
+- **Deal Negotiation** — Arm yourself with comparable sales
+
+### For Startups & Businesses
+
+- **Brand Domain Acquisition** — Know what's fair before negotiating
+- **Trademark Clearance** — Avoid buying legally risky domains
+- **Alternative Discovery** — Find available variations when premium is too expensive
+
+## Technical Architecture
+
+```
+domainhq/
+├── api/                        # Express 5.x REST API
+│   ├── routes/                 # 25 endpoint handlers
+│   ├── middleware/             # Auth, rate limiting
+│   └── swagger/                # OpenAPI documentation
+├── lib/
+│   ├── domain-evaluator.ts     # AI valuation engine (41KB)
+│   ├── domain-brainstormer.ts  # Generation with Claude
+│   ├── deal-scorer.ts          # Deal scoring algorithm
+│   └── metrics/                # Specialized scoring modules
+├── scraper/
+│   ├── sources/                # Per-marketplace scrapers
+│   ├── auctions/               # Live auction monitors
+│   └── scheduler/              # Multi-source orchestration
+├── apps/
+│   └── domainhq-ui/            # React 19 + Vite frontend
+└── data/
+    └── namebio.db              # SQLite historical database
 ```
 
-### Orchestration Config
-```typescript
-const config: OrchestratorConfig = {
-  providers: [openai, anthropic, local],
-  tools: ['code-writer', 'terminal', 'file-system', 'git'],
-  memory: 'hierarchical',
-  guardrails: productionSafetyRules
-};
-```
+**Key Technologies:**
+- **Backend**: Node.js, Express 5, TypeScript 5.9
+- **Database**: SQLite (sales), PostgreSQL (users)
+- **AI**: Anthropic Claude API, custom embeddings
+- **Frontend**: React 19, Vite, TailwindCSS 4
+- **Scraping**: Playwright, Selenium, anti-detection
+- **Payments**: Stripe
 
-## 🌟 What Makes VCA Different
+## The AI Advantage
 
-### 1. True Context Understanding
-Unlike chatbots that forget context after a few messages, VCA maintains deep understanding of your entire project and conversation history.
+Traditional domain appraisals fail because they ignore context. Our AI model considers:
 
-### 2. Production-First Design
-Not a toy or demo—VCA writes real code for real projects. It understands production concerns like error handling, performance, and maintainability.
+1. **Semantic Meaning** — "cloudbank.ai" isn't just 9 letters; it's two powerful keywords
+2. **Category Detection** — Automatically classify domains into 50+ industry verticals
+3. **TLD Intelligence** — .ai premiums differ from .io premiums
+4. **Market Timing** — What's hot in 2026 isn't what was hot in 2020
+5. **Brandability Scoring** — Pronounceable, memorable, defensible
 
-### 3. Voice-Optimized UX
-Built from the ground up for voice interaction. No awkward command phrases or rigid syntax—just natural conversation.
+This isn't simple string matching. It's genuine natural language understanding applied to the domain aftermarket.
 
-### 4. Extensible Architecture
-Built on an extensible, open-source orchestration layer, VCA can be extended with custom tools, providers, and workflows.
+## Why We Built DomainHQ
 
-### 5. Privacy-First
-Your code never leaves your control. VCA can run with local models, and all cloud processing is encrypted and ephemeral.
+Domain investing was our accidental side hustle. We kept buying domains on gut instinct, overpaying for some, missing obvious deals on others. The existing tools felt stuck in 2015.
 
-## 📊 Performance Metrics
+So we built what we wished existed:
 
-- **Voice Recognition Accuracy**: 97%+ with noise cancellation
-- **Code Generation Speed**: 50-100 lines per second
-- **Context Window**: Up to 128k tokens
-- **Average Time Savings**: 70% on routine tasks
-- **User Satisfaction**: 4.8/5 from 1000+ developers
+- A single place to see all marketplace data
+- Valuations that actually correlate with realized sales
+- Alerts that surface deals before they expire
+- AI that generates brandable options when we're stuck
 
-## 🔮 Roadmap
+We've been using DomainHQ internally for 18 months. Now it's ready for everyone.
 
-### Coming Soon
-- [ ] **Multi-Modal Input** — Draw diagrams, share screenshots
-- [ ] **Team Collaboration** — Shared sessions and knowledge
-- [ ] **Custom Training** — Fine-tune on your codebase
-- [ ] **IDE Plugins** — Deeper editor integration
-- [ ] **Mobile Apps** — Code on the go
+*For a deep dive into the domain valuation landscape and why existing tools fail, read our [full industry analysis](/posts/research/domain-evaluation-landscape-2025).*
 
-### Future Vision
-- **Ambient Coding** — VCA anticipates needs before you ask
-- **AI Pair Programming** — True collaborative development
-- **Project Autopilot** — Autonomous feature implementation
-- **Universal Interface** — One voice, all your tools
+## Get Started
 
-## 🚀 Get Started
-
-### Free Trial
-Try VCA free for 14 days. No credit card required.
-
-```bash
-# Quick start
-npx create-vca-app my-project
-cd my-project
-npm run dev
-```
-
-### Installation Options
-
-**Cloud (Recommended)**
-- Instant setup at [vca.chat](https://vca.chat)
-- Always up-to-date
-- Managed infrastructure
-
-**Self-Hosted**
-```bash
-git clone https://github.com/manicinc/voice-chat-assistant
-cd voice-chat-assistant
-cp .env.sample .env
-# Add your API keys
-pnpm install
-pnpm run dev
-```
-
-**Enterprise**
-- On-premise deployment
-- Custom model integration
-- SLA support
-- [Contact sales](mailto:enterprise@vca.chat)
-
-## 📚 Resources
-
-### Documentation
-- [Getting Started Guide](https://vca.chat/docs/getting-started)
-- [Voice Commands Reference](https://vca.chat/docs/commands)
-- [Tool Integration](https://vca.chat/docs/tools)
-- [API Documentation](https://vca.chat/docs/api)
-
-### Community
-- [Discord Server](https://discord.gg/vca-community)
-- [GitHub Discussions](https://github.com/manicinc/voice-chat-assistant/discussions)
-- [Twitter Updates](https://twitter.com/vca_chat)
-- [YouTube Tutorials](https://youtube.com/@vca_chat)
-
-### Support
-- [Knowledge Base](https://vca.chat/help)
-- [Video Tutorials](https://vca.chat/learn)
-- Email: support@vca.chat
-- Enterprise: enterprise@vca.chat
-
-## 🤝 Integration Partners
-
-VCA works seamlessly with your favorite tools:
-
-- **Version Control**: GitHub, GitLab, Bitbucket
-- **IDEs**: VSCode, Neovim, JetBrains Suite
-- **Frameworks**: React, Vue, Angular, Next.js, and more
-- **Cloud**: AWS, Vercel, Netlify, Cloudflare
-- **Databases**: PostgreSQL, MongoDB, Redis
-- **Monitoring**: Sentry, DataDog, New Relic
-
-## 💬 What Developers Say
-
-> "I was skeptical about voice coding, but VCA converted me. It's like having a senior developer who never sleeps, never judges, and always understands what I mean." — **Alex Thompson, Startup Founder**
-
-> "VCA helped me ship features 3x faster. The voice input is so natural, I forget I'm talking to an AI." — **Priya Patel, Frontend Lead**
-
-> "As someone with RSI, VCA gave me my career back. I can code all day without pain." — **James Wilson, Backend Engineer**
-
-## 🏆 Recognition
-
-- **Product Hunt #1** — Developer Tools Category
-- **GitHub Trending** — #1 TypeScript Project
-- **Hacker News** — Featured on front page
-- **Dev.to Featured** — "The Future of Coding"
-
-## 🔐 Security & Privacy
-
-### Your Code is Sacred
-- **End-to-end encryption** for all communications
-- **Ephemeral processing** — Nothing stored after session
-- **Local model option** — Run everything on your machine
-- **SOC 2 compliant** — Enterprise-grade security
-- **GDPR ready** — Full data control and portability
-
-### Compliance
-- **HIPAA ready** for healthcare projects
-- **PCI compliant** for financial applications
-- **Enterprise SSO** via SAML/OIDC
-- **Audit logs** for all operations
-
-## 🎯 Pricing
-
-### Starter (Free)
-- 100 voice requests/month
-- Basic code generation
-- Community support
-- Public projects only
-
-### Pro ($29/month)
-- Unlimited requests
-- Advanced features
-- Priority support
-- Private repositories
-- Team collaboration
-
-### Enterprise (Custom)
-- Self-hosted option
-- Custom models
-- SLA guarantee
-- Dedicated support
-- Training included
-
-## 🌍 Join the Revolution
-
-Voice Chat Assistant isn't just a tool—it's a movement toward more natural, efficient, and enjoyable software development. Join thousands of developers who are already coding at the speed of thought.
-
-### Ready to Transform Your Workflow?
-
-[**Start Free Trial**](https://vca.chat) • [**Watch Demo**](https://vca.chat/demo) • [**Read Docs**](https://vca.chat/docs)
+1. **Free Account** — [Sign up at domainhq.ai](https://domainhq.ai) (no credit card required)
+2. **Explore Sales** — Browse 320,000+ recorded sales
+3. **Run Valuations** — Get AI appraisals for any domain
+4. **Set Alerts** — Never miss an auction in your niche
 
 ---
 
-## Part of the Manic Ecosystem
-
-Explore more open-source projects from Manic Agency:
-
-- **[RabbitHole](/projects/ai/rabbithole)** — Control plane for deploying and managing autonomous AI agents across channels
-- **[Hackbase](/projects/ai/hackbase)** — Founders launchpad platform
-- **[Synthstack](/projects/ai/synthstack)** — AI-native SaaS boilerplate for Vue, Quasar, and Nuxt
-- **[DomainHQ](/projects/ai/domainhq)** — AI-powered domain intelligence platform
-
----
-
-*Built by [Manic Agency](https://manic.agency).*
-26:[["$","$L30",null,{"items":[{"name":"Home","url":"/"},{"name":"Projects","url":"/projects"},{"name":"tools","url":"/projects/tools"},{"name":"PortaPack — One-File Web Experiences","url":"/projects/tools/portapack"}]}],["$","$L31",null,{"project":{"slug":"portapack","title":"PortaPack — One-File Web Experiences","description":"Why we built a fun bundler that squishes your entire site into a single HTML file.","date":"2025-04-20","category":"tools","content":"$32","longDescription":"$undefined","tags":["html","cli","bundler","offline","product","featured"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/portapack.jpg","images":[],"bgColor":"$undefined","textColor":"$undefined","link":"https://manicinc.github.io/portapack/","github":"https://github.com/manicinc/portapack","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"toc":[{"level":1,"text":"PortaPack","slug":"portapack"},{"level":2,"text":"Why we built PortaPack","slug":"why-we-built-portapack"},{"level":2,"text":"The Problem","slug":"the-problem"},{"level":2,"text":"The Solution","slug":"the-solution"},{"level":2,"text":"Who's It For?","slug":"whos-it-for"}]}}],["$","$L33",null,{"project":"$26:1:props:project","relatedProjects":[{"slug":"magiclogger","title":"MagicLogger — Colorful JavaScript / TypeScript Logger","description":"A powerful, zero-config logging library for Node.js and browsers with rich styling, transport options, and a universal schema for logging styles compatible with OpenTelemetry.","date":"2025-04-20","category":"tools","content":"$34","longDescription":"$undefined","tags":["javascript","typescript","nodejs","logging","developers","featured"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/magiclogger/magiclogger-primary-no-subtitle-dark-4x.png","images":["/assets/projects/magiclogger/magiclogger-primary-no-subtitle-dark-4x.png","/assets/projects/magiclogger/magiclogger-terminal-demo.gif"],"bgColor":"$undefined","textColor":"$undefined","link":"https://manic.agency/magiclogger","github":"https://github.com/manicinc/magiclogger","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"score":3},{"slug":"seostory","title":"SEOStory — AI-Powered SEO Growth Engine","description":"How our AI-driven SEO workflow lifted “Manic Agency” from position","date":"2025-11-02","category":"tools","content":"$35","longDescription":"$undefined","tags":["seo","ai","marketing","automation","case-study"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/seostory/seostory-primary-transparent-4x.png","images":[],"bgColor":"$undefined","textColor":"$undefined","link":"https://seostory.xyz","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"score":1},{"slug":"voice-chat-assistant","title":"Voice Chat Assistant — Talk to Code, Ship Faster","description":"Voice-first AI coding assistant that understands context, writes production code, and manages your entire development workflow through natural conversation.","date":"2025-11-10","category":"ai","content":"$36","longDescription":"$undefined","tags":["ai","voice","coding-assistant","developer-tools","productivity","llm"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/voice-chat-assistant/hearing.svg","images":["/assets/projects/voice-chat-assistant/logo.svg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://vca.chat","github":"https://github.com/manicinc/voice-chat-assistant","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Response Time","value":"< 100ms"},{"label":"Languages Supported","value":"50+"},{"label":"Active Sessions/Day","value":"10k+"},{"label":"Input Modes","value":"Voice · Text · Code"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[{"quote":"VCA changed how I think about coding. I describe what I want, and it just happens. It's like having a senior developer who never gets tired.","author":"Sarah Chen","role":"Full Stack Developer"},{"quote":"The context awareness is unreal. It remembers our entire conversation and understands my codebase better than I do sometimes.","author":"Marcus Rodriguez","role":"Tech Lead at Scale-up"}],"score":0}]}],"$L37"]
+*Ready to stop guessing? [Start with DomainHQ →](https://domainhq.ai)*
+26:[["$","$L30",null,{"items":[{"name":"Home","url":"/"},{"name":"Projects","url":"/projects"},{"name":"tools","url":"/projects/tools"},{"name":"PortaPack — One-File Web Experiences","url":"/projects/tools/portapack"}]}],["$","$L31",null,{"project":{"slug":"portapack","title":"PortaPack — One-File Web Experiences","description":"Why we built a fun bundler that squishes your entire site into a single HTML file.","date":"2025-04-20","category":"tools","content":"$32","longDescription":"$undefined","tags":["html","cli","bundler","offline","product","featured"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/portapack.jpg","images":[],"bgColor":"$undefined","textColor":"$undefined","link":"https://manicinc.github.io/portapack/","github":"https://github.com/manicinc/portapack","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"toc":[{"level":1,"text":"PortaPack","slug":"portapack"},{"level":2,"text":"Why we built PortaPack","slug":"why-we-built-portapack"},{"level":2,"text":"The Problem","slug":"the-problem"},{"level":2,"text":"The Solution","slug":"the-solution"},{"level":2,"text":"Who's It For?","slug":"whos-it-for"}]}}],["$","$L33",null,{"project":"$26:1:props:project","relatedProjects":[{"slug":"magiclogger","title":"MagicLogger — Colorful JavaScript / TypeScript Logger","description":"A powerful, zero-config logging library for Node.js and browsers with rich styling, transport options, and a universal schema for logging styles compatible with OpenTelemetry.","date":"2025-04-20","category":"tools","content":"$34","longDescription":"$undefined","tags":["javascript","typescript","nodejs","logging","developers","featured"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/magiclogger/magiclogger-primary-no-subtitle-dark-4x.png","images":["/assets/projects/magiclogger/magiclogger-primary-no-subtitle-dark-4x.png","/assets/projects/magiclogger/magiclogger-terminal-demo.gif"],"bgColor":"$undefined","textColor":"$undefined","link":"https://manic.agency/magiclogger","github":"https://github.com/manicinc/magiclogger","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"score":3},{"slug":"seostory","title":"SEOStory — AI-Powered SEO Growth Engine","description":"How our AI-driven SEO workflow lifted “Manic Agency” from position","date":"2025-11-02","category":"tools","content":"$35","longDescription":"$undefined","tags":["seo","ai","marketing","automation","case-study"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":false,"sortOrder":999,"image":"/assets/projects/seostory/seostory-primary-transparent-4x.png","images":[],"bgColor":"$undefined","textColor":"$undefined","link":"https://seostory.xyz","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[],"team":[],"testimonials":[],"score":1},{"slug":"domainhq","title":"DomainHQ.ai — AI-Powered Domain Sales Intelligence","description":"Make data-driven domain investment decisions with AI valuations, 320,000+ recorded sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.","date":"2026-01-06","category":"ai","content":"$36","longDescription":"$undefined","tags":["ai","domain-names","domain-investing","domain-valuation","sales-intelligence","deal-scoring","auction-tracking","domain-appraisal","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/domainhq/domainhq-live.jpg","images":["/assets/projects/domainhq/domainhq-live.jpg","/assets/projects/domainhq/logo-full.png","/assets/projects/domainhq/og-image.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://domainhq.ai","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Recorded Sales","value":"320,000+"},{"label":"Active Auctions","value":"1.2M+"},{"label":"Verified Volume","value":"$$1.54B+"},{"label":"Drops Tracked Daily","value":"120,000+"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[],"score":0}]}],"$L37"]
 38:I[56865,["8670","static/chunks/lucide-icons-c24781e49155b626.js","5764","static/chunks/markdown-78d42fe4936083e8.js","9366","static/chunks/katex-7e951ec100de1951.js","1438","static/chunks/app/projects/%5Bcategory%5D/%5Bslug%5D/page-6b1dd4c17f640b1f.js"],"default"]
 39:T3fbb,
 # What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization
