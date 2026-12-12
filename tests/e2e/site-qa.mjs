@@ -1,0 +1,366 @@
+// Browser checks on the built static export, served the way GitHub Pages
+// serves it (/projects -> projects.html, unknown paths -> 404.html, 404).
+//
+// What it checks, on every exported route:
+//   - with JavaScript off the page shows its content (no hide-until-script);
+//   - one h1 per page, and it is on the first screen of a 390 px phone;
+//   - no text under 14 px (rendered size, so SVG text counts as drawn);
+//   - nothing cut off at the right edge of a 390 px screen;
+//   - no uncaught script error, no stylesheet loaded as a script, no
+//     same-origin request that fails;
+// and on a few pages: text never stays blurred or faded once on screen, the
+// projects page's featured picture has a real height, wide screens use the
+// width, the footer does not overlap itself, no popup covers a post while it
+// is read, code blocks keep their line breaks, and a project page does not
+// shift while it loads.
+//
+// Screenshots of every route land in QA_SHOTS_DIR (JPEG) for the pull request.
+//
+// CI: node tests/e2e/site-qa.mjs   (after `next build`; PLAYWRIGHT_PREFIX names
+// a folder whose node_modules holds playwright-core; CHROME_PATH a Chrome.)
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const outDir = join(root, 'out');
+const shotsDir = process.env.QA_SHOTS_DIR || join(root, 'qa-shots');
+const prefix = process.env.PLAYWRIGHT_PREFIX || root;
+const { chromium } = createRequire(join(prefix, 'noop.js'))('playwright-core');
+const chromePath = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif',
+  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain',
+  '.xml': 'application/xml', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4',
+};
+
+function resolveFile(urlPath) {
+  const clean = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  if (clean.includes('..')) return null;
+  const base = join(outDir, clean);
+  const candidates = clean.endsWith('/') ? [join(base, 'index.html')] : [base, `${base}.html`, join(base, 'index.html')];
+  for (const c of candidates) if (existsSync(c) && statSync(c).isFile()) return c;
+  return null;
+}
+
+function startServer() {
+  const server = createServer((req, res) => {
+    const file = resolveFile(req.url || '/');
+    if (!file) {
+      res.writeHead(404, { 'content-type': TYPES['.html'] });
+      res.end(existsSync(join(outDir, '404.html')) ? readFileSync(join(outDir, '404.html')) : 'not found');
+      return;
+    }
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
+    res.end(readFileSync(file));
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
+}
+
+function exportedRoutes() {
+  const routes = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) { if (name !== '_next' && name !== 'assets') walk(full); continue; }
+      if (!name.endsWith('.html')) continue;
+      const rel = relative(outDir, full).replace(/\\/g, '/').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      if (['404', '_not-found', 'offline'].includes(rel)) continue;
+      routes.push('/' + rel);
+    }
+  };
+  walk(outDir);
+  // One tag page stands for all of them.
+  const tags = routes.filter((r) => r.startsWith('/tags/')).sort();
+  const list = routes.filter((r) => !r.startsWith('/tags/')).concat(tags.slice(0, 1)).sort();
+  list.push('/this-page-does-not-exist');
+  return [...new Set(list)];
+}
+
+const slug = (r) => (r === '/' ? 'home' : r.slice(1).replace(/[^a-z0-9-]+/gi, '_'));
+
+// Runs in the page. Shared helpers for the checks below.
+const PAGE_HELPERS = `
+window.__qa = (() => {
+  const effOpacity = (el) => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity || '1'); return o; };
+  const blurOf = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const f = getComputedStyle(e).filter; const m = f && f.match(/blur\\(([0-9.]+)px\\)/); if (m && parseFloat(m[1]) > 0.3) return parseFloat(m[1]); } return 0; };
+  const shown = (el) => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return false; const r = el.getBoundingClientRect(); return r.width >= 3 && r.height >= 3; };
+  const srOnly = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.position === 'absolute' && (s.clip === 'rect(0px, 0px, 0px, 0px)' || s.clipPath === 'inset(50%)' || (parseFloat(s.width) <= 1 && parseFloat(s.height) <= 1))) return true; } return false; };
+  const textEls = (scope) => {
+    const out = new Set(); const tw = document.createTreeWalker(scope || document.body, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) { const t = tw.currentNode; if (t.textContent.trim().length < 2) continue; const el = t.parentElement; if (!el || el.closest('script,style,noscript,template')) continue; out.add(el); }
+    return [...out].filter((el) => shown(el) && !srOnly(el) && !el.closest('[aria-hidden="true"]'));
+  };
+  const renderedPx = (el) => { const px = parseFloat(getComputedStyle(el).fontSize); if (el instanceof SVGElement && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) return px * Math.hypot(m.a, m.b); } return px; };
+  const label = (el) => (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 50);
+  const scrollableX = (el) => { for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if ((s.overflowX === 'auto' || s.overflowX === 'scroll') && e.scrollWidth > e.clientWidth) return true; } return false; };
+  return { effOpacity, blurOf, shown, textEls, renderedPx, label, scrollableX };
+})();
+`;
+
+const failures = [];
+const fail = (route, mode, msg) => failures.push(`${mode} ${route}: ${msg}`);
+
+async function snap(page, route, mode, opts = {}) {
+  const dir = join(shotsDir, mode); mkdirSync(dir, { recursive: true });
+  await page.screenshot({ path: join(dir, `${slug(route)}${opts.suffix || ''}.jpg`), type: 'jpeg', quality: 60, fullPage: !!opts.full, timeout: 30000 }).catch(() => {});
+}
+
+async function slowScroll(page, check) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const vh = await page.evaluate(() => innerHeight);
+  for (let y = 0; y < height; y += Math.round(vh * 0.6)) {
+    await page.evaluate((yy) => window.scrollTo(0, yy), y);
+    await page.waitForTimeout(900);
+    if (check) await check();
+  }
+}
+
+async function run() {
+  if (!existsSync(outDir)) throw new Error('out/ is missing: run next build first');
+  const server = await startServer();
+  const base = process.env.QA_BASE_URL || `http://127.0.0.1:${server.address().port}`;
+  const routes = exportedRoutes();
+  const posts = routes.filter((r) => /^\/blog\/[^/]+\/[^/]+$/.test(r));
+  const projectPages = routes.filter((r) => /^\/projects\/[^/]+\/[^/]+$/.test(r));
+  console.log(`${routes.length} routes on ${base}`);
+  const browser = await chromium.launch({ executablePath: chromePath, headless: true });
+  const report = {};
+
+  async function visit(ctx, route, mode, fn) {
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(`uncaught: ${String(e.message).slice(0, 160)}`));
+    page.on('console', (m) => { if (m.type() === 'error' && /SyntaxError|Minified React error|Hydration/i.test(m.text())) errors.push(`console: ${m.text().slice(0, 160)}`); });
+    page.on('response', (r) => {
+      const u = new URL(r.url());
+      if (u.origin === new URL(base).origin && r.status() >= 400 && !(r.request().resourceType() === 'document' && route === '/this-page-does-not-exist')) errors.push(`${r.status()} ${u.pathname}`);
+    });
+    try {
+      await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
+      await page.waitForTimeout(mode.startsWith('nojs') ? 200 : 1200);
+      if (!mode.startsWith('nojs')) await page.evaluate(PAGE_HELPERS);
+      await fn(page, errors);
+      for (const e of [...new Set(errors)]) fail(route, mode, e);
+    } catch (e) {
+      fail(route, mode, `did not finish: ${String(e.message).slice(0, 160)}`);
+    } finally {
+      await page.close();
+    }
+  }
+
+  // 1. JavaScript off, 390 px: every route shows its content.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    for (const route of routes) {
+      await visit(ctx, route, 'nojs-390', async (page) => {
+        const r = await page.evaluate(() => {
+          const body = getComputedStyle(document.body).opacity;
+          const main = document.querySelector('main') || document.body;
+          let chars = 0;
+          const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+          while (tw.nextNode()) {
+            const el = tw.currentNode.parentElement; if (!el) continue;
+            const rect = el.getBoundingClientRect(); if (rect.width < 3 || rect.height < 3) continue;
+            let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none') { o = 0; break; } o *= parseFloat(s.opacity || '1'); }
+            if (o > 0.5) chars += tw.currentNode.textContent.trim().length;
+          }
+          return { body, chars };
+        }).catch(() => ({ body: 'n/a', chars: 0 }));
+        if (parseFloat(r.body) < 1) fail(route, 'nojs-390', `body opacity ${r.body}`);
+        if (r.chars < 80) fail(route, 'nojs-390', `only ${r.chars} characters of visible text in main`);
+        await snap(page, route, 'nojs-390');
+      });
+    }
+    await ctx.close();
+  }
+
+  // 2. JavaScript on: 390 and 1440 on every route, 2560 on the wide-layout pages.
+  const wide = ['/', '/projects', '/blog', posts[0], projectPages[0], '/open-source', '/team'].filter(Boolean);
+  for (const [w, h] of [[390, 844], [1440, 900], [2560, 1440]]) {
+    const mode = `js-${w}`;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    await ctx.addInitScript(() => {
+      window.__cls = 0;
+      try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+    });
+    for (const route of w === 2560 ? wide : routes) {
+      await visit(ctx, route, mode, async (page) => {
+        const m = await page.evaluate((vw) => {
+          const q = window.__qa;
+          const small = [];
+          const cut = [];
+          for (const el of q.textEls(document.body)) {
+            if (q.effOpacity(el) < 0.05) continue;
+            const px = q.renderedPx(el);
+            if (px < 13.95) small.push(`${px.toFixed(1)}px "${q.label(el)}"`);
+            const r = el.getBoundingClientRect();
+            if (r.left < vw - 1 && r.right > vw + 1 && !q.scrollableX(el) && !el.closest('.embla,[aria-roledescription="carousel"]')) cut.push(`"${q.label(el)}" runs to ${Math.round(r.right)}px`);
+          }
+          const h1s = [...document.querySelectorAll('h1')].filter((h) => q.shown(h) && h.getAttribute('aria-level') === null && h.getAttribute('role') === null);
+          const h1Top = h1s[0] ? h1s[0].getBoundingClientRect().top + scrollY : null;
+          const cssScripts = [...document.querySelectorAll('script[src]')].filter((s) => /\.css(\?|$)/.test(s.getAttribute('src'))).length;
+          return { small, cut, h1Count: h1s.length, h1Top, sideways: document.documentElement.scrollWidth - vw, cssScripts };
+        }, w);
+        report[`${mode} ${route}`] = { small: m.small.length, cut: m.cut.length, h1: m.h1Count };
+        if (route !== '/this-page-does-not-exist') {
+          if (m.h1Count !== 1) fail(route, mode, `${m.h1Count} h1 elements (want 1)`);
+          if (w === 390 && m.h1Count >= 1 && m.h1Top > 844) fail(route, mode, `the h1 starts at ${Math.round(m.h1Top)}px, below the first screen`);
+        }
+        if (w !== 2560 && m.small.length) fail(route, mode, `${m.small.length} text runs under 14px, e.g. ${m.small.slice(0, 4).join('; ')}`);
+        if (w === 390 && m.cut.length) fail(route, mode, `text cut at the right edge: ${m.cut.slice(0, 3).join('; ')}`);
+        if (w === 390 && m.sideways > 1) fail(route, mode, `page scrolls sideways by ${m.sideways}px`);
+        if (m.cssScripts) fail(route, mode, `${m.cssScripts} stylesheet(s) loaded with a script tag`);
+        await snap(page, route, mode);
+        if (w !== 1440 && ['/', '/projects', '/blog', posts[0], projectPages[0]].includes(route)) await snap(page, route, mode, { full: true, suffix: '-full' });
+      });
+    }
+    await ctx.close();
+  }
+
+  // 3. Page-specific checks.
+  const ctx390 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx1440 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx2560 = await browser.newContext({ viewport: { width: 2560, height: 1440 } });
+  for (const c of [ctx390, ctx1440, ctx2560]) {
+    await c.addInitScript(() => {
+      window.__cls = 0;
+      try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+    });
+  }
+
+  // Text that has scrolled into view is sharp and not faded.
+  for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
+    for (const route of ['/', '/projects', posts[0]].filter(Boolean)) {
+      await visit(ctx, route, mode, async (page) => {
+        const bad = new Set();
+        await slowScroll(page, async () => {
+          const found = await page.evaluate(() => {
+            const q = window.__qa; const out = [];
+            for (const el of q.textEls(document.querySelector('main') || document.body)) {
+              const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+              const blur = q.blurOf(el); const op = q.effOpacity(el);
+              if (blur) out.push(`blurred ${blur}px "${q.label(el)}"`); else if (op < 0.5) out.push(`faded to ${op.toFixed(2)} "${q.label(el)}"`);
+            }
+            return out;
+          });
+          found.forEach((f) => bad.add(f));
+        });
+        if (bad.size) fail(route, `${mode}-scrolled`, `${bad.size} text runs blurred or faded on screen, e.g. ${[...bad].slice(0, 4).join('; ')}`);
+      });
+    }
+  }
+
+  // The featured project's picture is drawn.
+  for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
+    await visit(ctx, '/projects', mode, async (page) => {
+      const hgt = await page.evaluate(() => { const m = document.querySelector('.media-preview'); return m ? m.getBoundingClientRect().height : -1; });
+      if (hgt !== -1 && hgt < 120) fail('/projects', mode, `the featured picture box is ${Math.round(hgt)}px tall`);
+    });
+  }
+
+  // Wide screens use the width; cards sit upright inside a column.
+  await visit(ctx2560, '/projects', 'js-2560', async (page) => {
+    const span = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('main a[href^="/projects/"]')].filter((a) => a.closest('[class*="grid" i]') && a.getBoundingClientRect().width > 150);
+      if (!cards.length) return null; const rs = cards.map((a) => a.getBoundingClientRect());
+      return Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left));
+    });
+    if (span !== null && span < 1300) fail('/projects', 'js-2560', `the project grid spans ${Math.round(span)}px of a 2560px screen`);
+  });
+  await visit(ctx2560, '/', 'js-2560', async (page) => {
+    const r = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.featured-item-wrapper')]; if (!cards.length) return null;
+      const rs = cards.map((c) => c.getBoundingClientRect());
+      const tilted = cards.filter((c) => { const t = getComputedStyle(c).transform; if (!t || t === 'none') return false; const m = new DOMMatrix(t); return Math.abs(m.b) > 0.001; }).length;
+      return { left: Math.min(...rs.map((x) => x.left)), right: Math.max(...rs.map((x) => x.right)), tilted };
+    });
+    if (r && (r.left < 40 || r.right > 2520 || r.right - r.left > 1700)) fail('/', 'js-2560', `the latest cards span ${Math.round(r.left)}-${Math.round(r.right)}px`);
+    if (r && r.tilted) fail('/', 'js-2560', `${r.tilted} latest cards are drawn tilted`);
+  });
+  if (posts[0]) {
+    await visit(ctx2560, posts[0], 'js-2560', async (page) => {
+      const gap = await page.evaluate(() => {
+        const toc = [...document.querySelectorAll('aside, nav')].find((e) => e.querySelector('.toc-list') && window.__qa.shown(e));
+        const art = document.querySelector('article');
+        if (!toc || !art) return null; return art.getBoundingClientRect().left - toc.getBoundingClientRect().right;
+      });
+      if (gap !== null && gap > 160) fail(posts[0], 'js-2560', `${Math.round(gap)}px gap between the contents list and the article`);
+    });
+  }
+
+  // The footer's text does not overlap at 390.
+  await visit(ctx390, '/projects', 'js-390', async (page) => {
+    const overlaps = await page.evaluate(() => {
+      const q = window.__qa; const f = document.querySelector('footer'); if (!f) return [];
+      const els = q.textEls(f).filter((el) => q.effOpacity(el) > 0.2); const out = [];
+      for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
+        const a = els[i], b = els[j]; if (a.contains(b) || b.contains(a)) continue;
+        const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+        const x = Math.min(r1.right, r2.right) - Math.max(r1.left, r2.left); const y = Math.min(r1.bottom, r2.bottom) - Math.max(r1.top, r2.top);
+        if (x > 4 && y > 4) out.push(`"${q.label(a)}" over "${q.label(b)}"`);
+      }
+      return out;
+    });
+    if (overlaps.length) fail('/projects', 'js-390', `footer text overlaps: ${overlaps.slice(0, 3).join('; ')}`);
+  });
+
+  // No popup covers a post while it is read.
+  if (posts[0]) {
+    await visit(ctx390, posts[0], 'js-390', async (page) => {
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.45));
+      await page.waitForTimeout(6000);
+      const cover = await page.evaluate(() => {
+        let worst = 0; let what = '';
+        for (const el of document.querySelectorAll('body *')) {
+          const s = getComputedStyle(el); if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) continue;
+          if (el.closest('header, nav')) continue;
+          const r = el.getBoundingClientRect(); const area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+          const share = area / (innerWidth * innerHeight); if (share > worst && (el.textContent || '').trim()) { worst = share; what = (el.textContent || '').trim().slice(0, 40); }
+        }
+        return { worst, what };
+      });
+      if (cover.worst > 0.2) fail(posts[0], 'js-390', `a fixed panel covers ${Math.round(cover.worst * 100)}% of the screen mid-read ("${cover.what}")`);
+      await snap(page, posts[0], 'js-390', { suffix: '-midread' });
+    });
+  }
+
+  // Project pages: code keeps its line breaks, the contents list follows the
+  // title on phones, and the page does not shift while it loads.
+  for (const route of projectPages) {
+    await visit(ctx390, route, 'js-390', async (page) => {
+      const r = await page.evaluate(() => {
+        const h1 = document.querySelector('h1'); const toc = document.querySelector('.toc-container');
+        const codes = [...document.querySelectorAll('pre code')].map((c) => getComputedStyle(c).whiteSpace).filter((ws) => !/^pre/.test(ws));
+        return { h1: h1 ? h1.getBoundingClientRect().top : null, toc: toc && window.__qa.shown(toc) ? toc.getBoundingClientRect().top : null, collapsed: codes.length };
+      });
+      if (r.toc !== null && r.h1 !== null && r.toc < r.h1) fail(route, 'js-390', 'the contents list sits above the title');
+      if (r.collapsed) fail(route, 'js-390', `${r.collapsed} code blocks lose their line breaks (white-space is not pre)`);
+    });
+    await visit(ctx1440, route, 'js-1440', async (page) => {
+      await page.waitForTimeout(2500);
+      const cls = await page.evaluate(() => window.__cls);
+      if (cls > 0.1) fail(route, 'js-1440', `layout shift ${cls.toFixed(3)} while loading (want 0.1 or less)`);
+    });
+  }
+
+  for (const c of [ctx390, ctx1440, ctx2560]) await c.close();
+  await browser.close();
+  server.close();
+
+  writeFileSync(join(shotsDir, 'report.json'), JSON.stringify({ failures, report }, null, 1));
+  if (failures.length) {
+    console.log(`\n${failures.length} problems:`);
+    for (const f of failures) console.log(`- ${f}`);
+    process.exit(1);
+  }
+  console.log('all browser checks passed');
+}
+
+mkdirSync(shotsDir, { recursive: true });
+run().catch((e) => { console.error(e); process.exit(1); });
