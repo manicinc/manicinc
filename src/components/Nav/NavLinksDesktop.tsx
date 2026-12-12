@@ -12,6 +12,7 @@ import {
     // Add AboutHoverAnimation etc. if you create specific icons
 } from '../Icons'; // Adjust path if needed
 import styles from './Nav.module.css';
+import { scrollToServicesOnHome } from './helpers';
 
 interface NavLinksDesktopProps {
     isBlog: boolean;
@@ -34,7 +35,7 @@ const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isBlog, isActivePath,
                     <a href="/#services"
                        className={`${styles.navLink} ${isActivePath('/#services') ? styles.navActive : ''}`}
                        data-nav-id="services"
-                       onClick={closeMenu}>
+                       onClick={(e) => { closeMenu(); scrollToServicesOnHome(e); }}>
                         <span className={styles.linkText} data-text="Services">Services</span>
                         <ServiceHoverAnimation className={styles.hoverAnimationSvg} />
                     </a>

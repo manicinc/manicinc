@@ -256,8 +256,8 @@
     white-space: normal;
     overflow-wrap: break-word;
 }
-.encryptedText { opacity: 1; filter: blur(3px); }
-.decryptedText { opacity: 0; filter: blur(3px); color: var(--text-primary); } /* Use primary text for decrypted */
+.encryptedText { opacity: 0; filter: none; } /* the scrambled copy stays hidden: every card shows its real text */
+.decryptedText { opacity: 1; filter: none; color: var(--text-primary); }
 
 .serviceCard.active .encryptedText { opacity: 0; filter: blur(0px); }
 .serviceCard.active .decryptedText { opacity: 1; filter: blur(0); }
@@ -471,3 +471,6 @@
       transform-origin: center;
   }
   
+
+/* The section sits below the sticky header when reached by the Services link. */
+.servicesSection { scroll-margin-top: var(--header-height, 72px); }
