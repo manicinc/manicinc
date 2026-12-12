@@ -5,22 +5,23 @@ date: 2026-01-06
 category: ai
 tags: [ai, domain-names, domain-investing, domain-valuation, sales-intelligence, deal-scoring, auction-tracking, domain-appraisal, saas]
 link: https://domainhq.ai
-image: /assets/projects/domainhq/logo-full.png
+image: /assets/projects/domainhq/domainhq-live.jpg
 images: [
+  /assets/projects/domainhq/domainhq-live.jpg,
   /assets/projects/domainhq/logo-full.png,
   /assets/projects/domainhq/og-image.png
 ]
-featured: false
+featured: true
 draft: false
 stats:
-  - label: "Historical Sales"
-    value: "100,000+"
-  - label: "Data Sources"
-    value: "15+ Platforms"
-  - label: "AI Accuracy"
-    value: "94%+"
-  - label: "Daily Auctions"
-    value: "5,000+"
+  - label: "Recorded Sales"
+    value: "320,000+"
+  - label: "Active Auctions"
+    value: "1.2M+"
+  - label: "Verified Volume"
+    value: "$1.54B+"
+  - label: "Drops Tracked Daily"
+    value: "120,000+"
 team:
   - name: "Manic Agency"
     role: "Design & Development"
