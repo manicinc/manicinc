@@ -141,6 +141,20 @@ const Footer = () => {
                 }
                 .site-footer-bottom {
                     border-color: rgba(var(--bg-tertiary-rgb), 0.2);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                }
+                .site-footer-bottom .footer-branding {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    width: 100%;
+                }
+                .site-footer-bottom .footer-logo {
+                    border-bottom: 0 !important;
+                    text-decoration: none !important;
                 }
                 .site-footer-bottom--blog {
                     border-color: rgba(var(--accent-secondary-rgb), 0.28);
