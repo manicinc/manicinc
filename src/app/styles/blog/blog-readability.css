@@ -69,7 +69,11 @@
   .blog-content blockquote,
   .blog-content blockquote.standard-blockquote,
   .blog-content blockquote.standard-blockquote p,
-  .blog-content blockquote p {
+  .blog-content blockquote p,
+  html body .post-content blockquote,
+  html body .post-content blockquote p,
+  html body .post-content .standard-blockquote,
+  html body .post-content .standard-blockquote p {
     font-size: 1.125rem !important;
     line-height: 1.6 !important;
   }

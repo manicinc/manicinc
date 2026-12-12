@@ -17,11 +17,12 @@ export const generateSlug = (text: string): string => {
 // Add any other shared helpers here
 
 /** On the home page the Services link scrolls to the section itself: the browser's own hash jump lands past it. */
-export const scrollToServicesOnHome = (e: { preventDefault: () => void }): void => {
+export const scrollToServicesOnHome = (e: { preventDefault: () => void; metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean; button?: number }): void => {
     if (typeof window === 'undefined' || window.location.pathname !== '/') return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) return; // new tab or window keeps working
     const el = document.getElementById('services');
     if (!el) return;
     e.preventDefault();
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.history.replaceState(null, '', '/#services');
+    if (window.location.hash !== '#services') window.history.pushState(null, '', '/#services'); // Back returns to where the visitor was
 };

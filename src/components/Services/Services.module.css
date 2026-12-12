@@ -473,4 +473,4 @@
   
 
 /* The section sits below the sticky header when reached by the Services link. */
-:global(#services) { scroll-margin-top: var(--header-height, 72px); }
+.servicesSection { scroll-margin-top: var(--header-height, 72px); }

@@ -27,6 +27,7 @@ import GlobalEventTracking from '@/components/GlobalEventTracking';
 
 // Import Styles
 import "./styles/globals.css";
+import StyledJsxRegistry from "./StyledJsxRegistry";
 
 // Preload critical above-fold images
 // Removed critical images preload - og-default.webp is not above-fold
@@ -201,6 +202,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       `}} />
       </head>
       <body>
+        <StyledJsxRegistry>
         {/* Structured Data for SEO */}
         <OrganizationSchema />
         <WebSiteSchema />
@@ -225,6 +227,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </CookieProvider>
           </ThemeProvider>
         </DOMErrorBoundary>
+        </StyledJsxRegistry>
       </body>
     </html>
   );

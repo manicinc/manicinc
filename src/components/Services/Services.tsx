@@ -446,7 +446,8 @@ const Services: React.FC = () => {
 
   useEffect(() => { // A fresh load of /#services: scroll once laid out (the native hash jump lands past the section)
     if (typeof window === 'undefined' || window.location.hash !== '#services') return;
-    const t = setTimeout(() => document.getElementById('services')?.scrollIntoView({ block: 'start' }), 200);
+    const startY = window.scrollY;
+    const t = setTimeout(() => { if (Math.abs(window.scrollY - startY) < 40) document.getElementById('services')?.scrollIntoView({ block: 'start' }); }, 200);
     return () => clearTimeout(t);
   }, []);
 
