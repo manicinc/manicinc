@@ -78,3 +78,14 @@
     line-height: 1.6 !important;
   }
 }
+
+
+/* Sidebar: every part shows the panel's own background (header, footer and section bar were three different tints). */
+.blog-sidebar .sidebar-header,
+.blog-sidebar .sidebar-footer,
+.blog-sidebar .sidebar-content,
+.blog-sidebar .toc-navigation,
+.blog-sidebar nav {
+  background: transparent !important;
+  background-image: none !important;
+}
