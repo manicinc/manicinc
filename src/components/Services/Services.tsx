@@ -189,7 +189,7 @@ const StylizedStopwatchInternal: React.FC<StylizedStopwatchProps> = ({ text }) =
   return (
     <motion.div
         className="stopwatch-wrapper" // Apply base jitter and intermittent glitch here
-        initial={{ opacity: 0, scale: 0.5 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.5, ease: "backOut" as const }}
     >
@@ -552,7 +552,7 @@ const Services: React.FC = () => {
              {/* "With Us" Text and Decorative Curve Section */}
             <motion.div
               className="container relative mx-auto text-center mt-2 md:mt-0 px-4" // Added vertical margin (mt) and horizontal padding (px)
-              initial={{ opacity: 0, y: 25 }} // Start invisible and slightly down
+              initial={false} // Start invisible and slightly down
               animate={{ opacity: 1, y: 0 }}  // Fade in and slide up
               transition={{
                 duration: 0.7, // Control animation speed
@@ -589,7 +589,7 @@ const Services: React.FC = () => {
                           <motion.div
                               key={service.id}
                               ref={(el: HTMLDivElement | null) => { cardRefs.current[index] = el; }}
-                              initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }}
+                              initial={false} whileInView={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.4, delay: index * 0.06 + 0.15 }}
                               viewport={{ once: true, margin: "-40px" }}
                               className={`${styles.serviceCard} ${isActive ? styles.active : ''} rounded-lg p-4 lg:p-5 flex flex-col text-center`}
@@ -634,7 +634,7 @@ const Services: React.FC = () => {
         {/* --- REVISED ORNATE HOLOGRAPHIC/GLITCH CTA SECTION --- */}
         <motion.section
             className={styles.ctaSection} // Base section class
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.1 }} // Faster delay
             viewport={{ once: true, amount: 0.2 }}
@@ -668,7 +668,7 @@ const Services: React.FC = () => {
                  <motion.div
                     className="relative z-10" // Text above decorations
                     variants={sentenceVariant}
-                    initial="hidden"
+                    initial={false}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.6 }}
                  >
@@ -702,7 +702,7 @@ const Services: React.FC = () => {
               {/* --- WRAPPED Clients Section --- */}
               <motion.section
                   // Use a variant or inline animation props for slow reveal
-                  initial="hidden" // Use the existing fadeIn variant name
+                  initial={false} // Use the existing fadeIn variant name
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.1 }} // Trigger early
                   transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" as const }} // Slower duration

@@ -6,13 +6,12 @@ import dynamic from 'next/dynamic';
 import type { ContactSectionProps } from '@/components/ContactSection';
 import type { NewsletterSectionProps } from '@/components/NewsletterSection';
 
+// Rendered on the server too: the content is in the HTML at first paint and /#services has a target.
 export const Services = dynamic(() => import('@/components/Services/Services'), {
-    ssr: false,
     loading: () => null
 });
 
 export const Intro = dynamic(() => import('@/components/Intro/Intro'), {
-    ssr: false,
     loading: () => null
 });
 

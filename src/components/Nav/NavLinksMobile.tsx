@@ -75,7 +75,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
 
                     {/* --- Blog Link (Always Shown) --- */}
                     <Link href="/blog" legacyBehavior>
-                        <a className={`${styles.mobileNavLink} ${isActivePath('/blog') ? styles.navActive : ''}`}
+                        <a className={`${styles.mobileNavLink} ${isActivePath('/blog') && !isActivePath('/blog/tutorials/contribute') ? styles.navActive : ''}`}
                            data-nav-id="blog"
                            onClick={closeAndNavigate}>
                              <span>Blog</span>

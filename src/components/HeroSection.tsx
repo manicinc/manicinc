@@ -82,7 +82,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     const [mounted, setMounted] = useState(false);
     const [glitchingQuote, setGlitchingQuote] = useState(false);
     const [decryptingLink, setDecryptingLink] = useState<string | null>(null);
-    const [terminalText, setTerminalText] = useState<string>(abbreviateText("link_init..."));
+    const firstTerminalFile = featuredItems?.length ? `${featuredItems[0].type === 'blog' ? 'LOG' : 'PRJ'}_${featuredItems[0].slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'}.dat` : "no_signals_detected";
+    const [terminalText, setTerminalText] = useState<string>(abbreviateText(firstTerminalFile)); // server HTML shows the first file, no boot text
     // Note: Cursor blinking is now CSS-only to prevent re-renders
     const [isDecryptingTerminal, setIsDecryptingTerminal] = useState<boolean>(false);
     const terminalRef = useRef<HTMLDivElement>(null);
@@ -157,7 +158,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                 }
                 visitData.lastVisitTimestamp = now;
                 // Update storage with new count/timestamp, but clear lastQuote (it gets set in triggerQuoteChange)
-                setStorageItem(LOCAL_STORAGE_KEY, JSON.stringify({ ...visitData, lastQuote: undefined }));
+                setStorageItem(LOCAL_STORAGE_KEY, JSON.stringify(visitData)); // keeps lastQuote from the earlier visit
             } else {
                 initialQuote = getRandomQuote(quoteCategories.FIRST_VISIT);
                 visitData = { count: 1, lastVisitTimestamp: Date.now(), lastQuote: undefined };
@@ -187,7 +188,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     }, [triggerQuoteChange]); // No need to depend on currentQuote anymore
 
     // --- Terminal Logic ---
-    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setIsDecryptingTerminal(true); const targetFilename = abbreviateText(files[currentIndex]); let currentIteration = 0; const maxIterations = 0; const decryptionSpeed = 60; decryptIntervalRef.current = setInterval(() => { if (currentIteration >= maxIterations) { clearInterval(decryptIntervalRef.current!); setTerminalText(targetFilename); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; } else { setTerminalText( targetFilename.split('').map((char, index) => { const revealThreshold = (currentIteration / maxIterations); const randomFactor = Math.random(); if (['_', '.', '…'].includes(char) || randomFactor < revealThreshold) { return char; } else { return "!<>-_#%*?/$".charAt(Math.floor(Math.random() * 10)); } }).join('') ); currentIteration++; } }, decryptionSpeed); }; cycleToNextFile(); cycleIntervalRef.current = setInterval(cycleToNextFile, 6000); }, [featuredItems]);
+    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setTerminalText(abbreviateText(files[currentIndex])); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; }; cycleToNextFile(); cycleIntervalRef.current = setInterval(cycleToNextFile, 6000); }, [featuredItems]);
     useEffect(() => {
         if (!mounted) return;
         const cleanup = () => {
