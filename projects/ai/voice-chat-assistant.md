@@ -10,7 +10,7 @@ image: /assets/projects/voice-chat-assistant/hearing.svg
 images: [
   /assets/projects/voice-chat-assistant/logo.svg
 ]
-featured: true
+featured: false
 draft: false
 stats:
   - label: "Response Time"

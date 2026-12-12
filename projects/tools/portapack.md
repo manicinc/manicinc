@@ -7,7 +7,7 @@ tags: [html, cli, bundler, offline, product, featured]
 link: https://manicinc.github.io/portapack/
 github: https://github.com/manicinc/portapack
 image: /portapack.jpg
-featured: true
+featured: false
 draft: false
 ---
 
