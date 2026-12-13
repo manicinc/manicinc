@@ -119,6 +119,8 @@
 }
 
 .filter-panel-container.collapsed .blog-filters {
+  /* hidden from screen readers and the tab order too, once the fold closes */
+  visibility: hidden;
   max-height: 0;
   opacity: 0;
   padding-top: 0;
@@ -128,7 +130,8 @@
   transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.2s ease-out,
               padding 0.4s ease,
-              border-width 0.3s ease;
+              border-width 0.3s ease,
+              visibility 0s linear 0.4s;
 }
 
 /* Tablet Layout */

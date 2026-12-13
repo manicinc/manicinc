@@ -976,3 +976,12 @@ html.dark .blog-content blockquote em {
 /* A fenced block without a language: keep line breaks, scroll sideways inside the block. */
 .blog-content pre { max-width: 100%; overflow-x: auto; }
 .blog-content pre code { display: block; white-space: pre; word-wrap: normal; overflow-wrap: normal; }
+
+/* Tables and code in posts and project pages read at 14 px or more. */
+.blog-content table, .blog-content th, .blog-content td,
+.project-prose table, .project-prose th, .project-prose td,
+.blog-content pre, .blog-content pre code,
+.project-prose pre, .project-prose pre code,
+.project-code-block-wrapper, .project-code-block-wrapper code, .project-code-block-wrapper span {
+  font-size: max(14px, 0.85em) !important;
+}

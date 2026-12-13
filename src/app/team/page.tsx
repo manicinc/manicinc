@@ -11,7 +11,6 @@ import { MapPin, Briefcase, BookOpen, Mail, Users as TeamIcon, Sparkles, GitBran
 import styles from './Team.module.css';
 
 // Import the ASCII Placeholder Component
-import AsciiArtPlaceholder from '@/lib/asciiPlaceholders';
 
 // Note: SEO metadata is handled by the layout or parent components
 
@@ -413,24 +412,6 @@ const TeamsPage = () => {
                         <div className={styles.shape2}></div>
                     </div>
                     <div className="container mx-auto px-4 relative z-10">
-                    <motion.div
-                      className="md:col-span-1 mb-10 md:mb-0 md:pr-8"
-                      initial={false} whileInView={{ opacity: 1, filter: 'blur(0px)' }}
-                      transition={{ duration: 0.8, delay: 0.2 }} viewport={{ once: true }} >
-                      <div className="flex flex-col md:flex-row gap-4">
-                          <div className="w-full md:w-1/2">
-                              <AsciiArtPlaceholder
-                                  padding="1rem"
-                              />
-                          </div>
-                          <div className="w-full md:w-1/2">
-                              <AsciiArtPlaceholder
-                                  padding="1rem"
-                              />
-                          </div>
-                          </div>
-                      <br></br>
-                    </motion.div>
                     <h1 className="projects-title project-header-glitch text-shadow-glow">Meet the Manics<span className="accent-dot">.</span></h1>
                          <motion.p variants={fadeIn} className={`${styles.sectionSubtitle} max-w-3xl`}>
                              Manic Agency is comprised of a curated collective of senior engineers, visionary designers, and strategic operators – the navigators of the Manic Blueprint. We synthesize diverse expertise to transform ambitious ideas into tangible, impactful digital realities.
@@ -455,7 +436,7 @@ const TeamsPage = () => {
                                     className={styles.teamCard}
                                 >
                                     <div className={styles.cardContent}>
-                                         <div className={styles.emojiBackground}>{exec.emoji}</div>
+                                         <div className={styles.emojiBackground} aria-hidden="true">{exec.emoji}</div>
                                          <div className={styles.cardHeader}>
                                              <span className={styles.memberIcon}>{exec.icon}</span>
                                              <h2 className={styles.memberName}>{exec.name}</h2>

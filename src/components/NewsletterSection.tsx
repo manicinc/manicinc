@@ -191,7 +191,7 @@ export default function NewsletterSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className={`
-            rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden
+            rounded-3xl p-5 sm:p-12 lg:p-16 relative overflow-hidden
             ${backgroundClasses[background]}
           `}
         >
@@ -235,7 +235,7 @@ export default function NewsletterSection({
             </div>
 
             {/* Content Grid */}
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start [&>*]:min-w-0">
               {/* Left Column - Features + Testimonials */}
               <div className="space-y-12">
                 {/* Features List */}

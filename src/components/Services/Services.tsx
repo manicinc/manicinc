@@ -617,7 +617,7 @@ const Services: React.FC = () => {
 
                                   {/* Description Decrypt Area */}
                                   <div className={styles.descriptionWrapper} style={{ minHeight: '105px' }}> {/* Keep min-height */}
-                                      <p className={styles.encryptedText}>{service.description}</p>
+                                      <p className={styles.encryptedText} aria-hidden="true">{service.description}</p>
                                       <p className={styles.decryptedText}>{service.description}</p>
                                   </div>
 

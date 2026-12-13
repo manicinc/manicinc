@@ -528,7 +528,8 @@
     transition: all 0.2s ease-out;
     cursor: default;
     box-shadow: 1px 1px 0 rgba(var(--text-muted-rgb), 0.2); /* Brutalist shadow */
-    white-space: nowrap; /* Prevent wrapping */
+    max-width: 100%; /* a long name wraps inside its chip on phones */
+    overflow-wrap: anywhere;
   }
   .techItem:hover {
     color: var(--accent-highlight);

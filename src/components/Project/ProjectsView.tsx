@@ -59,7 +59,7 @@ export default function ProjectsView({
                 {/* Featured Projects Carousel Section */}
                 {hasFeatured ? (
                     <section className="featured-projects-section">
-                        <div className="container mx-auto max-w-[1100px] px-4 sm:px-6">
+                        <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6">
                             <h2 className="section-title featured-title">
                                 <span>Featured projects</span>
                             </h2>
@@ -75,7 +75,7 @@ export default function ProjectsView({
                 {/* All Projects Grid Section */}
                 {hasProjects ? (
                     <section className="all-projects-section">
-                        <div className="container mx-auto max-w-[1520px] px-4 sm:px-6">
+                        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6">
                             <h2 className="section-title all-projects-title">
                                 All projects
                             </h2>

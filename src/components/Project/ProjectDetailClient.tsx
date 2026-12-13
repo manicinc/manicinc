@@ -765,8 +765,8 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .sub-heading { font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); margin-bottom: 0.8rem; opacity: 0.9; border-left: 3px solid var(--accent-highlight); padding-left: 0.6em; }
                 .language-bars { display: flex; flex-direction: column; gap: 0.5rem; }
                 .language-bar-item { font-size: 0.8rem; font-family: var(--font-mono); }
-                .lang-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; color: var(--text-secondary); font-size: 0.9em; }
-                .lang-percent { opacity: 0.7; font-size: 0.9em; }
+                .lang-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; color: var(--text-secondary); font-size: max(14px, 0.9em); }
+                .lang-percent { font-size: inherit; }
                 .lang-bar-bg { width: 100%; height: 8px; background-color: rgba(var(--bg-tertiary-rgb, 237, 228, 214), 0.8); /* Added fallback RGB */ border-radius: 4px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
                 .lang-bar-fg { height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight)); border-radius: 4px; transition: width 0.6s ease-out; box-shadow: 0 0 5px rgba(var(--accent-highlight-rgb, 184, 142, 98), 0.3); /* Added fallback RGB */ }
                 /* Add specific language colors using classes like .lang-color-javascript */

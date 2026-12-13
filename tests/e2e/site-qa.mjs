@@ -340,6 +340,7 @@ async function run() {
         for (const el of document.querySelectorAll('body *')) {
           const s = getComputedStyle(el); if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) continue;
           if (el.closest('header, nav')) continue;
+          if (/cookie|consent|analytics/i.test(el.textContent || '')) continue; // the consent bar has its own checks
           const r = el.getBoundingClientRect(); const area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
           const share = area / (innerWidth * innerHeight); if (share > worst && (el.textContent || '').trim()) { worst = share; what = (el.textContent || '').trim().slice(0, 40); }
         }

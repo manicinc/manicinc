@@ -574,7 +574,7 @@ const TeaPartyEmblem = () => (
         
         {/* Decorative Text Circle */}
         <path id="textCircle" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" fill="none"/>
-        <text className="text-sm fill-text-muted" opacity="0.5">
+        <text className="text-sm fill-text-muted" opacity="0.5" aria-hidden="true">
             <textPath href="#textCircle" startOffset="50%" textAnchor="middle">
                 ✦ WONDERLAND TEA SOCIETY ✦
             </textPath>
