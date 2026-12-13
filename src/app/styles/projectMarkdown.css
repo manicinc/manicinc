@@ -158,7 +158,7 @@
 /* Optional: Style line numbers if showLineNumbers is true */
 .project-prose .project-code-block-wrapper .linenumber {
     color: var(--text-muted) !important;
-    font-size: max(14px, 0.85em) !important;
+    font-size: inherit !important;
     padding-right: 1.5em !important;
 }
 

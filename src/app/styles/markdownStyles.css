@@ -977,17 +977,19 @@ html.dark .blog-content blockquote em {
 .blog-content pre { max-width: 100%; overflow-x: auto; }
 .blog-content pre code { display: block; white-space: pre; word-wrap: normal; overflow-wrap: normal; }
 
-/* Tables and code in posts and project pages read at 14 px or more. */
-.blog-content table, .blog-content th, .blog-content td,
-.project-prose table, .project-prose th, .project-prose td,
-.blog-content pre, .blog-content pre code,
-.project-prose pre, .project-prose pre code,
-.project-code-block-wrapper, .project-code-block-wrapper code, .project-code-block-wrapper span {
+/* Tables and code in posts and project pages read at 14 px or more. The size is set
+   once on the block; code and highlighted tokens inside inherit it, so nothing
+   shrinks again at each level. */
+.blog-content table, .project-prose table,
+.blog-content pre, .project-prose pre, .project-code-block-wrapper {
   font-size: max(14px, 0.85em) !important;
 }
-
-/* Line numbers and inline code also read at 14 px or more. */
-.linenumber, .react-syntax-highlighter-line-number,
-.blog-content code, .project-prose code, .project-prose .project-inline-code {
-  font-size: max(14px, 0.85em) !important;
+.blog-content th, .blog-content td, .project-prose th, .project-prose td,
+.blog-content pre code, .blog-content pre span, .project-prose pre code, .project-prose pre span,
+.project-code-block-wrapper code, .project-code-block-wrapper span,
+.linenumber, .react-syntax-highlighter-line-number {
+  font-size: inherit !important;
+}
+.blog-content :not(pre) > code, .project-prose :not(pre) > code, .project-prose .project-inline-code {
+  font-size: max(14px, 0.9em) !important;
 }

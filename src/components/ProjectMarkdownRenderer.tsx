@@ -199,7 +199,7 @@ export function ProjectMarkdownRenderer({ children: rawMarkdown, className = "" 
     // --- Component Overrides Map (Modern Style) ---
     // A "#" heading inside the file renders as h2 (the page title is the only h1); when the
     // file uses "#" headings, every level moves down one so "##" stays under "#".
-    const headingShift = useMemo(() => (/^#\s/m.test(String(rawMarkdown || '').replace(/```[\s\S]*?```/g, '')) ? 1 : 0), [rawMarkdown]);
+    const headingShift = useMemo(() => (/^#\s/m.test(String(rawMarkdown || '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '')) ? 1 : 0), [rawMarkdown]);
     const headingTag = (n: number) => `h${Math.min(6, n + headingShift)}` as 'h2';
     const markdownComponents = useMemo((): Components => ({
         // Keep all Heading, p, a, hr, ul, ol, li overrides applying project-* classes
