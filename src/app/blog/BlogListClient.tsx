@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation'; // Now using hook *only* in useEffect
+import { useRouter, usePathname } from 'next/navigation';
 import { BlogPost } from '@/types/blog';
 import { AsciiArtPlaceholder } from '@/lib/asciiPlaceholders';
 
@@ -47,8 +47,15 @@ const getUniqueItems = (posts: BlogPost[], key: 'tags' | 'category'): string[] =
 const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
     const router = useRouter();
     const pathname = usePathname();
-    // Get searchParams hook, but DON'T use immediately for state
-    const searchParams = useSearchParams();
+    // ?category= and ?tags= are read from the address after mount. useSearchParams
+    // would make the static export ship a "Loading" placeholder instead of the list.
+    const [searchParams, setSearchParams] = useState<URLSearchParams>(() => new URLSearchParams());
+    useEffect(() => {
+        const read = () => setSearchParams(new URLSearchParams(window.location.search));
+        read();
+        window.addEventListener('popstate', read);
+        return () => window.removeEventListener('popstate', read);
+    }, []);
 
     // State initialized to defaults, NOT from searchParams initially
     const [searchTerm, setSearchTerm] = useState('');

@@ -404,3 +404,26 @@
   scrollbar-width: auto;
   scrollbar-color: var(--accent-primary) rgba(var(--bg-secondary-rgb), 0.8);
 }
+/* Wide screens: the contents list stays beside the article instead of pinned
+   to the far left edge with a wide gap. */
+@media (min-width: 1600px) {
+  .blog-layout-container.has-sidebar {
+    max-width: calc(var(--blog-content-max-width, 900px) + var(--sidebar-width, 280px) + 8rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .blog-layout-container.has-sidebar .blog-sidebar {
+    position: sticky;
+    top: var(--header-height, 60px);
+    margin-top: 0;
+    height: calc(100vh - var(--header-height, 60px));
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .blog-layout-container.has-sidebar .blog-main-content-area,
+  .blog-layout-container.has-sidebar.desktop-sidebar-closed .blog-main-content-area {
+    margin-left: 0;
+    width: auto;
+    min-width: 0;
+  }
+}

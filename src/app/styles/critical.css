@@ -20,11 +20,6 @@ html.dark {
   color: #f5f0e6 !important;
 }
 
-/* Prevent flash */
-html:not([data-theme-loaded="true"]) body {
-  opacity: 0;
-}
-
 /* Critical layout */
 body {
   margin: 0;

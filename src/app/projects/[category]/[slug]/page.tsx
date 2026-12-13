@@ -112,7 +112,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
           <RelatedContent 
             posts={relatedPosts}
-            title="// Related Blog Posts //"
+            title="Related blog posts"
           />
         </div>
       )}

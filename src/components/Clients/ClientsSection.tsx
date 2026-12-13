@@ -6,7 +6,6 @@ import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
 // Use lazy-loaded motion for better performance
 import { motion } from '@/components/LazyMotion';
-import { Building } from 'lucide-react'; // Fallback icon
 
 // Import CSS Module - ENSURE THIS PATH IS CORRECT and CSS is up-to-date
 import styles from './ClientsSection.module.css';
@@ -18,17 +17,15 @@ interface Client {
   link?: string; // Optional website link
 }
 
-// Example Placeholder Logo (replace or remove if not needed)
-const PlaceholderLogo: React.FC<{ className?: string }> = ({ className }) => ( <Building className={`${className} ${styles.fallbackIcon}`} strokeWidth={1} /> );
 
-// Data included directly
+// Names only: no client has a real logo file yet, and a generic icon in each card read as broken.
 const clientsData: Client[] = [
-  { name: 'Edelman', logo: PlaceholderLogo, link: 'https://www.edelman.com/' },
-  { name: 'Hereafterlegacy.ai', logo: PlaceholderLogo, link: 'https://hereafterlegacy.ai/' },
+  { name: 'Edelman', link: 'https://www.edelman.com/' },
+  { name: 'Hereafterlegacy.ai', link: 'https://hereafterlegacy.ai/' },
   { name: 'Grapple Media', logo: undefined },
-  { name: 'NuBloom NFTs', logo: PlaceholderLogo, link: "https://opensea.io/collection/nubloomfractal" },
-  { name: 'Smurf Finance', logo: PlaceholderLogo, link: 'https://smurf.finance' },
-  { name: 'Notebrush', logo: PlaceholderLogo, link: "https://notebrush.com" },
+  { name: 'NuBloom NFTs', link: "https://opensea.io/collection/nubloomfractal" },
+  { name: 'Smurf Finance', link: 'https://smurf.finance' },
+  { name: 'Notebrush', link: "https://notebrush.com" },
 ];
 // --- END DATA ---
 
@@ -53,7 +50,7 @@ export default function ClientsSection() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <motion.p // Changed to <p> with styles.heading
                     className={styles.heading}
-                    initial="hidden"
+                    initial={false}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.3 }}
                     variants={fadeIn}
@@ -65,7 +62,7 @@ export default function ClientsSection() {
                     role="list"
                     className={styles.clientGrid}
                     variants={staggerContainer}
-                    initial="hidden"
+                    initial={false}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
                 >

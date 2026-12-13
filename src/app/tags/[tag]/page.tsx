@@ -49,7 +49,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     const displayTag = decodeURIComponent(tag);
  
   return (
-    <main className="blog-container">
+    <div className="blog-container mx-auto w-full max-w-5xl px-4 sm:px-6 py-10">
         <div className="blog-header">
             {/* Use decoded tag for display */}
             <h1 className="blog-title">#{displayTag}</h1>
@@ -73,7 +73,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
                 </div>
                 {post.category && (
                 <div className="blog-category">
-                    <Link href={`/category/${post.category}`}>{post.category.toUpperCase()}</Link>
+                    <Link href={`/blog/${post.category}`}>{post.category.toUpperCase()}</Link>
                 </div>
                 )}
                 <h2 className="blog-entry-title">
@@ -105,6 +105,6 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
             </article>
             ))}
         </div>
-    </main>
+    </div>
     );
 }

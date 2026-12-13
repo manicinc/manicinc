@@ -430,7 +430,7 @@ export default function ContactForm() {
             `}
             placeholder="Describe your vision, challenge, or collaboration idea..."
           />
-          <div className="absolute bottom-3 right-3 text-xs text-text-muted">
+          <div className="absolute bottom-3 right-3 text-sm text-text-muted">
             {state.message.length} / 1000
           </div>
         </div>
@@ -443,7 +443,7 @@ export default function ContactForm() {
         transition={{ delay: 0.9 }}
         className="flex flex-col sm:flex-row gap-4 items-center justify-between"
       >
-        <p className="text-xs text-text-muted">
+        <p className="text-sm text-text-muted">
           {canUseFunctional ? (
             <span className="flex items-center gap-1">
               <SecureIcon />

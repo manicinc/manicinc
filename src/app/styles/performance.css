@@ -3,16 +3,8 @@
    GPU acceleration, content-visibility, will-change
    ============================================ */
 
-/* Content-visibility for off-screen sections */
-.hero-section,
-.services-section,
-.intro-wrapper,
-.newsletter-section,
-.contact-section,
-.frame-cta {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
-}
+/* No content-visibility: its guessed sizes made sections and images jump as
+   they scrolled into view, a layout shift the visitor sees. */
 
 /* ============================================
    MOBILE ANIMATION OPTIMIZATIONS
@@ -147,12 +139,6 @@ nav,
   will-change: auto;
 }
 
-/* Optimize images for paint */
-img,
-picture,
-video {
-  content-visibility: auto;
-}
 
 /* Contain layout shifts */
 .blog-grid,

@@ -376,7 +376,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
 
     // --- Render Component JSX ---
     return (
-        <main className="project-detail-page bg-bg-primary text-text-primary pt-8 pb-24 font-body">
+        <div className="project-detail-page bg-bg-primary text-text-primary pt-8 pb-24 font-body">
 
             {/* Render Minimap Navigation if TOC exists */}
             {currentToc && currentToc.length > 0 && <MinimapNav toc={currentToc} />}
@@ -423,6 +423,14 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                             </div>
                         </div>
                     </header>
+
+                    {/* On phones the contents list follows the title, folded, instead of sitting above it. */}
+                    {currentToc && currentToc.length > 0 && (
+                        <details className="toc-mobile">
+                            <summary>Contents</summary>
+                            <TableOfContents toc={currentToc} />
+                        </details>
+                    )}
 
                     {/* Project Visuals Section (Image/Gallery or Placeholder) */}
                     {hasVisuals ? (
@@ -649,7 +657,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                     {/* Related Projects Section */}
                      {relatedProjects.length > 0 && (
                            <section className="related-projects mt-12 md:mt-16">
-                               <h2 className="related-heading">// Related Signals //</h2>
+                               <h2 className="related-heading">Related projects</h2>
                                <div className="related-grid">
                                    {/* Ensure ProjectCard component exists and accepts 'project' prop */}
                                    {relatedProjects.map(p => p ? <ProjectCard key={p.slug} project={p} /> : null)}
@@ -683,7 +691,10 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .toc-sidebar { width: 220px; max-height: calc(100vh - 7rem); /* Ensure vertical space */ position: sticky; top: calc(var(--header-height, 65px) + 1.5rem); /* Adjust offset based on actual header height */ }
                 .main-content-area { min-width: 0; /* Prevent flex/grid blowout */ }
                 @media (max-width: 1100px) { .layout-grid-with-toc { grid-template-columns: 180px 1fr; gap: 1.5rem; } .toc-sidebar { width: 180px; } }
-                @media (max-width: 800px) { .layout-grid-with-toc { display: block; } .toc-sidebar { position: relative; top: 0; width: 100%; margin-bottom: 2rem; max-height: 40vh; border-right: none; border-bottom: 1px solid var(--bg-tertiary); padding-right: 0; padding-bottom: 1rem; overflow-y: auto; /* Allow scrolling if content overflows */ } }
+                .toc-mobile { display: none; margin: 0 0 2rem; border: 1px solid var(--bg-tertiary); border-radius: var(--radius-base); padding: 0.75rem 1rem; }
+                .toc-mobile > summary { cursor: pointer; font-weight: 600; color: var(--text-heading); }
+                .toc-mobile :global(.toc-container) { height: auto; max-height: none; position: static; margin: 0.75rem 0 0; border: 0; padding: 0; background: none; }
+                @media (max-width: 800px) { .layout-grid-with-toc { display: block; } .toc-sidebar { display: none; } .toc-mobile { display: block; } }
                 .project-load-error { padding: 4rem 1rem; text-align: center; }
 
                 /* --- Header Elements --- */
@@ -691,10 +702,10 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1.2rem; transition: color var(--transition-fast), transform var(--transition-fast); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
                 .back-link:hover { color: var(--accent-highlight); } .back-link .icon { transition: transform 0.2s ease-out; } .back-link:hover .icon { transform: translateX(-4px); }
                 .meta-info { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1rem; }
-                .category-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background-color: var(--accent-secondary); color: var(--bg-primary); padding: 5px 10px; border-radius: 4px; box-shadow: 1px 1px 2px rgba(0,0,0,0.3); white-space: nowrap; border: 1px solid rgba(var(--bg-primary-rgb, 255, 255, 255), 0.3); /* Added fallback RGB */ }
-                .year-badge, .status-badge, .meta-chip { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); background: rgba(var(--bg-secondary-rgb, 245, 237, 225), 0.85); /* Added fallback RGB */ padding: 5px 10px; border-radius: 4px; border: 1px solid var(--bg-tertiary); white-space: nowrap; box-shadow: inset 0 1px 1px rgba(0,0,0,0.1); backdrop-filter: blur(2px); }
+                .category-badge { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background-color: var(--accent-secondary); color: var(--bg-primary); padding: 5px 10px; border-radius: 4px; box-shadow: 1px 1px 2px rgba(0,0,0,0.3); white-space: nowrap; border: 1px solid rgba(var(--bg-primary-rgb, 255, 255, 255), 0.3); /* Added fallback RGB */ }
+                .year-badge, .status-badge, .meta-chip { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); background: rgba(var(--bg-secondary-rgb, 245, 237, 225), 0.85); /* Added fallback RGB */ padding: 5px 10px; border-radius: 4px; border: 1px solid var(--bg-tertiary); white-space: nowrap; box-shadow: inset 0 1px 1px rgba(0,0,0,0.1); backdrop-filter: blur(2px); }
                 .meta-chip .icon { opacity: 0.7; font-size: 0.9em; margin-right: 0.1em; }
-                .status-badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; letter-spacing: 0.06em; }
+                .status-badge { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; letter-spacing: 0.06em; }
                 .status-badge.status-ongoing { background-color: var(--accent-alert); color: var(--bg-primary); border-color: transparent; }
                 .status-badge.status-concept { background-color: var(--accent-muted1); color: var(--bg-primary); border-color: transparent; }
                 .meta-chip.github-stat { background-color: rgba(var(--bg-tertiary-rgb, 237, 228, 214), 0.8); /* Added fallback RGB */ color: var(--text-secondary); border-color: rgba(var(--accent-secondary-rgb, 126, 161, 150), 0.3); /* Added fallback RGB */ }
@@ -736,7 +747,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .header-right { display: flex; align-items: center; gap: 0.8rem; }
                 .header-icon { color: var(--accent-highlight); opacity: 0.9; flex-shrink: 0; }
                 .box-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text-heading); margin: 0; line-height: 1.2; }
-                .loading-indicator { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); font-style: italic; opacity: 0.8; animation: pulse-bg 1.5s infinite alternate; }
+                .loading-indicator { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-style: italic; opacity: 0.8; animation: pulse-bg 1.5s infinite alternate; }
                 .error-icon { color: var(--accent-alert); }
                 .chevron-icon { color: var(--text-muted); transition: transform 0.25s ease-out; }
                 .chevron-icon.open { transform: rotate(180deg); }
@@ -754,8 +765,8 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .sub-heading { font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); margin-bottom: 0.8rem; opacity: 0.9; border-left: 3px solid var(--accent-highlight); padding-left: 0.6em; }
                 .language-bars { display: flex; flex-direction: column; gap: 0.5rem; }
                 .language-bar-item { font-size: 0.8rem; font-family: var(--font-mono); }
-                .lang-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; color: var(--text-secondary); font-size: 0.9em; }
-                .lang-percent { opacity: 0.7; font-size: 0.9em; }
+                .lang-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; color: var(--text-secondary); font-size: max(14px, 0.9em); }
+                .lang-percent { font-size: inherit; }
                 .lang-bar-bg { width: 100%; height: 8px; background-color: rgba(var(--bg-tertiary-rgb, 237, 228, 214), 0.8); /* Added fallback RGB */ border-radius: 4px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
                 .lang-bar-fg { height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight)); border-radius: 4px; transition: width 0.6s ease-out; box-shadow: 0 0 5px rgba(var(--accent-highlight-rgb, 184, 142, 98), 0.3); /* Added fallback RGB */ }
                 /* Add specific language colors using classes like .lang-color-javascript */
@@ -790,7 +801,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 /* --- Tags Section --- */
                 .tags-section .box-header .icon { color: var(--accent-muted1); } /* Example color */
                 .tags-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-                .tag-chip { background-color: rgba(var(--accent-muted1-rgb, 212, 187, 201), 0.25); /* Added fallback RGB */ color: var(--accent-muted1); border: 1px solid rgba(var(--accent-muted1-rgb, 212, 187, 201), 0.4); /* Added fallback RGB */ font-size: 0.75rem; padding: 4px 10px; border-radius: var(--radius-pill); /* Pill shape */ box-shadow: none; cursor: default; font-family: var(--font-mono); transition: all var(--transition-fast); line-height: 1.4; text-transform: lowercase; }
+                .tag-chip { background-color: rgba(var(--accent-muted1-rgb, 212, 187, 201), 0.25); /* Added fallback RGB */ color: var(--accent-muted1); border: 1px solid rgba(var(--accent-muted1-rgb, 212, 187, 201), 0.4); /* Added fallback RGB */ font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius-pill); /* Pill shape */ box-shadow: none; cursor: default; font-family: var(--font-mono); transition: all var(--transition-fast); line-height: 1.4; text-transform: lowercase; }
                 .tag-chip:hover { background-color: rgba(var(--accent-muted1-rgb, 212, 187, 201), 0.4); /* Added fallback RGB */ color: var(--text-heading); border-color: var(--accent-muted1); }
 
                 /* --- Testimonials Section --- */
@@ -860,6 +871,6 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 }
 
             `}</style>
-        </main>
+        </div>
     );
 }

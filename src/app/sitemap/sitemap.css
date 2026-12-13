@@ -1,7 +1,7 @@
 .sitemap-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 60px 40px 100px;
+    padding: 60px clamp(16px, 4vw, 40px) 100px;
 }
 
 .sitemap-header {
@@ -32,7 +32,7 @@
 
 .sitemap-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 32px;
     margin-bottom: 80px;
 }
@@ -133,7 +133,7 @@
     right: 20px;
     background: linear-gradient(135deg, var(--accent-primary), var(--accent-highlight));
     color: var(--bg-primary);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     padding: 6px 12px;
     border-radius: var(--radius-xl);
     font-weight: 600;

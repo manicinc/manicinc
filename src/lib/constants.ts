@@ -76,15 +76,14 @@ export const blogFooterNavigationData: FooterSection[] = [
       { title: 'Latest Posts', href: '/blog' },
       // Add links to categories, archives, etc. as desired
       // { title: 'Archives', href: '/blog/archives' },
-      { title: 'Category: Tutorials', href: '/blog/category/tutorials' },
-      { title: 'Category: Research', href: '/blog/category/research' },
-      { title: 'Category: Thinkpieces', href: '/blog/category/thinkpieces'}
+      { title: 'Category: Tutorials', href: '/blog/tutorials' },
+      { title: 'Category: Research', href: '/blog/research' },
+      { title: 'Category: Thinkpieces', href: '/blog/thinkpieces'}
     ],
   },
   {
     title: 'Through the Mirror', // The specific title you wanted
     links: [
-      { title: 'About This Blog', href: '/blog/about' }, // Example link
       { title: 'Contribute', href: '/blog/tutorials/contribute' },
       { title: 'Agency Home', href: '/' }, // Link back to main site
     ],

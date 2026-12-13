@@ -198,7 +198,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   )}
                   {/* Add placeholder if no description and draft */}
                   {isDraft && !activeProject.description && (
-                    <p className="slide-description placeholder-text">// Description Pending //</p>
+                    <p className="slide-description placeholder-text">Description coming soon.</p>
                   )}
 
                   {/* **FIXED:** Always render Metrics wrapper */}

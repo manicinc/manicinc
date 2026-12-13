@@ -1,6 +1,5 @@
 // src/app/page.tsx
 import type { Metadata } from 'next';
-import { Suspense } from 'react'; // Keep Suspense import
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/getAllPosts';
 import { getAllProjects } from '@/lib/getAllProjects';
@@ -10,15 +9,16 @@ import { Project } from '@/types/project';
 import { HeroSection } from '@/components/HeroSection';
 import Image from 'next/image';
 
+// Imported directly, not through next/dynamic: a lazy boundary can leave the
+// section out of the static HTML until a script inserts it.
+import Services from '@/components/Services/Services';
+import Intro from '@/components/Intro/Intro';
 import {
-    Services,
-    Intro,
     ContactSection,
     NewsletterSection,
     EnhancedTracking,
 } from './HomeClientSections';
 
-import HomePageSkeleton from '@/components/Skeletons/HomePageSkeleton';
 import InView from '@/components/InView';
 import { pageMetadata } from '@/lib/pageMetadata';
 
@@ -127,10 +127,8 @@ export default function HomePage() {
                 pageType="home"
             />
             
-            {/* Wrap the parts that need data (or the whole initial view) in Suspense */}
-            <Suspense fallback={<HomePageSkeleton />}>
-
-                {/* Render the component that will fetch/await internally (React 19 types accept async Server Components) */}
+            {/* No Suspense boundary: the data is read from files at build time, and a boundary made the
+                export ship a skeleton with the real content hidden until a script swapped it in. */}
                 <HeroSectionWithData />
 
                 {/* Gate heavy sections to mount only when in-view */}
@@ -141,7 +139,6 @@ export default function HomePage() {
                     <Intro />
                 </InView>
 
-            </Suspense> {/* Close Suspense tag */}
             
             {/* Newsletter signup for main site */}
             <NewsletterSection 

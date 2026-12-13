@@ -101,7 +101,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ toc }) => {
 
   return (
     <aside ref={tocContainerRef} className="toc-container sticky top-24">
-      <h3 className="toc-heading"> Index:// Navigation </h3>
+      <h2 className="toc-heading">Contents</h2>
       <ul className="toc-list">
         {toc.map((item) => (
           <li key={item.slug} className="toc-list-item" style={{ paddingLeft: `${(item.level - 1) * 1}rem` }} >
@@ -112,7 +112,6 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ toc }) => {
           </li>
         ))}
       </ul>
-      <div className="toc-footer"> <span className="eof-marker">// EOF_INDEX //</span> </div>
        <style jsx>{`
          .toc-container { height: calc(100vh - 8rem); max-height: 700px; overflow-y: auto; padding: 1.2rem 1rem 1.2rem 1.2rem; margin-right: -1rem; border: 1px solid rgba(var(--accent-primary-rgb), 0.4); border-radius: var(--radius-base); background: rgba(var(--bg-secondary-rgb), 0.6); backdrop-filter: blur(8px); box-shadow: 3px 3px 0px rgba(var(--accent-highlight-rgb), 0.2), inset 0 0 10px rgba(var(--bg-primary-rgb), 0.4); scrollbar-width: thin; scrollbar-color: var(--accent-primary) var(--bg-secondary); }
          .toc-container::-webkit-scrollbar { width: 6px; } .toc-container::-webkit-scrollbar-track { background: var(--bg-secondary); border-radius: 3px; } .toc-container::-webkit-scrollbar-thumb { background-color: var(--accent-primary); border-radius: 3px; border: 1px solid var(--bg-secondary); } .toc-container::-webkit-scrollbar-thumb:hover { background-color: var(--accent-highlight); }
@@ -130,7 +129,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ toc }) => {
          .toc-link:hover .nesting-indicator { color: var(--accent-highlight); }
          .link-text { }
          .toc-footer { margin-top: 1.5rem; padding-top: 0.8rem; border-top: 1px dashed rgba(var(--accent-primary-rgb), 0.2); text-align: center; }
-         .eof-marker { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); opacity: 0.6; letter-spacing: 0.1em; user-select: none; }
+         .eof-marker { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); opacity: 0.6; letter-spacing: 0.1em; user-select: none; }
        `}</style>
     </aside>
   );

@@ -204,7 +204,7 @@ export default function NotFound() {
                      .noise-layer {
                         position: absolute;
                         inset: 0;
-                        background-image: url('/assets/images/noise.svg'); /* Use your noise pattern */
+                        background-image: none; /* the noise file never existed (a 404 on every visit) */
                         opacity: 0.04;
                         mix-blend-mode: overlay;
                      }

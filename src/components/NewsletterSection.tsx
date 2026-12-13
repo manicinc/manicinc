@@ -187,11 +187,11 @@ export default function NewsletterSection({
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className={`
-            rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden
+            rounded-3xl p-5 sm:p-12 lg:p-16 relative overflow-hidden
             ${backgroundClasses[background]}
           `}
         >
@@ -204,7 +204,7 @@ export default function NewsletterSection({
             {/* Header */}
             <div className="text-center mb-12">
               <motion.div 
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={false}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.2 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-burgundy/10 border border-accent-burgundy/20 mb-6"
@@ -216,7 +216,7 @@ export default function NewsletterSection({
               </motion.div>
               
               <motion.h2 
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
                 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-6"
@@ -225,7 +225,7 @@ export default function NewsletterSection({
               </motion.h2>
               
               <motion.p 
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
                 className="text-lg sm:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed"
@@ -235,12 +235,12 @@ export default function NewsletterSection({
             </div>
 
             {/* Content Grid */}
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start [&>*]:min-w-0">
               {/* Left Column - Features + Testimonials */}
               <div className="space-y-12">
                 {/* Features List */}
                 <motion.div
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.5 }}
                 >
@@ -253,14 +253,14 @@ export default function NewsletterSection({
                     {copy.features.map((feature, index) => (
                       <motion.li 
                         key={index}
-                        initial={{ opacity: 0, x: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.6 + index * 0.1 }}
                         className="flex items-start gap-3"
                       >
                         <div className="flex-shrink-0 w-6 h-6 rounded-full bg-accent-sage/20 flex items-center justify-center mt-0.5">
                           <motion.div
-                            initial={{ scale: 0 }}
+                            initial={false}
                             animate={{ scale: 1 }}
                             transition={{ delay: 0.7 + index * 0.1, type: "spring" as const }}
                             className="w-2 h-2 rounded-full bg-accent-sage"
@@ -276,7 +276,7 @@ export default function NewsletterSection({
 
                 {/* Ornate Testimonials */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1 }}
                   className="relative"
@@ -338,7 +338,7 @@ export default function NewsletterSection({
                         {/* Current Testimonial */}
                         <motion.div
                           key={currentTestimonial}
-                          initial={{ opacity: 0, x: 20 }}
+                          initial={false}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
@@ -372,7 +372,7 @@ export default function NewsletterSection({
                               {hoveredTestimonial === 0 && (
                                 <>
                                   <motion.div
-                                    initial={{ opacity: 0, scale: 0 }}
+                                    initial={false}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={{ opacity: 0, scale: 0 }}
                                     className="absolute -top-2 -right-2"
@@ -380,7 +380,7 @@ export default function NewsletterSection({
                                     <CornerFlourish />
                                   </motion.div>
                                   <motion.div
-                                    initial={{ opacity: 0, scale: 0 }}
+                                    initial={false}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={{ opacity: 0, scale: 0 }}
                                     className="absolute -bottom-2 -left-2 rotate-180"
@@ -402,7 +402,7 @@ export default function NewsletterSection({
                                       {randomizedTestimonials[currentTestimonial]?.author}
                                     </cite>
                                     {randomizedTestimonials[currentTestimonial]?.role && (
-                                      <p className="text-xs text-text-muted">
+                                      <p className="text-sm text-text-muted">
                                         {randomizedTestimonials[currentTestimonial]?.role}
                                       </p>
                                     )}
@@ -424,7 +424,7 @@ export default function NewsletterSection({
                             <AnimatePresence>
                               {hoveredTestimonial === 0 && (
                                 <motion.div
-                                  initial={{ opacity: 0 }}
+                                  initial={false}
                                   animate={{ opacity: 0.05 }}
                                   exit={{ opacity: 0 }}
                                   className="absolute inset-0 pointer-events-none"
@@ -441,7 +441,7 @@ export default function NewsletterSection({
 
                   {/* Bottom Decorative Element */}
                   <motion.div
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.6 }}
                     className="mt-6 flex justify-center"
@@ -453,7 +453,7 @@ export default function NewsletterSection({
 
               {/* Newsletter Form - EmailOctopus */}
               <motion.div 
-                initial={{ opacity: 0, x: 20 }}
+                initial={false}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6 }}
                 className="lg:pl-8"
@@ -489,7 +489,7 @@ export default function NewsletterSection({
 
             {/* Privacy & GDPR Notice */}
             <motion.div 
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5 }}
               className="mt-12 pt-8 border-t border-border"

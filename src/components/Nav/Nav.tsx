@@ -9,7 +9,6 @@ import NavLinksDesktop from './NavLinksDesktop';
 import NavLinksMobile from './NavLinksMobile';
 import NavLogo from './NavLogo'; // Keep using NavLogo component
 // import BlogVinesOptimized from '../Blog/BlogVinesOptimized'; // Too minimal
-import BlogVines from '../Blog/BlogVines';
 // import BlogVines from '../Blog/BlogVines'; // Original heavy version
 // Icons handled by CSS
 
@@ -101,9 +100,9 @@ export const Nav = () => {
     }, [closeMenu]);
 
 
+    // The blog uses the site header: same logo and links on every page.
     return (
         <nav ref={navRef} className={`${styles.navContainer} ${isScrolled ? styles.navScrolled : ''}`}>
-            {isBlog && <BlogVines />}
 
             {/* Main container: Uses Tailwind. Adjusted breakpoints (lg) and wrapping */}
             <div className={`
@@ -115,7 +114,7 @@ export const Nav = () => {
                 {/* Logo Area: Wrapped in Link, independent of mobile button */}
                  <div className="order-1 flex-shrink-1 flex items-center"> {/* Container for logo+tagline */}
                     {/* Render the NavLogo component directly - it handles its own links */}
-                    <NavLogo isBlog={isBlog} toggleMenu={closeMenu}/>
+                    <NavLogo isBlog={false} toggleMenu={closeMenu}/>
                     {/* Tagline can be included here if NavLogo doesn't render it */}
                     {/* <span className={`${styles.tagline} ${isBlog ? styles.taglineBlog : ''} hidden sm:inline-flex items-center`}>
                          (metaverses intersect here)
@@ -126,7 +125,7 @@ export const Nav = () => {
                 {/* Desktop Links & Actions Area: Hidden below LG */}
                 <div className="order-3 xl:order-2 hidden xl:flex flex-grow-0 xl:ml-auto items-stretch">
                      <NavLinksDesktop
-                         isBlog={isBlog}
+                         isBlog={false}
                          isActivePath={isActivePath}
                          closeMenu={closeMenu}
                          handleContactClick={handleContactClick}
@@ -142,7 +141,6 @@ export const Nav = () => {
                         className={`
                             ${styles.mobileMenuBtn}
                             ${isMenuOpen ? styles.menuOpen : ''}
-                            ${isBlog ? styles.blogModeActive : ''} /* Keep if needed */
                         `}
                         onClick={toggleMenu}
                     >
@@ -162,7 +160,7 @@ export const Nav = () => {
                     isActivePath={isActivePath}
                     toggleMenu={toggleMenu} // Pass toggle to allow closing from link click
                     handleContactClick={handleContactClick}
-                    isBlog={isBlog}
+                    isBlog={false}
                 />
 
             </div>

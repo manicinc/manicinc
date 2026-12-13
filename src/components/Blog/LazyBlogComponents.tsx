@@ -33,19 +33,6 @@ export const LazyGiscusComments = dynamic(
   }
 );
 
-// Lazy load Disqus comments
-export const LazyDisqusComments = dynamic(
-  () => import('@/components/Blog/DisqusComments'),
-  {
-    loading: () => (
-      <div className="mt-8 p-4 bg-gray-50 dark:bg-gray-900 rounded">
-        <p className="text-gray-500">Loading comments...</p>
-      </div>
-    ),
-    ssr: false,
-  }
-);
-
 // Lazy load share buttons
 export const LazyShareButtons = dynamic(
   () => import('@/components/ShareButtonsClient'),

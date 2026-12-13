@@ -561,7 +561,7 @@ export default function OpenSourcePageClient() {
 
     return (
         <>
-            <main className={styles.opensourcePageWrapper}>
+            <div className={styles.opensourcePageWrapper}>
                 {/* Backgrounds */}
                 <div className={styles.fixedBgElements}>
                     <div className={styles.bgGridPattern}></div>
@@ -607,7 +607,7 @@ export default function OpenSourcePageClient() {
                                     >
                                         {org.label}
                                         {reposByOrg[org.key].length > 0 && (
-                                            <span className={`ml-2 text-xs ${isActive ? 'text-fuchsia-200/80' : 'text-zinc-500'}`}>
+                                            <span className={`ml-2 text-sm ${isActive ? 'text-fuchsia-200/80' : 'text-zinc-500'}`}>
                                                 {reposByOrg[org.key].length}
                                             </span>
                                         )}
@@ -625,7 +625,7 @@ export default function OpenSourcePageClient() {
                         {/* Org Info */}
                         {githubOrg && (
                             <motion.div
-                                initial={{ opacity: 0, y: -10 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1, duration: 0.4 }}
                                 className={`${styles.heroOrgInfo} flex flex-col items-center gap-3`}
@@ -674,7 +674,7 @@ export default function OpenSourcePageClient() {
                         )}
                         {/* Buttons & View Toggle */}
                         <motion.div
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={false}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4, duration: 0.5 }}
                             className={styles.heroButtonContainer}
@@ -856,7 +856,7 @@ export default function OpenSourcePageClient() {
 
                             <motion.div
                                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-                                initial="hidden"
+                                initial={false}
                                 animate="visible"
                             >
                                 {filteredRepositories.map(repo => (
@@ -1055,7 +1055,7 @@ export default function OpenSourcePageClient() {
                                                                         backgroundColor: getLanguageColor(lang),
                                                                         boxShadow: `0 0 8px 0px ${getLanguageColor(lang)}`
                                                                     }}
-                                                                    initial={{ width: '0%' }}
+                                                                    initial={false}
                                                                     animate={{ width: `${percentage}%` }}
                                                                     transition={{ duration: 0.8, ease: 'easeOut' as const }}
                                                                 ></motion.div>
@@ -1308,7 +1308,7 @@ export default function OpenSourcePageClient() {
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </main>
+            </div>
         </>
     );
 } 

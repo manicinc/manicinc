@@ -197,15 +197,20 @@ export function ProjectMarkdownRenderer({ children: rawMarkdown, className = "" 
     };
 
     // --- Component Overrides Map (Modern Style) ---
+    // A "#" heading inside the file renders as h2 (the page title is the only h1); when the
+    // file uses "#" headings, every level moves down one so "##" stays under "#".
+    const headingShift = useMemo(() => (/^#\s/m.test(String(rawMarkdown || '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '')) ? 1 : 0), [rawMarkdown]);
+    const headingTag = (n: number) => `h${Math.min(6, n + headingShift)}` as 'h2';
     const markdownComponents = useMemo((): Components => ({
         // Keep all Heading, p, a, hr, ul, ol, li overrides applying project-* classes
 
-        h1: ({ node, children, ...props }: HeadingProps) => <h1 className="project-h1" {...props}>{children}</h1>,
-        h2: ({ node, children, ...props }: HeadingProps) => <h2 className="project-h2" {...props}>{children}</h2>,
-        h3: ({ node, children, ...props }: HeadingProps) => <h3 className="project-h3" {...props}>{children}</h3>,
-        h4: ({ node, children, ...props }: HeadingProps) => <h4 className="project-h4" {...props}>{children}</h4>,
-        h5: ({ node, children, ...props }: HeadingProps) => <h5 className="project-h5" {...props}>{children}</h5>,
-        h6: ({ node, children, ...props }: HeadingProps) => <h6 className="project-h6" {...props}>{children}</h6>,
+        // The page title is the only h1; a "#" heading in a project file renders as h2 with the h1 look.
+        h1: ({ node, children, ...props }: HeadingProps) => <h2 className="project-h1" {...props}>{children}</h2>,
+        h2: ({ node, children, ...props }: HeadingProps) => { const H = headingTag(2); return <H className="project-h2" {...props}>{children}</H>; },
+        h3: ({ node, children, ...props }: HeadingProps) => { const H = headingTag(3); return <H className="project-h3" {...props}>{children}</H>; },
+        h4: ({ node, children, ...props }: HeadingProps) => { const H = headingTag(4); return <H className="project-h4" {...props}>{children}</H>; },
+        h5: ({ node, children, ...props }: HeadingProps) => { const H = headingTag(5); return <H className="project-h5" {...props}>{children}</H>; },
+        h6: ({ node, children, ...props }: HeadingProps) => { const H = headingTag(6); return <H className="project-h6" {...props}>{children}</H>; },
         p: ({ node, children, ...props }: ParagraphProps) => <p className="project-p" {...props}>{children}</p>,
         a: ({ node, children, href, ...props }: LinkProps) => ( <a href={href} className="project-link" target={href?.startsWith('http') ? '_blank' : undefined} rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined} {...props}>{children}</a> ),
         hr: ({ node, ...props }: HrProps) => <hr className="project-hr" {...props} />,
@@ -324,7 +329,7 @@ export function ProjectMarkdownRenderer({ children: rawMarkdown, className = "" 
            return <mark className="project-mark" {...props}>{children}</mark>
         }
 
-    }), [isDarkMode, SyntaxHighlighter, syntaxStyle]);
+    }), [isDarkMode, SyntaxHighlighter, syntaxStyle, headingShift]);
 
     // --- Plugin Configuration ---
     const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkUnwrapImages];

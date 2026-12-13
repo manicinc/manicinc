@@ -26,7 +26,7 @@ export default function DefaultLayout({
     <>
       {/* <Header /> */}
 
-      <main className="grow">{children}</main>
+      <div className="grow">{children}</div>
 
       {/* <Footer border={true} /> */}
     </>

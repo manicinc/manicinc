@@ -8,13 +8,6 @@ const ManicAgencyLogo = () => {
     const gradientId = `manic-grad-${uniqueId}`;
     // const glowFilterId = `logoGlow`; // Define globally if used
 
-    // Animation timings
-    const duration = "15s";
-    const panicStartTime = 0.41 * 15;
-    const panicEndTime = 0.46 * 15;
-    const manicOpacityValues = "1 ; 1 ; 0.3 ; 0 ; 0 ; 0.7 ; 1 ; 1";
-    const panicOpacityValues = "0 ; 0 ; 0.7 ; 1 ; 1 ; 0.3 ; 0 ; 0";
-    const keyTimes = `0; ${(panicStartTime / 15) - 0.01}; ${(panicStartTime / 15)}; ${(panicStartTime / 15) + 0.01}; ${(panicEndTime / 15) - 0.01}; ${(panicEndTime / 15)}; ${(panicEndTime / 15) + 0.01}; 1`.replace(/\s+/g, ' ');
 
     // *** REMOVED the surrounding <Link> component ***
     // The component now directly returns the SVG.
@@ -57,28 +50,10 @@ const ManicAgencyLogo = () => {
                     fill={`url(#${gradientId})`}
                     style={{ fontSize: 'inherit' }} // Use the responsive font size from parent
                 >
-                    {/* MANIC Text - Animated Opacity */}
+                    {/* Steady name: no MANIC/PANIC flip, so the link reads the same as it looks. */}
                     <tspan>MANIC AGENCY</tspan>
-                    <animate
-                        attributeName="opacity" values={manicOpacityValues}
-                        keyTimes={keyTimes} dur={duration} repeatCount="indefinite"
-                    />
                 </text>
 
-                {/* PANIC Text - Positioned identically, different fill, animated opacity */}
-                <text
-                    textAnchor="middle" x="190" y="50%" dominantBaseline="central"
-                    fontFamily="var(--font-logo, Mona Sans, sans-serif)"
-                    fontWeight="900" letterSpacing="3" lengthAdjust="spacingAndGlyphs"
-                    fill={`url(#${gradientId}-alert)`} opacity="0"
-                    style={{ fontSize: 'inherit' }} // Use the responsive font size from parent
-                >
-                    <tspan>PANIC AGENCY</tspan>
-                    <animate
-                        attributeName="opacity" values={panicOpacityValues}
-                        keyTimes={keyTimes} dur={duration} repeatCount="indefinite"
-                    />
-                </text>
             </g>
         </svg>
         // *** REMOVED the sr-only span, label is handled by the Link in NavLogo ***

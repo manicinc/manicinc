@@ -56,3 +56,25 @@ jobs:
         env:
           REQUIRE_BUILD_MANIFEST: '1'
           EXPECT_EMAILOCTOPUS_FORM_ID: pr-check-form-id
+
+      # Browser checks on the export, served the way GitHub Pages serves it:
+      # content shows with JavaScript off, one h1 on the first screen, no text
+      # under 14 px, nothing cut at 390 px, wide screens used, no layout shift.
+      # Uses the runner's Chrome; playwright-core is installed outside the
+      # project so the lockfile is untouched.
+      - name: Browser checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright-core@1.57.0
+          node tests/e2e/site-qa.mjs
+        env:
+          PLAYWRIGHT_PREFIX: ${{ runner.temp }}/pw
+          CHROME_PATH: /usr/bin/google-chrome
+          QA_SHOTS_DIR: ${{ runner.temp }}/qa-shots
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-shots
+          path: ${{ runner.temp }}/qa-shots
+          retention-days: 14

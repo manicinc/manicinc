@@ -408,6 +408,10 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
 
     // --- Component Overrides Map ---
     // Memoize to avoid re-creation on every render, depends on theme for syntax highlighting
+    // A "#" heading inside the file renders as h2 (the page title is the only h1); when the
+    // file uses "#" headings, every level moves down one so "##" stays under "#".
+    const headingShift = useMemo(() => (/^#\s/m.test(String(rawMarkdown || '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '')) ? 1 : 0), [rawMarkdown]);
+    const headingTag = (n: number) => `h${Math.min(6, n + headingShift)}` as 'h2';
     const markdownComponents = useMemo((): Components => ({
 
         // Override 'p' for Lead Paragraphs (>>>)
@@ -679,12 +683,13 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
         td: ({ node, children, isHeader, ...props }: TableCellProps) => <td className="md-td" {...props}>{children}</td>,
 
         // Override Headings for styling
-        h1: ({ node, children, level, ...props }: HeadingProps) => <h1 className="md-h1" {...props}>{children}</h1>,
-        h2: ({ node, children, level, ...props }: HeadingProps) => <h2 className="md-h2" {...props}>{children}</h2>,
-        h3: ({ node, children, level, ...props }: HeadingProps) => <h3 className="md-h3" {...props}>{children}</h3>,
-        h4: ({ node, children, level, ...props }: HeadingProps) => <h4 className="md-h4" {...props}>{children}</h4>,
-        h5: ({ node, children, level, ...props }: HeadingProps) => <h5 className="md-h5" {...props}>{children}</h5>,
-        h6: ({ node, children, level, ...props }: HeadingProps) => <h6 className="md-h6" {...props}>{children}</h6>,
+        // The page title is the only h1; a "#" heading inside a post renders as h2 with the h1 look.
+        h1: ({ node, children, level, ...props }: HeadingProps) => <h2 className="md-h1" {...props}>{children}</h2>,
+        h2: ({ node, children, level, ...props }: HeadingProps) => { const H = headingTag(2); return <H className="md-h2" {...props}>{children}</H>; },
+        h3: ({ node, children, level, ...props }: HeadingProps) => { const H = headingTag(3); return <H className="md-h3" {...props}>{children}</H>; },
+        h4: ({ node, children, level, ...props }: HeadingProps) => { const H = headingTag(4); return <H className="md-h4" {...props}>{children}</H>; },
+        h5: ({ node, children, level, ...props }: HeadingProps) => { const H = headingTag(5); return <H className="md-h5" {...props}>{children}</H>; },
+        h6: ({ node, children, level, ...props }: HeadingProps) => { const H = headingTag(6); return <H className="md-h6" {...props}>{children}</H>; },
 
         // Override Links for styling and target blank
         a: ({ node, children, href, ...props }: LinkProps) => ( <a href={href} className="md-link" target={href?.startsWith('http') ? '_blank' : undefined} rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined} {...props}>{children}</a> ),
@@ -743,7 +748,7 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
            return <mark className="markdown-mark" {...props}>{children}</mark>
         }
 
-    }), [isDarkMode]); // End of useMemo for components
+    }), [isDarkMode, headingShift]); // End of useMemo for components
 
     // --- Plugin Configuration ---
     const remarkPlugins: PluggableList = [

@@ -28,7 +28,7 @@ const StylizedStopwatch: React.FC<{ className?: string }> = ({ className }) => (
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        initial={{ opacity: 0, scale: 0.5 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.1, ease: "backOut" as const }}
     >
@@ -192,8 +192,9 @@ const manicArtSet = [
 // --- Main Page Component ---
 const ProcessPage = () => {
   const [isDecrypting, setIsDecrypting] = useState(false);
-  const [isDecrypted, setIsDecrypted] = useState(false);
-  const [showContent, setShowContent] = useState(false);
+  // The process is shown at once, with its heading, in the server HTML: no unlock step before the content.
+  const [isDecrypted, setIsDecrypted] = useState(true);
+  const [showContent, setShowContent] = useState(true);
 
   const handleDecryptClick = () => {
     if (isDecrypting || isDecrypted) return;
@@ -265,7 +266,7 @@ const ProcessPage = () => {
                   {/* Decrypt Interaction */}
                   <AnimatePresence mode="wait">
                       {!isDecrypted && !isDecrypting && (
-                          <motion.div key="button" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }}>
+                          <motion.div key="button" initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }}>
                               {/* Use a theme-appropriate button style if available */}
                               {/* Example: Using a custom class 'rabbit-hole-btn' or standard Button */}
                               <Button
@@ -282,7 +283,7 @@ const ProcessPage = () => {
                       )}
 
                       {isDecrypting && (
-                          <motion.div key="decrypting" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 text-base md:text-lg text-[--accent-secondary] font-mono flex items-center justify-center gap-2">
+                          <motion.div key="decrypting" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 text-base md:text-lg text-[--accent-secondary] font-mono flex items-center justify-center gap-2">
                               <motion.div
                                   className="w-4 h-4 border-2 border-dashed border-[--accent-secondary] rounded-full animate-spin"
                                   style={{ borderTopColor: 'transparent', animationDuration: '0.8s' }}
@@ -297,12 +298,9 @@ const ProcessPage = () => {
                       )}
 
                       {isDecrypted && !isDecrypting && ( // Ensure decrypting text is gone
-                          <motion.div key="decrypted" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-                              <p className="text-xs font-semibold uppercase tracking-wider leading-7 text-[--accent-primary] mt-4 opacity-90">
-                                  :: Blueprint Accessed :: {/* More thematic */}
-                              </p>
-                              <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-4xl font-display text-[--text-heading]"> {/* Use text-heading */}
-                                  The Manic Blueprint
+                          <motion.div key="decrypted" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
+                              <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-4xl font-display text-[--text-heading]">
+                                  How we work: the Manic Blueprint
                               </h1>
                           </motion.div>
                       )}
@@ -314,7 +312,7 @@ const ProcessPage = () => {
                           <motion.div
                               key="overlay"
                               className={styles.decryptOverlay}
-                              initial={{ opacity: 0 }}
+                              initial={false}
                               animate={{ opacity: 1 }}
                               exit={{ opacity: 0 }}
                               transition={{ duration: 0.3 }}
@@ -352,7 +350,7 @@ const ProcessPage = () => {
               // Apply documentWrapper class for max-width etc.
               <motion.div
                   key="process-content-main"
-                  initial={{ opacity: 0, y: 20 }} // Add subtle slide-up
+                  initial={false} // Add subtle slide-up
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className={`${styles.documentWrapper} container mx-auto px-4`} // Added wrapper
@@ -360,7 +358,7 @@ const ProcessPage = () => {
 
                   {/* --- Philosophy --- */}
                   <section className={`pt-10 md:pt-12 lg:pt-16 pb-8 md:pb-10 ${styles.documentSection}`}>
-                      <motion.div className="max-w-3xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                      <motion.div className="max-w-3xl mx-auto" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                           <motion.h2 variants={fadeIn} className={`${styles.sectionTitle} text-center`}>Philosophy: Engineered Serendipity</motion.h2>
                           {/* Apply refined quote style */}
                           <motion.blockquote variants={fadeIn} className={`${styles.quote} text-base md:text-lg`}>
@@ -379,7 +377,7 @@ const ProcessPage = () => {
                           <div className="md:grid md:grid-cols-2 md:gap-12 lg:gap-20 items-center"> {/* Increased gap */}
                               <motion.div
                                   className="md:col-span-1 mb-10 md:mb-0 md:pr-8"
-                                  initial={{ opacity: 0, filter: 'blur(8px)' }} // Stronger initial blur
+                                  initial={false} // Stronger initial blur
                                   whileInView={{ opacity: 1, filter: 'blur(0px)' }}
                                   transition={{ duration: 0.9, delay: 0.2 }} // Slower transition
                                   viewport={{ once: true }}
@@ -391,13 +389,13 @@ const ProcessPage = () => {
                                       animate={true} // Enable animation if desired
                                       animationInterval={3500} // Adjust interval
                                       className="!bg-transparent !border-none" // Remove internal styling if wrapper handles it
-                                      preClassName="!text-xs" // Ensure small font if needed
+                                      preClassName="!text-sm" // Ensure small font if needed
                                       />
                                   </div>
                               </motion.div>
                               <motion.div
                                   className="md:col-span-1"
-                                  initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
+                                  initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
                               >
                                   <motion.h3 variants={fadeIn} className={`${styles.sectionTitle} !text-2xl md:!text-3xl !mb-4 text-left`}>The &lsquo;Mania&rsquo; Method</motion.h3>
                                   <motion.p variants={fadeIn} className="text-base md:text-lg text-[--text-secondary] mb-4 leading-relaxed">
@@ -424,12 +422,12 @@ const ProcessPage = () => {
                   {/* --- Phased Breakdown --- */}
                   <section className={`py-10 md:py-12 lg:py-16 ${styles.documentSection}`}>
                       <div className="container mx-auto px-4">
-                          <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                          <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                               <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Blueprint Phases</motion.h2>
                               <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>Methodical descent through the creative labyrinth, ensuring comprehensive coverage and iterative refinement.</motion.p>
                           </motion.div>
                           {/* Apply card styles via module */}
-                          <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}>
+                          <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}>
                               {processPhases.map((phase) => (
                                   <motion.div key={phase.title} variants={fadeIn} className={styles.processStepCard}>
                                       <div className="flex items-center gap-3"> {/* Wrapper for icon and title */}
@@ -456,7 +454,7 @@ const ProcessPage = () => {
                   {/* --- Example Timeline --- */}
                   <section className={`py-10 md:py-12 lg:py-16 bg-[--bg-secondary]/20 ${styles.documentSection}`}>
                        <div className="container mx-auto px-4">
-                           <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                           <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                                <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Velocity Example: 4-Week MVP</motion.h2>
                                <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>Illustrating rapid, high-value delivery through intensive, parallelized workstreams.</motion.p>
                            </motion.div>
@@ -467,7 +465,7 @@ const ProcessPage = () => {
                                        key={`week-${item.week}`}
                                        className={styles.timelineItem}
                                        variants={fadeIn} // Use simple fade-in for timeline items
-                                       initial="hidden"
+                                       initial={false}
                                        whileInView="visible"
                                        viewport={{ once: true, amount: 0.2 }}
                                    >
@@ -486,7 +484,7 @@ const ProcessPage = () => {
                                    </motion.div>
                                ))}
                            </div>
-                           <motion.p variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center text-xs text-[--text-muted] mt-8 opacity-80 font-mono">
+                           <motion.p variants={fadeIn} initial={false} whileInView="visible" viewport={{ once: true }} className="text-center text-sm text-[--text-muted] mt-8 opacity-80 font-mono">
                                Note: Timelines dynamically scale with scope & complexity; core velocity principles persist.
                            </motion.p>
                        </div>
@@ -496,7 +494,7 @@ const ProcessPage = () => {
                   {/* --- Technology Arsenal & Capabilities --- */}
                   <section className={`py-10 md:py-12 lg:py-16 ${styles.documentSection}`}>
                       <div className="container mx-auto px-4">
-                          <motion.div className="max-w-4xl mx-auto text-center mb-12 md:mb-16" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                          <motion.div className="max-w-4xl mx-auto text-center mb-12 md:mb-16" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                               <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Full-Spectrum Arsenal</motion.h2>
                               <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>
                                   Our integrated, multi-disciplinary teams operate at the convergence of design, advanced engineering, and strategic growth. We wield a comprehensive, state-of-the-art technology stack. Meet the{' '}
@@ -509,7 +507,7 @@ const ProcessPage = () => {
                           {/* Technology Grid */}
                           <motion.div
                               variants={staggerContainer} // Stagger children
-                              initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} // Adjust viewport amount
+                              initial={false} whileInView="visible" viewport={{ once: true, amount: 0.1 }} // Adjust viewport amount
                           >
                               <div className={styles.techGrid}>
                                   {/* Render Categories using map for cleaner code */}
@@ -555,7 +553,7 @@ const ProcessPage = () => {
                    <section className={`py-10 md:py-12 lg:py-16 bg-[--bg-secondary]/20 ${styles.documentSection}`}>
                        <div className="container mx-auto px-4">
                            <div className="md:grid md:grid-cols-2 md:gap-12 lg:gap-20 items-center"> {/* Increased gap */}
-                               <motion.div className="md:col-span-1 mb-10 md:mb-0" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer} >
+                               <motion.div className="md:col-span-1 mb-10 md:mb-0" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer} >
                                    <motion.h3 variants={fadeIn} className={`${styles.sectionTitle} !text-2xl md:!text-3xl !mb-4 text-left`}>Intelligence & Automation Core</motion.h3>
                                    <motion.p variants={fadeIn} className="text-base md:text-lg text-[--text-secondary] mb-4 leading-relaxed">
                                        We architect intelligent systems, specializing in <strong>E2E ML infrastructure</strong>, sophisticated data pipelines (ETL/ELT), custom deep learning model training (SOTA NNs), and <strong>advanced prompt engineering</strong> for foundational LLMs.
@@ -569,7 +567,7 @@ const ProcessPage = () => {
                                </motion.div>
                                <motion.div
                                    className="md:col-span-1"
-                                   initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
+                                   initial={false} whileInView={{ opacity: 1, x: 0 }}
                                    transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" as const }} viewport={{ once: true }}
                                >
                                    {/* ASCII Placeholder for AI/Data Flow */}
@@ -586,11 +584,11 @@ const ProcessPage = () => {
                   {/* --- Software Pillars --- */}
                    <section className={`py-10 md:py-12 lg:py-16 ${styles.documentSection}`}>
                         <div className="container mx-auto px-4">
-                           <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer} >
+                           <motion.div className="max-w-3xl mx-auto text-center mb-12 md:mb-16" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer} >
                                <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Design & Engineering Pillars</motion.h2>
                                <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>Our foundational principles for crafting enduring digital value.</motion.p>
                            </motion.div>
-                           <motion.div className={styles.pillarGrid} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer} >
+                           <motion.div className={styles.pillarGrid} initial={false} whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer} >
                                {/* Pillar Cards using module styles */}
                                {/* Note: Added text-[color] utility classes for icon colors directly */}
                                <motion.div variants={fadeIn} className={styles.pillarCard}>
@@ -622,7 +620,7 @@ const ProcessPage = () => {
                   {/* --- Explore Further --- */}
                   <section className={`py-10 md:py-12 lg:py-16 text-center ${styles.documentSection}`}>
                        <div className="container mx-auto px-4">
-                           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
+                           <motion.div initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                                <motion.h2 variants={fadeIn} className={`${styles.sectionTitle} mb-8 md:mb-10`}>Descend Further</motion.h2>
                                <motion.div variants={fadeIn} className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-10">
                                    <Link href="/projects" legacyBehavior><a className={styles.styledLink}> [ Our Creations ] <ArrowRight /> </a></Link>

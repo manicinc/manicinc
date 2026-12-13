@@ -30,7 +30,7 @@ export default function ProjectsView({
             {/* Optional Navigation */}
             {/* <div className="nav-wrapper"><Nav /></div> */}
 
-            <main className="projects-page-wrapper">
+            <div className="projects-page-wrapper">
 
                 {/* Background elements */}
                 <div className="fixed-bg-elements">
@@ -44,7 +44,7 @@ export default function ProjectsView({
                 <section className="projects-hero-section">
                     <div className="container mx-auto max-w-4xl px-4 sm:px-6 relative z-10">
                         <div className="text-center">
-                            <h1 className="projects-title project-header-glitch text-shadow-glow">
+                            <h1 className="projects-title">
                                 Our Works<span className="accent-dot">.</span>
                             </h1>
                             {/* <p className="projects-subtitle projects-subtitle-glitch" data-text="Experimental projects combining AI, creative coding, and emerging technologies"> */}
@@ -59,15 +59,15 @@ export default function ProjectsView({
                 {/* Featured Projects Carousel Section */}
                 {hasFeatured ? (
                     <section className="featured-projects-section">
-                        <div className="container mx-auto max-w-[800px] px-4 sm:px-6"> {/* Reduced max-width */}
-                            <h2 className="section-title featured-title text-shadow-glow">
-                                <span>// Featured Transmissions //</span>
+                        <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6">
+                            <h2 className="section-title featured-title">
+                                <span>Featured projects</span>
                             </h2>
                             <ProjectCarousel projects={featuredProjects} />
                         </div>
                     </section>
                 ) : (
-                    <p className="no-items-notice">/// No featured transmissions detected ///</p>
+                    null
                 )}
 
                 <OrnateDividerSVG className="divider-color"/>
@@ -75,21 +75,21 @@ export default function ProjectsView({
                 {/* All Projects Grid Section */}
                 {hasProjects ? (
                     <section className="all-projects-section">
-                        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-                            <h2 className="section-title all-projects-title text-shadow-glow">
-                                // Declassified Records //
+                        <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6">
+                            <h2 className="section-title all-projects-title">
+                                All projects
                             </h2>
                             <ProjectGrid projects={allProjects} categories={categories} />
                         </div>
                     </section>
                 ) : (
-                     <p className="no-items-notice">/// Project Archives Empty ///</p>
+                     <p className="no-items-notice">No projects to show.</p>
                 )}
 
                 {/* Reduced bottom padding */}
                 <div className="pb-8 md:pb-12"></div>
 
-            </main>
+            </div>
 
             {/* Global Styles specific to this page view */}
             <style jsx global>{`

@@ -15,11 +15,11 @@ const LocationInfo = () => {
         Los Angeles, California<br />
         United States
       </address>
-      <p className="text-xs text-[color:var(--text-muted)] mt-3 font-meta-blog">
+      <p className="text-sm text-[color:var(--text-muted)] mt-3 font-meta-blog">
         (Consultations primarily virtual or by appointment)
       </p>
       {/* Optional: Map Placeholder - Replace with actual embed if desired */}
-      <div className="mt-4 aspect-video bg-[color:var(--bg-tertiary)] border border-[color:var(--bg-tertiary)] rounded-[--radius-base] flex items-center justify-center text-[color:var(--text-muted)] text-xs font-mono">
+      <div className="mt-4 aspect-video bg-[color:var(--bg-tertiary)] border border-[color:var(--bg-tertiary)] rounded-[--radius-base] flex items-center justify-center text-[color:var(--text-muted)] text-sm font-mono">
          [Map Area Placeholder]
       </div>
     </div>

@@ -28,7 +28,7 @@ const ContactPage = () => {
                 <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     {/* Ornate Invitation Card */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9, rotateX: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                         transition={{ duration: 0.8, type: "spring" as const }}
                         className="invitation-card relative"
@@ -39,7 +39,7 @@ const ContactPage = () => {
                         
                         <div className="relative z-10 p-12">
                             <motion.div
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
                                 className="mb-6"
@@ -59,7 +59,7 @@ const ContactPage = () => {
                             </p>
                             
                             <motion.div
-                                initial={{ opacity: 0 }}
+                                initial={false}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.6 }}
                                 className="mt-8 flex justify-center"
@@ -75,7 +75,7 @@ const ContactPage = () => {
             <section className="py-16 relative">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.h2 
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.7 }}
                         className="text-2xl font-display font-semibold text-text-heading mb-10 text-center"
@@ -109,7 +109,7 @@ const ContactPage = () => {
                         ].map((item, index) => (
                             <motion.div
                                 key={item.id}
-                                initial={{ opacity: 0, y: 20, rotate: -5 + index * 2 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                                 transition={{ delay: 0.8 + index * 0.1 }}
                                 className="relative"
@@ -158,7 +158,7 @@ const ContactPage = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-12">
                     {/* Contact Form - Parchment Style */}
                     <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={false}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, delay: 1 }}
                         className="lg:col-span-3"
@@ -174,7 +174,7 @@ const ContactPage = () => {
                                     Pen Your Message
                                 </h2>
                                 <ContactForm />
-                                <p className="mt-6 text-xs text-text-muted font-body-blog italic text-center">
+                                <p className="mt-6 text-sm text-text-muted font-body-blog italic text-center">
                                     ✦ All correspondence sealed with digital wax ✦
                                 </p>
                             </div>
@@ -183,7 +183,7 @@ const ContactPage = () => {
 
                     {/* Contact Details - Victorian Card */}
                     <motion.div 
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, delay: 1.1 }}
                         className="lg:col-span-2 space-y-8"
@@ -257,7 +257,7 @@ const ContactPage = () => {
                             <p className="text-sm text-text-secondary text-center italic">
                                 Los Angeles, California
                                 <br />
-                                <span className="text-xs">Where dreams and digital converge</span>
+                                <span className="text-sm">Where dreams and digital converge</span>
                             </p>
                         </div>
                     </motion.div>
@@ -269,7 +269,7 @@ const ContactPage = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-bg-secondary/30 to-bg-tertiary/50" />
                 
                 <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.5 }}
                     className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
@@ -455,7 +455,7 @@ const ContactLink = ({ href, icon, text, label, external = false }: {
                 <div className="text-text-primary font-medium group-hover:text-accent-burgundy transition-colors">
                     {text}
                 </div>
-                <div className="text-xs text-text-muted italic">
+                <div className="text-sm text-text-muted italic">
                     {label}
                 </div>
             </div>
@@ -574,7 +574,7 @@ const TeaPartyEmblem = () => (
         
         {/* Decorative Text Circle */}
         <path id="textCircle" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" fill="none"/>
-        <text className="text-xs fill-text-muted" opacity="0.5">
+        <text className="text-sm fill-text-muted" opacity="0.5" aria-hidden="true">
             <textPath href="#textCircle" startOffset="50%" textAnchor="middle">
                 ✦ WONDERLAND TEA SOCIETY ✦
             </textPath>
@@ -629,7 +629,7 @@ const MadHatterIcon = () => (
             <rect x="20" y="35" width="40" height="8" fill="currentColor" opacity="0.3"/>
             {/* Card */}
             <rect x="35" y="25" width="10" height="15" fill="none" stroke="currentColor" strokeWidth="1" transform="rotate(-10 40 32.5)"/>
-            <text x="40" y="35" textAnchor="middle" className="text-xs fill-current">10/6</text>
+            <text x="40" y="35" textAnchor="middle" className="text-sm fill-current">10/6</text>
         </g>
     </svg>
 );
@@ -739,8 +739,10 @@ const WonderlandMap = () => (
         </g>
         
         {/* Decorative Elements */}
-        <text x="100" y="80" className="text-xs fill-text-muted italic" textAnchor="middle">
-            You&apos;re <s>mad</s> as a rabbit to come.
+        <text x="100" y="80" className="text-sm fill-text-muted italic" textAnchor="middle">
+            {/* An HTML <s> inside SVG text breaks out of the SVG when the page is parsed, so the server HTML
+                and React disagreed (hydration error #418); an SVG tspan draws the strike-through instead. */}
+            You&apos;re <tspan textDecoration="line-through">mad</tspan> as a rabbit to come.
         </text>
     </svg>
 );
@@ -802,7 +804,7 @@ const AnimatedTeacup = ({ steaming }: { steaming: boolean }) => (
         
         {/* Cup Pattern */}
         <g transform="translate(60, 65)">
-            <text className="text-xs fill-accent-burgundy" textAnchor="middle" opacity="0.5">♠</text>
+            <text className="text-sm fill-accent-burgundy" textAnchor="middle" opacity="0.5">♠</text>
         </g>
     </svg>
 );

@@ -10,7 +10,8 @@ interface NewsletterModalState {
 }
 
 const STORAGE_KEY = 'blog-newsletter-modal-state';
-const SCROLL_THRESHOLD = 0.25; // Show after scrolling 25% of page
+// Offered once the reader reaches the end of the post, never over the text mid-read.
+const SCROLL_THRESHOLD = 0.9;
 const DELAY_MS = 3000; // Wait 3 seconds after scroll threshold
 const COOLDOWN_DAYS = 1; // Don't show again for 1 day if dismissed
 
@@ -97,8 +98,14 @@ export function useBlogNewsletterModal() {
         clearTimeout(timeoutId);
       }
 
-      // Set timeout to show modal after delay
+      // Set timeout to show modal after delay; if the reader has gone back up
+      // into the text by then, the offer waits for the next time they reach the end.
       const newTimeoutId = setTimeout(() => {
+        const nowDenom = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY / nowDenom < SCROLL_THRESHOLD) {
+          setHasScrolledEnough(false);
+          return;
+        }
         if (shouldShowModal()) {
           setShowModal(true);
           

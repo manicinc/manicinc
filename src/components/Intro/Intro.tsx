@@ -14,10 +14,9 @@ const Intro = () => {
       // Added more padding: px-8 sm:px-12 md:px-16 lg:px-20
       className="intro-wrapper relative overflow-hidden py-20 sm:py-24 md:py-28 lg:py-32 px-8 sm:px-12 md:px-16 lg:px-20"
       style={{
-        // Background using theme variables for the overlay
-        background: `linear-gradient(var(--bg-overlay-start, rgba(32, 22, 36, 0.85)), var(--bg-overlay-end, rgba(32, 22, 36, 0.98))), url(//images.weserv.nl/?url=i.imgur.com/6QJjYMe.jpg) center center / cover no-repeat fixed`,
-        backgroundSize: "cover",
-        backgroundPosition: "center center",
+        // Theme overlay only. The photo behind it came from a third-party image proxy that
+        // answered 404, and it sat under a 85-98% overlay anyway.
+        background: `linear-gradient(var(--bg-overlay-start, rgba(32, 22, 36, 0.85)), var(--bg-overlay-end, rgba(32, 22, 36, 0.98)))`,
       }}
     >
       {/* Centering Container */}

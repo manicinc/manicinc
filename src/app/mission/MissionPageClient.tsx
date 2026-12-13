@@ -89,7 +89,7 @@ const MissionPageClient = () => {
         <div className="mission-page"> {/* Base class for page */}
              {/* <Nav /> */} {/* Assume Nav is in RootLayout */}
 
-            <main className="flex-grow">
+            <div className="flex-grow">
                 {/* --- Hero Section --- */}
                 <section className="mission-hero-section">
                     <div className="hero-background">
@@ -100,7 +100,7 @@ const MissionPageClient = () => {
                     </div>
                     <div className="container mx-auto px-4 relative z-10">
                         <motion.div
-                            initial="hidden" animate="visible" variants={staggerContainer}
+                            initial={false} animate="visible" variants={staggerContainer}
                             className="max-w-3xl mx-auto text-center"
                         >
                             <motion.div variants={fadeIn} className="mb-5">
@@ -134,7 +134,7 @@ const MissionPageClient = () => {
                     <div className="container mx-auto px-4">
                         <motion.div
                             className="max-w-4xl mx-auto text-center"
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={staggerContainer}
                         >
                             <motion.h2 variants={fadeIn} className="section-title">
                                 The Compass & The Chaos
@@ -162,14 +162,14 @@ const MissionPageClient = () => {
                     <div className="container mx-auto px-4">
                         <motion.div
                             className="max-w-4xl mx-auto text-center mb-10 md:mb-12" /* Reduced bottom margin */
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
                         >
                             <motion.h2 variants={fadeIn} className="section-title">Core Directives</motion.h2>
                             <motion.p variants={fadeIn} className="section-subtitle">Foundational principles encoded in our operational matrix.</motion.p>
                         </motion.div>
                         <motion.div
                             className="pillar-grid"
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer}
                         >
                             {/* Pillar Cards */}
                             <motion.div variants={fadeIn} whileHover={cardHover} className="pillar-card">
@@ -203,7 +203,7 @@ const MissionPageClient = () => {
                     <div className="container mx-auto px-4">
                         <motion.div
                             className="max-w-4xl mx-auto text-center"
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
                         >
                             <motion.h2 variants={fadeIn} className="section-title">Manic Games Platform</motion.h2>
                             <motion.p variants={fadeIn} className="body-text">
@@ -223,7 +223,7 @@ const MissionPageClient = () => {
                     <div className="container mx-auto px-4">
                         <motion.div
                             className="max-w-3xl mx-auto text-center"
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
                         >
                             <motion.h2 variants={fadeIn} className="section-title">Open Wavelengths</motion.h2>
                             <motion.p variants={fadeIn} className="body-text">
@@ -245,7 +245,7 @@ const MissionPageClient = () => {
                 <section className="mission-section text-center">
                     <div className="container mx-auto px-4">
                         <motion.div
-                            initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
+                            initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}
                         >
                             <motion.h2 variants={fadeIn} className="section-title">Descend Further</motion.h2>
                             <motion.p variants={fadeIn} className="section-subtitle">Navigate the adjacent realities.</motion.p>
@@ -272,7 +272,7 @@ const MissionPageClient = () => {
                         </motion.div>
                     </div>
                 </section>
-            </main>
+            </div>
 
             {/* --- Self-Contained Styles --- */}
             <style jsx global>{`
