@@ -64,6 +64,9 @@ jobs:
           MANIC_PLAUSIBLE_DOMAIN: manic.agency
           MANIC_GA4_ID: G-TEST000000
           MANIC_CLARITY_ID: testclarity
+          # A placeholder Web3Forms key, so the contact form posts; the consent
+          # tests answer its endpoint themselves.
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: pr-check-web3forms-key
 
       - name: Tests
         run: node --test tests/static-export-mail-routes.test.mjs tests/seo-export.test.mjs

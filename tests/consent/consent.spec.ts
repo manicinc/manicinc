@@ -88,6 +88,8 @@ test.describe('the site', () => {
       const link = footer.getByRole('link', { name: ANALYTICS_WORDS.legend, exact: true });
       await expect(link, path).toHaveCount(1);
       await expect(link, path).toHaveAttribute('href', '/privacy#analytics-choices');
+      // a tap target 44 px tall, like the bar's keys
+      expect((await link.boundingBox())?.height ?? 0, path).toBeGreaterThanOrEqual(44);
       await expect(footer.locator('[data-analytics-choice-status]'), path).toHaveText(
         `${ANALYTICS_WORDS.status.unanswered} ${ANALYTICS_WORDS.purposes.count!.short}`,
       );
@@ -139,12 +141,107 @@ test.describe('the site', () => {
   });
 
   test('the contact form sends with no analytics answer and after Reject all', async ({ page }) => {
+    // Web3Forms answered here: the message reaches the form's endpoint, under the page's own policy, and goes no further.
+    const sent: string[] = [];
+    await page.route('https://api.web3forms.com/submit', async (route) => {
+      sent.push(route.request().method());
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
+    });
     await page.goto(new URL('/contact', ORIGIN).toString());
-    const send = page.getByRole('button', { name: /transmit message/i });
+    const form = page.locator('form.contact-form');
+    const send = form.getByRole('button', { name: /transmit message/i });
+    const fill = async () => {
+      await form.locator('input[type="text"]').first().fill('Test Person');
+      await form.locator('input[type="email"]').fill('test@example.com');
+      await form.locator('textarea').fill('A message long enough to pass the form check.');
+    };
+    // no answer yet: the bar is open
+    await expect(bar(page)).toHaveCount(1);
+    await fill();
     await expect(send).toBeEnabled();
+    await send.click();
+    await expect(form.getByText(/Message sent successfully/)).toBeVisible();
+    expect(sent).toEqual(['POST']);
+    // after Reject all
     await bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.reject, exact: true }).click();
-    await expect(send).toBeEnabled();
+    await fill();
+    await send.click();
+    await expect.poll(() => sent.length).toBe(2);
     await expect(page.getByText(/cookies required/i)).toHaveCount(0);
+  });
+
+  test('nothing fixed on the page covers the bar\'s keys at 390 px, scrolled, on a page and a post', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await answerVendors(page);
+    for (const path of ['/', '/blog/tutorials/contribute']) {
+      await page.goto(new URL(path, ORIGIN).toString());
+      await expect(bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true })).toBeVisible();
+      await page.mouse.wheel(0, 900);
+      await page.waitForTimeout(800);
+      // every key answers a tap anywhere along it: five points from end to end
+      const covered = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const key of document.querySelectorAll<HTMLElement>('section[data-consent-bar] .ac-key')) {
+          const r = key.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          for (const f of [0.04, 0.25, 0.5, 0.75, 0.96]) {
+            const x = r.left + r.width * f;
+            const y = r.top + r.height / 2;
+            const hit = document.elementFromPoint(x, y);
+            if (!hit || !key.contains(hit)) out.push(`${(key.textContent || '').trim()} at ${Math.round(x)},${Math.round(y)}: ${hit ? hit.tagName.toLowerCase() + '.' + String(hit.className).slice(0, 60) : 'nothing'}`);
+          }
+        }
+        return out;
+      });
+      expect(covered, path).toEqual([]);
+    }
+    await context.close();
+  });
+
+  test('a refusal given in the earlier banner carries: no count on the first visit, the count\'s switch off, and the earlier keys and cookies cleared', async ({ page }) => {
+    let events = 0;
+    await page.route(PLAUSIBLE_ENDPOINT, async (route) => {
+      events += 1;
+      await route.fulfill({ status: 202, body: '' });
+    });
+    // the earlier banner's "Essential only", as it stored it, and the cookies it and the vendors set
+    await page.context().addCookies(
+      ['manic_consent', 'manic_functional', '_ga', '_ga_TEST', '_clck', '_clsk'].map((name) => ({ name, value: '1', url: ORIGIN })),
+    );
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded') !== null) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('manic_cookie_consent', JSON.stringify({ preferences: { essential: true, analytics: false, functional: false, marketing: false }, version: '1.0', timestamp: 1 }));
+    });
+    await page.goto(new URL('/', ORIGIN).toString());
+    await expect(bar(page)).toHaveCount(1);
+    await page.waitForTimeout(800);
+    expect(events).toBe(0);
+    expect(await page.evaluate(() => localStorage.getItem('plausible_ignore'))).toBe('true');
+    expect(await page.evaluate(() => localStorage.getItem('manic_cookie_consent'))).toBeNull();
+    const left = (await page.context().cookies()).map((c) => c.name).filter((n) => /^(manic_|_ga|_cl)/.test(n));
+    expect(left).toEqual([]);
+    await bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.choose, exact: true }).click();
+    await expect(bar(page).getByRole('switch', { name: ANALYTICS_WORDS.purposes.count!.label })).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test('an earlier yes carries nothing: the count runs by default, measurement and recordings wait for the new bar', async ({ page }) => {
+    const asked: string[] = [];
+    await page.route('https://www.googletagmanager.com/**', async (route) => {
+      asked.push('google');
+      await route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+    });
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded') !== null) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('manic_cookie_consent', JSON.stringify({ preferences: { essential: true, analytics: true, functional: true, marketing: true }, version: '1.0', timestamp: 1 }));
+    });
+    await page.goto(new URL('/', ORIGIN).toString());
+    await expect(bar(page)).toHaveCount(1);
+    await page.waitForTimeout(800);
+    expect(asked).toEqual([]);
+    expect(await page.evaluate(() => localStorage.getItem('plausible_ignore'))).toBeNull();
   });
 });
 
