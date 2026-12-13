@@ -84,8 +84,8 @@ npm run lint             # ESLint + auto-fix
 
 ### Build Scripts
 ```bash
-npm run build            # Production build with auto image optimization + sitemap
-npm run build:lfs        # Production build with LFS pull + optimization + sitemap
+npm run build            # Production build with auto image optimization
+npm run build:lfs        # Production build with LFS pull + optimization
 npm run build:static     # Static export for GitHub Pages
 npm run build:static:lfs # Static export with LFS pull for deployment
 npm run start            # Start production server
@@ -125,9 +125,7 @@ npm run clean:all                  # Full cleanup including Next.js cache
 
 ### Analysis & SEO
 ```bash
-npm run sitemap          # Generate sitemap manually
 npm run analyze          # Bundle size analysis (requires ANALYZE=true)
-npm run postbuild        # Post-build sitemap generation (auto-runs)
 ```
 
 ## Image Optimization
@@ -315,7 +313,8 @@ html.dark {
 
 ✅ **Automated SEO**: Dynamic meta tags, OpenGraph, Twitter cards  
 ✅ **Structured Data**: JSON-LD for rich snippets  
-✅ **Sitemaps**: Auto-generated with `next-sitemap`
+✅ **Sitemap**: `src/app/sitemap.xml/route.ts`, with each page's last content change as lastmod
+✅ **IndexNow**: after each deploy, new and changed pages are sent to api.indexnow.org (`scripts/indexnow-ping.mjs`)
 ✅ **Smart Image Optimization**: Parallel processing, automatic presets  
 ✅ **Modern Formats**: WebP + optional AVIF generation  
 ✅ **Accessibility**: WCAG compliance, semantic HTML  
@@ -339,17 +338,18 @@ The site recently received a comprehensive optimization pass focused on faster i
 
 - SEO
   - Robots updated to allow LLM crawlers (GPTBot, ChatGPT-User, Google-Extended)
-  - Dynamic sitemap generation (runs in build via prebuild)
-  - Canonical URLs across pages
+  - Sitemap from `src/app/sitemap.xml/route.ts`: posts and projects dated by their frontmatter or last commit, other pages by the last commit to their files
+  - Every page's title, description, canonical, og:url and social card come from `pageMetadata()` in `src/lib/pageMetadata.ts`
+  - Removed project pages redirect to the closest live page (`scripts/export-redirects.mjs`, run after `next build`)
+  - IndexNow key file in `public/`; the deploy sends new and changed pages after the new sitemap is live
   - Internal cross-linking: related projects on posts and related posts on projects
   - FAQ page added at `/faq` (+ JSON-LD FAQ schema)
 
 - Structured Data (JSON‑LD)
-  - Organization, WebSite (root)
-  - Breadcrumb (posts & projects)
-  - SoftwareApplication (project pages)
+  - Organization, WebSite (root): only facts the site states (no address, map position or hours)
+  - Breadcrumb (posts, projects, list pages, team)
+  - CreativeWork (project pages)
   - Article (blog posts)
-  - LocalBusiness (root; optional for local signals)
   - FAQ (FAQ page)
   - HowTo (tutorial posts where relevant)
   - Review (testimonials/endorsements where relevant)
@@ -365,8 +365,8 @@ import ArticleSchema from '@/components/SEO/ArticleSchema';
 <ArticleSchema post={post} url={`/blog/${post.category}/${post.slug}`} />
 
 // Project page
-import SoftwareApplicationSchema from '@/components/SEO/SoftwareApplicationSchema';
-<SoftwareApplicationSchema project={project} />
+import ProjectSchema from '@/components/SEO/ProjectSchema';
+<ProjectSchema project={project} />
 
 // FAQ page
 import FAQSchema from '@/components/SEO/FAQSchema';

@@ -2,51 +2,10 @@
 import type { Metadata } from 'next';
 import Link from "next/link";
 import { getAllPosts } from '@/lib/getAllPosts';
+import { pageMetadata } from '@/lib/pageMetadata';
 
 // SEO Metadata for Tags Index Page
-export const metadata: Metadata = {
-    title: 'Content Tags - Browse by Topics | Manic Agency',
-    description: 'Explore Manic Agency content organized by tags and topics. Browse articles by AI, blockchain, creative development, experimental coding, and more.',
-    keywords: [
-        'content tags',
-        'blog topics',
-        'content categories',
-        'AI articles',
-        'blockchain content',
-        'creative development',
-        'experimental coding',
-        'technology topics',
-        'development insights',
-        'innovation content'
-    ],
-    authors: [{ name: 'Manic Agency', url: 'https://manic.agency' }],
-    alternates: {
-        canonical: '/tags'
-    },
-    openGraph: {
-        type: 'website',
-        url: '/tags',
-        title: 'Content Tags - Browse by Topics | Manic Agency',
-        description: 'Explore Manic Agency content organized by tags and topics. Browse articles by AI, blockchain, creative development, and more.',
-        images: [
-            {
-                url: '/og-default.webp',
-                width: 1200,
-                height: 630,
-                alt: 'Manic Agency Content Tags'
-            }
-        ]
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Content Tags - Browse by Topics | Manic Agency',
-        description: 'Explore Manic Agency content organized by tags and topics. Browse articles by AI, blockchain, creative development, and more.',
-        images: [{
-            url: '/og-default.webp',
-            alt: 'Manic Agency Content Tags'
-        }]
-    }
-};
+export const metadata: Metadata = pageMetadata({ path: "/tags", title: "Tags", description: "Browse the Manic Agency blog by topic: AI, language models, open source, tutorials, research and more." });
 
 export default function TagsIndexPage() {
   // Get all posts to extract unique tags

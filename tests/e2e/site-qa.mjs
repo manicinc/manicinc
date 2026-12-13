@@ -72,6 +72,7 @@ function exportedRoutes() {
       if (!name.endsWith('.html')) continue;
       const rel = relative(outDir, full).replace(/\\/g, '/').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
       if (['404', '_not-found', 'offline'].includes(rel)) continue;
+      if (/http-equiv="refresh"/i.test(readFileSync(full, 'utf8'))) continue; // redirect pages for removed projects
       routes.push('/' + rel);
     }
   };

@@ -54,6 +54,11 @@ jobs:
           find public -name "*.jpg" -size -1k -exec echo "Possible LFS pointer: {}" \; || true
           find public -name "*.gif" -size -1k -exec echo "Possible LFS pointer: {}" \; || true
 
+      # The sitemap now live, so the IndexNow step after the deploy can list
+      # only the pages that are new or changed.
+      - name: Save the live sitemap
+        run: curl -fsS --max-time 30 https://manic.agency/sitemap.xml -o "$RUNNER_TEMP/sitemap-before.xml" || echo "No live sitemap; every page will be sent."
+
       - name: Build
         # This runs 'next build' and automatically exports to 'out'
         run: npm run build:static:lfs
@@ -100,3 +105,10 @@ jobs:
         with:
           branch: gh-pages # Deploy to this branch
           folder: out      # Deploy the 'out' folder contents
+
+      # Tell IndexNow search engines (Bing and others) which pages changed.
+      # Waits for GitHub Pages to serve the new sitemap; never fails the deploy.
+      - name: Ping IndexNow with the changed pages
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/indexnow-ping.mjs "$RUNNER_TEMP/sitemap-before.xml" out/sitemap.xml

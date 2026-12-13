@@ -1,63 +1,43 @@
 // src/components/SEO/OrganizationSchema.tsx
-"use client";
+// Only facts the site itself states: name, logo, contact email (the contact
+// page), founders (the team page) and the profiles linked in the footer. No
+// street address, map position or opening hours: the studio works remotely.
+import { SITE_URL } from '@/lib/pageMetadata';
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export default function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     "name": "Manic Agency",
-    "alternateName": "MANIC AGENCY",
-    "url": "https://manic.agency",
-    "logo": "https://manic.agency/manic-logo.png",
-    "description": "Digital innovation studio specializing in emergent AI technologies, web development, and creative digital solutions.",
-    "foundingDate": "2024",
-    "founders": [
-      {
-        "@type": "Person",
-        "name": "Johnny Gall"
-      }
+    "legalName": "Manic Agency LLC",
+    "url": SITE_URL,
+    "logo": `${SITE_URL}/logo-transparent.png`,
+    "description": "Manic Agency designs and builds AI software, apps and websites.",
+    "email": "team@manic.agency",
+    "founder": [
+      { "@type": "Person", "name": "Johnny Dunn" },
+      { "@type": "Person", "name": "Nathan Franc" }
     ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA",
-      "addressCountry": "US"
-    },
     "sameAs": [
       "https://github.com/manicinc",
-      "https://twitter.com/manicinc"
+      "https://x.com/manicagency",
+      "https://www.linkedin.com/company/manic-agency-llc/",
+      "https://instagram.com/manic.agency"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "contactType": "general",
-      "email": "contact@manic.agency",
-      "url": "https://manic.agency/contact"
+      "contactType": "customer support",
+      "email": "team@manic.agency",
+      "url": `${SITE_URL}/contact`
     },
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "AI Development",
-          "description": "Custom AI solutions, integrations, and applications"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Web Development",
-          "description": "Modern web applications with cutting-edge technologies"
-        }
-      }
-    ],
     "knowsAbout": [
-      "Artificial Intelligence",
-      "Web Development", 
-      "Open Source Software",
-      "Digital Design",
-      "Voice Interfaces",
-      "Knowledge Management Systems"
+      "Artificial intelligence",
+      "Web development",
+      "Open source software",
+      "Product design"
     ]
   };
 

@@ -2,6 +2,8 @@ import { getAllPosts } from "@/lib/getAllPosts";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { BlogPost } from "@/types/blog";
+import { pageMetadata } from '@/lib/pageMetadata';
+import type { Metadata } from 'next';
 
 export async function generateStaticParams() {
     const posts = getAllPosts();
@@ -27,7 +29,12 @@ export async function generateStaticParams() {
   
 
 
-// Rest of your TagPage component...
+export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
+    const { tag } = await params;
+    const display = decodeURIComponent(tag);
+    return pageMetadata({ path: `/tags/${tag}`, title: `Posts tagged ${display}`, description: `Manic Agency blog posts tagged ${display}: research, tutorials and essays on the topic.` });
+}
+
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
     const { tag } = await params;
     const posts: BlogPost[] = getAllPosts().filter((post: BlogPost) =>

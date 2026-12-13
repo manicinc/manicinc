@@ -20,71 +20,20 @@ import {
 } from './HomeClientSections';
 
 import InView from '@/components/InView';
+import { pageMetadata } from '@/lib/pageMetadata';
 
 // SEO Metadata for Homepage
 export const metadata: Metadata = {
-    title: 'Manic Agency - AI Agency Los Angeles | Web3 AR/VR Development',
-    description: 'Manic Agency is a Los Angeles-based AI agency specializing in AI automation, Web3 development, AR/VR experiences, and metaverse solutions. We build intelligent systems that transform businesses.',
-    keywords: [
-        'AI agency Los Angeles',
-        'AI automation agency',
-        'Los Angeles AI development',
-        'Web3 development agency',
-        'AR VR development company',
-        'metaverse development',
-        'AI implementation services',
-        'business automation AI',
-        'blockchain development LA',
-        'creative technology agency',
-        'AI consulting Los Angeles',
-        'machine learning agency',
-        'generative AI development',
-        'immersive experience design',
-        'digital transformation AI'
-    ],
-    authors: [{ name: 'Manic Agency', url: 'https://manic.agency' }],
-    creator: 'Manic Agency',
-    publisher: 'Manic Agency LLC',
-    alternates: {
-        canonical: '/'
-    },
-    openGraph: {
-        type: 'website',
-        locale: 'en_US',
-        url: '/',
-        siteName: 'Manic Agency',
-        title: 'Manic Agency - AI Agency Los Angeles | Web3 AR/VR Development',
-        description: 'Los Angeles-based AI agency specializing in AI automation, Web3 development, AR/VR experiences, and metaverse solutions. Transform your business with intelligent systems.',
-        images: [
-            {
-                url: '/og-default.webp',
-                width: 1200,
-                height: 630,
-                alt: 'Manic Agency - AI Agency Los Angeles - Web3 AR/VR Development'
-            }
-        ]
-    },
-    twitter: {
-        card: 'summary_large_image',
-        site: '@manicagency',
-        creator: '@manicagency',
-        title: 'Manic Agency - AI Agency Los Angeles | Web3 AR/VR Development',
-        description: 'Los Angeles-based AI agency specializing in AI automation, Web3 development, AR/VR experiences, and metaverse solutions.',
-        images: [{
-            url: '/og-default.webp',
-            alt: 'Manic Agency - AI Agency Los Angeles'
-        }]
-    },
+    ...pageMetadata({
+        path: '/',
+        absoluteTitle: true,
+        title: 'Manic Agency | AI Agency in Los Angeles',
+        description: 'Manic Agency designs and builds AI software, apps and websites: AI engineering, web and mobile development, design and data work, from Los Angeles.',
+    }),
     robots: {
         index: true,
         follow: true,
-        googleBot: {
-            index: true,
-            follow: true,
-            'max-video-preview': -1,
-            'max-image-preview': 'large',
-            'max-snippet': -1
-        }
+        googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
     verification: {
         google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
