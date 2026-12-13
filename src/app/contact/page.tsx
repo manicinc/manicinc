@@ -740,7 +740,9 @@ const WonderlandMap = () => (
         
         {/* Decorative Elements */}
         <text x="100" y="80" className="text-sm fill-text-muted italic" textAnchor="middle">
-            You&apos;re <s>mad</s> as a rabbit to come.
+            {/* An HTML <s> inside SVG text breaks out of the SVG when the page is parsed, so the server HTML
+                and React disagreed (hydration error #418); an SVG tspan draws the strike-through instead. */}
+            You&apos;re <tspan textDecoration="line-through">mad</tspan> as a rabbit to come.
         </text>
     </svg>
 );

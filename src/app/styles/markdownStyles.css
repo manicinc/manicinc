@@ -985,3 +985,9 @@ html.dark .blog-content blockquote em {
 .project-code-block-wrapper, .project-code-block-wrapper code, .project-code-block-wrapper span {
   font-size: max(14px, 0.85em) !important;
 }
+
+/* Line numbers and inline code also read at 14 px or more. */
+.linenumber, .react-syntax-highlighter-line-number,
+.blog-content code, .project-prose code, .project-prose .project-inline-code {
+  font-size: max(14px, 0.85em) !important;
+}
