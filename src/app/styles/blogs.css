@@ -231,14 +231,7 @@ html.dark {
   }
 }
 
-/* Apply animations to elements */
-.blog-card {
-  animation: fadeIn 0.5s ease-out;
-}
-
-.blog-sidebar {
-  animation: slideInLeft 0.3s ease-out;
-}
+/* No load-in animation on cards or the sidebar: they are on screen at first paint. */
 
 /* ============================================
    DEBUG MODE (for development)
