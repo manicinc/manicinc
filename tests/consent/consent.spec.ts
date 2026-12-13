@@ -199,7 +199,7 @@ test.describe('the site', () => {
     await context.close();
   });
 
-  test('a refusal given in the earlier banner carries: no count on the first visit, the count\'s switch off, and the earlier keys and cookies cleared', async ({ page }) => {
+  test('a refusal given in the earlier banner carries as a refusal of everything: no count, no bar, the earlier keys and cookies cleared', async ({ page }) => {
     let events = 0;
     await page.route(PLAUSIBLE_ENDPOINT, async (route) => {
       events += 1;
@@ -215,15 +215,18 @@ test.describe('the site', () => {
       localStorage.setItem('manic_cookie_consent', JSON.stringify({ preferences: { essential: true, analytics: false, functional: false, marketing: false }, version: '1.0', timestamp: 1 }));
     });
     await page.goto(new URL('/', ORIGIN).toString());
-    await expect(bar(page)).toHaveCount(1);
+    await expect(page.locator('footer.site-footer [data-analytics-choice-status]')).toHaveText(`${ANALYTICS_WORDS.status.lead} ${ANALYTICS_WORDS.status.none}`);
     await page.waitForTimeout(800);
+    await expect(page.locator('section[data-consent-bar]')).toHaveCount(0);
     expect(events).toBe(0);
     expect(await page.evaluate(() => localStorage.getItem('plausible_ignore'))).toBe('true');
     expect(await page.evaluate(() => localStorage.getItem('manic_cookie_consent'))).toBeNull();
     const left = (await page.context().cookies()).map((c) => c.name).filter((n) => /^(manic_|_ga|_cl)/.test(n));
     expect(left).toEqual([]);
-    await bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.choose, exact: true }).click();
-    await expect(bar(page).getByRole('switch', { name: ANALYTICS_WORDS.purposes.count!.label })).toHaveAttribute('aria-checked', 'false');
+    // the choices on the privacy page open with every switch off
+    await page.goto(new URL('/privacy#analytics-choices', ORIGIN).toString());
+    const choices = page.getByRole('group', { name: ANALYTICS_WORDS.legend });
+    await expect(choices.getByRole('switch', { name: ANALYTICS_WORDS.purposes.count!.label })).toHaveAttribute('aria-checked', 'false');
   });
 
   test('an earlier yes carries nothing: the count runs by default, measurement and recordings wait for the new bar', async ({ page }) => {
