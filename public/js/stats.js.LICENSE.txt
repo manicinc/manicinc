@@ -1,0 +1,16 @@
+stats.js is the classic tracker script of Plausible Community Edition v3.2.1 (tracker/npm_package in
+https://github.com/plausible/analytics at tag v3.2.1), vendored with one change, made on 21 October 2026: its
+engagement send, w() (triggerEngagement in tracker/src/engagement.js), reads Plausible's own flag
+(plausible_ignore in the browser's storage) before it sends, as its page views do, and once the flag is set
+ignores the rest of that page's engagement, as an ignored page view does, so a refusal made on a page stops its
+engagement events at once. Its licence:
+
+MIT License
+
+Copyright 2020 Plausible Insights OÜ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

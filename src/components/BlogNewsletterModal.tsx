@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 // Use lazy-loaded motion for better performance
 import { motion, AnimatePresence } from '@/components/LazyMotion';
-import { useAnalytics } from './Analytics';
 
 interface BlogNewsletterModalProps {
   onClose: () => void;
@@ -11,7 +10,6 @@ interface BlogNewsletterModalProps {
 }
 
 export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsletterModalProps) {
-  const { trackEvent, canTrack } = useAnalytics();
   const [isVisible, setIsVisible] = useState(true);
   const [isSubscriber, setIsSubscriber] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -55,53 +53,24 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
     checkSubscriberStatus();
   }, []);
 
-  useEffect(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_shown', {
-        page: window.location.pathname,
-        is_subscriber: isSubscriber
-      });
-    }
-  }, [canTrack, trackEvent, isSubscriber]);
-
   const handleClose = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_closed', {
-        page: window.location.pathname,
-        action: 'close',
-        is_subscriber: isSubscriber
-      });
-    }
     setIsVisible(false);
     setTimeout(onClose, 300);
-  }, [canTrack, trackEvent, isSubscriber, onClose]);
+  }, [onClose]);
 
   const handleNeverShow = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_dismissed', {
-        page: window.location.pathname,
-        action: 'never_show',
-        is_subscriber: isSubscriber
-      });
-    }
     setIsVisible(false);
     setTimeout(onNeverShow, 300);
-  }, [canTrack, trackEvent, isSubscriber, onNeverShow]);
+  }, [onNeverShow]);
 
   const handleSignUpClick = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_signup_clicked', {
-        page: window.location.pathname
-      });
-    }
-    
     // Scroll to newsletter section
     const newsletterSection = document.getElementById('newsletter-section');
     if (newsletterSection) {
       newsletterSection.scrollIntoView({ behavior: 'smooth' });
       handleClose();
     }
-  }, [canTrack, trackEvent, handleClose]);
+  }, [handleClose]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {

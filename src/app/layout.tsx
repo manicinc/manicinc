@@ -1,4 +1,4 @@
-// src/app/layout.tsx (with Google Analytics)
+// src/app/layout.tsx
 import { ReactNode } from "react";
 import { Inter, Playfair_Display, IBM_Plex_Mono } from 'next/font/google';
 
@@ -7,9 +7,7 @@ import { Nav } from "@/components/Nav";
 import Footer from "@/components/Footer/Footer";
 import LayoutClient from "./LayoutClient"; 
 import { ThemeProvider } from '@/context/ThemeContext';
-import { CookieProvider } from '@/context/CookieProvider';
 import DynamicFavicon from '@/components/Base/DynamicFavicon';
-import Analytics from '@/components/Analytics';
 import ScrollToTopHandler from '@/components/ScrollBtns/ScrollToTopHandler';
 import TrailingSlashHandler from '@/components/TrailingSlashHandler';
 import { SenderScript } from '@/components/SenderScript';
@@ -22,10 +20,17 @@ import WebSiteSchema from '@/components/SEO/WebSiteSchema';
 import PrefetchLinks from '@/components/PrefetchLinks';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import SkipToContent from '@/components/SkipToContent';
-import GlobalEventTracking from '@/components/GlobalEventTracking';
+import { AnalyticsLoaders } from '@framerslab/analytics-consent/react';
+import SiteConsentBar from '@/components/Analytics/SiteConsentBar';
+import Pageviews from '@/components/Analytics/Pageviews';
+import { SITE_ANALYTICS } from '@/lib/analytics/site';
+import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
+import { LEGACY_ANSWER_SCRIPT } from '@/lib/analytics/legacy';
 
 // Import Styles
 import "./styles/globals.css";
+import "@framerslab/analytics-consent/consent.css";
+import "./styles/consent.css";
 import StyledJsxRegistry from "./StyledJsxRegistry";
 
 // Preload critical above-fold images
@@ -34,8 +39,6 @@ import StyledJsxRegistry from "./StyledJsxRegistry";
 
 // Import SEO helper
 import { rootMetadata } from '@/lib/pageMetadata';
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID; // Read GA ID from env
 
 // --- Font Definitions ---
 const inter = Inter({ 
@@ -83,6 +86,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ${ibmPlexMono.variable}
         `} suppressHydrationWarning>
       <head>
+        {/* Other sites, the analytics services among them, see this site's origin as the referrer, never a page's path or query. */}
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+
         {/* Preconnect only to hosts every visitor needs. Analytics hosts load after consent. */}
         <link rel="preconnect" href="https://eocampaign1.com" />
 
@@ -107,7 +113,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           // Giscus comments, and the analytics hosts that load only after consent.
           <meta 
             httpEquiv="Content-Security-Policy" 
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;" 
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.web3forms.com https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;" 
           />
         )}
         
@@ -119,7 +125,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </>
         )}
         
-        {/* Google Analytics - Removed from here, handled by Analytics component with consent */}
+        {/* The analytics bootstrap, after the policy above that names the hosts it may load: it reads the visitor's
+            stored answer and the browser's privacy signal before the page's own scripts run, then loads the cookieless
+            count and, only under their purpose's yes, Google Analytics and Clarity. The site is a static export, so no
+            request reaches this script and nobody is signed in. */}
+        {SITE_ANALYTICS && (
+          <>
+            {/* The earlier banners' answer, read once before the bootstrap: a refusal carries, a yes does not. */}
+            <script dangerouslySetInnerHTML={{ __html: LEGACY_ANSWER_SCRIPT }} />
+            <AnalyticsLoaders config={SITE_ANALYTICS.config} nonce={undefined} gpcHeader={false} signedIn={false} account={null} scope={SITE_ANALYTICS.scope} />
+          </>
+        )}
 
         <script dangerouslySetInnerHTML={{ __html: `
         (function() {
@@ -188,7 +204,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         })();
       `}} />
       </head>
-      <body>
+      <body data-clarity-mask="True">
+        {/* data-clarity-mask: Clarity masks every piece of text on the page (it records only after a yes to recordings). */}
         <StyledJsxRegistry>
         {/* Structured Data for SEO */}
         <OrganizationSchema />
@@ -196,21 +213,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         
         <DOMErrorBoundary fallback={<ErrorFallback />}>
           <ThemeProvider>
-            <CookieProvider>
-              <GlobalDOMErrorHandler />
-              <TrailingSlashHandler />
-              <DynamicFavicon />
-              <PrefetchLinks />
-              <ServiceWorkerRegistration />
-              <SkipToContent />
-              <Nav />
-              <main role="main" id="main-content">{children}</main>
-              <Footer />
-              <ScrollToTopHandler />
-              <Analytics />
-              <GlobalEventTracking />
-              <LayoutClient />
-            </CookieProvider>
+            <GlobalDOMErrorHandler />
+            <TrailingSlashHandler />
+            <DynamicFavicon />
+            <PrefetchLinks />
+            <ServiceWorkerRegistration />
+            <SkipToContent />
+            <Nav />
+            <main role="main" id="main-content">{children}</main>
+            <Footer analyticsChoices={SITE_ANALYTICS !== null} />
+            <ScrollToTopHandler />
+            {SITE_ANALYTICS && (
+              <SiteConsentBar words={ANALYTICS_WORDS} purposes={SITE_ANALYTICS.purposes} publicPaths={SITE_ANALYTICS.config.publicPaths} scope={SITE_ANALYTICS.scope} />
+            )}
+            <Pageviews />
+            <LayoutClient />
           </ThemeProvider>
         </DOMErrorBoundary>
         </StyledJsxRegistry>

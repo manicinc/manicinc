@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useAnalytics } from '@/components/Analytics';
+import { track } from '@framerslab/analytics-consent';
 
 interface EmailOctopusFormProps {
   formId: string;
@@ -21,7 +21,6 @@ export default function EmailOctopusForm({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadedRef = useRef(false);
   const scriptRef = useRef<HTMLScriptElement | null>(null);
-  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -71,7 +70,7 @@ export default function EmailOctopusForm({
               node.querySelector?.('.emailoctopus-success-message') ||
               node.classList?.contains('emailoctopus-success-message');
             if (success) {
-              trackEvent('newsletter_signup_success', { provider: 'emailoctopus', form_id: formId, variant });
+              track('newsletter_signup_success', { provider: 'emailoctopus', form_id: formId, variant });
               observer.disconnect();
               return;
             }
@@ -85,7 +84,7 @@ export default function EmailOctopusForm({
         const formEl = container.querySelector('form');
         if (formEl) {
           formEl.addEventListener('submit', () => {
-            trackEvent('newsletter_submit', { provider: 'emailoctopus', form_id: formId, variant });
+            track('newsletter_submit', { provider: 'emailoctopus', form_id: formId, variant });
           }, { once: true });
           return true;
         }

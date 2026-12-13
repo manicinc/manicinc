@@ -26,7 +26,6 @@ export const codeSplitPoints = {
   markdownRenderer: () => import('@/components/MarkdownRenderer'),
   emblaCarousel: () => import('@/components/EmblaCarousel'),
   projectCarousel: () => import('@/components/Project/ProjectCarousel'),
-  analytics: () => import('@/components/Analytics'),
   giscusClient: () => import('@/components/Blog/GiscusClient'),
 };
 

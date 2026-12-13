@@ -2,14 +2,17 @@
 import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import CookieManageButton from '@/components/CookieManageButton';
+import { AnalyticsChoices } from '@framerslab/analytics-consent/react';
+import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
+import { SITE_ANALYTICS } from '@/lib/analytics/site';
 import { pageMetadata } from '@/lib/pageMetadata';
 
 export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Privacy policy", description: "How manic.agency handles personal data: what is collected, cookies and analytics, your rights, security and how to reach us." });
 
 export default function PrivacyPolicyPage() {
-  const effectiveDate = "January 1, 2025";
-  const lastUpdated = "January 28, 2025";
+  // The day this version took effect: the release that put the analytics choices on the site.
+  const effectiveDate = "13 December 2026";
+  const lastUpdated = "13 December 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -42,7 +45,7 @@ export default function PrivacyPolicyPage() {
                 <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5"/>
                 <path d="M8 2V6M16 2V6M3 10H21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
               </svg>
-              <span>Effective: {effectiveDate}</span>
+              <span>{`Effective ${effectiveDate}`}</span>
             </div>
             <div className="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -50,7 +53,7 @@ export default function PrivacyPolicyPage() {
                 <path d="M21 6H19C17.8954 6 17 5.10457 17 4V2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M12 8V12L15 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span>Updated: {lastUpdated}</span>
+              <span>{`Updated ${lastUpdated}`}</span>
             </div>
           </div>
         </div>
@@ -278,62 +281,85 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
 
-          {/* Section 4: Cookies */}
+          {/* Section 4: Cookies and tracking */}
           <section id="cookies" className="scroll-mt-24">
             <h2 className="flex items-center gap-3 text-2xl font-display font-semibold text-text-primary mb-4">
               <div className="w-8 h-8 rounded-lg bg-accent-sage/10 border border-accent-sage/20 flex items-center justify-center">
                 <span className="text-sm font-mono font-semibold text-accent-sage">4</span>
               </div>
-              Cookies & Tracking Technologies
+              Cookies and tracking
             </h2>
-            <div className="ml-11 space-y-6">
-              <p className="text-text-secondary">
-                We use cookies and similar tracking technologies to enhance your experience. 
-                You can control cookie preferences through our cookie consent banner.
+            <div className="ml-11 space-y-6 text-text-secondary leading-relaxed">
+              <p>
+                We count visits with our own copy of Plausible, an analytics tool that runs on a server Manic Agency LLC
+                operates (hosted by Akamai). Plausible sets no cookie and keeps nothing that names you: it records the
+                page, the site that sent you, your browser and device type, and the country worked out from your IP
+                address, which it does not store. It also counts when a message is sent from the contact form and when
+                someone signs up for the newsletter, without the message, the address or who it was. It runs by
+                default, because it identifies no one. It stops if you
+                choose Reject all or turn off Count visits without cookies, which sets <code>plausible_ignore</code> in
+                this browser&apos;s local storage.
               </p>
-              
+
+              <p>Two other services run only after you say yes, each under its own switch:</p>
               <div className="space-y-4">
-                {[
-                  {
-                    type: 'Essential Cookies',
-                    desc: 'Required for basic functionality and security. Cannot be disabled.',
-                    examples: ['Session management', 'Security tokens', 'Theme preferences']
-                  },
-                  {
-                    type: 'Analytics Cookies',
-                    desc: 'Help us understand how visitors interact with our Services.',
-                    examples: ['Google Analytics', 'Microsoft Clarity', 'Usage patterns']
-                  },
-                  {
-                    type: 'Functional Cookies',
-                    desc: 'Enable enhanced functionality and personalization.',
-                    examples: ['Language preferences', 'Display settings', 'Form data']
-                  },
-                  {
-                    type: 'Marketing Cookies',
-                    desc: 'Used for newsletter subscriptions and social features.',
-                    examples: ['Newsletter preferences', 'Social media integration', 'Comments']
-                  }
-                ].map((cookie, index) => (
-                  <div key={index} className="bg-bg-secondary rounded-xl p-5 border border-border">
-                    <h4 className="font-semibold text-text-primary mb-2">{cookie.type}</h4>
-                    <p className="text-sm text-text-secondary mb-3">{cookie.desc}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {cookie.examples.map((example, i) => (
-                        <span key={i} className="px-3 py-1 bg-bg-primary rounded-full text-sm text-text-secondary">
-                          {example}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                <div className="bg-bg-secondary rounded-xl p-5 border border-border">
+                  <h3 className="font-semibold text-text-primary mb-2">Measurement: Google Analytics</h3>
+                  <p className="text-text-secondary">
+                    Google Analytics (Google LLC) sees which pages you open, the site that sent you, and when you send a
+                    message or sign up for the newsletter. It sets the
+                    cookies <code>_ga</code> and <code>_ga_&lt;id&gt;</code> on manic.agency, which recognise this
+                    browser on your next visit and last two years. Google signals and ad personalisation are off, and
+                    the property keeps event data for two months.
+                  </p>
+                </div>
+                <div className="bg-bg-secondary rounded-xl p-5 border border-border">
+                  <h3 className="font-semibold text-text-primary mb-2">Recordings: Microsoft Clarity</h3>
+                  <p className="text-text-secondary">
+                    Microsoft Clarity records clicks, scrolling and the layout of the pages, with every piece of text
+                    masked. It sets the cookies <code>_clck</code> and <code>_clsk</code> on manic.agency, and Microsoft
+                    sets its own cookies (<code>CLID</code>, <code>MUID</code> and others) on its domains. Microsoft may
+                    use what Clarity collects for its own purposes, including advertising.
+                  </p>
+                </div>
               </div>
-              
-              <div className="bg-accent-sage/10 border border-accent-sage/20 rounded-xl p-4">
-                <p className="text-sm text-accent-sage">
-                  You can manage your cookie preferences at any time through our cookie consent banner 
-                  or by clicking <Link href="#" className="underline">here</Link>.
-                </p>
+
+              <p>
+                Google processes this data for us as our processor. Microsoft is an independent controller of what
+                Clarity collects (section 4(c) of the{' '}
+                <a href="https://clarity.microsoft.com/terms" className="underline" rel="noopener noreferrer">Clarity terms</a>), so the{' '}
+                <a href="https://privacy.microsoft.com/privacystatement" className="underline" rel="noopener noreferrer">Microsoft privacy statement</a>{' '}
+                covers its own use. Google explains its use in{' '}
+                <a href="https://policies.google.com/technologies/partner-sites" className="underline" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
+                None of the three receives what you type into our contact or newsletter forms.
+              </p>
+
+              <p>
+                On your first visit a bar asks you to choose: Reject all, Choose or Accept all. Until you answer, only the
+                cookieless count runs. You can change your answer at any time with Analytics choices in the footer of
+                every page, or with the switches below. Turning a service off stops it and deletes the cookies it set on
+                manic.agency. If your browser sends Global Privacy Control or Do Not Track, everything here stays off, the
+                count included, and the bar does not appear.
+              </p>
+
+              <p>
+                Without asking, the site keeps in this browser&apos;s local storage only what it needs to work the way
+                you set it: your theme, your reading settings on the blog, whether you closed the newsletter pop-up or
+                signed up here, and your analytics choice. These stay in your browser. The newsletter form is
+                EmailOctopus&apos;s, and it loads Google reCAPTCHA to stop spam, which sets Google&apos;s own cookies
+                when the form loads.
+              </p>
+
+              <p>
+                The cookieless count runs in our legitimate interest in knowing how the site is used, and you can turn it
+                off. Measurement and recordings run only on your consent, which you can withdraw at any time as easily as
+                you gave it.
+              </p>
+
+              <div id="analytics-choices" className="scroll-mt-24">
+                {SITE_ANALYTICS && (
+                  <AnalyticsChoices words={ANALYTICS_WORDS} purposes={SITE_ANALYTICS.purposes} scope={SITE_ANALYTICS.scope} />
+                )}
               </div>
             </div>
           </section>
@@ -555,7 +581,7 @@ export default function PrivacyPolicyPage() {
                     </tr>
                     <tr className="border-b border-border">
                       <td className="py-3">Analytics Data</td>
-                      <td className="py-3">26 months</td>
+                      <td className="py-3">Google Analytics: 2 months. Plausible: counts that name no one. Clarity: as Microsoft keeps it</td>
                     </tr>
                     <tr>
                       <td className="py-3">Legal Records</td>
@@ -711,9 +737,14 @@ export default function PrivacyPolicyPage() {
                     <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </Link>
-                <CookieManageButton className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-accent-sage text-accent-sage hover:bg-accent-sage hover:text-white font-medium rounded-xl transition-all duration-300">
-                  Manage Cookies
-                </CookieManageButton>
+                {SITE_ANALYTICS && (
+                  <a
+                    href="#analytics-choices"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-accent-sage text-accent-sage hover:bg-accent-sage hover:text-white font-medium rounded-xl transition-all duration-300"
+                  >
+                    Change your analytics choices
+                  </a>
+                )}
               </div>
             </div>
           </section>

@@ -4,8 +4,7 @@
 import { useState, useRef } from 'react';
 // Use lazy-loaded motion for better performance
 import { motion, AnimatePresence } from '@/components/LazyMotion';
-import { useAnalytics } from './Analytics';
-import { useCookieConsent } from '@/hooks/useCookieConsent';
+import { track } from '@framerslab/analytics-consent';
 import { sendContactForm } from '@/lib/web3forms';
 
 interface ContactFormState {
@@ -22,8 +21,6 @@ interface ContactFormState {
 }
 
 export default function ContactForm() {
-  const { trackEvent, canTrack } = useAnalytics();
-  const { hasConsent, canUseFunctional, canUseMarketing } = useCookieConsent();
   const formRef = useRef<HTMLFormElement>(null);
   
   const [state, setState] = useState<ContactFormState>({
@@ -41,18 +38,13 @@ export default function ContactForm() {
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
+  // A message being written or sent: the consent bar does not reload the page under it (SiteConsentBar).
+  const draftDirty =
+    state.status === 'loading' ||
+    [state.name, state.email, state.company, state.phone, state.subject, state.message, state.budget, state.timeline].some((v) => v.trim() !== '');
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Check for functional cookie consent (required for form submission)
-    if (!canUseFunctional) {
-      setState(prev => ({ 
-        ...prev, 
-        status: 'error', 
-        statusMessage: 'Functional cookies required for form submission. Please update your cookie preferences.' 
-      }));
-      return;
-    }
     
     // Validation
     if (!state.name || !state.email || !state.message) {
@@ -102,13 +94,11 @@ export default function ContactForm() {
           timeline: ''
         }));
         
-        if (canTrack) {
-          trackEvent('contact_form_submit', { 
-            has_company: !!state.company,
-            has_budget: !!state.budget,
-            message_length: state.message.length 
-          });
-        }
+        // Only that a message was sent, never what it says: each layer receives it under its purpose's answer.
+        track('contact_form_submit', {
+          has_company: state.company ? 1 : 0,
+          has_budget: state.budget ? 1 : 0,
+        });
       } else {
         setState(prev => ({ 
           ...prev, 
@@ -146,7 +136,7 @@ export default function ContactForm() {
   ];
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="contact-form space-y-6">
+    <form ref={formRef} onSubmit={handleSubmit} className="contact-form space-y-6" data-draft={draftDirty ? 'dirty' : undefined}>
       {/* Name & Email Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <motion.div
@@ -444,36 +434,30 @@ export default function ContactForm() {
         className="flex flex-col sm:flex-row gap-4 items-center justify-between"
       >
         <p className="text-sm text-text-muted">
-          {canUseFunctional ? (
-            <span className="flex items-center gap-1">
-              <SecureIcon />
-              Secure channel established. GDPR compliant.
-            </span>
-          ) : (
-            <span className="text-accent-alert">
-              Functional cookies required for form submission
-            </span>
-          )}
+          <span className="flex items-center gap-1">
+            <SecureIcon />
+            Secure channel established. GDPR compliant.
+          </span>
         </p>
         
         <motion.button
           type="submit"
-          disabled={state.status === 'loading' || !canUseFunctional}
+          disabled={state.status === 'loading'}
           className={`
             relative px-8 py-3 rounded-xl font-medium transition-all duration-300 overflow-hidden group
-            ${state.status === 'loading' || !canUseFunctional
+            ${state.status === 'loading'
               ? 'bg-bg-tertiary text-text-muted cursor-not-allowed'
               : 'bg-gradient-to-r from-accent-burgundy to-accent-sage text-white dark:text-white text-bg-primary hover:shadow-xl shadow-lg'
             }
           `}
           style={{
-            background: state.status === 'loading' || !canUseFunctional 
+            background: state.status === 'loading' 
               ? undefined 
               : 'linear-gradient(135deg, #b66880 0%, #7ea196 100%)'
           }}
           whileHover={{ 
-            scale: state.status === 'loading' || !canUseFunctional ? 1 : 1.05,
-            boxShadow: state.status === 'loading' || !canUseFunctional ? undefined : '0 20px 40px rgba(182, 104, 128, 0.3)'
+            scale: state.status === 'loading' ? 1 : 1.05,
+            boxShadow: state.status === 'loading' ? undefined : '0 20px 40px rgba(182, 104, 128, 0.3)'
           }}
           whileTap={{ scale: state.status === 'loading' ? 1 : 0.95 }}
         >
@@ -490,7 +474,7 @@ export default function ContactForm() {
               </>
             )}
           </span>
-          {!(state.status === 'loading' || !canUseFunctional) && (
+          {!(state.status === 'loading') && (
             <>
               <div className="absolute inset-0 bg-gradient-to-r from-accent-sage/30 to-accent-gold/30 transform translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-700" />

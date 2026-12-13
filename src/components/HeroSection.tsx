@@ -10,7 +10,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Rabbit, ArrowUp, FileText, FolderGit2, RefreshCw } from 'lucide-react'; // Corrected Icons
 import AsciiArtPlaceholder from "../lib/asciiPlaceholders"; // Ensure path is correct
 import { HeroFeedItem } from "@/types/common"; // Ensure path is correct
-import { useCookieConsent } from '@/hooks/useCookieConsent';
 
 
 
@@ -55,27 +54,10 @@ interface HeroSectionProps { featuredItems: HeroFeedItem[]; }
 // --- Component ---
 export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     const router = useRouter();
-    const { canUseFunctional } = useCookieConsent();
-    
-    // Helper functions for localStorage with consent
-    const getStorageItem = useCallback((key: string) => {
-        if (!canUseFunctional) return null;
-        try {
-            return localStorage.getItem(key);
-        } catch (e) {
-            console.error("Error reading from localStorage:", e);
-            return null;
-        }
-    }, [canUseFunctional]);
-    
-    const setStorageItem = useCallback((key: string, value: string) => {
-        if (!canUseFunctional) return;
-        try {
-            localStorage.setItem(key, value);
-        } catch (e) {
-            console.error("Error writing to localStorage:", e);
-        }
-    }, [canUseFunctional]);
+    // The console's visit count is not kept on the device: it is not strictly necessary, and the only choices the site
+    // asks for are about analytics. Every visit starts the console as a first visit.
+    const getStorageItem = useCallback((_key: string): string | null => null, []);
+    const setStorageItem = useCallback((_key: string, _value: string): void => {}, []);
     const [currentQuote, setCurrentQuote] = useState<string>("Console ready."); // Rendered by the server: no blank first paint
     const currentQuoteRef = useRef<string>("Console ready."); // Ref to track current quote for click handler
     const [mounted, setMounted] = useState(false);

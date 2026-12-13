@@ -1,0 +1,86 @@
+/*
+ * The analytics consent bar, the footer's line and the privacy page's choices (@framerslab/analytics-consent's
+ * stylesheet, imported in the root layout) on the site's own tokens. Light and dark both follow theme.css, which
+ * redefines these variables under html.dark.
+ */
+:root {
+  --ac-panel: var(--bg-primary);
+  --ac-panel-border: 1px solid rgba(var(--text-primary-rgb), 0.16);
+  --ac-panel-shadow: 0 1px 2px rgba(var(--shadow-color-rgb), 0.08), 0 8px 24px rgba(var(--shadow-color-rgb), 0.12), 0 24px 64px rgba(var(--shadow-color-rgb), 0.12);
+  --ac-ink: var(--text-primary);
+  --ac-ink-2: var(--text-secondary);
+  --ac-line: rgba(var(--text-primary-rgb), 0.12);
+  --ac-edge: var(--text-muted);
+  --ac-well: var(--bg-tertiary);
+  --ac-accent: var(--accent-highlight);
+  --ac-on-accent: var(--bg-primary);
+  --ac-key-bg: var(--bg-secondary);
+  --ac-radius-card: var(--radius-xl);
+  --ac-radius-pill: var(--radius-pill);
+  --ac-font-ui: var(--font-body);
+  --ac-room-above: var(--header-height);
+}
+
+/* Above the page's own fixed controls (the scroll-to-top button), below the navigation's menus. */
+.ac-bar {
+  z-index: 90;
+}
+
+/* The bar never covers the end of the page: its room is kept at the foot while it shows. */
+body {
+  padding-bottom: var(--consent-room, 0px);
+}
+
+/* The footer's control and the line that says what runs. */
+.site-footer-analytics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* The library draws the line as a block at 13 px; the site's text is 14 px or more, beside the link. */
+.site-footer-analytics .ac-status {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.site-footer-analytics {
+  align-items: center;
+}
+
+/* A tap target 44 px tall, like the bar's keys. */
+.site-footer-analytics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* While the bar shows, the page's own buttons fixed at the foot (back to top, the blog's contents button) stand
+   above it rather than over its keys. --consent-room is the bar's room at the foot, set on the root
+   element by the library while the bar shows, and 0 otherwise. */
+.futuristic-back-to-top {
+  bottom: calc(1.5rem + var(--consent-room, 0px));
+}
+
+.ornate-back-to-top {
+  bottom: calc(2rem + var(--consent-room, 0px));
+}
+
+.mobile-toc-toggle-button {
+  bottom: calc(1.5rem + var(--consent-room, 0px));
+}
+
+@media (max-width: 768px) {
+  .ornate-back-to-top,
+  .mobile-toc-toggle-button {
+    bottom: calc(1rem + var(--consent-room, 0px)) !important;
+  }
+}

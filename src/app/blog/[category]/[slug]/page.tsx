@@ -18,9 +18,6 @@ import GiscusClient from '@/components/Blog/GiscusClient'; // Giscus comments
 import { AsciiArtPlaceholder } from '@/lib/asciiPlaceholders'; // Fallback image
 import { CustomMarkdownRenderer } from '@/components/MarkdownRenderer'; // Markdown rendering
 import BlogPageClient from './BlogPageClient'; // Client wrapper for reading mode etc.
-import BlogAnalytics from '@/components/BlogAnalytics'; // Analytics tracking
-import ScrollTracking from '@/components/ScrollTracking'; // Scroll engagement tracking
-import EnhancedTracking from '@/components/EnhancedTracking'; // Enhanced analytics
 import BlogNewsletterWrapper from '@/components/BlogNewsletterProvider'; // Newsletter with modal
 import BlogNewsletterSection from '@/components/BlogNewsletterSection'; // Newsletter signup
 import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema'; // Breadcrumb structured data
@@ -115,27 +112,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             
             {/* Article structured data for SEO */}
             <ArticleSchema post={post} url={postUrl} />
-            
-            {/* Analytics tracking for blog posts */}
-            <BlogAnalytics 
-                postTitle={post.title}
-                postCategory={post.category}
-                postAuthor={post.author?.name}
-                postTags={post.tags}
-                postType="post"
-            />
-            {/* Element-level tracking (avoids duplicate scroll/time) */}
-            <EnhancedTracking 
-                enableElementTracking 
-                pageType="blog" 
-                contentCategory={post.category}
-            />
-            
-            {/* Scroll engagement tracking */}
-            <ScrollTracking 
-                postTitle={post.title}
-                contentSelector="#post-content-top"
-            />
             
             <BlogPageClient> {/* Client wrapper for Reading Mode, etc. */}
                 {/* Main layout container - sidebar displayed based on `has-sidebar` */}

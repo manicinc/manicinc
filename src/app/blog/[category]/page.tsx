@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation';
 import { getAllPosts } from "@/lib/getAllPosts"; // Adjust path if needed
 import type { BlogPost } from "@/types/blog"; // Adjust path if needed
 import Footer from '@/components/Footer/Footer'; // Adjust path if needed
-import BlogAnalytics from '@/components/BlogAnalytics'; // Analytics tracking
 import BlogNewsletterWrapper from '@/components/BlogNewsletterProvider'; // Newsletter with modal
 import BlogNewsletterSection from '@/components/BlogNewsletterSection'; // Newsletter signup
 import { Calendar, Clock, Tag as TagIcon } from 'lucide-react'; // Icons for cards
@@ -82,12 +81,6 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
   return (
     <BlogNewsletterWrapper>
       <BreadcrumbSchema items={[{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog' }, { name: displayCategory, url: `/blog/${category}` }]} />
-      {/* Analytics tracking for blog category */}
-      <BlogAnalytics 
-        postCategory={category}
-        postType="category"
-      />
-      
       {/* Assume Nav is handled by layout.tsx - REMOVE duplicate Nav */}
       {/* Use the same container class as the main blog list page */}
       <div className="blog-list-main-container">

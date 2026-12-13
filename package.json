@@ -63,13 +63,14 @@
     "lfs:check": "node scripts/check-lfs.js",
     "images:find-missing": "node scripts/find-missing-images.js",
     "images:status": "node scripts/check-image-status.js",
-    "images:report": "cat scripts/.optimization-report.json 2>/dev/null || echo 'No optimization report found'"
+    "images:report": "cat scripts/.optimization-report.json 2>/dev/null || echo 'No optimization report found'",
+    "test:consent": "playwright test -c playwright.consent.config.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@fontsource-variable/mona-sans": "^5.2.5",
+    "@framerslab/analytics-consent": "0.0.9",
     "@giscus/react": "^3.1.0",
-    "@microsoft/clarity": "^1.0.0",
     "@octokit/rest": "^21.1.1",
     "@radix-ui/react-slot": "^1.1.1",
     "@types/react-syntax-highlighter": "^15.5.13",
@@ -121,6 +122,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^15.3.4",
+    "@playwright/test": "1.66.0",
     "@types/aos": "^3.0.7",
     "@types/katex": "^0.16.7",
     "@types/node": "20.11.0",
