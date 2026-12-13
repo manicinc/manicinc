@@ -240,6 +240,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                 </div>
                 {/* Featured Items */}
                  {displayItems.length > 0 && (
+                     <>
+                     <h2 className="sr-only">Latest projects and posts</h2>
                      <div className={`featured-items-area compact-area ${animationClass('delay-500')}`}>
                          {displayItems.map((item, index) => {
                              const isDraft = item.draft === true;
@@ -285,6 +287,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                              );
                          })}
                      </div>
+                     </>
                  )}
                  {/* Empty State */}
                  {(!displayItems || displayItems.length === 0) && mounted && ( <div className={`empty-state compact-area ${animationClass('delay-500')}`}><p>{/* NO FEATURED TRANSMISSIONS */}</p><p>[ Awaiting Signal Acquisition ]</p></div> )}

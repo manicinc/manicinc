@@ -71,7 +71,7 @@ function exportedRoutes() {
       if (statSync(full).isDirectory()) { if (name !== '_next' && name !== 'assets') walk(full); continue; }
       if (!name.endsWith('.html')) continue;
       const rel = relative(outDir, full).replace(/\\/g, '/').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
-      if (['404', '_not-found', 'offline'].includes(rel)) continue;
+      if (['404', '_not-found'].includes(rel)) continue;
       if (/http-equiv="refresh"/i.test(readFileSync(full, 'utf8'))) continue; // redirect pages for removed projects
       routes.push('/' + rel);
     }
@@ -110,13 +110,14 @@ const fail = (route, mode, msg) => failures.push(`${mode} ${route}: ${msg}`);
 
 async function snap(page, route, mode, opts = {}) {
   const dir = join(shotsDir, mode); mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: join(dir, `${slug(route)}${opts.suffix || ''}.jpg`), type: 'jpeg', quality: 60, fullPage: !!opts.full, timeout: 30000 }).catch(() => {});
+  await page.screenshot({ path: join(dir, `${slug(route)}${opts.suffix || ''}.jpg`), type: 'jpeg', quality: 60, fullPage: !!opts.full, timeout: 30000 })
+    .catch((e) => fail(route, mode, `screenshot failed: ${String(e.message).slice(0, 100)}`));
 }
 
 async function slowScroll(page, check) {
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = await page.evaluate(() => innerHeight);
-  for (let y = 0; y < height; y += Math.round(vh * 0.6)) {
+  // The height is read again at every step: pictures arriving can lengthen the page.
+  for (let y = 0; y < (await page.evaluate(() => document.documentElement.scrollHeight)); y += Math.round(vh * 0.6)) {
     await page.evaluate((yy) => window.scrollTo(0, yy), y);
     await page.waitForTimeout(900);
     if (check) await check();
@@ -139,6 +140,11 @@ async function run() {
     const errors = [];
     page.on('pageerror', (e) => errors.push(`uncaught: ${String(e.message).slice(0, 160)}`));
     page.on('console', (m) => { if (m.type() === 'error' && /SyntaxError|Minified React error|Hydration/i.test(m.text())) errors.push(`console: ${m.text().slice(0, 160)}`); });
+    page.on('requestfailed', (r) => {
+      const u = new URL(r.url());
+      const why = r.failure()?.errorText || 'no answer';
+      if (u.origin === new URL(base).origin && !/ERR_ABORTED/.test(why)) errors.push(`request failed ${u.pathname} (${why})`);
+    });
     page.on('response', (r) => {
       const u = new URL(r.url());
       if (u.origin === new URL(base).origin && r.status() >= 400 && !(r.request().resourceType() === 'document' && route === '/this-page-does-not-exist')) errors.push(`${r.status()} ${u.pathname}`);
@@ -154,6 +160,7 @@ async function run() {
         if (await no.isVisible().catch(() => false)) { await no.click().catch(() => {}); await page.waitForTimeout(300); }
       }
       await fn(page, errors);
+      await page.waitForLoadState('networkidle', { timeout: 1500 }).catch(() => {}); // late requests count too
       if (!mode.startsWith('prehydration')) for (const e of [...new Set(errors)]) fail(route, mode, e);
     } catch (e) {
       fail(route, mode, `did not finish: ${String(e.message).slice(0, 160)}`);
@@ -190,7 +197,6 @@ async function run() {
     if (mode === 'prehydration-390') await ctx.route('**/_next/static/chunks/**', (r) => r.abort());
     for (const route of routes) {
       await visit(ctx, route, mode, async (page, errors) => {
-        errors.length = 0; // aborted bundles are the point of this mode
         const r = await page.evaluate(measureHidden, mode === 'prehydration-390').catch(() => ({ body: 'n/a', chars: 0, faded: [] }));
         if (parseFloat(r.body) < 1) fail(route, mode, `body opacity ${r.body}`);
         if (r.chars < 80) fail(route, mode, `only ${r.chars} characters of visible text in main`);
@@ -233,7 +239,7 @@ async function run() {
           if (m.h1Count !== 1) fail(route, mode, `${m.h1Count} h1 elements (want 1)`);
           if (w === 390 && m.h1Count >= 1 && m.h1Top > 844) fail(route, mode, `the h1 starts at ${Math.round(m.h1Top)}px, below the first screen`);
         }
-        if (w !== 2560 && m.small.length) fail(route, mode, `${m.small.length} text runs under 14px, e.g. ${m.small.slice(0, 4).join('; ')}`);
+        if (m.small.length) fail(route, mode, `${m.small.length} text runs under 14px, e.g. ${m.small.slice(0, 4).join('; ')}`);
         if (w === 390 && m.cut.length) fail(route, mode, `text cut at the right edge: ${m.cut.slice(0, 3).join('; ')}`);
         if (w === 390 && m.sideways > 1) fail(route, mode, `page scrolls sideways by ${m.sideways}px`);
         if (m.cssScripts) fail(route, mode, `${m.cssScripts} stylesheet(s) loaded with a script tag`);
@@ -281,7 +287,8 @@ async function run() {
   for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
     await visit(ctx, '/projects', mode, async (page) => {
       const hgt = await page.evaluate(() => { const m = document.querySelector('.media-preview'); return m ? m.getBoundingClientRect().height : -1; });
-      if (hgt !== -1 && hgt < 120) fail('/projects', mode, `the featured picture box is ${Math.round(hgt)}px tall`);
+      if (hgt === -1) fail('/projects', mode, 'no featured picture box');
+      else if (hgt < 120) fail('/projects', mode, `the featured picture box is ${Math.round(hgt)}px tall`);
     });
   }
 

@@ -98,8 +98,14 @@ export function useBlogNewsletterModal() {
         clearTimeout(timeoutId);
       }
 
-      // Set timeout to show modal after delay
+      // Set timeout to show modal after delay; if the reader has gone back up
+      // into the text by then, the offer waits for the next time they reach the end.
       const newTimeoutId = setTimeout(() => {
+        const nowDenom = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY / nowDenom < SCROLL_THRESHOLD) {
+          setHasScrolledEnough(false);
+          return;
+        }
         if (shouldShowModal()) {
           setShowModal(true);
           

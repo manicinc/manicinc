@@ -109,7 +109,7 @@ const ProjectGrid: React.FC<Props> = ({ projects = [], categories = [] }) => {
             <section className={styles.tagCloudSection}>
                 {categories.length > 0 && (
                     <div className={styles.cloudGroup}>
-                        <h2 className={styles.cloudLabel}>Categories</h2>
+                        <h3 className={styles.cloudLabel}>Categories</h3>
                         <div className={styles.cloudItems}>
                             <button onClick={() => setSelectedCategory('all')} className={`${styles.cloudTag} ${styles.category} ${selectedCategory === 'all' ? styles.active : ''}`}> All </button>
                             {categories.map(cat => ( <button key={cat} onClick={() => setSelectedCategory(cat)} className={`${styles.cloudTag} ${styles.category} ${selectedCategory === cat ? styles.active : ''}`}>{cat}</button> ))}
@@ -118,7 +118,7 @@ const ProjectGrid: React.FC<Props> = ({ projects = [], categories = [] }) => {
                 )}
                 {popularTags.length > 0 && (
                      <div className={styles.cloudGroup}>
-                        <h2 className={styles.cloudLabel}>Popular tags</h2>
+                        <h3 className={styles.cloudLabel}>Popular tags</h3>
                         <div className={styles.cloudItems}>
                             {popularTags.map(tag => ( <button key={tag} onClick={() => toggleTag(tag)} className={`${styles.cloudTag} ${styles.tag} ${selectedTags.has(tag) ? styles.active : ''}`}>{tag}</button> ))}
                             {allTags.length > popularTags.length && <span className={`${styles.cloudTag} ${styles.more}`}>...</span>}

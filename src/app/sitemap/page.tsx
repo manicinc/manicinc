@@ -13,7 +13,7 @@ const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) =
 export default function SitemapPage() {
     const projects = getAllProjects().filter((p) => !p.draft);
     const projectCategories = Array.from(new Set(projects.map((p) => p.category))).sort();
-    const posts = getAllPosts().filter((p) => p.category && p.slug && !String(p.category).includes('/'));
+    const posts = getAllPosts().filter((p) => !p.draft && p.category && p.slug && !String(p.category).includes('/'));
     const postCategories = Array.from(new Set(posts.map((p) => String(p.category)))).sort();
 
     return (
