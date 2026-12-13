@@ -312,10 +312,13 @@ async function run() {
       const cards = [...document.querySelectorAll('.featured-item-wrapper')]; if (!cards.length) return null;
       const rs = cards.map((c) => c.getBoundingClientRect());
       const tilted = cards.filter((c) => { const t = getComputedStyle(c).transform; if (!t || t === 'none') return false; const m = new DOMMatrix(t); return Math.abs(m.b) > 0.001; }).length;
-      const full = [...document.querySelectorAll('.featured-item-wrapper img')].map((i) => i.getAttribute('src') || '').filter((src) => src && !/\.svg(\?|$)/i.test(src) && !src.startsWith('/thumbs/'));
+      // The source the browser chose (currentSrc), so a srcset or <picture> cannot slip a full-size file in.
+      const srcs = [...document.querySelectorAll('.featured-item-wrapper img')].map((i) => { try { return new URL(i.currentSrc || i.src).pathname; } catch { return ''; } });
+      const full = srcs.filter((src) => !src || (!/\.svg(\?|$)/i.test(src) && !src.startsWith('/thumbs/')));
       return { left: Math.min(...rs.map((x) => x.left)), right: Math.max(...rs.map((x) => x.right)), tilted, full };
     });
-    if (r && r.full.length) fail('/', 'js-2560', `${r.full.length} latest cards load the full-size picture, e.g. ${r.full[0]}`);
+    if (!r) fail('/', 'js-2560', 'no latest cards');
+    else if (r.full.length) fail('/', 'js-2560', `${r.full.length} latest cards have no picture or load the full-size one, e.g. "${r.full[0]}"`);
     if (r && (r.left < 40 || r.right > 2520 || r.right - r.left > 1700)) fail('/', 'js-2560', `the latest cards span ${Math.round(r.left)}-${Math.round(r.right)}px`);
     if (r && r.tilted) fail('/', 'js-2560', `${r.tilted} latest cards are drawn tilted`);
   });
