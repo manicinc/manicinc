@@ -50,7 +50,7 @@ jobs:
           NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID: pr-check-form-id
 
       - name: Tests
-        run: node --test tests/static-export-mail-routes.test.mjs
+        run: node --test tests/static-export-mail-routes.test.mjs tests/seo-export.test.mjs
         env:
           REQUIRE_BUILD_MANIFEST: '1'
           EXPECT_EMAILOCTOPUS_FORM_ID: pr-check-form-id
