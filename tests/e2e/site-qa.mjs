@@ -380,6 +380,44 @@ async function run() {
     });
   }
 
+  // 4. Pull request pictures: the same framings the live site is captured with
+  //    for "before", so the two can be compared side by side.
+  const PICTURES = [
+    { name: 'home-390-nojs', route: '/', w: 390, js: false },
+    { name: 'home-390', route: '/', w: 390 },
+    { name: 'home-390-cards', route: '/', w: 390, scrollTo: '.featured-items-area' },
+    { name: 'home-2560-cards', route: '/', w: 2560, scrollTo: '.featured-items-area' },
+    { name: 'projects-1440', route: '/projects', w: 1440, scrollTo: '.featured-projects-section' },
+    { name: 'projects-2560-grid', route: '/projects', w: 2560, scrollTo: '.all-projects-section' },
+    { name: 'domainhq-390', route: '/projects/ai/domainhq', w: 390 },
+    { name: 'post-2560', route: '/blog/research/reddit-consenus-on-llm-seo', w: 2560 },
+    { name: 'process-390', route: '/process', w: 390 },
+    { name: 'team-390', route: '/team', w: 390 },
+    { name: 'blog-1440', route: '/blog', w: 1440 },
+    { name: 'privacy-390', route: '/privacy', w: 390, scrollY: 700 },
+    { name: 'post-390-nojs', route: '/blog/research/reddit-consenus-on-llm-seo', w: 390, js: false },
+  ];
+  mkdirSync(join(shotsDir, 'pr-pictures'), { recursive: true });
+  for (const pic of PICTURES) {
+    if (!routes.includes(pic.route)) continue;
+    const ctx = await browser.newContext({ viewport: { width: pic.w, height: pic.w <= 390 ? 844 : pic.w >= 2560 ? 1440 : 900 }, javaScriptEnabled: pic.js !== false });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base + pic.route, { waitUntil: 'load', timeout: 45000 });
+      await page.waitForTimeout(pic.js === false ? 500 : 2500);
+      if (pic.js !== false) {
+        const no = page.getByRole('button', { name: /^(reject all|essential only)$/i }).first();
+        if (await no.isVisible().catch(() => false)) { await no.click().catch(() => {}); await page.waitForTimeout(400); }
+        if (pic.scrollTo) { await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: 'start' }), pic.scrollTo); await page.waitForTimeout(1200); }
+        if (pic.scrollY) { await page.evaluate((y) => window.scrollTo(0, y), pic.scrollY); await page.waitForTimeout(1200); }
+      }
+      await page.screenshot({ path: join(shotsDir, 'pr-pictures', `${pic.name}.jpg`), type: 'jpeg', quality: 62 });
+    } catch (e) {
+      console.log(`picture ${pic.name} not taken: ${String(e.message).slice(0, 100)}`);
+    }
+    await ctx.close();
+  }
+
   for (const c of [ctx390, ctx1440, ctx2560]) await c.close();
   await browser.close();
   server.close();
