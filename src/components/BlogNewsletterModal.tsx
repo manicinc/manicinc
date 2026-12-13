@@ -133,7 +133,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[10050] pointer-events-none"
+          className="fixed inset-0 z-50 pointer-events-none"
         >
           {/* Subtle overlay - only blocks clicks, not visual */}
           <div 
@@ -148,7 +148,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
             animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, x: 100, y: 100 }}
             transition={{ type: 'spring' as const, damping: 25, stiffness: 400 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-[color:var(--bg-primary)] border border-[color:var(--bg-tertiary)] rounded-xl p-4 sm:p-6 max-w-xs sm:max-w-sm w-full mx-2 sm:mx-4 shadow-2xl pointer-events-auto z-10"
+            className="fixed bottom-24 right-4 sm:bottom-24 sm:right-6 bg-[color:var(--bg-primary)] border border-[color:var(--bg-tertiary)] rounded-xl p-4 sm:p-6 max-w-xs sm:max-w-sm w-full mx-2 sm:mx-4 shadow-2xl pointer-events-auto z-10"
           >
             {/* Close Button */}
             <button
@@ -220,16 +220,17 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                           handleClose();
                         }
                       }}
-                      className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+                      className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2"
                       style={{
-                        background: 'var(--text-heading, var(--text-primary))',
-                        color: 'var(--bg-primary)'
+                        background: 'var(--text-primary)',
+                        color: 'var(--bg-primary)',
+                        fontSize: '0.875rem'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'var(--text-primary)';
+                        e.currentTarget.style.opacity = '0.9';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'var(--text-heading, var(--text-primary))';
+                        e.currentTarget.style.opacity = '1';
                       }}
                     >
                       <span>Continue Reading</span>
@@ -298,16 +299,17 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                   <div className="space-y-2">
                     <button
                       onClick={handleSignUpClick}
-                      className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+                      className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2"
                       style={{
-                        background: 'var(--text-heading, var(--text-primary))',
-                        color: 'var(--bg-primary)'
+                        background: 'var(--text-primary)',
+                        color: 'var(--bg-primary)',
+                        fontSize: '0.875rem'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'var(--text-primary)';
+                        e.currentTarget.style.opacity = '0.9';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'var(--text-heading, var(--text-primary))';
+                        e.currentTarget.style.opacity = '1';
                       }}
                     >
                       <span>Sign Up</span>
