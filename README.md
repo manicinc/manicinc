@@ -317,7 +317,8 @@ html.dark {
 ✅ **IndexNow**: after each deploy, new and changed pages are sent to api.indexnow.org (`scripts/indexnow-ping.mjs`)
 ✅ **Smart Image Optimization**: Parallel processing, automatic presets  
 ✅ **Modern Formats**: WebP + optional AVIF generation  
-✅ **Accessibility**: WCAG compliance, semantic HTML  
+✅ **Accessibility**: WCAG compliance, semantic HTML, one h1 per page, text at 14 px or more, light-theme text at 7:1 or better  
+✅ **Browser checks in CI**: `tests/e2e/site-qa.mjs` walks every exported page at 390, 1440 and 2560 px, with JavaScript on and off, and uploads screenshots  
 ✅ **Analytics**: Privacy-first tracking with consent management, GDPR-compliant
 
 ### Optimization Summary (Performance + SEO)
@@ -328,8 +329,9 @@ The site recently received a comprehensive optimization pass focused on faster i
   - Inlined critical CSS for fast first paint
   - Reduced-motion support and animation gating
   - Shared IntersectionObserver to avoid many observers
-  - `content-visibility: auto` on long grids/lists
-  - Dynamic imports + webpack code splitting (Framer Motion, icon sets)
+  - Pages show their content at first paint and with JavaScript off: no body hidden until a script runs, `<style jsx>` rules server-rendered through `src/app/StyledJsxRegistry.tsx`, and animations that start from their final state
+  - No `content-visibility`: its guessed sizes made sections and images jump as they scrolled into view
+  - Next's own chunk splitting (a custom `splitChunks` loaded a stylesheet with a `<script>` tag)
   - Link prefetching on hover/visibility for instant nav
   - Service Worker for offline support and faster repeat visits
   - Font slimming (fewer webfonts, better fallbacks)
