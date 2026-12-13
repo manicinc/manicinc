@@ -140,6 +140,10 @@ async function run() {
     const errors = [];
     page.on('pageerror', (e) => errors.push(`uncaught: ${String(e.message).slice(0, 160)}`));
     page.on('console', (m) => { if (m.type() === 'error' && /SyntaxError|Minified React error|Hydration/i.test(m.text())) errors.push(`console: ${m.text().slice(0, 160)}`); });
+    // Project pages carry their GitHub stats in the HTML: no visitor's browser calls the API.
+    page.on('request', (r) => {
+      if (/^https:\/\/api\.github\.com\//.test(r.url()) && /^\/projects\/[^/]+\/[^/]+$/.test(route)) errors.push(`the browser called ${r.url().slice(0, 80)}`);
+    });
     page.on('requestfailed', (r) => {
       const u = new URL(r.url());
       const why = r.failure()?.errorText || 'no answer';
@@ -308,8 +312,10 @@ async function run() {
       const cards = [...document.querySelectorAll('.featured-item-wrapper')]; if (!cards.length) return null;
       const rs = cards.map((c) => c.getBoundingClientRect());
       const tilted = cards.filter((c) => { const t = getComputedStyle(c).transform; if (!t || t === 'none') return false; const m = new DOMMatrix(t); return Math.abs(m.b) > 0.001; }).length;
-      return { left: Math.min(...rs.map((x) => x.left)), right: Math.max(...rs.map((x) => x.right)), tilted };
+      const full = [...document.querySelectorAll('.featured-item-wrapper img')].map((i) => i.getAttribute('src') || '').filter((src) => src && !/\.svg(\?|$)/i.test(src) && !src.startsWith('/thumbs/'));
+      return { left: Math.min(...rs.map((x) => x.left)), right: Math.max(...rs.map((x) => x.right)), tilted, full };
     });
+    if (r && r.full.length) fail('/', 'js-2560', `${r.full.length} latest cards load the full-size picture, e.g. ${r.full[0]}`);
     if (r && (r.left < 40 || r.right > 2520 || r.right - r.left > 1700)) fail('/', 'js-2560', `the latest cards span ${Math.round(r.left)}-${Math.round(r.right)}px`);
     if (r && r.tilted) fail('/', 'js-2560', `${r.tilted} latest cards are drawn tilted`);
   });
