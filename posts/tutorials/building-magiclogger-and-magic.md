@@ -36,7 +36,7 @@ Say you're working on putting out a fire, actual $ is on the line, so you shove 
 
 When you build for a startup that doesn't have to move super quickly, one of the best ways to lead a project is to treat it as if it can go open sourced eventually.
 
-From [2023 State of Open Source Report](https://www.linuxfoundation.org/research/world-of-open-source-2023-deep-dive-north-america), 90% of IT leaders are using enterprise open source solutions. Plan accordingly.
+From the 2023 State of Open Source Report, 90% of IT leaders are using enterprise open source solutions. Plan accordingly.
 
 **A project in a usable and documented state to actually adopt traction in OSS should also function as an exceedingly strong demonstration of end-to-end development skills.**
 
@@ -192,7 +192,7 @@ Tree-shaking allows modern bundlers to eliminate dead code, so if you only impor
 
 **Introducing the MAGIC schema...**
 
-The [MAGIC schema](https://github.com/manicinc/magiclogger/blob/master/docs/magic_schema.md) (MagicLog Agnostic Generic Interface for Consistency), an open format for structured log entries that enables seamless integration and recreation of logging styles. **Every log includes full OpenTelemetry context by default** - this is our philosophy that more context means fewer logs needed.
+The [MAGIC schema](https://github.com/manicinc/magiclogger/blob/master/docs/magic-schema.md) (MagicLog Agnostic Generic Interface for Consistency), an open format for structured log entries that enables seamless integration and recreation of logging styles. **Every log includes full OpenTelemetry context by default** - this is our philosophy that more context means fewer logs needed.
 
 ```typescript
 // Example MAGIC schema entry - ALL fields included by default
@@ -459,7 +459,7 @@ I also implemented security checks with dependency testing, auditing, and Trivy'
 
 ## Documentation and Landing
 
-We strictly enforce JSDoc docstrings (Google style) and 100% types. This site [here](https://magiclog.io/docs/api) is automatically generated from that using [typedoc](https://typedoc.org/).
+We strictly enforce JSDoc docstrings (Google style) and 100% types. This site [here](https://magiclog.io/docs/api-reference) is automatically generated from that using [typedoc](https://typedoc.org/).
 
 ![Automatically generated documentation from docstrings (JSDoc Google style standards)|size=large|align=center|effect=glow|border=gradient|caption=Automatically generated documentation from docstrings (JSDoc Google style standards)](/assets/blog/tutorials/building-magiclogger/magiclogger-docs-screenshot.png)
 

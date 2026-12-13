@@ -4,7 +4,7 @@ import Link from 'next/link';
 import OfflineActions from '@/components/Offline/OfflineActions';
 
 export const metadata: Metadata = {
-  title: 'Offline - Manic Agency',
+  title: 'Offline',
   description: 'You are currently offline. Please check your internet connection.',
   robots: 'noindex, nofollow',
 };

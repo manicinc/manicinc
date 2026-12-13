@@ -5,7 +5,6 @@ date: 2026-02-12
 category: ai
 tags: [ai, agents, dashboard, rabbithole, deployment, saas, stripe, governance]
 link: https://rabbithole.inc
-github: https://github.com/manicinc/rabbithole
 image: /assets/projects/rabbithole/og-image.png
 images: [
   /assets/projects/rabbithole/og-image.png,

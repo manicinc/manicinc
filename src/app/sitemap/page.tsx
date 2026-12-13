@@ -1,35 +1,9 @@
 // src/app/sitemap/page.tsx
 import type { Metadata } from 'next';
 import "./sitemap.css"
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-    title: 'Site Architecture - Manic Agency',
-    description: 'Complete sitemap for Manic Agency - Experimental Creative Development & Design Studio. Navigate our digital ecosystem of AI experiments, creative tools, and mystical innovations.',
-    keywords: [
-        'sitemap',
-        'site navigation',
-        'manic agency pages',
-        'experimental development',
-        'creative tools',
-        'AI projects'
-    ],
-    authors: [{ name: 'Manic Agency', url: 'https://manic.agency' }],
-    alternates: {
-        canonical: '/sitemap'
-    },
-    openGraph: {
-        type: 'website',
-        locale: 'en_US',
-        url: '/sitemap',
-        siteName: 'Manic Agency',
-        title: 'Site Architecture - Manic Agency',
-        description: 'Complete navigation map for Manic Agency\'s experimental digital ecosystem.',
-    },
-    robots: {
-        index: true,
-        follow: true,
-    }
-};
+export const metadata: Metadata = pageMetadata({ path: "/sitemap", title: "Sitemap", description: "Every page on manic.agency: the agency pages, all projects and blog posts by category, tags and the legal pages." });
 
 export default function SitemapPage() {
     return (

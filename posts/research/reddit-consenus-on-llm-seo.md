@@ -48,11 +48,11 @@ But there's a slew of these platforms coming aloong, many of which you can find 
 
 A transcription platform owner dropped hard data:
 
-> *"AI assistants are sending more users than search engines. It started slowly - maybe 2-3% of traffic. Now it's 18% and climbing. 
-
->The kicker? These visitors convert at 2.4x our Google organic rate. They arrive pre-qualified from their AI conversation. 
-
->They've already decided they need our solution; they're just confirming we're the right choice. Our sales team loves these leads - they close themselves."*
+> *"AI assistants are sending more users than search engines. It started slowly - maybe 2-3% of traffic. Now it's 18% and climbing.*
+>
+> *The kicker? These visitors convert at 2.4x our Google organic rate. They arrive pre-qualified from their AI conversation.*
+>
+> *They've already decided they need our solution; they're just confirming we're the right choice. Our sales team loves these leads - they close themselves."*
 
 This one claims traffic parity:
 
@@ -75,17 +75,17 @@ Content depth emerged as the most controversial finding.
 
 Critics called it "more everything" strategy. Supporters showed receipts:
 
-> *"We split-tested this across 20 articles in the same niche. Ten comprehensive guides at 8,000-12,000 words. Ten 'normal' posts at 2,000-3,000 words. 
-
->After three months: Long content averaged 72 ChatGPT citations per article. Short content averaged 3. Same domain, same author, same promotion. Only variable was depth. The AI seems to prefer exhaustive resources over concise answers."*
+> *"We split-tested this across 20 articles in the same niche. Ten comprehensive guides at 8,000-12,000 words. Ten 'normal' posts at 2,000-3,000 words.*
+>
+> *After three months: Long content averaged 72 ChatGPT citations per article. Short content averaged 3. Same domain, same author, same promotion. Only variable was depth. The AI seems to prefer exhaustive resources over concise answers."*
 
 The most sophisticated strategy came from a WordPress operator managing four blogs:
 
-> *"I update existing posts rather than creating new ones. Google sees less risk in updated URLs. My process: Feed articles to GPT o1, generate 5-8 update ideas with detailed reasoning. Pick 2-3, generate new sections with GPT-4 for generic topics or Perplexity for fact-sensitive content.
-
-> Critical part: Schedule updates over 6 months. Creates impression of a 20-person team. In reality it's me, AI, and smart scheduling. Results visible in 1-2 weeks. 
-
-> Traffic up 400% year-over-year."*
+> *"I update existing posts rather than creating new ones. Google sees less risk in updated URLs. My process: Feed articles to GPT o1, generate 5-8 update ideas with detailed reasoning. Pick 2-3, generate new sections with GPT-4 for generic topics or Perplexity for fact-sensitive content.*
+>
+> *Critical part: Schedule updates over 6 months. Creates impression of a 20-person team. In reality it's me, AI, and smart scheduling. Results visible in 1-2 weeks.*
+>
+> *Traffic up 400% year-over-year."*
 
 ![Horizontal bar chart comparing content strategy performance showing content updates leading at 47% monthly traffic gain|size=large|align=center|effect=glow|border=gradient|caption=Content Strategy Performance by Approach - Updates outperform new content creation](/assets/blog/research/reddit-consenus-on-llm-seo/content-strategy-performance-comparison.png)
 
@@ -97,9 +97,9 @@ Nobody can properly track AI visibility. You can track clicks from LLMs, but you
 
 The fundamental problem:
 
-> *"You can track clicks from LLMs, but you will have no idea what the conversation was that led them there. With Google, I see 'best project management software' and know exactly what to optimize. 
-
-> With ChatGPT, I see a click but the user might have asked 'what's a good alternative to Asana that doesn't suck and works with European privacy laws?' Good luck reverse-engineering that."*
+> *"You can track clicks from LLMs, but you will have no idea what the conversation was that led them there. With Google, I see 'best project management software' and know exactly what to optimize.*
+>
+> *With ChatGPT, I see a click but the user might have asked 'what's a good alternative to Asana that doesn't suck and works with European privacy laws?' Good luck reverse-engineering that."*
 
 The tracking landscape:
 - **Manual prompt checking**: Labor-intensive, catches maybe 5% of mentions
@@ -118,9 +118,9 @@ A genuine technical breakthrough?
 
 The most relatable thread started with a plea for help:
 
-> *"Boss wants to get an LLM SEO agency to boost LLM visibility. He read some LinkedIn article about 'GEO being the new SEO' and now wants to hire specialists. The consultants will probably hold some meetings, tell us stuff and put procedures in place, but they'll be out before we see any tangible results. 
-
-> I'm fine with trying things out, but you know how SEO works. It's either you're early or you're late to the party and we can't afford to waste months on something that might or might not work."*
+> *"Boss wants to get an LLM SEO agency to boost LLM visibility. He read some LinkedIn article about 'GEO being the new SEO' and now wants to hire specialists. The consultants will probably hold some meetings, tell us stuff and put procedures in place, but they'll be out before we see any tangible results.*
+>
+> *I'm fine with trying things out, but you know how SEO works. It's either you're early or you're late to the party and we can't afford to waste months on something that might or might not work."*
 
 The responses revealed an industry-wide pattern:
 - Executives reading one article and demanding immediate "AI optimization"
@@ -148,9 +148,9 @@ No topic generated more rage than schema markup:
 
 **The Believers:**
 
-> *"Put FAQ schema at the end of articles. Generate the code with ChatGPT. Implement in HTML blocks. We tested this across 50 pages—FAQ schema pages got into AI Overviews 3x more than regular pages. It's not about Google understanding your content better.
-
-> It's about making it easier for AI to extract and cite specific answers."*
+> *"Put FAQ schema at the end of articles. Generate the code with ChatGPT. Implement in HTML blocks. We tested this across 50 pages—FAQ schema pages got into AI Overviews 3x more than regular pages. It's not about Google understanding your content better.*
+>
+> *It's about making it easier for AI to extract and cite specific answers."*
 
 **The Skeptics:**
 

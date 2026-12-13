@@ -14,6 +14,9 @@ import { formatDate } from '@/util/formatDate';
 
 // Import main blog styles - includes list/card styles
 import "@/app/styles/blogs.css"; // Adjust path if needed
+import { pageMetadata } from '@/lib/pageMetadata';
+import type { Metadata } from 'next';
+import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema';
 
 type Params = {
   category: string;
@@ -45,6 +48,20 @@ export async function generateStaticParams(): Promise<Params[]> {
 }
 
 
+const CATEGORY_COPY: Record<string, { title: string; description: string }> = {
+  research: { title: 'Research', description: 'Research from Manic Agency: studies and analyses of AI models, search and the software industry, with data and sources.' },
+  tutorials: { title: 'Tutorials', description: 'Tutorials from Manic Agency: step-by-step guides to building with AI, developer tools and modern web software.' },
+  thinkpieces: { title: 'Thinkpieces', description: 'Thinkpieces from Manic Agency: essays on AI, software, design and how people work with computers.' },
+  synthetic: { title: 'Synthetic', description: 'Synthetic: essays on artificial minds, simulated empathy and what AI reflects back about the people who use it.' },
+};
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { category } = await params;
+  const display = category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' ');
+  const copy = CATEGORY_COPY[category.toLowerCase()] || { title: display, description: `${display} posts from the Manic Agency blog.` };
+  return pageMetadata({ path: `/blog/${category}`, title: `${copy.title}: blog posts`, description: copy.description });
+}
+
 // Page component
 export default async function BlogCategoryPage({ params }: { params: Promise<Params> }) {
   const { category } = await params;
@@ -64,6 +81,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
 
   return (
     <BlogNewsletterWrapper>
+      <BreadcrumbSchema items={[{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog' }, { name: displayCategory, url: `/blog/${category}` }]} />
       {/* Analytics tracking for blog category */}
       <BlogAnalytics 
         postCategory={category}

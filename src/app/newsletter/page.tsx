@@ -1,12 +1,10 @@
 // src/app/newsletter/page.tsx
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Subscribe to Transmissions - Manic Agency',
-  description: 'Receive curated intelligence on AI, Web3, metaverse design, and digital frontier explorations.',
-};
+export const metadata: Metadata = pageMetadata({ path: "/newsletter", title: "Newsletter", description: "Sign up for the Manic Agency newsletter: new posts, research and project write-ups on AI engineering and software, by email." });
 
 import NewsletterSection from '@/components/NewsletterSection';
+import { pageMetadata } from '@/lib/pageMetadata';
 
 export default function NewsletterPage() {
   return (

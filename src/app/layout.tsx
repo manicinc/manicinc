@@ -19,7 +19,6 @@ import ErrorFallback from '@/components/ErrorFallback';
 import type { Metadata, Viewport } from 'next';
 import OrganizationSchema from '@/components/SEO/OrganizationSchema';
 import WebSiteSchema from '@/components/SEO/WebSiteSchema';
-import LocalBusinessSchema from '@/components/SEO/LocalBusinessSchema';
 import PrefetchLinks from '@/components/PrefetchLinks';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import SkipToContent from '@/components/SkipToContent';
@@ -34,7 +33,7 @@ import StyledJsxRegistry from "./StyledJsxRegistry";
 // Only preload actual above-fold hero images
 
 // Import SEO helper
-import { generateSEOMetadata } from '@/lib/getSEOMetadata';
+import { rootMetadata } from '@/lib/pageMetadata';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID; // Read GA ID from env
 
@@ -74,7 +73,7 @@ export const viewport: Viewport = {
 };
 
 // Generate default metadata for the root layout
-export const metadata: Metadata = generateSEOMetadata('/');
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -206,7 +205,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Structured Data for SEO */}
         <OrganizationSchema />
         <WebSiteSchema />
-        <LocalBusinessSchema />
         
         <DOMErrorBoundary fallback={<ErrorFallback />}>
           <ThemeProvider>

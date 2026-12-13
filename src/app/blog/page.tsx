@@ -8,51 +8,11 @@ import BlogNewsletterWrapper from '@/components/BlogNewsletterProvider'; // News
 import BlogNewsletterSection from '@/components/BlogNewsletterSection'; // Newsletter signup
 import type { Metadata } from 'next';
 import "@/app/styles/blogs.css"; // Import modularized blog styles
+import { pageMetadata } from '@/lib/pageMetadata';
+import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema';
 
 // Static Metadata for the main blog index
-export const metadata: Metadata = {
-    title: 'Looking Glass Chronicles - Insights & Experiments | Manic Agency',
-    description: 'Dispatches, discoveries, and coded visions from the Synthetic Publishing Platform. Explore experimental development insights, AI implementations, and creative technology.',
-    keywords: [
-        'manic agency blog',
-        'looking glass chronicles',
-        'experimental development insights',
-        'AI implementation blog',
-        'creative technology articles',
-        'development experiments',
-        'innovative coding insights',
-        'synthetic publishing platform',
-        'tech innovations',
-        'developer insights'
-    ],
-    authors: [{ name: 'Manic Agency', url: 'https://manic.agency' }],
-    alternates: {
-        canonical: '/blog'
-    },
-    openGraph: {
-        type: 'website',
-        url: '/blog',
-        title: 'Looking Glass Chronicles - Insights & Experiments | Manic Agency',
-        description: 'Dispatches, discoveries, and coded visions from the Synthetic Publishing Platform. Explore experimental development insights and creative technology.',
-        images: [
-            {
-                url: '/og-default.webp',
-                width: 1200,
-                height: 630,
-                alt: 'Looking Glass Chronicles - Manic Agency Blog'
-            }
-        ]
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Looking Glass Chronicles - Insights & Experiments | Manic Agency',
-        description: 'Dispatches, discoveries, and coded visions from the Synthetic Publishing Platform. Explore experimental development insights and creative technology.',
-        images: [{
-            url: '/og-default.webp',
-            alt: 'Looking Glass Chronicles - Manic Agency Blog'
-        }]
-    }
-};
+export const metadata: Metadata = pageMetadata({ path: "/blog", title: "Blog", description: "Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software." });
 
 // Loading Fallback Component
 function LoadingFallback() {
@@ -68,6 +28,7 @@ export default function BlogIndexPage() {
 
     return (
         <BlogNewsletterWrapper>
+            <BreadcrumbSchema items={[{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog' }]} />
             <div className="blog-scope">
                 {/* Analytics tracking for blog listing */}
                 <BlogAnalytics postType="list" />

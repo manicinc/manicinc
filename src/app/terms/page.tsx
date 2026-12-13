@@ -1,54 +1,9 @@
 // src/app/terms/page.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-    title: 'Terms of Service - User Agreement & Legal Terms | Manic Agency',
-    description: 'Read Manic Agency\'s Terms of Service including user agreements, intellectual property rights, prohibited activities, and legal terms governing website usage.',
-    keywords: [
-        'terms of service',
-        'user agreement',
-        'legal terms',
-        'terms and conditions',
-        'intellectual property',
-        'website terms',
-        'user rights',
-        'legal agreement',
-        'service terms',
-        'user responsibilities'
-    ],
-    authors: [{ name: 'Manic Agency', url: 'https://manic.agency' }],
-    alternates: {
-        canonical: '/terms'
-    },
-    openGraph: {
-        type: 'website',
-        url: '/terms',
-        title: 'Terms of Service - User Agreement & Legal Terms | Manic Agency',
-        description: 'Read Manic Agency\'s Terms of Service including user agreements, intellectual property rights, and legal terms governing website usage.',
-        images: [
-            {
-                url: '/og-default.webp',
-                width: 1200,
-                height: 630,
-                alt: 'Manic Agency Terms of Service'
-            }
-        ]
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Terms of Service - User Agreement & Legal Terms | Manic Agency',
-        description: 'Read Manic Agency\'s Terms of Service including user agreements, intellectual property rights, and legal terms governing website usage.',
-        images: [{
-            url: '/og-default.webp',
-            alt: 'Manic Agency Terms of Service'
-        }]
-    },
-    robots: {
-        index: true,
-        follow: true
-    }
-};
+export const metadata: Metadata = pageMetadata({ path: "/terms", title: "Terms of service", description: "The terms for using manic.agency: intellectual property, acceptable use, disclaimers and how to contact Manic Agency." });
 
 export default function TermsOfServicePage() {
   const effectiveDate = "January 1, 2025";

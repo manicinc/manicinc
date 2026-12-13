@@ -2,18 +2,9 @@
 import type { Metadata } from 'next';
 import FAQSchema from '@/components/SEO/FAQSchema';
 import { ChevronDown } from 'lucide-react';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions - Manic Agency',
-  description: 'Common questions about Manic Agency: software development, AI engineering, design, and our open-source projects.',
-  keywords: ['FAQ', 'questions', 'Manic Agency', 'software development', 'AI development', 'web development', 'design', 'open source'],
-  alternates: { canonical: '/faq' },
-  openGraph: {
-    title: 'FAQ - Manic Agency',
-    description: 'Answers to common questions about our software, AI, and design services.',
-    type: 'website',
-  }
-};
+export const metadata: Metadata = pageMetadata({ path: "/faq", title: "FAQ", description: "Common questions about Manic Agency: software development, AI engineering, design and our open source projects." });
 
 const faqData = [
   {
