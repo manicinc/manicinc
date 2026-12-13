@@ -1,221 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
   <url>
     <loc>https://manic.agency/</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
-  <url>
-    <loc>https://manic.agency/blog</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
   <url>
     <loc>https://manic.agency/projects</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
+  <url>
+    <loc>https://manic.agency/blog</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+  </url>
   <url>
     <loc>https://manic.agency/open-source</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/team</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/mission</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/process</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/contact</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
   <url>
-    <loc>https://manic.agency/privacy</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://manic.agency/faq</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
+  <url>
+    <loc>https://manic.agency/newsletter</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manic.agency/tags</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+  </url>
   <url>
     <loc>https://manic.agency/sitemap</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
+  <url>
+    <loc>https://manic.agency/privacy</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+  </url>
   <url>
     <loc>https://manic.agency/terms</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
   </url>
-  
+  <url>
+    <loc>https://manic.agency/velvet</loc>
+    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+  </url>
   <url>
     <loc>https://manic.agency/blog/research</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-01-06T00:00:00.000Z</lastmod>
   </url>
-  
-  <url>
-    <loc>https://manic.agency/blog/tutorials</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
   <url>
     <loc>https://manic.agency/blog/synthetic</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/thinkpieces</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
+  <url>
+    <loc>https://manic.agency/blog/tutorials</loc>
+    <lastmod>2025-10-15T00:00:00.000Z</lastmod>
+  </url>
   <url>
     <loc>https://manic.agency/projects/ai</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/tools</loc>
-    <lastmod>2026-12-13T00:38:36.230Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/research/domain-evaluation-landscape-2025</loc>
-    <lastmod>2026-01-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-01-06T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/tutorials/building-magiclogger-and-magic</loc>
-    <lastmod>2025-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-10-15T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/research/reddit-consenus-on-llm-seo</loc>
-    <lastmod>2025-07-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-07-28T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/research/when-ai-overthinks-the-inverse-scaling-problem</loc>
-    <lastmod>2025-07-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-07-24T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/synthetic/ai-sociopaths</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/synthetic/the-meat-interface</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/blog/tutorials/contribute</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/ai/domainhq</loc>
-    <lastmod>2026-01-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-01-06T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/ai/term-social</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/ai/rabbithole</loc>
-    <lastmod>2026-02-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-02-12T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/ai/hackbase</loc>
-    <lastmod>2026-01-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-01-17T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/tools/magiclogger</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
   <url>
     <loc>https://manic.agency/projects/tools/portapack</loc>
-    <lastmod>2025-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
-  
 </urlset>
