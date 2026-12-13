@@ -50,7 +50,37 @@ body {
   line-height: 1.5;
 }
 
+.site-footer-analytics {
+  align-items: center;
+}
+
+/* A tap target 44 px tall, like the bar's keys. */
 .site-footer-analytics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* While the bar shows, the page's own buttons fixed at the foot (back to top, the blog's contents button) stand
+   above it rather than over its keys. --consent-room is the bar's room at the foot, set on the root
+   element by the library while the bar shows, and 0 otherwise. */
+.futuristic-back-to-top {
+  bottom: calc(1.5rem + var(--consent-room, 0px));
+}
+
+.ornate-back-to-top {
+  bottom: calc(2rem + var(--consent-room, 0px));
+}
+
+.mobile-toc-toggle-button {
+  bottom: calc(1.5rem + var(--consent-room, 0px));
+}
+
+@media (max-width: 768px) {
+  .ornate-back-to-top,
+  .mobile-toc-toggle-button {
+    bottom: calc(1rem + var(--consent-room, 0px)) !important;
+  }
 }

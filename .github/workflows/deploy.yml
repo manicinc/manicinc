@@ -25,11 +25,12 @@ jobs:
           fetch-depth: 0
           submodules: recursive
           
+      # No npm cache here: this run installs the private @framerslab package, and a cache saved on master can be
+      # restored by any pull request's run, forks included.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install and Pull Git LFS
         run: |

@@ -54,32 +54,30 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
     checkSubscriberStatus();
   }, []);
 
+  // Once per display. The events carry the page alone: what the browser keeps about the newsletter stays in it.
   useEffect(() => {
     track('blog_newsletter_modal_shown', {
-      page: window.location.pathname,
-      is_subscriber: isSubscriber ? 1 : 0
+      page: window.location.pathname
     });
-  }, [isSubscriber]);
+  }, []);
 
   const handleClose = useCallback(() => {
     track('blog_newsletter_modal_closed', {
       page: window.location.pathname,
-      action: 'close',
-      is_subscriber: isSubscriber ? 1 : 0
+      action: 'close'
     });
     setIsVisible(false);
     setTimeout(onClose, 300);
-  }, [isSubscriber, onClose]);
+  }, [onClose]);
 
   const handleNeverShow = useCallback(() => {
     track('blog_newsletter_modal_dismissed', {
       page: window.location.pathname,
-      action: 'never_show',
-      is_subscriber: isSubscriber ? 1 : 0
+      action: 'never_show'
     });
     setIsVisible(false);
     setTimeout(onNeverShow, 300);
-  }, [isSubscriber, onNeverShow]);
+  }, [onNeverShow]);
 
   const handleSignUpClick = useCallback(() => {
     track('blog_newsletter_modal_signup_clicked', {
