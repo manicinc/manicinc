@@ -18,7 +18,7 @@ import {
 import { Project, TableOfContentsItem, TeamMember, Testimonial } from '@/types/project'; // Ensure types cover all used fields
 import ProjectCard from './ProjectCard'; // Component to display related projects
 import { ProjectMarkdownRenderer } from '@/components/ProjectMarkdownRenderer'; // The NEW project-specific renderer
-import { parseGitHubUrl, fetchRepoMetadata, fetchRepoLanguages, fetchRepoContributors } from '@/lib/github'; // GitHub utility functions
+import type { RepoStats } from '@/lib/githubStats'; // read at build time by the page
 import TableOfContents from './TableOfContents'; // Component for displaying TOC
 import MinimapNav from './MinimapNav'; // Component for the minimap navigation
 import AsciiArtPlaceholder from '@/lib/asciiPlaceholders'; // Fallback placeholder component
@@ -65,6 +65,7 @@ interface ProjectDetailClientProps {
     project: Project; // The project data fetched by the server component
     relatedProjects: Project[]; // Array of related projects
     toc?: TableOfContentsItem[]; // Optional Table of Contents override (primarily uses project.toc)
+    githubStats?: RepoStats | null; // repository stats read at build time; null when unavailable
 }
 
 // === Helper Functions ===
@@ -182,14 +183,15 @@ const timeAgo = (date: string | number | Date | undefined): string => {
 
 // === Main Client Component ===
 
-export default function ProjectDetailClient({ project, relatedProjects = [], toc: tocProp = [] }: ProjectDetailClientProps) {
+export default function ProjectDetailClient({ project, relatedProjects = [], toc: tocProp = [], githubStats = null }: ProjectDetailClientProps) {
 
     // --- State Variables ---
-    const [githubMeta, setGithubMeta] = useState<GitHubRepoMetadata | null>(null); // Stores fetched GitHub repo metadata
-    const [languages, setLanguages] = useState<Record<string, number> | null>(null); // Stores fetched language byte counts
-    const [contributors, setContributors] = useState<GitHubContributor[]>([]); // Stores fetched contributors
-    const [githubError, setGithubError] = useState<string | null>(null); // Stores any error during GitHub fetch
-    const [isLoadingGithub, setIsLoadingGithub] = useState<boolean>(false); // Tracks if GitHub data is currently loading
+    // Stats arrive with the page (read at build time); the browser makes no GitHub call.
+    const githubMeta = (githubStats?.meta ?? null) as unknown as GitHubRepoMetadata | null;
+    const languages: Record<string, number> | null = githubStats?.languages ?? null;
+    const contributors = (githubStats?.contributors ?? []) as unknown as GitHubContributor[];
+    const githubError: string | null = null;
+    const isLoadingGithub = false;
     const [isGithubInsightsOpen, setIsGithubInsightsOpen] = useState<boolean>(true); // Controls visibility of the GitHub insights section
     const [showScrollTop, setShowScrollTop] = useState(false); // Controls visibility of the scroll-to-top button
     const [activeImageIndex, setActiveImageIndex] = useState(0); // Selected image for gallery display
@@ -197,84 +199,6 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
     // --- Determine Table of Contents ---
     // Prioritize TOC data passed within the main `project` object
     const currentToc = project?.toc && project.toc.length > 0 ? project.toc : tocProp;
-
-    // --- Effect: Fetch GitHub Data ---
-    useEffect(() => {
-        let isMounted = true; // Flag to prevent state updates if the component unmounts during async operations
-
-        const fetchGithubData = async () => {
-            // Only fetch if a GitHub URL is provided in the project data
-            if (!project?.github) return;
-
-            // Attempt to parse the GitHub URL
-            const repoInfo = parseGitHubUrl(project.github);
-            if (!repoInfo) {
-                if (isMounted) setGithubError("Invalid GitHub URL format provided.");
-                return;
-            }
-
-            // Reset state and set loading flag before fetching
-            if (isMounted) {
-                setIsLoadingGithub(true);
-                setGithubError(null);
-                setGithubMeta(null);
-                setLanguages(null);
-                setContributors([]);
-            }
-
-            try {
-                // Fetch metadata, languages, and contributors concurrently
-                const [metaResult, langsResult, contribsResult] = await Promise.allSettled([
-                    fetchRepoMetadata(repoInfo.user, repoInfo.repo),
-                    fetchRepoLanguages(repoInfo.user, repoInfo.repo),
-                    fetchRepoContributors(repoInfo.user, repoInfo.repo)
-                ]);
-
-                // Only update state if the component is still mounted
-                if (!isMounted) return;
-
-                // Process metadata result
-                if (metaResult.status === 'fulfilled' && metaResult.value) {
-                    setGithubMeta(metaResult.value as GitHubRepoMetadata);
-                } else if (metaResult.status === 'rejected') {
-                    console.error("GitHub Metadata Fetch Error:", metaResult.reason);
-                    // Set a user-friendly error, potentially masking specific API errors
-                    throw new Error("Failed to fetch repository metadata.");
-                }
-
-                // Process languages result (don't throw error if this fails, it's less critical)
-                if (langsResult.status === 'fulfilled') {
-                    setLanguages(langsResult.value);
-                } else {
-                    console.error("GitHub Languages Fetch Error:", langsResult.reason);
-                }
-
-                // Process contributors result (don't throw error if this fails)
-                if (contribsResult.status === 'fulfilled' && Array.isArray(contribsResult.value)) {
-                    setContributors(contribsResult.value as GitHubContributor[]);
-                } else if (contribsResult.status === 'rejected') {
-                    console.error("GitHub Contributors Fetch Error:", contribsResult.reason);
-                }
-
-            } catch (error: any) {
-                // Catch any error thrown (e.g., from metadata fetch) or network issues
-                if (isMounted) {
-                    setGithubError(error.message || "An unexpected error occurred while fetching GitHub data.");
-                    console.error("GitHub Fetch Catch Block:", error);
-                }
-            } finally {
-                // Always turn off loading indicator if component is still mounted
-                if (isMounted) setIsLoadingGithub(false);
-            }
-        };
-
-        fetchGithubData(); // Execute the fetch function
-
-        // Cleanup function: Set isMounted to false when the component unmounts
-        return () => {
-            isMounted = false;
-        };
-    }, [project?.github]); // Re-run effect only if the project's github URL changes
 
     // --- Effect: Show/Hide Scroll-to-Top Button ---
     useEffect(() => {

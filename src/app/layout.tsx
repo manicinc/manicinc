@@ -50,7 +50,7 @@ const playfairDisplay = Playfair_Display({
   variable: '--font-heading-blog', 
   display: 'swap',
   fallback: ['Georgia', 'Times New Roman', 'serif'],
-  preload: true
+  preload: false // blog headings only: not worth a preload on every page
 });
 const ibmPlexMono = IBM_Plex_Mono({ 
   subsets: ['latin'], 

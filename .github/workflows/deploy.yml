@@ -6,6 +6,10 @@ on:
 
 # One deploy at a time. A running deploy is never cancelled halfway; while it runs, only the newest
 # waiting push is kept, so a burst of merges builds and deploys twice, not once per merge.
+# The job pushes the export to the gh-pages branch, so it needs to write contents.
+permissions:
+  contents: write
+
 concurrency:
   group: pages-deploy
   cancel-in-progress: false
@@ -61,8 +65,13 @@ jobs:
 
       - name: Build
         # This runs 'next build' and automatically exports to 'out'
-        run: npm run build:static:lfs
+        # A Google Fonts download inside next build can fail now and then; one retry.
+        run: npm run build:static:lfs || { echo "build failed once; retrying"; npm run build:static:lfs; }
         env:
+          # Project pages read repository stats from the GitHub API at build time;
+          # the job token raises the build's rate limit. Server-side only.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
           # EmailOctopus Configuration
           NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID: ${{ secrets.NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID }}
           

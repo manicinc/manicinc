@@ -4,6 +4,7 @@
 "use client";
 
 import React from 'react';
+import { cardThumb } from '@/lib/thumbs';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Github, EyeOff, Star, GitFork } from 'lucide-react';
@@ -68,7 +69,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
              {/* Image Wrapper */}
              <div className="card-image-wrapper">
                {showImage ? (
-                 <Image src={image} alt={`${title} preview`} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px" className="card-image cover" style={{ objectFit: 'cover' }} loading="lazy" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                 <Image src={cardThumb(image) || image || ''} alt={`${title} preview`} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px" className="card-image cover" style={{ objectFit: 'cover' }} loading="lazy" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                ) : (
                  <div className="card-image-placeholder">
                    <AsciiArtPlaceholder width={placeholderWidth} height={placeholderHeight} animate={true} className="ascii-art" />

@@ -3,6 +3,7 @@
 
 'use client';
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { cardThumb } from '@/lib/thumbs';
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -256,7 +257,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                                                 {item.image ? (
                                                   <div className="card-image-wrapper">
                                                     <Image 
-                                                      src={item.image} 
+                                                      src={cardThumb(item.image) || item.image || ''} 
                                                       alt="" 
                                                       className="card-image" 
                                                       loading={index === 0 ? "eager" : "lazy"}

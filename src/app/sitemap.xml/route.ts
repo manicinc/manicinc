@@ -32,6 +32,9 @@ function latest(...dates: (string | null | undefined)[]): string | null {
 
 type Entry = { path: string; lastmod: string | null };
 
+// Paths come from file names and frontmatter; escape them so a stray & or < cannot break the XML.
+const xmlEscape = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
 export async function GET() {
   const posts = getAllPosts().filter((p) => !p.draft && p.category && p.slug && !String(p.category).includes('/'));
   const projects = getAllProjects().filter((p) => !p.draft);
@@ -76,7 +79,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries
-  .map((e) => `  <url>\n    <loc>${SITE_URL}${e.path === '/' ? '/' : e.path}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`)
+  .map((e) => `  <url>\n    <loc>${xmlEscape(SITE_URL + (e.path === '/' ? '/' : e.path))}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`)
   .join('\n')}
 </urlset>
 `;

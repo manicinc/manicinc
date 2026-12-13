@@ -9,6 +9,7 @@ import { BlogPost } from '@/types/blog';
 import { AsciiArtPlaceholder } from '@/lib/asciiPlaceholders';
 
 import { EB_Garamond } from 'next/font/google';
+import { cardThumb } from '@/lib/thumbs';
 
 // Import Icons
 import {
@@ -205,7 +206,7 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
                 <div className="blog-card-image">
                     {post.image ? (
                         <Image
-                            src={post.image}
+                            src={cardThumb(post.image) || post.image || ''}
                             alt={post.title || 'Blog post image'}
                             width={400}
                             height={250}
