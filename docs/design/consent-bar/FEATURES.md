@@ -20,6 +20,7 @@ The bar, the footer control and the privacy page's choices come from `@framersla
 - **Reopened**: "Analytics choices" in every footer is a plain link to `/privacy#analytics-choices`, where the same rows and Save choices stand. Turning a service off there stops it and clears its cookies on manic.agency.
 - **Storage refused**: the choices say no answer can be kept on this device.
 - **Answered in the earlier banner**: read once, before anything loads (`src/lib/analytics/legacy.ts`). "Essential only" carries as a refusal of everything: no count, no bar, "Your choice: nothing counted" in the footer. An earlier yes carries nothing, so the bar asks. Either way the earlier keys and the cookies set under them (`manic_*`, `_ga`, `_ga_<id>`, `_clck`, `_clsk`) are removed.
+- **A message being written**: on the contact page, a yes while the form holds an unsent message keeps the answer without reloading the page; measurement and recordings start at the next page load.
 - **Phone, scrolled**: the back-to-top and blog contents buttons rise above the bar while it shows, so nothing covers its keys.
 
 The site has no accounts, so no answer is sent anywhere: it stays in this browser.
@@ -31,7 +32,8 @@ The site has no accounts, so no answer is sent anywhere: it stays in this browse
 - The footer control on every page, as a plain link, with the line saying what runs.
 - The privacy page names each service, its role and its cookies, the signal and the footer control, and carries its effective day.
 - No Google or Microsoft script tag in the served HTML; `data-clarity-mask="True"` on the body.
-- The contact form sends with no answer and after Reject all (its endpoint answered in the test).
+- The contact form sends with no answer and after Reject all (its endpoint answered in the test), and a message being written survives Accept all.
+- A build with some analytics ids and not others is refused (the words' hashes are for the three purposes together).
 - Nothing fixed covers the bar's keys at 390 px, scrolled, on a page and a post; the footer control is 44 px tall.
 - An earlier banner's refusal carries and its keys and cookies go; an earlier yes carries nothing.
 - The shipped tracker (`public/js/stats.js`) counts a first visit and sends nothing after Reject all (tests/consent/tracker.spec.ts).

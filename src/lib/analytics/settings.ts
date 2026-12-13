@@ -80,8 +80,12 @@ export function analyticsConfig(ids: AnalyticsIds): AnalyticsConfig | null {
     // No answer was ever stored here under the library's keys: the site's earlier banners kept theirs elsewhere.
     scopeBefore: null,
   };
-  const any = config.plausible !== null || config.ga4 !== null || config.clarity !== null;
-  return any ? config : null;
+  const set = [config.plausible, config.ga4, config.clarity].filter((layer) => layer !== null).length;
+  if (set === 0) return null;
+  // The words and their hashes are for the three purposes together: a build with some ids and not others would show
+  // fewer rows under hashes that name three.
+  if (set !== 3) throw new Error('Set all three analytics ids (MANIC_PLAUSIBLE_DOMAIN, MANIC_GA4_ID, MANIC_CLARITY_ID) or none.');
+  return config;
 }
 
 /**
@@ -102,13 +106,13 @@ export const ANALYTICS_WORDS: AnalyticsWords = {
     },
     count: {
       label: 'Count visits without cookies',
-      line: 'Our own copy of Plausible counts visits and the pages opened without cookies and keeps nothing that names you.',
+      line: 'Our own copy of Plausible counts visits, the pages opened, messages sent and newsletter sign-ups without cookies, and keeps nothing that names you.',
       short: 'cookieless count',
       revision: 1,
     },
     measure: {
       label: 'Measure how the site is used, with cookies',
-      line: 'Google Analytics sees which pages you open and the site that sent you, and sets cookies that recognise this browser on your next visit.',
+      line: 'Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit.',
       short: 'measurement with cookies',
       revision: 1,
     },

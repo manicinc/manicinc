@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 // Use lazy-loaded motion for better performance
 import { motion, AnimatePresence } from '@/components/LazyMotion';
-import { track } from '@framerslab/analytics-consent';
 
 interface BlogNewsletterModalProps {
   onClose: () => void;
@@ -54,36 +53,17 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
     checkSubscriberStatus();
   }, []);
 
-  // Once per display. The events carry the page alone: what the browser keeps about the newsletter stays in it.
-  useEffect(() => {
-    track('blog_newsletter_modal_shown', {
-      page: window.location.pathname
-    });
-  }, []);
-
   const handleClose = useCallback(() => {
-    track('blog_newsletter_modal_closed', {
-      page: window.location.pathname,
-      action: 'close'
-    });
     setIsVisible(false);
     setTimeout(onClose, 300);
   }, [onClose]);
 
   const handleNeverShow = useCallback(() => {
-    track('blog_newsletter_modal_dismissed', {
-      page: window.location.pathname,
-      action: 'never_show'
-    });
     setIsVisible(false);
     setTimeout(onNeverShow, 300);
   }, [onNeverShow]);
 
   const handleSignUpClick = useCallback(() => {
-    track('blog_newsletter_modal_signup_clicked', {
-      page: window.location.pathname
-    });
-    
     // Scroll to newsletter section
     const newsletterSection = document.getElementById('newsletter-section');
     if (newsletterSection) {

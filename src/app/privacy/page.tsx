@@ -294,7 +294,9 @@ export default function PrivacyPolicyPage() {
                 We count visits with our own copy of Plausible, an analytics tool that runs on a server Manic Agency LLC
                 operates (hosted by Akamai). Plausible sets no cookie and keeps nothing that names you: it records the
                 page, the site that sent you, your browser and device type, and the country worked out from your IP
-                address, which it does not store. It runs by default, because it identifies no one. It stops if you
+                address, which it does not store. It also counts when a message is sent from the contact form and when
+                someone signs up for the newsletter, without the message, the address or who it was. It runs by
+                default, because it identifies no one. It stops if you
                 choose Reject all or turn off Count visits without cookies, which sets <code>plausible_ignore</code> in
                 this browser&apos;s local storage.
               </p>
@@ -304,7 +306,8 @@ export default function PrivacyPolicyPage() {
                 <div className="bg-bg-secondary rounded-xl p-5 border border-border">
                   <h3 className="font-semibold text-text-primary mb-2">Measurement: Google Analytics</h3>
                   <p className="text-text-secondary">
-                    Google Analytics (Google LLC) sees which pages you open and the site that sent you. It sets the
+                    Google Analytics (Google LLC) sees which pages you open, the site that sent you, and when you send a
+                    message or sign up for the newsletter. It sets the
                     cookies <code>_ga</code> and <code>_ga_&lt;id&gt;</code> on manic.agency, which recognise this
                     browser on your next visit and last two years. Google signals and ad personalisation are off, and
                     the property keeps event data for two months.
@@ -342,7 +345,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 Without asking, the site keeps in this browser&apos;s local storage only what it needs to work the way
                 you set it: your theme, your reading settings on the blog, whether you closed the newsletter pop-up or
-                signed up here, and your analytics choice. None of it leaves your browser. The newsletter form is
+                signed up here, and your analytics choice. These stay in your browser. The newsletter form is
                 EmailOctopus&apos;s, and it loads Google reCAPTCHA to stop spam, which sets Google&apos;s own cookies
                 when the form loads.
               </p>
@@ -734,12 +737,14 @@ export default function PrivacyPolicyPage() {
                     <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </Link>
-                <a
-                  href="#analytics-choices"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-accent-sage text-accent-sage hover:bg-accent-sage hover:text-white font-medium rounded-xl transition-all duration-300"
-                >
-                  Change your analytics choices
-                </a>
+                {SITE_ANALYTICS && (
+                  <a
+                    href="#analytics-choices"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-accent-sage text-accent-sage hover:bg-accent-sage hover:text-white font-medium rounded-xl transition-all duration-300"
+                  >
+                    Change your analytics choices
+                  </a>
+                )}
               </div>
             </div>
           </section>

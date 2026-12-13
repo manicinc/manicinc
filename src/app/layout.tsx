@@ -20,7 +20,8 @@ import WebSiteSchema from '@/components/SEO/WebSiteSchema';
 import PrefetchLinks from '@/components/PrefetchLinks';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import SkipToContent from '@/components/SkipToContent';
-import { AnalyticsLoaders, ConsentBar } from '@framerslab/analytics-consent/react';
+import { AnalyticsLoaders } from '@framerslab/analytics-consent/react';
+import SiteConsentBar from '@/components/Analytics/SiteConsentBar';
 import Pageviews from '@/components/Analytics/Pageviews';
 import { SITE_ANALYTICS } from '@/lib/analytics/site';
 import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
@@ -223,7 +224,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer analyticsChoices={SITE_ANALYTICS !== null} />
             <ScrollToTopHandler />
             {SITE_ANALYTICS && (
-              <ConsentBar words={ANALYTICS_WORDS} purposes={SITE_ANALYTICS.purposes} publicPaths={SITE_ANALYTICS.config.publicPaths} scope={SITE_ANALYTICS.scope} />
+              <SiteConsentBar words={ANALYTICS_WORDS} purposes={SITE_ANALYTICS.purposes} publicPaths={SITE_ANALYTICS.config.publicPaths} scope={SITE_ANALYTICS.scope} />
             )}
             <Pageviews />
             <LayoutClient />

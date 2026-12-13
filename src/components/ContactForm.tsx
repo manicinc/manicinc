@@ -38,6 +38,11 @@ export default function ContactForm() {
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
+  // A message being written or sent: the consent bar does not reload the page under it (SiteConsentBar).
+  const draftDirty =
+    state.status === 'loading' ||
+    [state.name, state.email, state.company, state.phone, state.subject, state.message, state.budget, state.timeline].some((v) => v.trim() !== '');
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -131,7 +136,7 @@ export default function ContactForm() {
   ];
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="contact-form space-y-6">
+    <form ref={formRef} onSubmit={handleSubmit} className="contact-form space-y-6" data-draft={draftDirty ? 'dirty' : undefined}>
       {/* Name & Email Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <motion.div
