@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Project, TableOfContentsItem } from '@/types/project'; // Use updated type
 import ProjectDetailClient from '@/components/Project/ProjectDetailClient'; // Import the Client Component
+import { getRepoStats } from '@/lib/githubStats';
 import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema'; // Breadcrumb structured data
 import ProjectSchema from '@/components/SEO/ProjectSchema'; // Software schema
 import RelatedContent from '@/components/RelatedContent'; // Related content component
@@ -85,6 +86,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   // Get related blog posts for internal linking
   const relatedPosts = getRelatedPostsForProject(project, 3);
 
+  // Repository stats are read here, at build time, and handed to the page.
+  const githubStats = await getRepoStats(project.github);
+
   // **CRITICAL FIX:**
   // REMOVE all direct rendering JSX from here.
   // INSTEAD, render the Client Component and pass data as props.
@@ -104,6 +108,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <ProjectDetailClient
         project={project} // Pass the full project object (which includes TOC)
         relatedProjects={related}
+        githubStats={githubStats}
         // No need to pass toc separately if it's embedded in project by getProjectBySlug
       />
       
