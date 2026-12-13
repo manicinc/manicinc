@@ -2,8 +2,6 @@
 import React, { Suspense } from 'react';
 import BlogListClient from './BlogListClient'; // Import Client Component
 import { getAllPosts } from '@/lib/getAllPosts'; // Adjust path if needed
-import BlogAnalytics from '@/components/BlogAnalytics'; // Analytics tracking
-import EnhancedTracking from '@/components/EnhancedTracking'; // Element tracking
 import BlogNewsletterWrapper from '@/components/BlogNewsletterProvider'; // Newsletter with modal
 import BlogNewsletterSection from '@/components/BlogNewsletterSection'; // Newsletter signup
 import type { Metadata } from 'next';
@@ -30,10 +28,6 @@ export default function BlogIndexPage() {
         <BlogNewsletterWrapper>
             <BreadcrumbSchema items={[{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog' }]} />
             <div className="blog-scope">
-                {/* Analytics tracking for blog listing */}
-                <BlogAnalytics postType="list" />
-                <EnhancedTracking enableElementTracking pageType="blog" />
-                
                 <div className="blog-main-content-area">
                     <div className="blog-list-main-container">
                         <header className="blog-list-page-header">

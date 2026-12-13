@@ -11,6 +11,8 @@ import ThemeToggle from "../Theme/ThemeToggle";
 // --- Import the child components ---
 import FooterBranding from "./FooterBranding";
 import FooterNavigation from "./FooterNavigation"; // Import the navigation component
+import { AnalyticsChoiceStatus } from "@framerslab/analytics-consent/react";
+import { ANALYTICS_WORDS } from "@/lib/analytics/settings";
 
 const Footer = () => {
     const pathname = usePathname();
@@ -78,6 +80,13 @@ const Footer = () => {
                         mt-4 text-sm font-meta-blog text-[color:var(--text-primary)]
                     `}>
                         © {currentYear} Manic Agency LLC | All Rights Reserved
+                    </p>
+
+                    {/* Analytics choices: reopens the choices on the privacy page from every page. A plain link, so the
+                        analytics bootstrap decides again on the page it opens; the line beside it says what runs. */}
+                    <p className="site-footer-analytics text-[color:var(--text-primary)]">
+                        <a href="/privacy#analytics-choices">{ANALYTICS_WORDS.legend}</a>
+                        <AnalyticsChoiceStatus words={ANALYTICS_WORDS} />
                     </p>
                 </div>
             </div>

@@ -1,0 +1,47 @@
+/*
+ * The analytics consent bar, the footer's line and the privacy page's choices (@framerslab/analytics-consent's
+ * stylesheet, imported in the root layout) on the site's own tokens. Light and dark both follow theme.css, which
+ * redefines these variables under html.dark.
+ */
+:root {
+  --ac-panel: var(--bg-primary);
+  --ac-panel-border: 1px solid rgba(var(--text-primary-rgb), 0.16);
+  --ac-panel-shadow: 0 1px 2px rgba(var(--shadow-color-rgb), 0.08), 0 8px 24px rgba(var(--shadow-color-rgb), 0.12), 0 24px 64px rgba(var(--shadow-color-rgb), 0.12);
+  --ac-ink: var(--text-primary);
+  --ac-ink-2: var(--text-secondary);
+  --ac-line: rgba(var(--text-primary-rgb), 0.12);
+  --ac-edge: var(--text-muted);
+  --ac-well: var(--bg-tertiary);
+  --ac-accent: var(--accent-highlight);
+  --ac-on-accent: var(--bg-primary);
+  --ac-key-bg: var(--bg-secondary);
+  --ac-radius-card: var(--radius-xl);
+  --ac-radius-pill: var(--radius-pill);
+  --ac-font-ui: var(--font-body);
+  --ac-room-above: var(--header-height);
+}
+
+/* Above the page's own fixed controls (the scroll-to-top button), below the navigation's menus. */
+.ac-bar {
+  z-index: 90;
+}
+
+/* The bar never covers the end of the page: its room is kept at the foot while it shows. */
+body {
+  padding-bottom: var(--consent-room, 0px);
+}
+
+/* The footer's control and the line that says what runs. */
+.site-footer-analytics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.site-footer-analytics a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

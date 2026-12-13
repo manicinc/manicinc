@@ -1,0 +1,33 @@
+# Consent bar: what it does on manic.agency
+
+The bar, the footer control and the privacy page's choices come from `@framerslab/analytics-consent` (0.0.9), drawn on the site's own colours and type (`src/app/styles/consent.css`). Every word comes from `src/lib/analytics/settings.ts`.
+
+## Purposes
+
+| Row | Service | Default | Always on |
+| --- | --- | --- | --- |
+| Strictly necessary | The site itself: theme, blog reading settings, the newsletter pop-up's state, the analytics choice (local storage, never sent) | On | Yes, in words, no switch |
+| Count visits without cookies | Plausible (own tracker copy, shared instance) | On | No |
+| Measure how the site is used, with cookies | Google Analytics 4 | Off | No |
+| Record how pages are used | Microsoft Clarity, text masked | Off | No |
+
+## States
+
+- **No answer yet**: a bar fixed at the foot of every page, heading "Cookies and analytics", one sentence, three keys of one size and weight: Reject all, Choose, Accept all (44 px tall). Only the cookieless count runs. The page stays usable under it, and its height is kept free at the page's foot.
+- **Choose**: the same bar grows in place to "Choose what runs": Strictly necessary as "Always on", then one switch per purpose (count on, the others off), then Save choices. Focus moves to the heading.
+- **Answered**: no bar. Accept all, or a Save that turns measurement or recordings on, reloads the page so those services load.
+- **Privacy signal** (Global Privacy Control or Do Not Track): no bar, nothing runs, the count included; the privacy page's choices say why.
+- **Reopened**: "Analytics choices" in every footer is a plain link to `/privacy#analytics-choices`, where the same rows and Save choices stand. Turning a service off there stops it and clears its cookies on manic.agency.
+- **Storage refused**: the choices say no answer can be kept on this device.
+
+The site has no accounts, so no answer is sent anywhere: it stays in this browser.
+
+## What QA proves (tests/consent, in CI)
+
+- The library's real-path suite: first visit (three keys, no vendor request, one count event), Reject all, Choose, Accept all, page views, the privacy signal, withdrawal from the footer control, the scope rule.
+- Only one bar, and none of the earlier banners' buttons, keys or cookies.
+- The footer control on every page, as a plain link, with the line saying what runs.
+- The privacy page names each service, its role and its cookies, the signal and the footer control, and carries its effective day.
+- No Google or Microsoft script tag in the served HTML; `data-clarity-mask="True"` on the body.
+- The contact form sends with no answer and after Reject all.
+- Pictures of the bar and Choose at 390 and 1440 px, light and dark.

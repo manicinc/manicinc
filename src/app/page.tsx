@@ -16,7 +16,6 @@ import Intro from '@/components/Intro/Intro';
 import {
     ContactSection,
     NewsletterSection,
-    EnhancedTracking,
 } from './HomeClientSections';
 
 import InView from '@/components/InView';
@@ -119,14 +118,6 @@ export default function HomePage() {
 
     return (
         <>
-            {/* Enhanced tracking for homepage interactions */}
-            <EnhancedTracking 
-                enableScrollTracking={true}
-                enableTimeTracking={true}
-                enableElementTracking={true}
-                pageType="home"
-            />
-            
             {/* No Suspense boundary: the data is read from files at build time, and a boundary made the
                 export ship a skeleton with the real content hidden until a script swapped it in. */}
                 <HeroSectionWithData />

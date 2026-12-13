@@ -89,7 +89,7 @@ export function analyticsConfig(ids: AnalyticsIds): AnalyticsConfig | null {
  * test (`tests/consent/words.spec.ts`), never from a developer's machine; the test fails with the right values when a
  * word changes.
  */
-const CHOICES_HASH = '0000000000000000000000000000000000000000000000000000000000000000';
+const CHOICES_HASH = 'b2d71d55c9c570efa8310debf90285f95d92d7233b01054cacfbfc743ec7d875';
 
 /** Every word the bar, the footer's line and the privacy page's choices show. */
 export const ANALYTICS_WORDS: AnalyticsWords = {
@@ -136,7 +136,7 @@ export const ANALYTICS_WORDS: AnalyticsWords = {
     chooseHeading: 'Choose what runs',
     chooseLine: 'Plausible, Google Analytics and Microsoft Clarity never receive what you type into our contact or newsletter forms.',
     save: 'Save choices',
-    hash: '0000000000000000000000000000000000000000000000000000000000000000',
-    chooseHash: '0000000000000000000000000000000000000000000000000000000000000000',
+    hash: '54047e116438639da96a6df39ea6c32358422065b1c7a7ffdbc681516e95e7fc',
+    chooseHash: 'b43a79ea06ec5646812f090c3da1f9acb6cca69317b700aee6d710bb118787ff',
   },
 };

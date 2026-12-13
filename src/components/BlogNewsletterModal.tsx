@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 // Use lazy-loaded motion for better performance
 import { motion, AnimatePresence } from '@/components/LazyMotion';
-import { useAnalytics } from './Analytics';
+import { track } from '@framerslab/analytics-consent';
 
 interface BlogNewsletterModalProps {
   onClose: () => void;
@@ -11,7 +11,6 @@ interface BlogNewsletterModalProps {
 }
 
 export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsletterModalProps) {
-  const { trackEvent, canTrack } = useAnalytics();
   const [isVisible, setIsVisible] = useState(true);
   const [isSubscriber, setIsSubscriber] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -56,44 +55,36 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
   }, []);
 
   useEffect(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_shown', {
-        page: window.location.pathname,
-        is_subscriber: isSubscriber
-      });
-    }
-  }, [canTrack, trackEvent, isSubscriber]);
+    track('blog_newsletter_modal_shown', {
+      page: window.location.pathname,
+      is_subscriber: isSubscriber ? 1 : 0
+    });
+  }, [isSubscriber]);
 
   const handleClose = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_closed', {
-        page: window.location.pathname,
-        action: 'close',
-        is_subscriber: isSubscriber
-      });
-    }
+    track('blog_newsletter_modal_closed', {
+      page: window.location.pathname,
+      action: 'close',
+      is_subscriber: isSubscriber ? 1 : 0
+    });
     setIsVisible(false);
     setTimeout(onClose, 300);
-  }, [canTrack, trackEvent, isSubscriber, onClose]);
+  }, [isSubscriber, onClose]);
 
   const handleNeverShow = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_dismissed', {
-        page: window.location.pathname,
-        action: 'never_show',
-        is_subscriber: isSubscriber
-      });
-    }
+    track('blog_newsletter_modal_dismissed', {
+      page: window.location.pathname,
+      action: 'never_show',
+      is_subscriber: isSubscriber ? 1 : 0
+    });
     setIsVisible(false);
     setTimeout(onNeverShow, 300);
-  }, [canTrack, trackEvent, isSubscriber, onNeverShow]);
+  }, [isSubscriber, onNeverShow]);
 
   const handleSignUpClick = useCallback(() => {
-    if (canTrack) {
-      trackEvent('blog_newsletter_modal_signup_clicked', {
-        page: window.location.pathname
-      });
-    }
+    track('blog_newsletter_modal_signup_clicked', {
+      page: window.location.pathname
+    });
     
     // Scroll to newsletter section
     const newsletterSection = document.getElementById('newsletter-section');
@@ -101,7 +92,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
       newsletterSection.scrollIntoView({ behavior: 'smooth' });
       handleClose();
     }
-  }, [canTrack, trackEvent, handleClose]);
+  }, [handleClose]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {

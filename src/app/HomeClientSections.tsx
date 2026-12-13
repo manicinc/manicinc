@@ -31,8 +31,3 @@ export const NewsletterSection = dynamic<NewsletterSectionProps>(
         loading: () => <div className="skeleton h-64" />,
     }
 );
-
-export const EnhancedTracking = dynamic(() => import('@/components/EnhancedTracking'), {
-    ssr: false,
-    loading: () => null
-});

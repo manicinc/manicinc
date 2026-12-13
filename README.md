@@ -210,7 +210,7 @@ npm run optimize:images
 **Stack**: Next.js 14 + TypeScript + Tailwind + Framer Motion  
 **Content**: Markdown with gray-matter frontmatter  
 **SEO**: Dynamic metadata + structured data + auto-sitemaps  
-**Analytics**: Vercel Analytics + Google Analytics + Microsoft Clarity (GDPR compliant)  
+**Analytics**: one consent bar (`@framerslab/analytics-consent`): a cookieless Plausible count by default; Google Analytics 4 and Microsoft Clarity only after a yes  
 **Deployment**: GitHub Actions → GitHub Pages → Cloudflare CDN  
 
 ## Content Management
@@ -321,7 +321,7 @@ html.dark {
 ✅ **GitHub stats at build time**: project pages read stars, languages and contributors when the site is built (`src/lib/githubStats.ts`); visitors' browsers make no GitHub API calls  
 ✅ **Accessibility**: WCAG compliance, semantic HTML, one h1 per page, text at 14 px or more, light-theme text at 7:1 or better  
 ✅ **Browser checks in CI**: `tests/e2e/site-qa.mjs` walks every exported page at 390, 1440 and 2560 px, with JavaScript on and off, and uploads screenshots  
-✅ **Analytics**: Privacy-first tracking with consent management, GDPR-compliant
+✅ **Analytics choices**: Reject all, Choose or Accept all on a first visit; Analytics choices in every footer; nothing but the cookieless count before a yes, and nothing at all under Global Privacy Control or Do Not Track. `tests/consent` runs the library's real-path suite in PR checks and before each deploy
 
 ### Optimization Summary (Performance + SEO)
 
@@ -407,20 +407,35 @@ import EventSchema from '@/components/SEO/EventSchema';
 
 ### Analytics Configuration
 
-This project supports **Google Analytics** and **Microsoft Clarity** with full cookie consent integration.
+Analytics run behind one consent bar from the shared library `@framerslab/analytics-consent` (installed from GitHub Packages, pinned exact). Three purposes, each with its own switch:
+
+| Purpose | Service | Runs |
+| --- | --- | --- |
+| Count visits without cookies | Plausible, the site's own copy of its tracker (`public/js/stats.js`) posting to the shared instance at analytics.manic.agency | By default; off after Reject all, its switch, or a privacy signal |
+| Measure how the site is used | Google Analytics 4 | Only after a yes |
+| Record how pages are used | Microsoft Clarity (text masked) | Only after a yes |
+
+- `src/lib/analytics/settings.ts` holds the paths, the configuration and every word the bar, the footer line and the privacy page's choices show. The words' hashes come from `tests/consent/words.spec.ts` in CI.
+- `src/lib/analytics/site.ts` reads the ids at build time (the site is a static export). The root layout writes the library's bootstrap into `<head>` and mounts the bar; the footer carries **Analytics choices**, a plain link to the switches on `/privacy#analytics-choices`.
+- Events go through the library's `track(name, properties)`, which sends to each service only under its purpose's answer. Never put a name, an email or anything a visitor typed in an event.
 
 #### Environment Setup
 
-**GitHub Secrets Only Approach:**
-This project uses GitHub Secrets exclusively - no local environment files needed.
-
-**For Production (Required):**
-Add these as GitHub Secrets (Repository Settings > Secrets and variables > Actions):
+Repository **variables** (Settings > Secrets and variables > Actions > Variables), public identifiers that end up in the pages:
 
 ```
-# Analytics (Optional but recommended)
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-NEXT_PUBLIC_CLARITY_PROJECT_ID=your_clarity_project_id
+MANIC_PLAUSIBLE_DOMAIN=manic.agency
+MANIC_GA4_ID=G-XXXXXXXXXX
+MANIC_CLARITY_ID=your_clarity_project_id
+```
+
+A build without them runs no analytics and shows no bar.
+
+Repository **secrets**:
+
+```
+# Installs @framerslab/analytics-consent from GitHub Packages (a token with read:packages)
+NODE_AUTH_TOKEN=...
 
 # Contact Form (Web3Forms - Free)
 NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
@@ -449,30 +464,18 @@ Just run `npm run dev` and the app handles missing values automatically.
 
 #### Getting Your Analytics IDs
 
-**Google Analytics**:
-1. Create a GA4 property at [analytics.google.com](https://analytics.google.com)
-2. Copy your Measurement ID (format: `G-XXXXXXXXXX`)
-3. Add to environment variables
-
-**Microsoft Clarity**:
-1. Create a project at [clarity.microsoft.com](https://clarity.microsoft.com)
-2. Go to Settings > Overview to find your Project ID
-3. Add to environment variables
+- **Plausible**: the site is a row on the shared Community Edition instance (analytics.manic.agency); the variable is the domain it counts under.
+- **Google Analytics**: the GA4 property's measurement id (`G-XXXXXXXXXX`). Google signals off, data retention two months.
+- **Microsoft Clarity**: the project id from the project's address (`/projects/view/<id>/`). Masking Strict.
 
 #### Usage
 
 ```typescript
-// Use the analytics hook in components
-import { useAnalytics } from '@/components/Analytics';
+import { track } from '@framerslab/analytics-consent';
 
-const { trackEvent, trackPageView, setUserTag, canTrack } = useAnalytics();
-
-// Track custom events (only if user consented)
-trackEvent('button_click', { button_id: 'download', section: 'hero' });
-
-// Set user segments for Clarity
-setUserTag('user_type', 'returning_visitor');
-```  
+// Sent to each service only under its purpose's answer; plain words and numbers only.
+track('contact_form_submit', { has_company: 1 });
+```
 
 ### Newsletter System
 
