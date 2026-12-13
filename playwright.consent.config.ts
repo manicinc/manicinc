@@ -1,7 +1,8 @@
 /**
  * The consent tests against the built static export (`out/`), served the way GitHub Pages serves it. CI's PR checks
  * build the site with made-up analytics ids (every layer runs) and run `npx playwright test -c
- * playwright.consent.config.ts`. The runner's own Chrome is used, so no browser is downloaded.
+ * playwright.consent.config.ts`. The runner's own Chrome is used, so no browser is downloaded. Contexts a test opens
+ * itself (browser.newContext) block service workers too (tests/consent/consent.spec.ts).
  */
 import { defineConfig } from '@playwright/test';
 
@@ -16,6 +17,9 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${PORT}/`,
     channel: 'chrome',
+    // The site's service worker would answer the page's own requests (the tracker copy among them) itself, past
+    // page.route, so the stand-ins the tests set would never be reached.
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
   },
   webServer: {

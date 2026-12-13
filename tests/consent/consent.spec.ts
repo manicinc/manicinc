@@ -83,7 +83,7 @@ test.describe('the site', () => {
 
   test('the footer control "Analytics choices" is a plain link to the privacy page\'s choices on every page, with the line under it', async ({ page }) => {
     for (const path of ['/', '/projects', '/blog', '/contact', '/privacy']) {
-      await page.goto(new URL(path, ORIGIN).toString());
+      await page.goto(new URL(path, ORIGIN).toString(), { waitUntil: 'domcontentloaded' });
       const footer = page.locator('footer.site-footer');
       const link = footer.getByRole('link', { name: ANALYTICS_WORDS.legend, exact: true });
       await expect(link, path).toHaveCount(1);
@@ -156,7 +156,7 @@ test.describe('pictures of the bar', () => {
     for (const width of [390, 1440]) {
       test(`the bar at ${width} px, ${look}`, async ({ browser }) => {
         mkdirSync(PICTURES, { recursive: true });
-        const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } });
+        const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, serviceWorkers: 'block' });
         const page = await context.newPage();
         await answerVendors(page);
         await page.addInitScript((theme) => localStorage.setItem('theme', theme), look);

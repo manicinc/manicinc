@@ -41,6 +41,15 @@ body {
   font-size: 0.875rem;
 }
 
+/* The library draws the line as a block at 13 px; the site's text is 14 px or more, beside the link. */
+.site-footer-analytics .ac-status {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .site-footer-analytics a {
   text-decoration: underline;
   text-underline-offset: 3px;
