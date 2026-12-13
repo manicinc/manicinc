@@ -61,6 +61,7 @@ export async function GET() {
     page('/sitemap', 'src/app/sitemap', newestPost, newestProject),
     page('/privacy', 'src/app/privacy'),
     page('/terms', 'src/app/terms'),
+    page('/velvet', 'src/app/velvet'),
   ];
 
   for (const cat of Array.from(new Set(posts.map((p) => String(p.category)))).sort()) {

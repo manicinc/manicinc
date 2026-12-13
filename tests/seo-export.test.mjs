@@ -17,7 +17,8 @@ const out = join(root, 'out');
 const SITE = 'https://manic.agency';
 const skip = !existsSync(out) && process.env.REQUIRE_BUILD_MANIFEST !== '1' && 'no out/ export';
 
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// &amp; last, so '&amp;lt;' stays '&lt;' (one level of unescaping).
+const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attr = (html, re) => { const m = html.match(re); return m ? decode(m[1]) : null; };
 
 function pages() {
@@ -88,9 +89,12 @@ test('social images are absolute, single-slash, and not SVG', { skip }, () => {
     for (const key of ['og:image', 'twitter:image']) {
       const img = meta(html, key);
       if (!img) { bad.push(`${route}: no ${key}`); continue; }
-      if (!img.startsWith('https://')) bad.push(`${route}: ${key} ${img} is not absolute`);
+      let url;
+      try { url = new URL(img); } catch { bad.push(`${route}: ${key} ${img} is not a URL`); continue; }
+      if (url.protocol !== 'https:' || !url.hostname) bad.push(`${route}: ${key} ${img} is not an absolute https address`);
       if (/^https:\/\/[^/]+\/\//.test(img)) bad.push(`${route}: ${key} ${img} has a double slash`);
       if (/\.svg(\?|$)/i.test(img)) bad.push(`${route}: ${key} ${img} is SVG`);
+      if (url.hostname === 'manic.agency' && !existsSync(join(out, decodeURIComponent(url.pathname)))) bad.push(`${route}: ${key} ${url.pathname} is not in the export`);
     }
   }
   assert.deepEqual(bad, []);
@@ -101,12 +105,17 @@ test('structured data parses, appears once, and states no invented place, hours,
   for (const { route, html } of pages()) {
     const blocks = jsonLd(html);
     let orgs = 0;
+    const types = new Map();
+    if (new Set(blocks).size !== blocks.length) bad.push(`${route}: the same JSON-LD block appears twice`);
     for (const raw of blocks) {
       let data;
       try { data = JSON.parse(raw); } catch { bad.push(`${route}: a JSON-LD block does not parse`); continue; }
       const text = JSON.stringify(data);
       if (data['@type'] === 'Organization') orgs++;
-      if (/San Francisco|"geo"|openingHours/.test(text)) bad.push(`${route}: invented address, map position or hours`);
+      const type = [].concat(data['@type']).join('/');
+      if (types.has(type)) bad.push(`${route}: two ${type} blocks`);
+      types.set(type, true);
+      if (/"address"|PostalAddress|"geo"|openingHours/.test(text)) bad.push(`${route}: an address, map position or hours (the studio states none)`);
       if (/"LocalBusiness"|"SoftwareApplication"|"price"/.test(text)) bad.push(`${route}: LocalBusiness, SoftwareApplication or a price`);
       for (const m of text.matchAll(/"https:\/\/manic\.agency(\/[^"#?]*\.(?:png|jpe?g|webp))"/g)) {
         if (!existsSync(join(out, m[1]))) bad.push(`${route}: ${m[1]} named in JSON-LD is not in the export`);
@@ -138,7 +147,14 @@ test('the sitemap lists exported pages only, with dates that are not all the bui
     return !existsSync(join(out, path === '' ? 'index.html' : `${path}.html`));
   });
   assert.deepEqual(missing, []);
-  assert.ok(locs.includes(`${SITE}/faq`), 'sitemap omits /faq');
+  // Every exported page is listed, except tag pages (thin lists of posts the
+  // sitemap already names one by one).
+  const listed = new Set(locs.map((u) => norm(u.replace(SITE, '')) || '/'));
+  const omitted = pages().map((p) => p.route).filter((r) => !r.startsWith('/tags/') && !listed.has(r));
+  assert.deepEqual(omitted, []);
+  const now = Date.now() + 60_000;
+  const badDates = mods.filter((d) => Number.isNaN(Date.parse(d)) || Date.parse(d) > now);
+  assert.deepEqual(badDates, [], 'lastmod values that are not dates or lie in the future');
   assert.ok(new Set(mods).size > 1, 'every lastmod is the same moment');
 });
 
@@ -159,7 +175,9 @@ test('removed project pages send visitors to a live page', { skip }, () => {
     const file = join(out, `${from}.html`);
     assert.ok(existsSync(file), `${from} has no page`);
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /http-equiv="refresh" content="0; url=\/projects\//);
+    const dest = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+    assert.ok(dest, `${from} has no refresh`);
+    assert.ok(existsSync(join(out, `${dest}.html`)), `${from} sends visitors to ${dest}, which is not exported`);
     assert.match(html, /name="robots" content="noindex"/);
   }
 });
