@@ -44,6 +44,9 @@ const bar = (page: Page) => page.locator('section[data-consent-bar]:visible');
 test.describe('the shared suite', () => {
   test.beforeEach(async ({ page }) => {
     await standInTracker(page);
+    // The count's endpoint answered for every case, so no case reaches the live instance; a case that counts events
+    // registers its own route later, which takes precedence.
+    await page.route(PLAUSIBLE_ENDPOINT, (route) => route.fulfill({ status: 202, body: '' }));
   });
 
   consentSuite({
@@ -168,6 +171,22 @@ test.describe('the site', () => {
     await send.click();
     await expect.poll(() => sent.length).toBe(2);
     await expect(page.getByText(/cookies required/i)).toHaveCount(0);
+  });
+
+  test('a message being written survives Accept all: the page does not reload under it, and the answer is kept', async ({ page }) => {
+    await page.goto(new URL('/contact', ORIGIN).toString());
+    const form = page.locator('form.contact-form');
+    const draft = 'A message I am in the middle of writing, not sent yet.';
+    await form.locator('textarea').fill(draft);
+    await page.evaluate(() => {
+      (window as Window & { __kept?: number }).__kept = 1;
+    });
+    await bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true }).click();
+    await expect(bar(page)).toHaveCount(0);
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => (window as Window & { __kept?: number }).__kept)).toBe(1);
+    await expect(form.locator('textarea')).toHaveValue(draft);
+    expect(await page.evaluate(() => localStorage.getItem('analytics_consent_purposes'))).toBe('count,measure,record');
   });
 
   test('nothing fixed on the page covers the bar\'s keys at 390 px, scrolled, on a page and a post', async ({ browser }) => {

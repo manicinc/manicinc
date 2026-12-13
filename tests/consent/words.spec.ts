@@ -46,6 +46,12 @@ test.describe('the analytics configuration', () => {
     expect(analyticsConfig({ plausibleDomain: ' ', ga4: '', clarity: null })).toBeNull();
   });
 
+  test('refuses a build with some ids and not others: the words and their hashes are for the three purposes together', () => {
+    expect(() => analyticsConfig({ plausibleDomain: 'manic.agency' })).toThrow(/all three/);
+    expect(() => analyticsConfig({ plausibleDomain: 'manic.agency', ga4: 'G-TEST000000' })).toThrow(/all three/);
+    expect(() => analyticsConfig({ ga4: 'G-TEST000000', clarity: 'testclarity' })).toThrow(/all three/);
+  });
+
   test('counts on the open pages, posting straight to the shared instance, and runs no PostHog', () => {
     expect(FULL!.plausible).toEqual({ domain: 'manic.agency', script: '/js/stats.js', endpoint: PLAUSIBLE_ENDPOINT, where: 'open' });
     expect(PLAUSIBLE_ENDPOINT).toBe('https://analytics.manic.agency/api/event');
