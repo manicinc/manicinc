@@ -7,12 +7,13 @@ import { Metadata } from 'next';
 import { Project, TableOfContentsItem } from '@/types/project'; // Use updated type
 import ProjectDetailClient from '@/components/Project/ProjectDetailClient'; // Import the Client Component
 import BreadcrumbSchema from '@/components/SEO/BreadcrumbSchema'; // Breadcrumb structured data
-import SoftwareApplicationSchema from '@/components/SEO/SoftwareApplicationSchema'; // Software schema
+import ProjectSchema from '@/components/SEO/ProjectSchema'; // Software schema
 import RelatedContent from '@/components/RelatedContent'; // Related content component
 
 // Import your actual data fetching functions from lib
 import { getProjectBySlug, getAllProjectPaths, getRelatedProjects } from '@/lib/getAllProjects';
 import { getRelatedPostsForProject } from '@/lib/getRelatedContent';
+import { pageMetadata, clampDescription } from '@/lib/pageMetadata';
 // NOTE: Assumes getProjectBySlug now correctly returns ProjectWithToc (includes TOC)
 // based on the getAllProjects.ts code you provided.
 
@@ -36,45 +37,24 @@ export async function generateMetadata(
       return { title: 'Project Not Found' };
   }
 
-  const title = `${project.title} | Project Details`;
-  const description = project.description || `Details for the project "${project.title}".`;
-  // Ensure absolute URL for images - IMPORTANT for OG tags
-  const imageUrl = project.image || (project.images && project.images[0]) || '/default-og-image.png'; // Add a default OG image path
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://manic.agency';
-  const absoluteImageUrl = imageUrl.startsWith('http') ? imageUrl : `${siteUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
-  const pageUrl = `${siteUrl}/projects/${category}/${slug}`;
-
-  return {
-    title,
+  const description = clampDescription(project.description || `${project.title}, a project by Manic Agency.`);
+  const meta = pageMetadata({
+    path: `/projects/${category}/${slug}`,
+    title: project.title,
     description,
-    keywords: project.tags ?? [],
+    image: project.image || (project.images && project.images[0]) || null,
+    type: 'article',
+    publishedTime: project.date ? new Date(project.date).toISOString() : undefined,
+    modifiedTime: project.modifiedDate ? new Date(project.modifiedDate).toISOString() : undefined,
+    tags: project.tags,
+  });
+  return {
+    ...meta,
     // parseTeam returns [] for a missing or invalid team, and [] is not nullish,
     // so test the length: a page with no team still names Manic Agency.
     authors: project.team?.length
       ? project.team.map((person) => ({ name: person.name, url: person.link }))
       : [{ name: 'Manic Agency' }],
-    alternates: {
-      canonical: pageUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: pageUrl,
-      siteName: 'Manic Agency',
-      images: [{ url: absoluteImageUrl, width: 1200, height: 630, alt: title }],
-      type: 'article',
-      publishedTime: project.date ? new Date(project.date).toISOString() : undefined,
-      modifiedTime: project.modifiedDate ? new Date(project.modifiedDate).toISOString() : undefined,
-      section: project.category,
-      tags: project.tags,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [absoluteImageUrl],
-      // creator: '@YourTwitterHandle', // Add your Twitter handle
-    },
   };
 }
 
@@ -119,7 +99,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       ]} />
       
       {/* Software Application structured data for SEO */}
-      <SoftwareApplicationSchema project={project} />
+      <ProjectSchema project={project} />
       
       <ProjectDetailClient
         project={project} // Pass the full project object (which includes TOC)

@@ -3,7 +3,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image'; // Use Next.js Image for optimization
-import type { Metadata, ResolvingMetadata } from 'next';
+import type { Metadata } from 'next';
 
 // Data fetching and types
 import { getAllPosts, getPostBySlug } from '@/lib/getAllPosts'; // Adjust path
@@ -36,6 +36,7 @@ import {
 
 // Styles
 import "@/app/styles/blogs.css"; // Modularized blog specific styles
+import { pageMetadata, clampDescription } from '@/lib/pageMetadata';
 
 // Props for the page component and metadata function
 type PageProps = {
@@ -56,8 +57,7 @@ export async function generateStaticParams(): Promise<{ category: string; slug: 
 // --- Updated generateMetadata ---
 // --- generateMetadata with Fix ---
 export async function generateMetadata(
-    { params }: PageProps,
-    parent: ResolvingMetadata // Access to parent metadata resolved promise
+    { params }: PageProps
 ): Promise<Metadata> {
     const { slug } = await params;
     const post = getPostBySlug(slug) as BlogPostExtended | undefined;
@@ -66,67 +66,22 @@ export async function generateMetadata(
         return { title: 'Post Not Found' };
     }
 
-    // --- Safely determine Image URL ---
-    const parentMetadata = await parent;
-    const siteUrl = parentMetadata.metadataBase?.toString() || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'; // Get base URL
-
-    // 1. Get parent image info safely
-    const parentImages = parentMetadata.openGraph?.images;
-    let fallbackOgImageUrl: string | undefined = undefined;
-    if (Array.isArray(parentImages) && parentImages.length > 0) {
-        const firstImage = parentImages[0];
-        if (typeof firstImage === 'string') {
-            fallbackOgImageUrl = firstImage; // It's just a URL string
-        } else if (firstImage instanceof URL) {
-             fallbackOgImageUrl = firstImage.toString(); // Convert URL object to string
-        } else if (typeof firstImage === 'object' && firstImage !== null && 'url' in firstImage) {
-            // It's an OgImage object, access its url property safely
-             if (firstImage.url instanceof URL) {
-                 fallbackOgImageUrl = firstImage.url.toString();
-             } else if (typeof firstImage.url === 'string') {
-                 fallbackOgImageUrl = firstImage.url;
-             }
-        }
-    }
-
-     // 2. Determine the final image URL: Use post image if available (making relative paths absolute), otherwise use the extracted fallback.
-     let finalOgImageUrl: string | undefined = undefined;
-     if (post.image) {
-         finalOgImageUrl = post.image.startsWith('http') ? post.image : `${siteUrl}${post.image.startsWith('/') ? '' : '/'}${post.image}`;
-     } else {
-         finalOgImageUrl = fallbackOgImageUrl;
-     }
-    // --- End Image URL Logic ---
-
-
-    // --- Other Metadata ---
-    const pageTitle = post.title || 'Untitled Post';
-    const pageDescription = post.excerpt || parentMetadata.description || 'A post from Manic Agency Blog.';
-    const pageKeywords = post.tags || [];
-    const canonicalUrl = `/blog/${post.category || 'uncategorized'}/${post.slug}`;
-    const authorMeta = post.author ? [{ name: post.author.name, url: post.author.githubUsername ? `https://github.com/${post.author.githubUsername}` : undefined }] : parentMetadata.authors;
-
+    const meta = pageMetadata({
+        path: `/blog/${post.category || 'uncategorized'}/${post.slug}`,
+        title: post.title || 'Untitled post',
+        description: clampDescription(post.excerpt || `${post.title}, from the Manic Agency blog.`),
+        image: post.image || null,
+        type: 'article',
+        publishedTime: post.date ? new Date(post.date).toISOString() : undefined,
+        modifiedTime: post.lastModified ? new Date(post.lastModified).toISOString() : undefined,
+        authors: post.author ? [post.author.name] : undefined,
+        tags: post.tags,
+    });
     return {
-        title: pageTitle,
-        description: pageDescription,
-        keywords: pageKeywords,
-        authors: authorMeta,
-        alternates: { canonical: canonicalUrl },
-        openGraph: {
-            type: 'article',
-            publishedTime: post.date ? new Date(post.date).toISOString() : undefined,
-            modifiedTime: post.lastModified ? new Date(post.lastModified).toISOString() : undefined,
-            authors: post.author ? [post.author.name] : undefined,
-            tags: post.tags,
-            // Use the final determined image URL
-            images: finalOgImageUrl ? [{ url: finalOgImageUrl, alt: pageTitle }] : parentMetadata.openGraph?.images,
-             // Let other OG properties inherit (title, description use root defaults/template)
-             // url: canonicalUrl, // Usually inherited correctly via metadataBase + path
-        },
-        twitter: {
-            // Let most twitter properties inherit
-             images: finalOgImageUrl ? [finalOgImageUrl] : parentMetadata.twitter?.images, // Use specific image
-        },
+        ...meta,
+        authors: post.author
+            ? [{ name: post.author.name, url: post.author.githubUsername ? `https://github.com/${post.author.githubUsername}` : undefined }]
+            : [{ name: 'Manic Agency' }],
     };
 }
 

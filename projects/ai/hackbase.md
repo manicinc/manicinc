@@ -300,7 +300,7 @@ All your validation data, debate transcripts, and brainstorm sessions are indexe
 
 ## Part of Super Cloud MCP
 
-HackBase is part of the **[Super Cloud MCP](https://github.com/manicinc/super-cloud-mcps)** ecosystem—a comprehensive AI toolkit with 61 tool facades consolidating 530+ actions. This means:
+HackBase is part of the **Super Cloud MCP** ecosystem—a comprehensive AI toolkit with 61 tool facades consolidating 530+ actions. This means:
 
 - **SEO Submission automation** via the `seo_submit` facade (queue → approve → execute workflow)
 - **Social media cross-posting** via `twitter`, `reddit`, `pinterest`, `producthunt` facades

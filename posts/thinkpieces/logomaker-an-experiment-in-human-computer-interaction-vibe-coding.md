@@ -538,11 +538,11 @@ One went astray. Is this a hint of creativity we so lightly touched on? A subtle
 
 Not that language models aren't easily capable of provocative thoughts like this, but without explicitly prompting them to output something like it, we usually titles akin to the **other** articles in the screenshot (at least, the ones offered by the largest orgs as they have the largest censors). I egged Claude on, offering the entirety of David Foster Wallace's [*This is Water*](https://fs.blog/david-foster-wallace-this-is-water/), hoping it could take some inspo in style and tone and espy some kind of artistic merit.
 
-[https://manic.agency/blog/thinkpieces/ai-sociopaths](https://manic.agency/blog/thinkpieces/ai-sociopaths) 
+[https://manic.agency/blog/synthetic/ai-sociopaths](https://manic.agency/blog/synthetic/ai-sociopaths) 
 
 Finding this general direction fascinating I then asked Claude AND Gemini both (sorry GPT-4!) to make a *parallel* story about AI sociopaths from the *other* side, the *reflected* side.
 
-They chose the title: *The Meat Interface*: [https://manic.agency/blog/thinkpieces/the-meat-interface](https://manic.agency/blog/thinkpieces/the-meat-interface). 
+They chose the title: *The Meat Interface*: [https://manic.agency/blog/synthetic/the-meat-interface](https://manic.agency/blog/synthetic/the-meat-interface). 
 
 I don't think LLMs being able to code really, really well, or build fully functional software, is ever going to become a threat to dev jobs. Or, at least what's clear is that, if ChatGPT, Claude, DeepSeek, etc. ever **do** get that good at coding, then almost **every** field you can imagine will face doom in a form. 
 
@@ -582,6 +582,6 @@ It's an `infinite jest`, an endless need to change and iterate and improve by or
 
 -  [GitHub Repo: https://github.com/manicinc/logomaker](https://github.com/manicinc/logomaker)
 
--  [AI Sociopaths: https://manic.agency/blog/thinkpieces/ai-sociopaths](https://manic.agency/blog/thinkpieces/ai-sociopaths)
+-  [AI Sociopaths: https://manic.agency/blog/synthetic/ai-sociopaths](https://manic.agency/blog/synthetic/ai-sociopaths)
 
--  [The Meat Interface: https://manic.agency/blog/thinkpieces/the-meat-interface](https://manic.agency/blog/thinkpieces/the-meat-interface)
+-  [The Meat Interface: https://manic.agency/blog/synthetic/the-meat-interface](https://manic.agency/blog/synthetic/the-meat-interface)

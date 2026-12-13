@@ -1,33 +1,17 @@
 // src/components/SEO/WebSiteSchema.tsx
-"use client";
+import { SITE_URL } from '@/lib/pageMetadata';
+import { ORGANIZATION_ID } from './OrganizationSchema';
 
 export default function WebSiteSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     "name": "Manic Agency",
-    "alternateName": "MANIC AGENCY",
-    "url": "https://manic.agency",
-    "description": "Digital innovation studio building AI, web, and interactive software.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Manic Agency",
-      "url": "https://manic.agency"
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://manic.agency/blog?search={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    },
-    "inLanguage": "en-US",
-    "copyrightYear": 2024,
-    "copyrightHolder": {
-      "@type": "Organization",
-      "name": "Manic Agency"
-    }
+    "url": SITE_URL,
+    "description": "Manic Agency designs and builds AI software, apps and websites.",
+    "publisher": { "@id": ORGANIZATION_ID },
+    "inLanguage": "en-US"
   };
 
   return (

@@ -4,7 +4,7 @@ description: A powerful, zero-config logging library for Node.js and browsers wi
 date: 2025-04-20
 category: tools
 tags: [javascript, typescript, nodejs, logging, developers, featured]
-link: https://manic.agency/magiclogger
+link: https://magiclog.io
 github: https://github.com/manicinc/magiclogger
 image: /assets/projects/magiclogger/magiclogger-primary-no-subtitle-dark-4x.png
 images: [

@@ -1,0 +1,183 @@
+// Search and sharing checks on the static export (out/), run after `next build`
+// and scripts/export-redirects.mjs: every page has its own canonical and og:url,
+// a title that names the site once, a description a search result can show, a
+// social image sites can draw, and structured data with no invented facts; the
+// sitemap lists real pages with real dates; robots.txt and the IndexNow key are
+// in place; removed project pages send visitors on.
+//
+// CI: node --test tests/seo-export.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const out = join(root, 'out');
+const SITE = 'https://manic.agency';
+const skip = !existsSync(out) && process.env.REQUIRE_BUILD_MANIFEST !== '1' && 'no out/ export';
+
+// &amp; last, so '&amp;lt;' stays '&lt;' (one level of unescaping).
+const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const attr = (html, re) => { const m = html.match(re); return m ? decode(m[1]) : null; };
+
+function pages() {
+  const list = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) { if (name !== '_next' && name !== 'assets') walk(full); continue; }
+      if (!name.endsWith('.html')) continue;
+      const rel = relative(out, full).replace(/\\/g, '/').replace(/\.html$/, '');
+      if (['404', '_not-found', 'offline'].includes(rel)) continue;
+      const html = readFileSync(full, 'utf8');
+      if (/http-equiv="refresh"/i.test(html)) continue; // redirect pages, checked below
+      list.push({ route: rel === 'index' ? '/' : '/' + rel.replace(/\/index$/, ''), html });
+    }
+  };
+  walk(out);
+  return list;
+}
+
+const head = (html) => html.slice(0, html.indexOf('</head>') + 7);
+const canonicalOf = (html) => [...head(html).matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => decode(m[1]));
+const meta = (html, key) => attr(head(html), new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`));
+const titleOf = (html) => attr(head(html), /<title>([^<]*)<\/title>/);
+const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const norm = (u) => (u || '').replace(/\/$/, '');
+
+test('every page has one canonical, its own address, and og:url to match', { skip }, () => {
+  const bad = [];
+  for (const { route, html } of pages()) {
+    const c = canonicalOf(html);
+    const want = SITE + (route === '/' ? '' : route);
+    if (c.length !== 1) bad.push(`${route}: ${c.length} canonical links`);
+    else if (norm(c[0]) !== norm(want)) bad.push(`${route}: canonical ${c[0]}`);
+    const og = meta(html, 'og:url');
+    if (norm(og) !== norm(want)) bad.push(`${route}: og:url ${og}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('titles name the site once, fit 60 characters with the suffix, and differ page to page', { skip }, () => {
+  const bad = []; const seen = new Map();
+  for (const { route, html } of pages()) {
+    const t = titleOf(html) || '';
+    if (!t) bad.push(`${route}: no title`);
+    if ((t.match(/Manic Agency/g) || []).length > 1) bad.push(`${route}: "${t}" names the site twice`);
+    if (t.endsWith(' | Manic Agency') && t.length > 60) bad.push(`${route}: "${t}" is ${t.length} characters`);
+    if (seen.has(t)) bad.push(`${route}: same title as ${seen.get(t)} ("${t}")`);
+    seen.set(t, route);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('descriptions are 50 to 160 characters and differ page to page', { skip }, () => {
+  const bad = []; const seen = new Map();
+  for (const { route, html } of pages()) {
+    const d = meta(html, 'description') || '';
+    if (d.length < 50 || d.length > 160) bad.push(`${route}: description is ${d.length} characters`);
+    if (seen.has(d)) bad.push(`${route}: same description as ${seen.get(d)}`);
+    seen.set(d, route);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('social images are absolute, single-slash, and not SVG', { skip }, () => {
+  const bad = [];
+  for (const { route, html } of pages()) {
+    for (const key of ['og:image', 'twitter:image']) {
+      const img = meta(html, key);
+      if (!img) { bad.push(`${route}: no ${key}`); continue; }
+      let url;
+      try { url = new URL(img); } catch { bad.push(`${route}: ${key} ${img} is not a URL`); continue; }
+      if (url.protocol !== 'https:' || !url.hostname) bad.push(`${route}: ${key} ${img} is not an absolute https address`);
+      if (/^https:\/\/[^/]+\/\//.test(img)) bad.push(`${route}: ${key} ${img} has a double slash`);
+      if (/\.svg(\?|$)/i.test(img)) bad.push(`${route}: ${key} ${img} is SVG`);
+      if (url.hostname === 'manic.agency' && !existsSync(join(out, decodeURIComponent(url.pathname)))) bad.push(`${route}: ${key} ${url.pathname} is not in the export`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('structured data parses, appears once, and states no invented place, hours, logo or price', { skip }, () => {
+  const bad = [];
+  for (const { route, html } of pages()) {
+    const blocks = jsonLd(html);
+    let orgs = 0;
+    const types = new Map();
+    if (new Set(blocks).size !== blocks.length) bad.push(`${route}: the same JSON-LD block appears twice`);
+    for (const raw of blocks) {
+      let data;
+      try { data = JSON.parse(raw); } catch { bad.push(`${route}: a JSON-LD block does not parse`); continue; }
+      const text = JSON.stringify(data);
+      if (data['@type'] === 'Organization') orgs++;
+      const type = [].concat(data['@type']).join('/');
+      if (types.has(type)) bad.push(`${route}: two ${type} blocks`);
+      types.set(type, true);
+      if (/"address"|PostalAddress|"geo"|openingHours/.test(text)) bad.push(`${route}: an address, map position or hours (the studio states none)`);
+      if (/"LocalBusiness"|"SoftwareApplication"|"price"/.test(text)) bad.push(`${route}: LocalBusiness, SoftwareApplication or a price`);
+      for (const m of text.matchAll(/"https:\/\/manic\.agency(\/[^"#?]*\.(?:png|jpe?g|webp))"/g)) {
+        if (!existsSync(join(out, m[1]))) bad.push(`${route}: ${m[1]} named in JSON-LD is not in the export`);
+      }
+    }
+    if (orgs !== 1) bad.push(`${route}: ${orgs} Organization blocks`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('list pages carry a breadcrumb trail', { skip }, () => {
+  const byRoute = new Map(pages().map((p) => [p.route, p.html]));
+  const bad = [];
+  for (const route of ['/projects', '/blog', '/blog/research', '/projects/ai', '/team']) {
+    const html = byRoute.get(route);
+    if (!html) { bad.push(`${route}: not exported`); continue; }
+    if (!jsonLd(html).some((b) => b.includes('"BreadcrumbList"'))) bad.push(`${route}: no BreadcrumbList`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('the sitemap lists exported pages only, with dates that are not all the build time', { skip }, () => {
+  const xml = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const mods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  assert.ok(locs.length > 10, 'sitemap has too few URLs');
+  const missing = locs.filter((u) => {
+    const path = u.replace(SITE, '').replace(/\/$/, '');
+    return !existsSync(join(out, path === '' ? 'index.html' : `${path}.html`));
+  });
+  assert.deepEqual(missing, []);
+  // Every exported page is listed, except tag pages (thin lists of posts the
+  // sitemap already names one by one).
+  const listed = new Set(locs.map((u) => norm(u.replace(SITE, '')) || '/'));
+  const omitted = pages().map((p) => p.route).filter((r) => !r.startsWith('/tags/') && !listed.has(r));
+  assert.deepEqual(omitted, []);
+  const now = Date.now() + 60_000;
+  const badDates = mods.filter((d) => Number.isNaN(Date.parse(d)) || Date.parse(d) > now);
+  assert.deepEqual(badDates, [], 'lastmod values that are not dates or lie in the future');
+  assert.ok(new Set(mods).size > 1, 'every lastmod is the same moment');
+});
+
+test('robots.txt points at the sitemap and carries no Host line', { skip }, () => {
+  const robots = readFileSync(join(out, 'robots.txt'), 'utf8');
+  assert.match(robots, /^Sitemap: https:\/\/manic\.agency\/sitemap\.xml$/m);
+  assert.doesNotMatch(robots, /^Host:/m);
+});
+
+test('the IndexNow key file is at the root and holds its own name', { skip }, () => {
+  const keys = readdirSync(out).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+  assert.equal(keys.length, 1);
+  assert.equal(readFileSync(join(out, keys[0]), 'utf8').trim(), keys[0].replace(/\.txt$/, ''));
+});
+
+test('removed project pages send visitors to a live page', { skip }, () => {
+  for (const from of ['projects/ai/synthstack', 'projects/ai/voice-chat-assistant', 'projects/tools/seostory']) {
+    const file = join(out, `${from}.html`);
+    assert.ok(existsSync(file), `${from} has no page`);
+    const html = readFileSync(file, 'utf8');
+    const dest = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+    assert.ok(dest, `${from} has no refresh`);
+    assert.ok(existsSync(join(out, `${dest}.html`)), `${from} sends visitors to ${dest}, which is not exported`);
+    assert.match(html, /name="robots" content="noindex"/);
+  }
+});
