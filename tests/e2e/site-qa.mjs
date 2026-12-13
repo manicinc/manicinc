@@ -143,7 +143,9 @@ async function run() {
     page.on('requestfailed', (r) => {
       const u = new URL(r.url());
       const why = r.failure()?.errorText || 'no answer';
-      if (u.origin === new URL(base).origin && !/ERR_ABORTED/.test(why)) errors.push(`request failed ${u.pathname} (${why})`);
+      // With JavaScript off the browser refuses script fetches itself (reported as csp).
+      const scriptsOff = mode.startsWith('nojs') && r.resourceType() === 'script';
+      if (u.origin === new URL(base).origin && !/ERR_ABORTED/.test(why) && !scriptsOff) errors.push(`request failed ${u.pathname} (${why})`);
     });
     page.on('response', (r) => {
       const u = new URL(r.url());
