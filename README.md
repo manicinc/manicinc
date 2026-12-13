@@ -317,6 +317,8 @@ html.dark {
 ✅ **IndexNow**: after each deploy, new and changed pages are sent to api.indexnow.org (`scripts/indexnow-ping.mjs`)
 ✅ **Smart Image Optimization**: Parallel processing, automatic presets  
 ✅ **Modern Formats**: WebP + optional AVIF generation  
+✅ **Card pictures**: home, project and blog cards load an 800 px WebP made after the build (`scripts/card-thumbnails.mjs`, `src/lib/thumbs.ts`)  
+✅ **GitHub stats at build time**: project pages read stars, languages and contributors when the site is built (`src/lib/githubStats.ts`); visitors' browsers make no GitHub API calls  
 ✅ **Accessibility**: WCAG compliance, semantic HTML, one h1 per page, text at 14 px or more, light-theme text at 7:1 or better  
 ✅ **Browser checks in CI**: `tests/e2e/site-qa.mjs` walks every exported page at 390, 1440 and 2560 px, with JavaScript on and off, and uploads screenshots  
 ✅ **Analytics**: Privacy-first tracking with consent management, GDPR-compliant
