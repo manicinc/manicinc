@@ -133,7 +133,7 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 pointer-events-none"
+          className="fixed inset-0 z-[10050] pointer-events-none"
         >
           {/* Subtle overlay - only blocks clicks, not visual */}
           <div 
@@ -222,14 +222,14 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                       }}
                       className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
                       style={{
-                        background: 'linear-gradient(to right, var(--accent-primary), var(--accent-secondary))',
-                        color: 'var(--text-on-accent)'
+                        background: 'var(--text-heading, var(--text-primary))',
+                        color: 'var(--bg-primary)'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'linear-gradient(to right, var(--accent-secondary), var(--accent-primary))';
+                        e.currentTarget.style.background = 'var(--text-primary)';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'linear-gradient(to right, var(--accent-primary), var(--accent-secondary))';
+                        e.currentTarget.style.background = 'var(--text-heading, var(--text-primary))';
                       }}
                     >
                       <span>Continue Reading</span>
@@ -300,14 +300,14 @@ export default function BlogNewsletterModal({ onClose, onNeverShow }: BlogNewsle
                       onClick={handleSignUpClick}
                       className="w-full px-4 py-2.5 font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
                       style={{
-                        background: 'linear-gradient(to right, var(--accent-primary), var(--accent-secondary))',
-                        color: 'var(--text-on-accent)'
+                        background: 'var(--text-heading, var(--text-primary))',
+                        color: 'var(--bg-primary)'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'linear-gradient(to right, var(--accent-secondary), var(--accent-primary))';
+                        e.currentTarget.style.background = 'var(--text-primary)';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'linear-gradient(to right, var(--accent-primary), var(--accent-secondary))';
+                        e.currentTarget.style.background = 'var(--text-heading, var(--text-primary))';
                       }}
                     >
                       <span>Sign Up</span>
