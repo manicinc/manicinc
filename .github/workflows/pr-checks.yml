@@ -39,20 +39,31 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      # @framerslab/analytics-consent comes from GitHub Packages, which takes a
+      # token with read:packages (.npmrc names the variable; no token is committed).
       - name: Install dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
 
       # next build directly: the npm lifecycle hooks optimize every image in
       # public/ and write the sitemap, which only the deploy needs.
       # A placeholder form id, so the page renders the EmailOctopus branch the
       # deploy renders, not the "form unavailable" fallback.
       - name: Build (static export, type check included)
+        id: build
         run: |
           npx next build || { echo "next build failed once; retrying (a Google Fonts download can fail)"; npx next build; }
           node scripts/export-redirects.mjs
           node scripts/card-thumbnails.mjs
         env:
           NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID: pr-check-form-id
+          # Made-up analytics ids, so every layer and the consent bar are in the
+          # pages the checks below read. The consent tests answer the vendors'
+          # hosts themselves; the real tracker sends nothing from 127.0.0.1.
+          MANIC_PLAUSIBLE_DOMAIN: manic.agency
+          MANIC_GA4_ID: G-TEST000000
+          MANIC_CLARITY_ID: testclarity
 
       - name: Tests
         run: node --test tests/static-export-mail-routes.test.mjs tests/seo-export.test.mjs
@@ -80,4 +91,21 @@ jobs:
         with:
           name: qa-shots
           path: ${{ runner.temp }}/qa-shots
+          retention-days: 14
+
+      # The analytics consent bar: the shared library's real-path suite and the
+      # site's own cases (tests/consent), on the runner's Chrome. Runs whenever
+      # the build succeeded, so its result shows beside the checks above.
+      - name: Consent tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx playwright test -c playwright.consent.config.ts
+        env:
+          CONSENT_SHOTS_DIR: ${{ runner.temp }}/consent-shots
+
+      - name: Upload the consent bar pictures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: consent-shots
+          path: ${{ runner.temp }}/consent-shots
           retention-days: 14

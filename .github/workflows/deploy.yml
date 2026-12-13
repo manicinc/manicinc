@@ -38,8 +38,11 @@ jobs:
           git lfs checkout
           git lfs pull
 
+      # @framerslab/analytics-consent comes from GitHub Packages (read:packages token; .npmrc names the variable).
       - name: Install Dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
 
       - name: Verify LFS files
         run: |
@@ -75,10 +78,11 @@ jobs:
           # EmailOctopus Configuration
           NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID: ${{ secrets.NEXT_PUBLIC_EMAILOCTOPUS_FORM_ID }}
           
-          # Analytics
-          NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
-          NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_ID }}
-          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          # Analytics behind the consent bar: the Plausible site, the GA4 measurement id and the Clarity project id,
+          # repository variables set from the team sheet (public identifiers that end up in the pages; never committed).
+          MANIC_PLAUSIBLE_DOMAIN: ${{ vars.MANIC_PLAUSIBLE_DOMAIN }}
+          MANIC_GA4_ID: ${{ vars.MANIC_GA4_ID }}
+          MANIC_CLARITY_ID: ${{ vars.MANIC_CLARITY_ID }}
           
           # Contact form (if using)
           NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY }}
@@ -104,6 +108,11 @@ jobs:
 
           echo "\nTotal image files in out/assets:"
           find out/assets -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" -o -name "*.webp" \) | wc -l
+
+      # The consent bar on the export about to go live: the same tests as the PR checks. They answer the vendors'
+      # hosts and the count themselves, so nothing reaches Google, Microsoft or Plausible from here.
+      - name: Consent tests
+        run: npx playwright test -c playwright.consent.config.ts
 
       - name: Create .nojekyll file
         # Ensures GitHub Pages serves correctly
