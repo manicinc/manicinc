@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@framerslab/analytics-consent';
+import { NEWSLETTER_WORDS } from '@/lib/newsletterWords';
 
 interface EmailOctopusFormProps {
   formId: string;
@@ -25,20 +26,28 @@ export default function EmailOctopusForm({
   const fieldRef = useRef<HTMLInputElement | null>(null);
   const fieldId = useId();
   // EmailOctopus's form script, and the Google reCAPTCHA it brings, load only when the visitor acts on this form:
-  // focusing its email field or pressing its button. Seeing the form, scrolling or clicking elsewhere loads nothing,
-  // and no preconnect points at their hosts before then. A privacy signal does not stop it: the visitor asked.
-  const [requested, setRequested] = useState(false);
+  // clicking or tapping into its email field, typing in it, or pressing its button. Seeing the form, scrolling,
+  // clicking elsewhere or moving the keyboard focus through the field loads nothing, and no preconnect points at their
+  // hosts before then. A privacy signal does not stop it: the visitor asked.
+  // attempt counts the loads asked for; after a failed load, pressing the button asks again.
+  const [attempt, setAttempt] = useState(0);
   const [embedded, setEmbedded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const requested = attempt > 0;
 
   const request = () => {
     if (requested) return;
-    setRequested(true);
+    setAttempt(1);
     onRequest?.();
   };
 
+  const retry = () => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  };
+
   useEffect(() => {
-    if (!requested) return;
+    if (attempt === 0) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -78,7 +87,7 @@ export default function EmailOctopusForm({
         track('newsletter_submit', { provider: 'emailoctopus', form_id: formId, variant });
       }, { once: true });
       const typed = fieldRef.current?.value ?? '';
-      const theirs = formEl.querySelector<HTMLInputElement>('input[type="email"]');
+      const theirs = emailFieldOf(formEl);
       if (theirs) {
         if (typed && !theirs.value) theirs.value = typed;
         theirs.focus();
@@ -113,7 +122,7 @@ export default function EmailOctopusForm({
       // Remove injected script node for safety (form markup remains)
       if (script.parentNode === container) container.removeChild(script);
     };
-  }, [requested, formId, variant]);
+  }, [attempt, formId, variant]);
 
   const copy = variant === 'blog' ? {
     title: 'Join The Looking Glass',
@@ -143,7 +152,8 @@ export default function EmailOctopusForm({
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            request();
+            if (failed) retry();
+            else request();
           }}
         >
           <label htmlFor={fieldId} className="sr-only">Email address</label>
@@ -155,7 +165,8 @@ export default function EmailOctopusForm({
               name="email"
               autoComplete="email"
               placeholder="you@example.com"
-              onFocus={request}
+              onPointerDown={request}
+              onChange={request}
               className="min-w-0 flex-1 rounded-lg border border-border bg-bg-secondary px-4 py-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent-burgundy"
             />
             <button
@@ -169,7 +180,7 @@ export default function EmailOctopusForm({
             <p className="mt-3 text-sm text-text-secondary" role="status">Loading the sign-up form</p>
           )}
           {failed && (
-            <p className="mt-3 text-sm text-text-secondary" role="status">The sign-up form did not load. Please try again later.</p>
+            <p className="mt-3 text-sm text-text-secondary" role="status">The sign-up form did not load. Press Subscribe to try again.</p>
           )}
         </form>
       )}
@@ -180,7 +191,7 @@ export default function EmailOctopusForm({
 
       {/* The provider, named before anything of theirs loads */}
       <p className="mt-4 text-sm text-text-muted text-center">
-        Sign-ups go to EmailOctopus, whose form loads Google reCAPTCHA when you use it. Unsubscribe at any time.
+        {NEWSLETTER_WORDS.provider} {NEWSLETTER_WORDS.loads} Unsubscribe at any time.
         {' '}
         <a href="/privacy" className="text-accent-burgundy hover:text-accent-highlight underline">
           Privacy Policy
@@ -188,4 +199,18 @@ export default function EmailOctopusForm({
       </p>
     </div>
   );
+}
+/**
+ * The embed's email field: one of type email, else one whose name, id or autocomplete says email, else its only
+ * text field.
+ */
+function emailFieldOf(formEl: HTMLFormElement): HTMLInputElement | null {
+  const byType = formEl.querySelector<HTMLInputElement>('input[type="email"]');
+  if (byType) return byType;
+  const byName = formEl.querySelector<HTMLInputElement>(
+    'input[name*="email" i], input[id*="email" i], input[autocomplete="email"]',
+  );
+  if (byName) return byName;
+  const text = formEl.querySelectorAll<HTMLInputElement>('input:not([type]), input[type="text"]');
+  return text.length === 1 ? text[0] : null;
 }

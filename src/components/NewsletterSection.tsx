@@ -450,8 +450,8 @@ export default function NewsletterSection({
                 <div className="flex items-start gap-3">
                   <SecurityShieldIcon />
                   <div className="text-sm text-text-secondary">
-                    <p className="font-medium text-text-primary mb-1">Zero-knowledge protocol</p>
-                    <p>Your data sovereignty is absolute. No third-party sharing. Ever.</p>
+                    <p className="font-medium text-text-primary mb-1">Your address</p>
+                    <p>Used only to send this newsletter, through the provider named above.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-sm">
