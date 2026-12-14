@@ -105,7 +105,7 @@ for (const path of ['/', '/newsletter']) {
   });
 }
 
-test('focusing the field loads EmailOctopus\'s form with the address typed, and the form sends it', async ({ page }) => {
+test('typing in the field loads EmailOctopus\'s form with the address typed, and the form sends it', async ({ page }) => {
   const { requested, posted } = await watchFormHosts(page);
   await page.goto(new URL('/newsletter', ORIGIN).toString());
   await reachSection(page);
