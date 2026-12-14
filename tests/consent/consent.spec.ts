@@ -126,7 +126,7 @@ test.describe('the site', () => {
       'plausible_ignore',
       'EmailOctopus',
       'reCAPTCHA',
-      'The form loads only when you click into its email field or press its button.',
+      'The form loads only when you click or tap into its email field, type in it, or press its button.',
     ]) {
       await expect(section, words).toContainText(words);
     }
