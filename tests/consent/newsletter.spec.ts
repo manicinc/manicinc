@@ -91,8 +91,8 @@ for (const path of ['/', '/newsletter']) {
     const line = section.locator('p', { hasText: 'EmailOctopus' });
     await expect(line).toHaveCount(1);
     await expect(line.locator('a[href="/privacy"]')).toHaveCount(1);
-    // The section does not deny the sharing that the line above discloses.
-    await expect(section).not.toContainText(/no third-party sharing/i);
+    // Neither the section nor the page around it denies the sharing that the line above discloses.
+    await expect(page.locator('body')).not.toContainText(/(no|zero) third-party (data )?sharing/i);
 
     // Seeing it, scrolling past it and clicking elsewhere on the page are not asking for the form.
     await section.getByRole('heading', { level: 2 }).first().click();
