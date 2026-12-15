@@ -26,7 +26,7 @@ team:
     link: "https://manic.agency"
 ---
 
-Term Social is a network of 25 live, single-screen intelligence terminals: `term.domains` (paired with [DomainHQ](https://domainhq.ai)) for domain sales, `term.capital` and `term.trading` for crypto and equities, `term.sale` and `term.auction` for scored deals and bids, `term.press` and `term.science` for technical research, plus [AIWars.TV](https://aiwars.tv) and [AIWars.News](https://aiwars.news) ([project details](/projects/ai/aiwars)), all linked from one hub at [term.social](https://term.social).
+Term Social is a network of 25 live, single-screen intelligence terminals: `term.domains` (paired with [DomainHQ](https://domainhq.ai)) for domain sales, `term.capital` and `term.trading` for crypto and equities, `term.sale` and `term.auction` for scored deals and bids, `term.press` and `term.science` for technical research, plus [AIWars.TV](https://aiwars.tv) and [AIWars.News](https://aiwars.news), all linked from one hub at [term.social](https://term.social).
 
 Every terminal fits its tape on one screen: Market movers, viral threads, scored deals, primary-source filings, and a live wire, each row linked to its source. MemeTV, radio, and a lo-fi focus channel run alongside 24/7, live chat resets daily at `00:00 UTC`, and the Daily Terminal Digest sends the day's top moves at 12:00 UTC.
 
