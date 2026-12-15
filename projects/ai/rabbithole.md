@@ -259,7 +259,7 @@ RabbitHole connects with other tools we've built:
 
 - **[Hackbase](/projects/ai/hackbase)** — Founders launchpad platform.
 - **[DomainHQ](/projects/ai/domainhq)** — AI-powered domain intelligence platform.
-- **[Term Social](/projects/ai/term-social)** — 21 live market terminals in one network.
+- **[Term Social](/projects/ai/term-social)** — 25 live market terminals in one network.
 
 ## Open Source
 

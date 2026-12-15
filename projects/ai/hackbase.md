@@ -372,7 +372,7 @@ Not anymore. HackBase gives you:
 HackBase connects with other tools we've built:
 
 - **[DomainHQ](/projects/ai/domainhq)** — Domain portfolio management for your brand acquisitions
-- **[Term Social](/projects/ai/term-social)** — 21 live market terminals in one network.
+- **[Term Social](/projects/ai/term-social)** — 25 live market terminals in one network.
 - **[RabbitHole](/projects/ai/rabbithole)** — Deploy autonomous agents across Slack, Discord, Telegram, and 34 more channels
 
 ## Open Source
