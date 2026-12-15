@@ -5,14 +5,15 @@ import Link from 'next/link';
 import { AnalyticsChoices } from '@framerslab/analytics-consent/react';
 import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
 import { SITE_ANALYTICS } from '@/lib/analytics/site';
+import { NEWSLETTER_WORDS } from '@/lib/newsletterWords';
 import { pageMetadata } from '@/lib/pageMetadata';
 
 export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Privacy policy", description: "How manic.agency handles personal data: what is collected, cookies and analytics, your rights, security and how to reach us." });
 
 export default function PrivacyPolicyPage() {
-  // The day this version took effect: the release that put the analytics choices on the site.
-  const effectiveDate = "13 December 2026";
-  const lastUpdated = "13 December 2026";
+  // The day this version took effect: the release that loads the newsletter form only when the visitor uses it.
+  const effectiveDate = "14 December 2026";
+  const lastUpdated = "14 December 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -348,6 +349,7 @@ export default function PrivacyPolicyPage() {
                 signed up here, and your analytics choice. These stay in your browser. The newsletter form is
                 EmailOctopus&apos;s, and it loads Google reCAPTCHA to stop spam, which sets Google&apos;s own cookies
                 when the form loads.
+                {' '}{NEWSLETTER_WORDS.loads}
               </p>
 
               <p>

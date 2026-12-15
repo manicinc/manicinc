@@ -20,7 +20,7 @@ const EmailOctopusForm = dynamic(
   }
 );
 
-// Lazy Sender init; only when newsletter section is visible/used
+// Lazy Sender init; only once the visitor acts on the newsletter form
 const SenderInit = dynamic(
   () => import('./SenderScript').then(mod => mod.SenderScript),
   { ssr: false, loading: () => null }
@@ -128,55 +128,6 @@ export default function NewsletterSection({
       'Direct channel to our creative collective'
     ]
   };
-
-  // Load Sender only when section is visible or on user interaction
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (!process.env.NEXT_PUBLIC_SENDER_ACCOUNT_ID) return;
-    if (loadSender) return;
-
-    let observer: IntersectionObserver | null = null;
-    const onVisible = (entries: IntersectionObserverEntry[]) => {
-      if (entries.some(e => e.isIntersecting)) {
-        setLoadSender(true);
-        cleanup();
-      }
-    };
-    const observe = () => {
-      if (sectionRef.current) {
-        observer = new IntersectionObserver(onVisible, { rootMargin: '200px 0px' });
-        observer.observe(sectionRef.current);
-      }
-    };
-
-    const onInteract = () => {
-      setLoadSender(true);
-      cleanup();
-    };
-
-    const addInteraction = () => {
-      window.addEventListener('scroll', onInteract, { passive: true, once: true });
-      window.addEventListener('click', onInteract, { once: true });
-      window.addEventListener('touchstart', onInteract, { passive: true, once: true });
-      const idle = (cb: () => void) =>
-        ('requestIdleCallback' in window ? (window as any).requestIdleCallback(cb, { timeout: 5000 }) : setTimeout(cb, 4000));
-      idle(() => setLoadSender(true));
-    };
-
-    const cleanup = () => {
-      if (observer && sectionRef.current) {
-        try { observer.unobserve(sectionRef.current); } catch {}
-      }
-      observer?.disconnect();
-      window.removeEventListener('scroll', onInteract as any);
-      window.removeEventListener('click', onInteract as any);
-      window.removeEventListener('touchstart', onInteract as any);
-    };
-
-    observe();
-    addInteraction();
-    return cleanup;
-  }, [loadSender]);
 
   return (
     <section ref={sectionRef} id="newsletter-section" className={`py-16 sm:py-24 relative overflow-hidden ${className}`}>
@@ -472,6 +423,7 @@ export default function NewsletterSection({
                         className="w-full"
                         variant={variant}
                         showTitle={false}
+                        onRequest={() => setLoadSender(true)}
                       />
                     ) : (
                       <div className="text-center py-8">
@@ -498,8 +450,8 @@ export default function NewsletterSection({
                 <div className="flex items-start gap-3">
                   <SecurityShieldIcon />
                   <div className="text-sm text-text-secondary">
-                    <p className="font-medium text-text-primary mb-1">Zero-knowledge protocol</p>
-                    <p>Your data sovereignty is absolute. No third-party sharing. Ever.</p>
+                    <p className="font-medium text-text-primary mb-1">Your address</p>
+                    <p>Used only to send this newsletter, through the provider named above.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-sm">

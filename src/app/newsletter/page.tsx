@@ -118,7 +118,7 @@ export default function NewsletterPage() {
                   <div className="w-5 h-5 rounded-full bg-accent-sage/20 flex items-center justify-center mt-0.5 flex-shrink-0">
                     <div className="w-2 h-2 rounded-full bg-accent-sage" />
                   </div>
-                  <span>Zero third-party data sharing. Your information remains exclusively within our secure infrastructure.</span>
+                  <span>Your address is used only to send this newsletter, through our provider EmailOctopus.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-5 h-5 rounded-full bg-accent-sage/20 flex items-center justify-center mt-0.5 flex-shrink-0">

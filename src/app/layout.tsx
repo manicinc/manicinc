@@ -89,8 +89,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Other sites, the analytics services among them, see this site's origin as the referrer, never a page's path or query. */}
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-        {/* Preconnect only to hosts every visitor needs. Analytics hosts load after consent. */}
-        <link rel="preconnect" href="https://eocampaign1.com" />
+        {/* No preconnect to another host: analytics hosts load after consent, and the newsletter's EmailOctopus host
+            only when the visitor uses its form. */}
 
         {/* With JavaScript off, nothing reveals content that animates in, so show it as it is. */}
         <noscript dangerouslySetInnerHTML={{ __html: '<style>[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important;filter:none!important}</style>' }} />

@@ -124,11 +124,14 @@ test.describe('the site', () => {
       '_ga',
       '_clck',
       'plausible_ignore',
+      'EmailOctopus',
+      'reCAPTCHA',
+      'The form loads only when you click or tap into its email field, type in it, or press its button.',
     ]) {
       await expect(section, words).toContainText(words);
     }
     await expect(section).not.toContainText('PostHog');
-    await expect(page.getByText('Effective 13 December 2026')).toBeVisible();
+    await expect(page.getByText('Effective 14 December 2026')).toBeVisible();
     const choices = page.getByRole('group', { name: ANALYTICS_WORDS.legend });
     await expect(choices.getByRole('switch')).toHaveCount(3);
     await expect(choices.getByText(ANALYTICS_WORDS.purposes.necessary.state, { exact: true })).toBeVisible();
