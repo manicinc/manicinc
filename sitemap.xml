@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://manic.agency/</loc>
-    <lastmod>2026-12-13T03:00:53.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/projects</loc>
-    <lastmod>2026-12-13T00:21:28.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/blog</loc>
-    <lastmod>2026-12-13T03:00:53.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/open-source</loc>
@@ -42,11 +42,11 @@
   </url>
   <url>
     <loc>https://manic.agency/tags</loc>
-    <lastmod>2026-12-13T00:55:31.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/sitemap</loc>
-    <lastmod>2026-12-13T01:02:44.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/privacy</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://manic.agency/blog/thinkpieces</loc>
-    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/blog/tutorials</loc>
@@ -78,11 +78,15 @@
   </url>
   <url>
     <loc>https://manic.agency/projects/ai</loc>
-    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/projects/tools</loc>
     <lastmod>2025-04-20T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manic.agency/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv</loc>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/blog/research/domain-evaluation-landscape-2025</loc>
@@ -117,12 +121,16 @@
     <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
   <url>
+    <loc>https://manic.agency/projects/ai/aiwars</loc>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
+  </url>
+  <url>
     <loc>https://manic.agency/projects/ai/domainhq</loc>
     <lastmod>2026-01-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/projects/ai/term-social</loc>
-    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/projects/ai/rabbithole</loc>

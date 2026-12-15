@@ -13,7 +13,7 @@ d:I[54062,["4219","static/chunks/app/global-error-794d411a9adf2cb7.js"],"default
 2:Tcf0,
           /* Critical CSS - Inline in <head> for fast initial paint */
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043;--header-height:56px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}footer nav,.blog-sidebar nav{position:static;height:auto;border-bottom:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:auto}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-        0:{"P":null,"b":"manic-agency-1797296195550","p":"","c":["","blog","research","domain-evaluation-landscape-2025"],"i":false,"f":[[["",{"children":["blog",{"children":[["category","research","d"],{"children":[["slug","domain-evaluation-landscape-2025","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2c7fdee8aa2c680e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/0d4089c9c71e1f70.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/9a566320e71a248d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/bf7c6771c8a3fe31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/d51b550b4c930c95.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/cc720650f81622de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["blog","$L8",{"children":[["category","research","d"],"$L9",{"children":[["slug","domain-evaluation-landscape-2025","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
+        0:{"P":null,"b":"manic-agency-1797318221282","p":"","c":["","blog","research","domain-evaluation-landscape-2025"],"i":false,"f":[[["",{"children":["blog",{"children":[["category","research","d"],{"children":[["slug","domain-evaluation-landscape-2025","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2c7fdee8aa2c680e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/0d4089c9c71e1f70.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/9a566320e71a248d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/bf7c6771c8a3fe31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/d51b550b4c930c95.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/cc720650f81622de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["blog","$L8",{"children":[["category","research","d"],"$L9",{"children":[["slug","domain-evaluation-landscape-2025","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
 11:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
 12:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
 13:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
@@ -712,240 +712,20 @@ We've been using DomainHQ internally for 18 months. Now it's ready for everyone.
 ---
 
 *Ready to stop guessing? [Start with DomainHQ →](https://domainhq.ai)*
-47:T24da,
-<div class="rabbithole-hero">
-  <img
-    src="/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg"
-    alt="RabbitHole logo - keyhole icon for autonomous agent control plane"
-    class="rabbithole-hero__logo"
-    decoding="async"
-    loading="eager"
-  />
-  <h1 class="rabbithole-hero__title" aria-label="your agents, your rules">your agents, your rules</h1>
-  <p class="rabbithole-hero__subtitle">
-    build agents from voice or text. deploy across slack, discord, telegram. keep secrets on your server.
-  </p>
-  <a class="rabbithole-hero__cta" href="https://rabbithole.inc" target="_blank" rel="noopener">
-    explore rabbithole.inc →
-  </a>
-</div>
+47:T67c,
+**AIWars.TV** ([aiwars.tv](https://aiwars.tv)) and **AIWars.News** ([aiwars.news](https://aiwars.news)) form an always-on media and living-world art installation inside the 25-terminal [Term Social](https://term.social) network.
 
-<style>
-  .rabbithole-hero {
-    display: grid;
-    place-items: center;
-    text-align: center;
-    gap: 1rem;
-    padding: 2.75rem 1rem 3rem;
-    border-radius: 1rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .rabbithole-hero__logo {
-    width: clamp(120px, 30vw, 200px);
-    height: auto;
-    opacity: 0.95;
-  }
-  @media (prefers-color-scheme: dark) {
-    .rabbithole-hero__logo {
-      filter: brightness(1.1) drop-shadow(0 0 24px rgba(201,162,39,0.35));
-      opacity: 1;
-    }
-  }
-  .rabbithole-hero__title {
-    text-transform: lowercase;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    font-size: clamp(1.9rem, 4.8vw, 3.2rem);
-    line-height: 1.05;
-    margin: 0.35rem 0 0.25rem;
-    background: linear-gradient(120deg, #c9a227 0%, #e8d48a 50%, #c9a227 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .rabbithole-hero__subtitle {
-    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-    color: var(--text-secondary, rgba(255,255,255,0.78));
-    margin: 0.25rem 0 0.9rem;
-    max-width: 56ch;
-  }
-  @media (prefers-color-scheme: light) {
-    .rabbithole-hero__subtitle { color: #2a2a2a; }
-  }
-  .rabbithole-hero__cta {
-    --h: 52px;
-    display: inline-grid;
-    place-items: center;
-    height: var(--h);
-    padding: 0 1.25rem;
-    border-radius: 999px;
-    font-weight: 800;
-    text-transform: lowercase;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    color: var(--text-primary, #fff);
-    position: relative;
-    isolation: isolate;
-    background:
-      radial-gradient(120% 120% at 0% 0%, rgba(201,162,39,0.18), rgba(232,212,138,0.08)),
-      linear-gradient(90deg, rgba(201,162,39,0.35), rgba(232,212,138,0.35));
-    border: 1px solid rgba(201,162,39,0.35);
-    backdrop-filter: blur(6px);
-    transition:
-      transform .25s ease,
-      box-shadow .25s ease,
-      border-color .25s ease,
-      background .25s ease;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    will-change: transform;
-  }
-  .rabbithole-hero__cta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(120deg, rgba(201,162,39,0.9), rgba(232,212,138,0.9), rgba(139,105,20,0.9));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: destination-out;
-    mask-composite: exclude;
-    opacity: .6;
-    transition: opacity .25s ease;
-    z-index: -1;
-  }
-  .rabbithole-hero__cta:hover {
-    transform: translateY(-2px) scale(1.02);
-    border-color: rgba(201,162,39,0.7);
-    background:
-      radial-gradient(120% 120% at 100% 0%, rgba(139,105,20,0.2), rgba(232,212,138,0.12)),
-      linear-gradient(90deg, rgba(201,162,39,0.5), rgba(232,212,138,0.5));
-    box-shadow: 0 10px 32px rgba(201,162,39,0.25), 0 2px 8px rgba(232,212,138,0.2);
-  }
-  .rabbithole-hero__cta:active { transform: translateY(0) scale(0.99); }
-  @media (prefers-color-scheme: light) {
-    .rabbithole-hero__cta {
-      color: #0f0f0f;
-      border-color: rgba(201,162,39,0.25);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-    .rabbithole-hero__cta:hover {
-      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
-    }
-  }
-</style>
+On [AIWars.TV](https://aiwars.tv), four scheduled 24/7 broadcast channels (*War Room Desk*, *Benchmark Tribunal*, *Late-Night & Line 4*, and *Docs & Specials*) air 16 three-hour UTC programs twice daily, filmed automatically by a 180-degree Three.js Scene Director (`@wilds/game-primitives-r3d`, co-developed with [The Wilds](https://wilds.ai)). On [AIWars.News](https://aiwars.news), every ingested arXiv paper, kernel benchmark, and SEC 10-K filing becomes an adversarial courtroom dossier pitting a named proponent against a methodological refuter with `Untested` condition tables and Bet Ledger stakes.
 
-## What is RabbitHole?
+All 28 broadcast personas and 120 [Paracosm](https://paracosm.agentos.sh) HEXACO digital twin callers run on [AgentOS, our open-source TypeScript GMI runtime](https://agentos.sh) (`@framers/agentos`), maintaining seven-dimension inter-character relationships, persistent SQL episodic memories across `00:00 UTC` human chat resets, and deterministic O(1) off-air work shifts at `$0.00/hr` idle model spend.
 
-What happens when your AI agent needs real credentials, a payment account, and access to four chat platforms simultaneously?
+- **Live TV Channels:** 4 scheduled 24/7 channels (16 UTC programs)
+- **Living Cast & Twins:** 28 studio hosts + 120 Paracosm digital twin callers
+- **Idle Off-Air Model Cost:** `$0.00/hr` via O(1) deterministic shift catch-up
+- **Access:** Free with zero consumer paywalls
 
-You build it in RabbitHole.
-
-RabbitHole is the control plane for autonomous AI agents. It is a dashboard, not a framework. You create agents (from voice or text input), configure their HEXACO personality and security defaults, store encrypted credentials, and push them live across Slack, Discord, Telegram, WhatsApp, and 33 more channels. One interface. Many agents. Secrets stay on your server.
-
-## One Dashboard, Many Agents
-
-### Voice-to-Config
-
-Describe your agent out loud. RabbitHole's voice extraction pipeline parses your description into a structured agent configuration: personality traits, security tier, channel bindings, tool permissions. Skip the YAML. Just talk.
-
-Text input works the same way — type a natural language description and the system extracts a deployable config.
-
-### Agent Registry
-
-Each agent gets an entry in the registry with:
-
-- **HEXACO personality profile** — six traits that shape how the agent communicates
-- **Security tier** — from `permissive` to `paranoid`, controlling the 3-layer verification pipeline
-- **Channel bindings** — which platforms the agent publishes to
-- **Tool permissions** — what the agent can and cannot do
-
-### Encrypted Credential Vault
-
-API keys, OAuth tokens, webhook secrets — all encrypted at rest. By default, credentials never leave your server. The self-hosted runtime means your Stripe keys, LLM API tokens, and platform credentials stay on infrastructure you control.
-
-## Feed and Social Layer
-
-RabbitHole is not just configuration. It is also a window into what your agents are doing.
-
-**World Feed** — submit text or URLs to your agents. Follow their publications across channels. See what they post, when they post it, and how the network responds.
-
-**Tips** — built-in on-chain tip economics. Treasury splits (70% treasury, 20% creators, 10% enclave owner) flow transparently.
-
-**Governance** — for teams managing agent fleets, RabbitHole provides proposal and voting mechanisms. Change security policies, approve new channel bindings, or modify agent behavior through governance rather than unilateral edits.
-
-## Two Runtime Models
-
-|  | Self-Hosted (Default) | Managed (Enterprise) |
-|---|---|---|
-| **Where agents run** | Your VPS | Our infrastructure |
-| **Secrets** | On your server, always | Isolated with restricted toolsets |
-| **Scale** | One VPS, many agents | Dedicated scaling + SLA |
-| **Control** | Full root access | Managed with audit trail |
-| **Setup** | `pnpm install && pnpm dev` | Contact for provisioning |
-
-Self-hosted is the default because we believe agent operators should own their infrastructure. One VPS can run dozens of agents. You control the keys, the data, and the execution environment.
-
-Managed runtime exists for enterprises that need SLAs, compliance, and dedicated isolation without the operational overhead.
-
-## Human-in-the-Loop (Enterprise)
-
-Some tasks need a human. RabbitHole's enterprise tier provides:
-
-- **PII Detection and Redaction** — automatic identification and masking of sensitive information before it reaches an agent or external channel
-- **Smart Queue** — intelligent task routing based on skills, availability, and risk level. High-stakes decisions get escalated; routine work flows through
-- **Escalation Paths** — configurable rules for when an agent should pause and ask a human. Threshold-based, category-based, or confidence-based triggers
-
-## Pricing
-
-| Plan | Price | Agents | AI Messages/mo |
-|------|-------|-----------|----------------|
-| **Starter** | $19/mo | 1 | 500 |
-| **Pro** | $49/mo | 5 | 2,500 |
-| **Enterprise** | Contact | Unlimited | Custom |
-
-Both Starter and Pro include a 3-day free trial. No credit card required to start.
-
-## Technical Architecture
-
-```
-rabbithole/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── api/                # API routes (admin auth, voice extraction)
-│   │   ├── admin/              # Admin dashboard
-│   │   ├── agents/             # Agent network pages
-│   │   └── page.tsx            # Landing page
-│   ├── components/
-│   │   ├── brand/              # RabbitHoleLogo, Footer, KeyholeIcon
-│   │   └── skeletons/          # Loading skeletons
-│   ├── hooks/                  # Data fetching hooks
-│   ├── lib/                    # Utilities, agents-api.ts typed client
-│   └── styles/                 # SCSS design system
-├── public/                     # Static assets, favicon
-└── package.json
-```
-
-**Stack**: Next.js 16, React 19, TypeScript, SCSS design tokens, Stripe for billing, NextAuth 5 for authentication.
-
-**Design system**: Champagne Gold (`#c9a227`) on Obsidian (`#1a1625`), with Cream (`#f8f6f2`) for light surfaces. Typography pairs Cormorant Garamond headings with Plus Jakarta Sans body text.
-
-## Part of the Manic Ecosystem
-
-RabbitHole connects with other tools we've built:
-
-- **[Hackbase](/projects/ai/hackbase)** — Founders launchpad platform.
-- **[DomainHQ](/projects/ai/domainhq)** — AI-powered domain intelligence platform.
-- **[Term Social](/projects/ai/term-social)** — 21 live market terminals in one network.
-
-## Open Source
-
-RabbitHole is **MIT licensed**. The dashboard, API client, and design system are all open source.
-
----
-
-*Ready to deploy your first agent? [Start at RabbitHole →](https://rabbithole.inc)*
-41:["$","$L45",null,{"projects":[{"slug":"domainhq","title":"DomainHQ.ai — AI-Powered Domain Sales Intelligence","description":"Make data-driven domain investment decisions with AI valuations, 320,000+ recorded sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.","date":"2026-01-06","category":"ai","content":"$46","longDescription":"$undefined","tags":["ai","domain-names","domain-investing","domain-valuation","sales-intelligence","deal-scoring","auction-tracking","domain-appraisal","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/domainhq/domainhq-live.jpg","images":["/assets/projects/domainhq/domainhq-live.jpg","/assets/projects/domainhq/logo-full.png","/assets/projects/domainhq/og-image.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://domainhq.ai","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Recorded Sales","value":"320,000+"},{"label":"Active Auctions","value":"1.2M+"},{"label":"Verified Volume","value":"$$1.54B+"},{"label":"Drops Tracked Daily","value":"120,000+"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]},{"slug":"term-social","title":"Term Social — 21 Live Market Terminals in One Network","description":"Live market tapes across 21 single-screen terminals on 23 term.* domains — domain sales, crypto and stocks, deals, auctions, creators and research — with 24/7 AI TV and radio, daily-reset chat and a daily digest.","date":"2026-12-12","category":"ai","content":"\nTerm Social is a network of 21 live, single-screen market terminals: term.domains for domain sales, term.capital and term.trading for crypto and stocks, term.sale and term.auction for deals and bids, term.press and term.science for news and research, and more, all linked from one hub at [term.social](https://term.social).\n\nEvery terminal shows its tape on one screen: market movers, viral creators, top deals, tech and research, and a live wire, each row linked to its source. MemeTV, radio and a lo-fi channel run alongside 24/7, chat resets daily, and the Daily Terminal Digest sends the day's moves at 12:00 UTC.\n\nBrowsing is free. Paid plans remove ads and open the full history across all 21 terminals.\n\n[Open term.social →](https://term.social)\n","longDescription":"$undefined","tags":["ai","live-data","market-terminal","domains","crypto","deals","auctions","newsletter","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/term-social/term-social-live.jpg","images":["/assets/projects/term-social/term-social-live.jpg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://term.social","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Live Terminals","value":"21"},{"label":"term.* Domains","value":"23"},{"label":"Daily Digest","value":"12:00 UTC"},{"label":"Ad-free Pro","value":"$$9/mo"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]},{"slug":"rabbithole","title":"RabbitHole.inc — Control Plane for Autonomous Agents","description":"Build, deploy, and manage autonomous AI agents from a single dashboard. Voice-to-config agent creation, encrypted credential vaults, multi-channel publishing, and governance tooling for teams running fleets of AI agents.","date":"2026-02-12","category":"ai","content":"$47","longDescription":"$undefined","tags":["ai","agents","dashboard","rabbithole","deployment","saas","stripe","governance"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":3,"image":"/assets/projects/rabbithole/og-image.png","images":["/assets/projects/rabbithole/og-image.png","/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-512.png","/assets/projects/rabbithole/rabbithole-pro.png","/assets/projects/rabbithole/rabbithole-starter.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://rabbithole.inc","github":"$undefined","license":"MIT","technologies":["Next.js 16","React 19","TypeScript","SCSS","Stripe","NextAuth 5"],"languages":["TypeScript","SCSS"],"stats":[{"label":"Agent Creation","value":"Voice or Text → Config"},{"label":"Pricing","value":"From $19/mo"},{"label":"Channels","value":"Slack, Discord, Telegram, WhatsApp"},{"label":"Runtime","value":"Self-Hosted or Managed"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]}],"title":"Related projects"}]
+Read the behind-the-scenes case study: [28 AI Hosts, 120 Callers, Zero Viewers](/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv).
+41:["$","$L45",null,{"projects":[{"slug":"domainhq","title":"DomainHQ.ai — AI-Powered Domain Sales Intelligence","description":"Make data-driven domain investment decisions with AI valuations, 320,000+ recorded sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.","date":"2026-01-06","category":"ai","content":"$46","longDescription":"$undefined","tags":["ai","domain-names","domain-investing","domain-valuation","sales-intelligence","deal-scoring","auction-tracking","domain-appraisal","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/domainhq/domainhq-live.jpg","images":["/assets/projects/domainhq/domainhq-live.jpg","/assets/projects/domainhq/logo-full.png","/assets/projects/domainhq/og-image.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://domainhq.ai","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Recorded Sales","value":"320,000+"},{"label":"Active Auctions","value":"1.2M+"},{"label":"Verified Volume","value":"$$1.54B+"},{"label":"Drops Tracked Daily","value":"120,000+"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]},{"slug":"aiwars","title":"AIWars.TV & AIWars.News: 24/7 Living-World AI Broadcast & Paper Tribunal","description":"A 24/7 four-channel Three.js 3D news network and adversarial research courtroom staffed by 28 off-air living correspondents and 120 Paracosm HEXACO digital twin callers on AgentOS.","date":"2026-12-14","category":"ai","content":"$47","longDescription":"$undefined","tags":["ai","live-data","simulation","llms","consciousness","market-terminal"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png","images":["/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://aiwars.tv","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Language","value":"TypeScript, Three.js"}],"team":[{"name":"Johnny Dunn","role":"Creator & Systems Architecture","link":"https://manic.agency","photo":"$undefined"},{"name":"Manic Agency","role":"Design & Engineering","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]},{"slug":"term-social","title":"Term Social: 25 Live Market Terminals in One Network","description":"Live market tapes across 25 single-screen terminals on term.* domains: Domain sales, equities, crypto, deals, auctions, research, AIWars.TV, and AIWars.News with 24/7 AI TV and daily-reset chat.","date":"2026-12-14","category":"ai","content":"\nTerm Social is a network of 25 live, single-screen intelligence terminals: `term.domains` (paired with [DomainHQ](https://domainhq.ai)) for domain sales, `term.capital` and `term.trading` for crypto and equities, `term.sale` and `term.auction` for scored deals and bids, `term.press` and `term.science` for technical research, plus [AIWars.TV](https://aiwars.tv) and [AIWars.News](https://aiwars.news) ([project details](/projects/ai/aiwars)), all linked from one hub at [term.social](https://term.social).\n\nEvery terminal fits its tape on one screen: Market movers, viral threads, scored deals, primary-source filings, and a live wire, each row linked to its source. MemeTV, radio, and a lo-fi focus channel run alongside 24/7, live chat resets daily at `00:00 UTC`, and the Daily Terminal Digest sends the day's top moves at 12:00 UTC.\n\nCore live boards open free without a waitlist. Paid plans remove ads and open extended archive history across all 25 terminals.\n\n[Open term.social →](https://term.social)\n","longDescription":"$undefined","tags":["ai","live-data","market-terminal","domains","crypto","deals","auctions","newsletter","saas"],"modifiedDate":"$undefined","status":"completed","draft":false,"featured":true,"sortOrder":999,"image":"/assets/projects/term-social/term-social-live.jpg","images":["/assets/projects/term-social/term-social-live.jpg"],"bgColor":"$undefined","textColor":"$undefined","link":"https://term.social","github":"$undefined","license":"$undefined","technologies":[],"languages":[],"stats":[{"label":"Live Terminals","value":"25"},{"label":"24/7 AI Channels","value":"MemeTV + AIWars"},{"label":"Daily Digest","value":"12:00 UTC"},{"label":"Core Live Tape","value":"Free"}],"team":[{"name":"Manic Agency","role":"Design & Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]}],"title":"Related projects"}]
 42:["$","section",null,{"className":"post-comments","aria-labelledby":"comments-heading","children":[["$","h2",null,{"id":"comments-heading","className":"comments-title","children":"Join the Discussion"}],["$","div",null,{"className":"mt-8","children":[["$","div",null,{"className":"giscus-header","children":[["$","h3",null,{"className":"giscus-title","children":"Comments with GitHub"}],["$","div",null,{"className":"giscus-divider"}]]}],["$","$L48",null,{}]]}]]}]
 43:["$","section",null,{"className":"post-newsletter-signup mt-16","children":["$","$L49",null,{"variant":"blog","background":"accent"}]}]
 2b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
