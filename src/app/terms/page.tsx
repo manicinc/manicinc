@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({ path: "/terms", title: "Terms o
 
 export default function TermsOfServicePage() {
   const effectiveDate = "January 1, 2025";
-  const lastUpdated = "December 16, 2026";
+  const lastUpdated = "December 17, 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">

@@ -1,8 +1,9 @@
 // src/components/SEO/OrganizationSchema.tsx
-// Only facts the site itself states: name, logo, contact email (the contact
-// page), founders (the team page) and the profiles linked in the footer. No
-// street address, map position or opening hours: the studio works remotely.
+// Only facts the site itself states: name, logo, contact details (the contact
+// page), founders (the team page) and the profiles linked in the footer. No map
+// position or opening hours: the studio works remotely.
 import { SITE_URL } from '@/lib/pageMetadata';
+import { company } from '@/lib/company';
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -12,11 +13,20 @@ export default function OrganizationSchema() {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     "name": "Manic Agency",
-    "legalName": "Manic Agency LLC",
+    "legalName": company.legalName,
     "url": SITE_URL,
     "logo": `${SITE_URL}/logo-transparent.png`,
     "description": "Manic Agency designs and builds AI software, apps and websites.",
-    "email": "team@manic.agency",
+    "email": company.email,
+    "telephone": company.phoneE164,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": company.street,
+      "addressLocality": company.city,
+      "addressRegion": company.region,
+      "postalCode": company.postalCode,
+      "addressCountry": company.country
+    },
     "founder": [
       { "@type": "Person", "name": "Johnny Dunn" },
       { "@type": "Person", "name": "Nathan Franc" }

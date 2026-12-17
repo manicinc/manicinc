@@ -34,8 +34,13 @@ const Offices: React.FC<React.PropsWithChildren<{ invert?: boolean }>> = ({
           {company.street}
           <br />
           {companyCityLine}
-          <br/>
-          Lagos Nigeria
+          <br />
+          <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
+        </Office>
+      </li>
+      <li>
+        <Office name="Nigeria" invert={invert}>
+          Lagos
         </Office>
       </li>
     </ul>

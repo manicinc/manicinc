@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Priva
 export default function PrivacyPolicyPage() {
   // The day this version took effect: the release that loads the newsletter form only when the visitor uses it.
   const effectiveDate = "14 December 2026";
-  const lastUpdated = "16 December 2026";
+  const lastUpdated = "17 December 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
