@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin } from 'lucide-react'; // Or your preferred icon library
+import { company, companyCityLine } from '@/lib/company';
 
 const LocationInfo = () => {
   return (
@@ -11,9 +12,11 @@ const LocationInfo = () => {
       </h4>
       {/* Use blog body font for address */}
       <address className="text-[color:var(--text-secondary)] text-sm not-italic font-body-blog leading-relaxed">
-        Manic Agency<br />
-        Los Angeles, California<br />
-        United States
+        {company.legalName}<br />
+        {company.street}<br />
+        {companyCityLine}<br />
+        {company.countryName}<br />
+        <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
       </address>
       <p className="text-sm text-[color:var(--text-muted)] mt-3 font-meta-blog">
         (Consultations primarily virtual or by appointment)

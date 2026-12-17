@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 // Use lazy-loaded motion for better performance
 import { motion } from '@/components/LazyMotion';
+import { company } from '@/lib/company';
 
 export interface ContactSectionProps {
   onNewsletterSignup?: () => void;
@@ -15,10 +16,10 @@ const ContactSection = ({ onNewsletterSignup }: ContactSectionProps = {}) => {
 
   const locations = [
     {
-      id: 'la',
-      city: 'Los Angeles',
+      id: 'henderson',
+      city: `${company.city}, ${company.regionName}`,
       timezone: 'PST',
-      coordinates: '34.0522°N, 118.2437°W',
+      coordinates: '36.0395°N, 114.9817°W',
       status: 'Primary Nexus'
     },
     {

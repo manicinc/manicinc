@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { company, companyCityLine } from '@/lib/company';
 
 interface OfficeProps {
   name: string;
@@ -30,9 +31,9 @@ const Offices: React.FC<React.PropsWithChildren<{ invert?: boolean }>> = ({
     <ul role="list" {...props}>
       <li>
         <Office name="U.S.A" invert={invert}>
-          Los Angeles
+          {company.street}
           <br />
-          California
+          {companyCityLine}
           <br/>
           Lagos Nigeria
         </Office>
