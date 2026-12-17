@@ -6,6 +6,7 @@ import Link from 'next/link';
 // Use lazy-loaded motion for better performance
 import { motion, AnimatePresence } from '@/components/LazyMotion';
 import ContactForm from "@/components/ContactForm";
+import { company, companyCityLine } from '@/lib/company';
 
 const ContactPage = () => {
     const [hoveredCard, setHoveredCard] = useState<string | null>(null);
@@ -255,7 +256,13 @@ const ContactPage = () => {
                             </div>
                             
                             <p className="text-sm text-text-secondary text-center italic">
-                                Los Angeles, California
+                                {company.legalName}
+                                <br />
+                                {company.street}
+                                <br />
+                                {companyCityLine}
+                                <br />
+                                <a href={`tel:${company.phoneE164}`} className="underline">{company.phone}</a>
                                 <br />
                                 <span className="text-sm">Where dreams and digital converge</span>
                             </p>

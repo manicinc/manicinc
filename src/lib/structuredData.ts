@@ -1,8 +1,11 @@
+import { company } from '@/lib/company';
 // src/lib/structuredData.ts
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Manic Agency",
+  "legalName": company.legalName,
+  "telephone": company.phoneE164,
   "alternateName": "Manic Inc",
   "url": "https://manic.agency",
   "logo": "https://manic.agency/logo-transparent.png",
@@ -10,9 +13,11 @@ export const organizationSchema = {
   "foundingDate": "2023",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Los Angeles", 
-    "addressRegion": "CA",
-    "addressCountry": "US"
+    "streetAddress": company.street,
+    "addressLocality": company.city,
+    "addressRegion": company.region,
+    "postalCode": company.postalCode,
+    "addressCountry": company.country
   },
   "contactPoint": {
     "@type": "ContactPoint",

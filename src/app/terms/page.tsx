@@ -3,12 +3,13 @@ import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/pageMetadata';
+import { company, companyCityLine } from '@/lib/company';
 
 export const metadata: Metadata = pageMetadata({ path: "/terms", title: "Terms of service", description: "The terms for using manic.agency: intellectual property, acceptable use, disclaimers and how to contact Manic Agency." });
 
 export default function TermsOfServicePage() {
   const effectiveDate = "January 1, 2025";
-  const lastUpdated = "January 28, 2025";
+  const lastUpdated = "December 17, 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -337,7 +338,13 @@ export default function TermsOfServicePage() {
                       <path d="M12 21C12 21 19 15 19 10C19 5.58172 15.4183 2 11 2C6.58172 2 3 5.58172 3 10C3 15 10 21 10 21" stroke="currentColor" strokeWidth="1.5"/>
                       <circle cx="11" cy="10" r="3" stroke="currentColor" strokeWidth="1.5"/>
                     </svg>
-                    <span>Los Angeles, California</span>
+                    <address className="not-italic">
+                      {company.street}
+                      <br />
+                      {companyCityLine}, {company.countryName}
+                      <br />
+                      <a href={`tel:${company.phoneE164}`} className="text-accent-burgundy hover:text-accent-highlight">{company.phone}</a>
+                    </address>
                   </div>
                 </div>
               </div>

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 // Use lazy-loaded motion for better performance
 import { motion } from '@/components/LazyMotion';
+import { company, companyCityLine } from '@/lib/company';
 
 export interface ContactSectionProps {
   onNewsletterSignup?: () => void;
@@ -15,10 +16,10 @@ const ContactSection = ({ onNewsletterSignup }: ContactSectionProps = {}) => {
 
   const locations = [
     {
-      id: 'la',
-      city: 'Los Angeles',
+      id: 'henderson',
+      city: `${company.city}, ${company.regionName}`,
       timezone: 'PST',
-      coordinates: '34.0522°N, 118.2437°W',
+      coordinates: '36.0395°N, 114.9817°W',
       status: 'Primary Nexus'
     },
     {
@@ -227,6 +228,17 @@ const ContactSection = ({ onNewsletterSignup }: ContactSectionProps = {}) => {
                               <CoordinatesIcon />
                               <span className="font-mono text-sm">{location.coordinates}</span>
                             </div>
+                            {location.id === 'henderson' && (
+                              <address className="not-italic pt-2">
+                                {company.legalName}
+                                <br />
+                                {company.street}
+                                <br />
+                                {companyCityLine}
+                                <br />
+                                <a href={`tel:${company.phoneE164}`} className="underline">{company.phone}</a>
+                              </address>
+                            )}
                           </div>
                         </div>
                         
@@ -384,7 +396,7 @@ const NetworkMap = () => (
     {/* Nodes */}
     <circle cx="50" cy="75" r="15" fill="url(#node-gradient)"/>
     <circle cx="50" cy="75" r="5" fill="var(--accent-burgundy)"/>
-    <text x="50" y="95" textAnchor="middle" className="text-sm fill-text-secondary">LA</text>
+    <text x="50" y="95" textAnchor="middle" className="text-sm fill-text-secondary">NV</text>
     
     <circle cx="250" cy="75" r="15" fill="url(#node-gradient)"/>
     <circle cx="250" cy="75" r="5" fill="var(--accent-sage)"/>

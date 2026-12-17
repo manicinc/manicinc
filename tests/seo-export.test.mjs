@@ -100,6 +100,14 @@ test('social images are absolute, single-slash, and not SVG', { skip }, () => {
   assert.deepEqual(bad, []);
 });
 
+const REGISTERED_ADDRESS = {
+  streetAddress: '2831 St Rose Parkway, Suite 200',
+  addressLocality: 'Henderson',
+  addressRegion: 'NV',
+  postalCode: '89052',
+  addressCountry: 'US',
+};
+
 test('structured data parses, appears once, and states no invented place, hours, logo or price', { skip }, () => {
   const bad = [];
   for (const { route, html } of pages()) {
@@ -115,7 +123,13 @@ test('structured data parses, appears once, and states no invented place, hours,
       const type = [].concat(data['@type']).join('/');
       if (types.has(type)) bad.push(`${route}: two ${type} blocks`);
       types.set(type, true);
-      if (/"address"|PostalAddress|"geo"|openingHours/.test(text)) bad.push(`${route}: an address, map position or hours (the studio states none)`);
+      if (/"geo"|openingHours/.test(text)) bad.push(`${route}: a map position or hours (the studio states none)`);
+      // The one address the studio states: its registered business address, as the contact page prints it.
+      for (const [found] of text.matchAll(/\{[^{}]*"PostalAddress"[^{}]*\}/g)) {
+        const { '@type': type, ...address } = JSON.parse(found);
+        if (JSON.stringify(address) !== JSON.stringify(REGISTERED_ADDRESS)) bad.push(`${route}: an address that is not the registered one: ${found}`);
+      }
+      if ((text.match(/"address"/g) ?? []).length !== (text.match(/"PostalAddress"/g) ?? []).length) bad.push(`${route}: an address that is not a PostalAddress`);
       if (/"LocalBusiness"|"SoftwareApplication"|"price"/.test(text)) bad.push(`${route}: LocalBusiness, SoftwareApplication or a price`);
       for (const m of text.matchAll(/"https:\/\/manic\.agency(\/[^"#?]*\.(?:png|jpe?g|webp))"/g)) {
         if (!existsSync(join(out, m[1]))) bad.push(`${route}: ${m[1]} named in JSON-LD is not in the export`);

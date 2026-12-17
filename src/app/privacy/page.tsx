@@ -7,13 +7,14 @@ import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
 import { SITE_ANALYTICS } from '@/lib/analytics/site';
 import { NEWSLETTER_WORDS } from '@/lib/newsletterWords';
 import { pageMetadata } from '@/lib/pageMetadata';
+import { company, companyCityLine } from '@/lib/company';
 
 export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Privacy policy", description: "How manic.agency handles personal data: what is collected, cookies and analytics, your rights, security and how to reach us." });
 
 export default function PrivacyPolicyPage() {
   // The day this version took effect: the release that loads the newsletter form only when the visitor uses it.
   const effectiveDate = "14 December 2026";
-  const lastUpdated = "14 December 2026";
+  const lastUpdated = "17 December 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -702,7 +703,13 @@ export default function PrivacyPolicyPage() {
                       <path d="M12 21C12 21 19 15 19 10C19 5.58172 15.4183 2 11 2C6.58172 2 3 5.58172 3 10C3 15 10 21 10 21" stroke="currentColor" strokeWidth="1.5"/>
                       <circle cx="11" cy="10" r="3" stroke="currentColor" strokeWidth="1.5"/>
                     </svg>
-                    <span>Los Angeles, California, USA</span>
+                    <address className="not-italic">
+                      {company.street}
+                      <br />
+                      {companyCityLine}, {company.countryName}
+                      <br />
+                      <a href={`tel:${company.phoneE164}`} className="text-accent-sage hover:text-accent-secondary">{company.phone}</a>
+                    </address>
                   </div>
                 </div>
                 
