@@ -280,7 +280,7 @@ export default function TermsOfServicePage() {
             <div className="ml-11 space-y-4 text-text-secondary leading-relaxed">
               <p>
                 These Terms shall be governed by and construed in accordance with the laws of 
-                the State of California, without regard to its conflict of law provisions. 
+                the State of Nevada, without regard to its conflict of law provisions. 
                 Our failure to enforce any right or provision of these Terms will not be 
                 considered a waiver of those rights.
               </p>
@@ -289,7 +289,7 @@ export default function TermsOfServicePage() {
               <p>
                 Any dispute arising out of or related to these Terms or the Services shall be 
                 resolved through binding arbitration in accordance with the rules of the American 
-                Arbitration Association. The arbitration shall be conducted in Los Angeles, California, 
+                Arbitration Association. The arbitration shall be conducted in Clark County, Nevada, 
                 and judgment on the award may be entered in any court having jurisdiction.
               </p>
               
