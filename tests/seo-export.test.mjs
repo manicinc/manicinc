@@ -195,3 +195,23 @@ test('removed project pages send visitors to a live page', { skip }, () => {
     assert.match(html, /name="robots" content="noindex"/);
   }
 });
+
+test('legacy project URLs point straight to each product in the static HTML', { skip }, () => {
+  for (const [slug, target] of Object.entries({
+    frame: 'https://frame.dev/',
+    agentos: 'https://agentos.sh/',
+    wunderland: 'https://wunderland.sh/',
+    wilds: 'https://wilds.ai/',
+    paracosm: 'https://paracosm.agentos.sh/',
+    quarry: 'https://quarry.space/',
+    'wunderland-sol': 'https://github.com/framerslab/wunderland-sol',
+  })) {
+    const file = join(out, 'projects', 'ai', slug + '.html');
+    assert.ok(existsSync(file), 'missing static redirect for ' + slug);
+    const html = readFileSync(file, 'utf8');
+    assert.deepEqual(canonicalOf(html), [target]);
+    assert.equal(html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1], target);
+    assert.ok(html.includes('<a href="' + target + '">'));
+    assert.match(html, /name="robots" content="noindex"/);
+  }
+});

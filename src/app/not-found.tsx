@@ -3,6 +3,7 @@
 
 import { useEffect, useState, useCallback } from "react"; // Added useCallback
 import Link from "next/link";
+import retiredProjects from "../lib/retired-projects.json";
 import { usePathname } from "next/navigation";
 import Image, { StaticImageData } from "next/image"; // Ensure StaticImageData is imported if using typed arrays
 
@@ -24,19 +25,8 @@ import white4 from "@/images/404/white-4.png";
 const darkImages: StaticImageData[] = [dark1, dark2, dark3, dark4];
 const whiteImages: StaticImageData[] = [white1, white2, white3, white4];
 
-// --- Retired project-page redirects ---
-// These project slugs were removed from the portfolio. GitHub Pages serves this
-// 404 view for the now-missing routes while keeping the original URL, so we send
-// any inbound traffic on to each product's canonical home.
-const PROJECT_REDIRECTS: Record<string, string> = {
-    "/projects/ai/frame": "https://frame.dev",
-    "/projects/ai/agentos": "https://agentos.sh",
-    "/projects/ai/wunderland": "https://wunderland.sh",
-    "/projects/ai/wilds": "https://wilds.ai",
-    "/projects/ai/paracosm": "https://paracosm.agentos.sh",
-    "/projects/ai/quarry": "https://quarry.space",
-    "/projects/ai/wunderland-sol": "https://github.com/manicinc/wunderland-sol",
-};
+// Keep client navigation and exported redirect pages on the same destinations.
+const PROJECT_REDIRECTS: Record<string, string> = retiredProjects;
 
 export default function NotFound() {
     const pathname = usePathname();
