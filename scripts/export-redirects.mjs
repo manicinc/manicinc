@@ -6,7 +6,7 @@
 // Only <address>.html files are written, never <address>/index.html: a folder
 // index next to a page of the same name could change how GitHub Pages answers
 // the address without a slash.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const SITE = 'https://manic.agency';
@@ -14,6 +14,7 @@ const out = join(process.cwd(), 'out');
 
 // Removed from the site; old address -> closest live page.
 export const REMOVED = {
+  ...JSON.parse(readFileSync(new URL('../src/lib/retired-projects.json', import.meta.url), 'utf8')),
   '/projects/ai/synthstack': '/projects/ai',
   '/projects/ai/voice-chat-assistant': '/projects/ai',
   '/projects/tools/seostory': '/projects/tools',
@@ -21,8 +22,17 @@ export const REMOVED = {
   '/projects/social': '/projects',
 };
 
+// Redirects are literal project paths or HTTPS product pages. Reject any
+// mapping that could escape the export tree or change the stub's markup.
+for (const [from, target] of Object.entries(REMOVED)) {
+  if (!/^\/projects\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(from) ||
+      !/^(?:https:\/\/[a-z0-9.-]+)?\/[a-z0-9/-]*$/.test(target) || target.startsWith('//')) {
+    throw new Error('Invalid project redirect for ' + from);
+  }
+}
+
 function stub(target) {
-  const url = SITE + target;
+  const url = new URL(target, SITE).href;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>` +
     `<meta name="robots" content="noindex"><link rel="canonical" href="${url}">` +
     `<meta http-equiv="refresh" content="0; url=${target}"></head>` +
