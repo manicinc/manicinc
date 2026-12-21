@@ -115,6 +115,14 @@ test.describe('the site', () => {
     for (const words of [
       'Plausible',
       'Google Analytics',
+      'Google AdSense',
+      'ca-pub-2980736763694584',
+      'Third-party vendors, including Google, use cookies',
+      'prior visits to this website or other websites',
+      'advertising cookies enables it and its partners to serve ads',
+      'Google Ads Settings',
+      'My Ad Center',
+      'www.aboutads.info/choices',
       'Microsoft Clarity',
       'processor',
       'independent controller',
@@ -131,6 +139,9 @@ test.describe('the site', () => {
       await expect(section, words).toContainText(words);
     }
     await expect(section).not.toContainText('PostHog');
+    await expect(section.locator('a[href="https://adssettings.google.com"]')).toHaveCount(1);
+    await expect(section.locator('a[href="https://myadcenter.google.com"]')).toHaveCount(1);
+    await expect(section.locator('a[href="https://www.aboutads.info/choices/"]')).toHaveCount(1);
     await expect(page.getByText('Effective 14 December 2026')).toBeVisible();
     const choices = page.getByRole('group', { name: ANALYTICS_WORDS.legend });
     await expect(choices.getByRole('switch')).toHaveCount(3);
@@ -138,9 +149,9 @@ test.describe('the site', () => {
   });
 
   test('the served HTML carries no Google or Microsoft script tag; only the bootstrap and the site\'s own tracker copy', async ({ request }) => {
-    for (const path of ['/', '/projects', '/privacy']) {
+    for (const path of ['/', '/projects', '/privacy', '/blog', '/blog/tutorials/contribute']) {
       const html = await (await request.get(new URL(path, ORIGIN).toString())).text();
-      expect(html, path).not.toMatch(/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|[a-z0-9.-]*clarity\.ms)/);
+      expect(html, path).not.toMatch(/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|pagead2\.googlesyndication\.com|[a-z0-9.-]*clarity\.ms)/);
       expect(html, path).toMatch(/<script[^>]*data-analytics=""/);
       expect(html, path).toMatch(/<body[^>]*data-clarity-mask="True"/);
     }

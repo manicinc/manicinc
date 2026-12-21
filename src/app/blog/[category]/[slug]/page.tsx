@@ -15,6 +15,7 @@ import Footer from '@/components/Footer/Footer'; // If rendered here, otherwise 
 import BlogSidebarClient from '@/app/blog/BlogSidebarClient'; // Sidebar TOC
 import ShareButtons from '@/components/ShareButtonsClient'; // Share buttons
 import GiscusClient from '@/components/Blog/GiscusClient'; // Giscus comments
+import BlogAdsenseUnit from '@/components/Blog/BlogAdsenseUnit'; // Consent-gated blog article AdSense unit
 import { AsciiArtPlaceholder } from '@/lib/asciiPlaceholders'; // Fallback image
 import { CustomMarkdownRenderer } from '@/components/MarkdownRenderer'; // Markdown rendering
 import BlogPageClient from './BlogPageClient'; // Client wrapper for reading mode etc.
@@ -253,6 +254,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                             <footer className="post-footer">
                                 <ShareButtons title={post.title || ''} url={`/blog/${post.category || 'uncategorized'}/${post.slug}`} />
                             </footer>
+
+                            {/* Consent-gated Google AdSense unit (blog article pages only; collapses when unfilled) */}
+                            <BlogAdsenseUnit />
                             
                             {/* Related Projects for Internal Linking */}
                             {relatedProjects.length > 0 && (

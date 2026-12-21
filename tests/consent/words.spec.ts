@@ -33,10 +33,11 @@ test.describe('the analytics words', () => {
     const { count, measure, record } = ANALYTICS_WORDS.purposes;
     expect(count?.line).toMatch(/Plausible/);
     expect(measure?.line).toMatch(/Google Analytics/);
+    expect(measure?.line).toMatch(/Google AdSense/);
     expect(record?.line).toMatch(/Microsoft Clarity/);
     for (const row of [count, measure, record]) expect(row?.revision).toBeGreaterThanOrEqual(1);
     expect(JSON.stringify(ANALYTICS_WORDS)).not.toMatch(/posthog/i);
-    expect(scopeOf(FULL!, ANALYTICS_WORDS)).toBe('count:1:plausible;measure:1:ga4;record:1:clarity');
+    expect(scopeOf(FULL!, ANALYTICS_WORDS)).toBe('count:1:plausible;measure:2:ga4;record:1:clarity');
   });
 });
 
