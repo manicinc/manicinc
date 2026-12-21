@@ -4,11 +4,11 @@ b:I[54062,["4219","static/chunks/app/global-error-794d411a9adf2cb7.js"],"default
 :HL["/_next/static/media/cdec7fa3927eb560-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d9a2293b6b8212a5-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/css/2c7fdee8aa2c680e.css","style"]
-:HL["/_next/static/css/0d4089c9c71e1f70.css","style"]
+:HL["/_next/static/css/38521520ca59127b.css","style"]
 :HL["/_next/static/css/bc4d13f36eb9f25b.css","style"]
 :HL["/_next/static/css/9a566320e71a248d.css","style"]
 :HL["/_next/static/css/bf7c6771c8a3fe31.css","style"]
-:HL["/_next/static/css/d51b550b4c930c95.css","style"]
+:HL["/_next/static/css/c346b0206cdabf6f.css","style"]
 :HL["/_next/static/css/cc720650f81622de.css","style"]
 :HL["/_next/static/media/ba563e529daeef2f-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/c679f70df756412c-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -16,34 +16,34 @@ b:I[54062,["4219","static/chunks/app/global-error-794d411a9adf2cb7.js"],"default
 2:Tcf0,
           /* Critical CSS - Inline in <head> for fast initial paint */
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043;--header-height:56px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}footer nav,.blog-sidebar nav{position:static;height:auto;border-bottom:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:auto}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-        0:{"P":null,"b":"manic-agency-1797830800881","p":"","c":["","blog"],"i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2c7fdee8aa2c680e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/0d4089c9c71e1f70.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/9a566320e71a248d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/bf7c6771c8a3fe31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/d51b550b4c930c95.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/cc720650f81622de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","meta",null,{"name":"google-adsense-account","content":"ca-pub-2980736763694584"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["blog","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
-f:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-11:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-12:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-13:I[41754,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"ThemeProvider"]
-14:I[71318,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-15:I[52788,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-16:I[18496,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-17:I[85283,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-18:I[28515,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-19:I[74966,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-1a:I[46850,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"Nav"]
+        0:{"P":null,"b":"manic-agency-1797857735050","p":"","c":["","blog"],"i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2c7fdee8aa2c680e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/38521520ca59127b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/9a566320e71a248d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/bf7c6771c8a3fe31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/c346b0206cdabf6f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/cc720650f81622de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","meta",null,{"name":"google-adsense-account","content":"ca-pub-2980736763694584"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["blog","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
+f:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+11:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+12:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+13:I[41754,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"ThemeProvider"]
+14:I[71318,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+15:I[52788,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+16:I[18496,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+17:I[85283,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+18:I[28515,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+19:I[74966,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+1a:I[46850,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"Nav"]
 1b:I[9766,[],""]
 1c:I[50960,["8039","static/chunks/app/error-221bd36cc8c87371.js"],"default"]
 1d:I[98924,[],""]
 1e:I[62400,["2619","static/chunks/2619-04bc32f026a0d946.js","1356","static/chunks/1356-eace4b7614bdb664.js","4345","static/chunks/app/not-found-079196a2a5b6ec9d.js"],"default"]
-1f:I[51259,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-20:I[11891,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-21:I[38326,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-24:I[62434,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","4370","static/chunks/4370-f4597ffdc9623014.js","3831","static/chunks/app/blog/page-80bfd0a7932d4c6e.js"],"default"]
-25:I[37837,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","4370","static/chunks/4370-f4597ffdc9623014.js","3831","static/chunks/app/blog/page-80bfd0a7932d4c6e.js"],"default"]
+1f:I[90724,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+20:I[11891,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+21:I[38326,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+24:I[62434,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","3831","static/chunks/app/blog/page-35b2de9e41907018.js"],"default"]
+25:I[37837,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","3831","static/chunks/app/blog/page-35b2de9e41907018.js"],"default"]
 26:"$Sreact.suspense"
-27:I[35044,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","4370","static/chunks/4370-f4597ffdc9623014.js","3831","static/chunks/app/blog/page-80bfd0a7932d4c6e.js"],"default"]
-34:I[24431,[],"ViewportBoundary"]
-36:I[24431,[],"MetadataBoundary"]
-c:T54e,default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.web3forms.com https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;3:["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"$c"}]
+27:I[35044,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","3831","static/chunks/app/blog/page-35b2de9e41907018.js"],"default"]
+3a:I[24431,[],"ViewportBoundary"]
+3c:I[24431,[],"MetadataBoundary"]
+c:T8b8,default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.web3forms.com https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;3:["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"$c"}]
 4:[["$","meta",null,{"name":"cf-visitor","content":"{\"scheme\":\"https\"}"}],["$","meta",null,{"httpEquiv":"X-Forwarded-Proto","content":"https"}]]
-d:T15ad,(function(c){var w=window,d=document,n=navigator;function get(k){try{return w.localStorage.getItem(k)}catch(e){return null}}var P=['count','measure','record'];function has(l,k){return l.indexOf(k)!==-1}function both(l,h){return h?l.filter(function(k){return has(h,k)}):l}function purposes(){var v=get('analytics_consent_purposes'),ch=get('analytics_consent'),ig=get('plausible_ignore')==='true';if(v!==null){var l=v.split(','),o=ch!==null&&ch!==get('analytics_consent_written');return P.filter(function(k){return has(l,k)&&!(o&&(ch==='off'||ch==='anonymous'&&k!=='count')||ig&&k==='count')})}if(ig)return[];return ch==='off'?[]:['count']}function parse(t){if(t===null)return null;if(t==='')return{};var o={},ps=t.split(';');for(var i=0;i<ps.length;i++){var m=/^(count|measure|record):([0-9]+):([a-z0-9]+(?:,[a-z0-9]+)*)$/.exec(ps[i]);if(!m)return null;o[m[1]]={r:+m[2],v:m[3].split(',')}}return o}function scoped(l){var now=parse(c.scope),had=parse(get('analytics_consent_scope'));if(had===null)had=parse(c.scopeBefore);return l.filter(function(k){if(k==='count')return true;if(!now)return false;var w=now[k];if(!w)return true;var h=had&&had[k];if(!h||h.r<w.r)return false;for(var i=0;i<w.v.length;i++)if(h.v.indexOf(w.v[i])===-1)return false;return true})}function legacy(l){return !has(l,'count')?'off':has(l,'measure')&&has(l,'record')?'cookies':'anonymous'}var signal=n.globalPrivacyControl===true||n.doNotTrack==='1'||c.gpcHeader;var on=signal?[]:scoped(both(purposes(),c.account));var path=location.pathname;var token=c.tokenPaths.some(function(p){return path===p||path.indexOf(p+'/')===0});var pub=c.publicPaths.some(function(p){return path===p||(p!=='/'&&path.indexOf(p+'/')===0)});var open=!c.signedIn&&pub&&!token;var count=has(on,'count'),measure=has(on,'measure')&&open,record=has(on,'record')&&open&&!w.crossOriginIsolated;var a={choice:legacy(on),purposes:on,measure:measure,record:record,third:measure||record,product:c.product,token:token,tokenPaths:c.tokenPaths,origin:location.origin,pending:[],signalled:!!signal,account:c.account,count:false,scope:c.scope,scopeBefore:c.scopeBefore,hasPosthog:!!c.posthog};w.__analytics=a;a.withdraw=function(l){if(has(l,'measure')&&w.gtag)w.gtag('consent','update',{analytics_storage:'denied'});if(has(l,'record')&&w.clarity)w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});var p=w.posthog;if(has(l,'measure')&&p&&p.opt_out_capturing)p.opt_out_capturing()};a.reload=function(){location.reload()};if(!w.__analyticsStorage){w.__analyticsStorage=1;w.addEventListener('storage',function(e){if(e.key!==null&&e.key!=='analytics_consent_purposes'&&e.key!=='analytics_consent'&&e.key!=='plausible_ignore'&&e.key!=='analytics_consent_scope')return;var s=w.__analytics;if(!s)return;var l=s.signalled?[]:scoped(both(purposes(),s.account));if(l.join(',')===s.purposes.join(','))return;var gone=[];if(s.measure&&!has(l,'measure')){s.measure=false;gone.push('measure')}if(s.record&&!has(l,'record')){s.record=false;gone.push('record')}s.purposes=l;s.choice=legacy(l);s.third=s.measure||s.record;if(gone.length){if(s.withdraw)s.withdraw(gone);if(s.reload)s.reload()}})}function load(src,attrs,onload){var s=d.createElement('script');s.async=true;s.src=src;for(var k in attrs)s.setAttribute(k,attrs[k]);if(onload)s.onload=onload;d.head.appendChild(s)}var openCount=c.plausible&&(c.plausible.where!=='open'||open);if(count&&openCount){w.plausible=w.plausible||function(){(w.plausible.q=w.plausible.q||[]).push(arguments)};load(c.plausible.script,{'data-domain':c.plausible.domain,'data-api':c.plausible.endpoint});a.count=true}if(measure&&c.ga4){w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});w.gtag('js',new Date());w.gtag('config',c.ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(c.ga4),{});}if(record&&c.clarity){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});w.clarity('set','product',c.product);load('https://www.clarity.ms/tag/'+encodeURIComponent(c.clarity),{});}if(measure&&c.posthog){try{w.localStorage.removeItem('__ph_opt_in_out_'+c.posthog.key)}catch(e){}load(c.posthog.assets+'/static/array.js',{crossorigin:'anonymous'},function(){if(!a.measure||!w.posthog||!w.posthog.init)return;w.posthog.init(c.posthog.key,{api_host:c.posthog.host,persistence:'localStorage+cookie',autocapture:false,capture_pageview:false,capture_pageleave:false,capture_exceptions:false,capture_heatmaps:false,capture_dead_clicks:false,capture_performance:false,disable_session_recording:true,disable_surveys:true,person_profiles:'identified_only'});w.posthog.register({product:c.product});var q=a.pending.splice(0);for(var i=0;i<q.length;i++)w.posthog.capture(q[i][0],q[i][1]);});}})({"product":"Manic Agency","plausible":{"domain":"manic.agency","script":"/js/stats.js","endpoint":"https://analytics.manic.agency/api/event","where":"open"},"ga4":"G-82PQNT8L14","clarity":"skp7967nn7","posthog":null,"tokenPaths":[],"publicPaths":["/","/blog","/projects","/tags","/contact","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/sitemap","/velvet","/offline"],"signedIn":false,"gpcHeader":false,"account":null,"scope":"count:1:plausible;measure:1:ga4;record:1:clarity","scopeBefore":null});5:[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{\nvar s=window.localStorage,a=s.getItem('manic_cookie_consent'),b=s.getItem('cookie-consent');\nif(a===null&&b===null)return;\nvar no=b==='declined',kept=true;\nif(a!==null){try{var p=JSON.parse(a);if(p&&p.preferences&&p.preferences.analytics===false)no=true;}catch(e){}}\nif(no&&s.getItem('analytics_consent_purposes')===null){try{s.setItem('plausible_ignore','true');}catch(e){kept=false;}}\nif(kept){s.removeItem('manic_cookie_consent');s.removeItem('cookie-consent');}\n}catch(e){}\ntry{\nvar h=location.hostname,parts=h.split('.'),doms=['',h,'.'+h];\nif(parts.length>2)doms.push('.'+parts.slice(-2).join('.'));\ndocument.cookie.split(';').forEach(function(c){\nvar n=c.split('=')[0].trim();\nif(!/^(_ga(_.+)?|_clck|_clsk|manic_(consent|analytics|marketing|functional))$/.test(n))return;\ndoms.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'');});\n});\n}catch(e){}})();"}}],["$","script",null,{"nonce":"$undefined","data-analytics":"","dangerouslySetInnerHTML":{"__html":"$d"}}]]
+d:T15ca,(function(c){var w=window,d=document,n=navigator;function get(k){try{return w.localStorage.getItem(k)}catch(e){return null}}var P=['count','measure','record'];function has(l,k){return l.indexOf(k)!==-1}function both(l,h){return h?l.filter(function(k){return has(h,k)}):l}function purposes(){var v=get('analytics_consent_purposes'),ch=get('analytics_consent'),ig=get('plausible_ignore')==='true';if(v!==null){var l=v.split(','),o=ch!==null&&ch!==get('analytics_consent_written');return P.filter(function(k){return has(l,k)&&!(o&&(ch==='off'||ch==='anonymous'&&k!=='count')||ig&&k==='count')})}if(ig)return[];return ch==='off'?[]:['count']}function parse(t){if(t===null)return null;if(t==='')return{};var o={},ps=t.split(';');for(var i=0;i<ps.length;i++){var m=/^(count|measure|record):([0-9]+):([a-z0-9]+(?:,[a-z0-9]+)*)$/.exec(ps[i]);if(!m)return null;o[m[1]]={r:+m[2],v:m[3].split(',')}}return o}function scoped(l){var now=parse(c.scope),had=parse(get('analytics_consent_scope'));if(had===null)had=parse(c.scopeBefore);return l.filter(function(k){if(k==='count')return true;if(!now)return false;var w=now[k];if(!w)return true;var h=had&&had[k];if(!h||h.r<w.r)return false;for(var i=0;i<w.v.length;i++)if(h.v.indexOf(w.v[i])===-1)return false;return true})}function legacy(l){return !has(l,'count')?'off':has(l,'measure')&&has(l,'record')?'cookies':'anonymous'}var signal=n.globalPrivacyControl===true||n.doNotTrack==='1'||c.gpcHeader;var on=signal?[]:scoped(both(purposes(),c.account));var path=location.pathname;var token=c.tokenPaths.some(function(p){return path===p||path.indexOf(p+'/')===0});var pub=c.publicPaths.some(function(p){return path===p||(p!=='/'&&path.indexOf(p+'/')===0)});var open=!c.signedIn&&pub&&!token;var count=has(on,'count'),measure=has(on,'measure')&&open,record=has(on,'record')&&open&&!w.crossOriginIsolated;var a={choice:legacy(on),purposes:on,measure:measure,record:record,third:measure||record,product:c.product,token:token,tokenPaths:c.tokenPaths,origin:location.origin,pending:[],signalled:!!signal,account:c.account,count:false,scope:c.scope,scopeBefore:c.scopeBefore,hasPosthog:!!c.posthog};w.__analytics=a;a.withdraw=function(l){if(has(l,'measure')&&w.gtag)w.gtag('consent','update',{analytics_storage:'denied'});if(has(l,'record')&&w.clarity)w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});var p=w.posthog;if(has(l,'measure')&&p&&p.opt_out_capturing)p.opt_out_capturing()};a.reload=function(){location.reload()};if(!w.__analyticsStorage){w.__analyticsStorage=1;w.addEventListener('storage',function(e){if(e.key!==null&&e.key!=='analytics_consent_purposes'&&e.key!=='analytics_consent'&&e.key!=='plausible_ignore'&&e.key!=='analytics_consent_scope')return;var s=w.__analytics;if(!s)return;var l=s.signalled?[]:scoped(both(purposes(),s.account));if(l.join(',')===s.purposes.join(','))return;var gone=[];if(s.measure&&!has(l,'measure')){s.measure=false;gone.push('measure')}if(s.record&&!has(l,'record')){s.record=false;gone.push('record')}s.purposes=l;s.choice=legacy(l);s.third=s.measure||s.record;if(gone.length){if(s.withdraw)s.withdraw(gone);if(s.reload)s.reload()}})}function load(src,attrs,onload){var s=d.createElement('script');s.async=true;s.src=src;for(var k in attrs)s.setAttribute(k,attrs[k]);if(onload)s.onload=onload;d.head.appendChild(s)}var openCount=c.plausible&&(c.plausible.where!=='open'||open);if(count&&openCount){w.plausible=w.plausible||function(){(w.plausible.q=w.plausible.q||[]).push(arguments)};load(c.plausible.script,{'data-domain':c.plausible.domain,'data-api':c.plausible.endpoint});a.count=true}if(measure&&c.ga4){w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});w.gtag('js',new Date());w.gtag('config',c.ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(c.ga4),{});}if(record&&c.clarity){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});w.clarity('set','product',c.product);load('https://www.clarity.ms/tag/'+encodeURIComponent(c.clarity),{});}if(measure&&c.posthog){try{w.localStorage.removeItem('__ph_opt_in_out_'+c.posthog.key)}catch(e){}load(c.posthog.assets+'/static/array.js',{crossorigin:'anonymous'},function(){if(!a.measure||!w.posthog||!w.posthog.init)return;w.posthog.init(c.posthog.key,{api_host:c.posthog.host,persistence:'localStorage+cookie',autocapture:false,capture_pageview:false,capture_pageleave:false,capture_exceptions:false,capture_heatmaps:false,capture_dead_clicks:false,capture_performance:false,disable_session_recording:true,disable_surveys:true,person_profiles:'identified_only'});w.posthog.register({product:c.product});var q=a.pending.splice(0);for(var i=0;i<q.length;i++)w.posthog.capture(q[i][0],q[i][1]);});}})({"product":"Manic Agency","plausible":{"domain":"manic.agency","script":"/js/stats.js","endpoint":"https://analytics.manic.agency/api/event","where":"open"},"ga4":"G-82PQNT8L14","clarity":"skp7967nn7","posthog":null,"tokenPaths":[],"publicPaths":["/","/blog","/projects","/tags","/contact","/about","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/editorial-policy","/sitemap","/velvet","/offline"],"signedIn":false,"gpcHeader":false,"account":null,"scope":"count:1:plausible;measure:2:ga4;record:1:clarity","scopeBefore":null});5:[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{\nvar s=window.localStorage,a=s.getItem('manic_cookie_consent'),b=s.getItem('cookie-consent');\nif(a===null&&b===null)return;\nvar no=b==='declined',kept=true;\nif(a!==null){try{var p=JSON.parse(a);if(p&&p.preferences&&p.preferences.analytics===false)no=true;}catch(e){}}\nif(no&&s.getItem('analytics_consent_purposes')===null){try{s.setItem('plausible_ignore','true');}catch(e){kept=false;}}\nif(kept){s.removeItem('manic_cookie_consent');s.removeItem('cookie-consent');}\n}catch(e){}\ntry{\nvar h=location.hostname,parts=h.split('.'),doms=['',h,'.'+h];\nif(parts.length>2)doms.push('.'+parts.slice(-2).join('.'));\ndocument.cookie.split(';').forEach(function(c){\nvar n=c.split('=')[0].trim();\nif(!/^(_ga(_.+)?|_clck|_clsk|manic_(consent|analytics|marketing|functional))$/.test(n))return;\ndoms.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'');});\n});\n}catch(e){}})();"}}],["$","script",null,{"nonce":"$undefined","data-analytics":"","dangerouslySetInnerHTML":{"__html":"$d"}}]]
 e:Tc32,
         (function() {
           try {
@@ -110,9 +110,116 @@ e:Tc32,
           }
         })();
       6:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$e"}}]
-10:T40c,{"@context":"https://schema.org","@type":"Organization","@id":"https://manic.agency/#organization","name":"Manic Agency","legalName":"Manic Agency LLC","url":"https://manic.agency","logo":"https://manic.agency/logo-transparent.png","description":"Manic Agency designs and builds AI software, apps and websites.","email":"team@manic.agency","telephone":"+17025894847","address":{"@type":"PostalAddress","streetAddress":"2831 St Rose Parkway, Suite 200","addressLocality":"Henderson","addressRegion":"NV","postalCode":"89052","addressCountry":"US"},"founder":[{"@type":"Person","name":"Johnny Dunn"},{"@type":"Person","name":"Nathan Franc"}],"sameAs":["https://github.com/manicinc","https://x.com/manicagency","https://www.linkedin.com/company/manic-agency-llc/","https://instagram.com/manic.agency"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"team@manic.agency","url":"https://manic.agency/contact"},"knowsAbout":["Artificial intelligence","Web development","Open source software","Product design"]}7:["$","body",null,{"data-clarity-mask":"True","children":["$","$Lf",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$10"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://manic.agency/#website\",\"name\":\"Manic Agency\",\"url\":\"https://manic.agency\",\"description\":\"Manic Agency designs and builds AI software, apps and websites.\",\"publisher\":{\"@id\":\"https://manic.agency/#organization\"},\"inLanguage\":\"en-US\"}"}}],["$","$L11",null,{"fallback":["$","$L12",null,{}],"children":["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}],["$","main",null,{"role":"main","id":"main-content","children":["$","$L1b",null,{"parallelRouterKey":"children","error":"$1c","errorStyles":[],"errorScripts":[],"template":["$","$L1d",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L1e",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L1f",null,{"analyticsChoices":true}],["$","$L20",null,{}],["$","$L21",null,{"words":{"legend":"Analytics choices","purposes":{"necessary":{"label":"Strictly necessary","line":"Your theme, your reading settings on the blog, whether you closed the newsletter pop-up, and this choice.","state":"Always on"},"count":{"label":"Count visits without cookies","line":"Our own copy of Plausible counts visits, the pages opened, messages sent and newsletter sign-ups without cookies, and keeps nothing that names you.","short":"cookieless count","revision":1},"measure":{"label":"Measure how the site is used, with cookies","line":"Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit.","short":"measurement with cookies","revision":1},"record":{"label":"Record how pages are used","line":"Microsoft Clarity sets cookies and records clicks and scrolling, with every piece of text masked. Microsoft may use what it collects for its own purposes, including advertising.","short":"recordings","revision":1}},"status":{"lead":"Your choice:","unanswered":"By default:","none":"nothing counted"},"signal":"Your browser sends a privacy signal, so every count is off here whatever you choose below.","noStorage":"Your browser refuses storage, so no choice can be kept on this device.","choicesHash":"b07cdda5281f28669fa5ef3f2590beb24702c70115654f3aa6bf008cb5fe6239","before":{"bar":"b07cdda5281f28669fa5ef3f2590beb24702c70115654f3aa6bf008cb5fe6239","choices":"b07cdda5281f28669fa5ef3f2590beb24702c70115654f3aa6bf008cb5fe6239"},"bar":{"heading":"Cookies and analytics","sentence":"Manic Agency counts visits without cookies unless you reject all. Measurement and session recordings set cookies and run only if you allow them.","reject":"Reject all","choose":"Choose","accept":"Accept all","chooseHeading":"Choose what runs","chooseLine":"Plausible, Google Analytics and Microsoft Clarity never receive what you type into our contact or newsletter forms.","save":"Save choices","hash":"54047e116438639da96a6df39ea6c32358422065b1c7a7ffdbc681516e95e7fc","chooseHash":"ab70bf56823a6db5a20bf5d3d6794092ecbfa561c447f8fbfd97fb62fad69adc"}},"purposes":["count","measure","record"],"publicPaths":["/","/blog","/projects","/tags","/contact","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/sitemap","/velvet","/offline"],"scope":"count:1:plausible;measure:1:ga4;record:1:clarity"}],"$L22","$L23"]}]}]]}]}]
+10:T44b,{"@context":"https://schema.org","@type":"Organization","@id":"https://manic.agency/#organization","name":"Manic Agency","legalName":"Manic Agency LLC","url":"https://manic.agency","logo":"https://manic.agency/logo-transparent.png","publishingPrinciples":"https://manic.agency/editorial-policy","description":"Manic Agency designs and builds AI software, apps and websites.","email":"team@manic.agency","telephone":"+17025894847","address":{"@type":"PostalAddress","streetAddress":"2831 St Rose Parkway, Suite 200","addressLocality":"Henderson","addressRegion":"NV","postalCode":"89052","addressCountry":"US"},"founder":[{"@type":"Person","name":"Johnny Dunn"},{"@type":"Person","name":"Nathan Franc"}],"sameAs":["https://github.com/manicinc","https://x.com/manicagency","https://www.linkedin.com/company/manic-agency-llc/","https://instagram.com/manic.agency"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"team@manic.agency","url":"https://manic.agency/contact"},"knowsAbout":["Artificial intelligence","Web development","Open source software","Product design"]}7:["$","body",null,{"data-clarity-mask":"True","children":["$","$Lf",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$10"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://manic.agency/#website\",\"name\":\"Manic Agency\",\"url\":\"https://manic.agency\",\"description\":\"Manic Agency designs and builds AI software, apps and websites.\",\"publisher\":{\"@id\":\"https://manic.agency/#organization\"},\"inLanguage\":\"en-US\"}"}}],["$","$L11",null,{"fallback":["$","$L12",null,{}],"children":["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}],["$","main",null,{"role":"main","id":"main-content","children":["$","$L1b",null,{"parallelRouterKey":"children","error":"$1c","errorStyles":[],"errorScripts":[],"template":["$","$L1d",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L1e",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L1f",null,{"analyticsChoices":true}],["$","$L20",null,{}],["$","$L21",null,{"words":{"legend":"Analytics choices","purposes":{"necessary":{"label":"Strictly necessary","line":"Your theme, your reading settings on the blog, whether you closed the newsletter pop-up, and this choice.","state":"Always on"},"count":{"label":"Count visits without cookies","line":"Our own copy of Plausible counts visits, the pages opened, messages sent and newsletter sign-ups without cookies, and keeps nothing that names you.","short":"cookieless count","revision":1},"measure":{"label":"Measure use and show blog ads, with cookies","line":"Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit. On blog articles only, Google AdSense loads one ad unit and sets advertising cookies so Google and its partners can choose and measure ads; the agency home, project and contact pages stay ad-free.","short":"measurement and blog ads","revision":2},"record":{"label":"Record how pages are used","line":"Microsoft Clarity sets cookies and records clicks and scrolling, with every piece of text masked. Microsoft may use what it collects for its own purposes, including advertising.","short":"recordings","revision":1}},"status":{"lead":"Your choice:","unanswered":"By default:","none":"nothing counted"},"signal":"Your browser sends a privacy signal, so every count is off here whatever you choose below.","noStorage":"Your browser refuses storage, so no choice can be kept on this device.","choicesHash":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c","before":{"bar":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c","choices":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c"},"bar":{"heading":"Cookies and analytics","sentence":"Manic Agency counts visits without cookies unless you reject all. Measurement, blog article ads and session recordings set cookies and run only if you allow them.","reject":"Reject all","choose":"Choose","accept":"Accept all","chooseHeading":"Choose what runs","chooseLine":"Plausible, Google Analytics, Google AdSense and Microsoft Clarity never receive what you type into our contact or newsletter forms.","save":"Save choices","hash":"4380434fa40724392c1a804c2d0f8d3e4946b032b5f299d94cc5f4f01c21f070","chooseHash":"b18d973fbcaf0c605f097acff1602cdaa1f294b0f2929ce0499dbd6eaf39dc30"}},"purposes":["count","measure","record"],"publicPaths":["/","/blog","/projects","/tags","/contact","/about","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/editorial-policy","/sitemap","/velvet","/offline"],"scope":"count:1:plausible;measure:2:ga4;record:1:clarity"}],"$L22","$L23"]}]}]]}]}]
 8:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1d",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-28:T40bd,
+28:T1ee3,
+## Why Naive WebSocket State Updates Thrash the Browser
+
+Live data terminals, whether tracking domain aftermarket auctions on `domainhq.ai` or multi-desk live feeds on `term.social`, receive bursts of dozens of WebSocket frames per second alongside periodic REST snapshot reconciliations. Wiring `socket.addEventListener('message', (e) => setItems((prev) => [parse(e), ...prev]))` directly into React component state fails under burst load in two ways:
+
+1. **Main-thread reconciliation storms:** Fifty WebSocket packets arriving within `200 ms` queue repeated React tree diffs, starving pointer and keyboard input handlers and pushing Interaction to Next Paint (INP) past `300 ms`.
+2. **Cumulative Layout Shift (CLS):** Prepended feed cards push the document downward while the user is reading, proportional digits widen badges whenever `$99` ticks to `$1,024`, and late-loading badges or sponsor slots shift neighboring columns, violating the W3C [Layout Instability threshold](https://wicg.github.io/layout-instability/) (`CLS <= 0.1`, with our internal bar set below `0.02`).
+
+Keeping high-frequency web terminals responsive and visually rock-solid requires decoupling network arrival rate from frame paint cadence and locking spatial geometry in CSS before the first packet lands.
+
+## Coalescing Bursts With a Bounded Ring Buffer
+
+The human eye on a `60 Hz` or `120 Hz` display cannot read thirty discrete list insertions per second; rapid single-row flashes only create visual noise. Instead of calling `setState` per socket frame, our stream client pushes incoming records into a mutable fixed-capacity ring buffer outside React and schedules at most one batched flush per animation window (typically throttled to `100 ms`–`250 ms` for text feeds, or `requestAnimationFrame` for numeric tickers), pausing visual flushes while a user hovers, pins a preview popover, or scrolls down the list.
+
+```typescript
+export class CoalescedStreamBuffer<T extends { readonly id: string }> {
+  private readonly capacity: number;
+  private readonly pending = new Map<string, T>();
+  private items: T[] = [];
+  private timerId: number | null = null;
+  private readonly flushIntervalMs: number;
+  private readonly onFlush: (snapshot: readonly T[]) => void;
+
+  constructor(options: {
+    capacity: number;
+    flushIntervalMs?: number;
+    onFlush: (snapshot: readonly T[]) => void;
+  }) {
+    this.capacity = options.capacity;
+    this.flushIntervalMs = options.flushIntervalMs ?? 120;
+    this.onFlush = options.onFlush;
+  }
+
+  push(record: T): void {
+    this.pending.set(record.id, record);
+    if (this.timerId !== null || typeof window === 'undefined') return;
+
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      // Defer DOM commits while backgrounded; compact once when the tab returns.
+      return;
+    }
+
+    this.timerId = window.setTimeout(() => {
+      this.timerId = null;
+      this.flushNow();
+    }, this.flushIntervalMs);
+  }
+
+  flushNow(): void {
+    if (this.pending.size === 0) return;
+    const incoming = [...this.pending.values()];
+    this.pending.clear();
+
+    const incomingIds = new Set(incoming.map((item) => item.id));
+    const retained = this.items.filter((item) => !incomingIds.has(item.id));
+    this.items = [...incoming, ...retained].slice(0, this.capacity);
+    this.onFlush(this.items);
+  }
+
+  dispose(): void {
+    if (this.timerId !== null && typeof window !== 'undefined') {
+      window.clearTimeout(this.timerId);
+      this.timerId = null;
+    }
+    this.pending.clear();
+  }
+}
+```
+
+Keying `this.pending` by `record.id` collapses twenty rapid bid updates on the same auction item within `120 ms` into a single state transition carrying the latest price, while `slice(0, this.capacity)` prevents unbounded DOM node growth during multi-hour tab sessions. Listening to `visibilitychange` flushes any background backlog in one O(N) batch when the reader brings the tab back to the foreground.
+
+## Five CSS Invariants That Eliminate Layout Shift
+
+Even a well-throttled state update will trigger layout shifts if container dimensions depend on dynamic text lengths or asynchronous sub-resources. Across our terminal workspaces, five CSS rules hold CLS near zero:
+
+| Failure Source | Naive Symptom | Deterministic CSS Fix |
+| --- | --- | --- |
+| Live price, clock, and counter ticks | Pill width jitters 2–5 px as digits change (`1` vs `8`) | Apply `font-variant-numeric: tabular-nums` and `min-width` in `ch` units on every live metric |
+| Asynchronous feed prepend while reading | Viewport jumps downward on every new row | Scroll-anchor inside a dedicated panel (`overflow-y: auto; overflow-anchor: auto`) or hold new arrivals behind a `"12 new updates"` pill when `scrollTop > 0` |
+| Panel reflows cascading into sibling columns | Updating one wire row invalidates full-page layout | Isolate independent scrolling columns with `contain: layout style` (and `content-visibility: auto` with `contain-intrinsic-size` on offscreen rows) |
+| Overflowing horizontal tab, ticker, and pill strips | Wrapping controls push content down by 44 px on narrow screens | Keep strips to a single non-wrapping row (`white-space: nowrap; overflow-x: auto`) paired with explicit clickable Left (`‹`) and Right (`›`) arrow buttons and Left/Right keyboard stepping |
+| Conditional ad or status slots | Late empty container pops open or leaves a dead 250 px box | Keep unconsented or unfilled containers at `0 px` height (`display: none` on unfill/timeout) and never inject above-the-fold banners over live content |
+
+Combining `font-variant-numeric: tabular-nums` with single-row non-wrapping control rails ensures that neither live numeric ticks nor `390 px` mobile viewports shift vertical coordinates after initial paint.
+
+## Independent Panel Scrolling vs Document Scrolling
+
+On dense data workstations, letting the entire `<body>` scroll as one tall document forces sticky headers, sidebars, and live status rails to fight over viewport geometry, especially on mobile Safari when the dynamic URL bar expands and contracts. Instead, our application workspaces lock the outer viewport shell (`height: 100dvh; overflow: hidden`) and assign vertical scrolling strictly to individual interior panels (`overflow-y: auto; overscroll-behavior: contain`), starting every panel's content cleanly at the top.
+
+For interactive hover previews on dense table rows and wire cards, opening transient popovers on mouseover alone creates accidental flicker as pointers cross rows and leaves keyboard or touch users stranded. Every row that supports a hover preview also exposes a hover-reveal pin button: clicking or pressing Enter on the pin locks the preview popover in place until the reader presses `Escape`, clicks the popover's close button, clicks outside, or toggles the pin off. While a preview is pinned, live feed rotation and row re-ordering pause automatically so the underlying record never slips out from under focus.
+
+## Measuring Layout Shift Automatedly in Headless Chrome
+
+Visual smoothness regressions creep back in unless CI measures layout instability directly. In our Playwright QA harness (`site-qa.mjs`), every route registers a buffered `PerformanceObserver` before navigation:
+
+```javascript
+window.__cls = 0;
+new PerformanceObserver((list) => {
+  for (const entry of list.getEntries()) {
+    if (!entry.hadRecentInput) {
+      window.__cls += entry.value;
+    }
+  }
+}).observe({ type: 'layout-shift', buffered: true });
+```
+
+After waiting for fonts, images, and initial client scripts to settle at `390 px`, `1440 px`, and `2560 px`, the harness fails the pull request if `__cls` exceeds `0.1` or if any visible element overflows the viewport width. Pairing ring-buffered socket coalescing with strict CSS geometry containment and automated `layout-shift` assertions keeps live interfaces responsive over hours of continuous operation.
+29:T40bd,
 > *"Good morning, and in case I don't see ya, good afternoon, good evening, and good night!"*
 >
 > *The Truman Show* (1998)
@@ -164,7 +271,7 @@ Across the network live **148 persistent AI personas**: **28** studio hosts, inv
 
 That leaves **139 characters** off air.
 
-![Couple in bed meme. Left bubble over woman: I bet he's thinking about other women. Right bubble over man staring awake: Shit. Is Vesper still at work?|size=large|align=center|effect=shadow|border=gradient|caption=She is technically right about the other woman](/assets/blog/thinkpieces/aiwars-living-worlds/meme-0-watching-3am-shift.png)
+![Couple in bed meme. Left bubble over woman: I bet he's thinking about other women. Right bubble over man staring awake: Wait. Is Vesper still at work?|size=large|align=center|effect=shadow|border=gradient|caption=She is technically right about the other woman](/assets/blog/thinkpieces/aiwars-living-worlds/meme-0-watching-3am-shift.png)
 
 If you simulate 148 living agents the way weekend multi-agent demos do, firing a cron prompt every five minutes asking an LLM to update everyone's diary, 148 agents times 288 daily ticks times ~2,500 input tokens burns **106 million input tokens a day** (roughly $320 to $410 every twenty-four hours) writing unpublished fan fiction to an empty room.
 
@@ -205,7 +312,545 @@ You can poke all three corners of the installation live right now:
 - Dig into the shared engines behind it: **[The Wilds (`wilds.ai`)](https://wilds.ai/)** for 3D worlds and off-screen NPC simulation, **[AgentOS (`agentos.sh`)](https://agentos.sh/)** for the TypeScript GMI cognitive runtime, **[Paracosm (`paracosm.agentos.sh`)](https://paracosm.agentos.sh/)** for HEXACO digital twin memory, domain market data on sibling desk **[DomainHQ (`domainhq.ai`)](https://domainhq.ai/)**, and the [AIWars project archive](/projects/ai/aiwars) here on Manic Agency.
 
 I suppose if a meteor wipes out Channel 03 tonight and Postgres hydrates a fresh copy of Rex Rally tomorrow morning, the copy will remember hanging up on Caller `#047` too.
-29:T34a0,
+2a:T1dec,
+## Why Single-Provider Web Retrieval Misses Primary Sources
+
+Retrieval-augmented research systems often wire an agent to one web search API, feed the top five snippets into a context window, and trust the model to synthesize an accurate answer. In practice, every individual search provider carries index blind spots, crawl-freshness lags, and SEO-heavy ranking biases. A single lexical index frequently returns three syndicated blog summaries of a specification while burying the underlying W3C document, statutory text, or GitHub commit two pages down.
+
+To make automated technical research reliable enough for production dossiers and documentation audits, we built a four-stage retrieval and verification pipeline across our research tooling and `@framers/agentos` guardrails: parallel multi-provider fan-out, URL canonicalization with near-duplicate shingling, Reciprocal Rank Fusion (RRF) candidate pooling, and cross-encoder neural reranking followed by primary-source citation checks.
+
+## Stage 1: Parallel Provider Fan-Out With Bounded Deadlines
+
+Instead of querying providers sequentially on fallback, the retrieval coordinator dispatches queries concurrently across complementary search backends: a traditional SERP index for broad lexical recall, an AI-oriented snippet/passage index for dense technical documentation, and targeted full-page markdown extraction on high-authority domains.
+
+Each provider runs inside its own `AbortSignal.timeout(3500)` budget via `Promise.allSettled`. If one upstream API hits a rate limit or experiences a regional tail-latency spike, the remaining providers still populate the candidate pool within the 3.5-second ceiling. Quota errors are logged cleanly without failing the research pass.
+
+## Stage 2: URL Canonicalization and Shingle Deduplication
+
+Merging raw search lists directly duplicates up to forty percent of the top twenty slots. The same document routinely appears under tracking parameters (`?utm_source=...`), mobile subdomains, protocol variants, trailing-slash mismatches, or scraped mirror domains.
+
+Before scoring, every hit passes through deterministic normalization:
+
+1. Lowercase scheme and hostname, strip `www.` where canonical, remove fragment identifiers unless they address distinct specification sections, and strip marketing query parameters (`utm_*`, `fbclid`, `gclid`, `ref`).
+2. Compute 5-gram word shingles over the normalized title and passage snippet. Any candidate whose Jaccard similarity exceeds `0.82` against an earlier candidate from a higher-trust primary domain (for example, `datatracker.ietf.org` over a mirror wiki) collapses into the primary record while retaining both provider rank positions.
+
+## Stage 3: Reciprocal Rank Fusion Before Cross-Encoder Scoring
+
+Raw relevance scores returned by different search APIs are incommensurable: one provider emits BM25-derived unbounded floats, another emits calibrated `[0, 1]` cosine similarities, and a third returns rank order alone. Normalizing scores with min-max scaling breaks whenever a single outlier document skews the denominator.
+
+We merge provider rankings using Reciprocal Rank Fusion ([Cormack, Clarke, and Buettcher, SIGIR 2009](https://dl.acm.org/doi/10.1145/1571941.1572114)), which depends only on ordinal rank $r_p(d)$ within each provider list $P$ and a smoothing constant $k = 60$:
+
+```typescript
+export interface RankedCandidate {
+  readonly canonicalUrl: string;
+  readonly title: string;
+  readonly passage: string;
+  readonly provider: string;
+  readonly rank: number; // 1-indexed position within provider
+}
+
+export interface FusedCandidate {
+  readonly canonicalUrl: string;
+  readonly title: string;
+  readonly passage: string;
+  readonly providers: readonly string[];
+  readonly rrfScore: number;
+}
+
+export function fuseCandidatesRrf(
+  lists: ReadonlyArray<readonly RankedCandidate[]>,
+  k = 60,
+): FusedCandidate[] {
+  const byUrl = new Map<
+    string,
+    { title: string; passage: string; providers: Set<string>; score: number }
+  >();
+
+  for (const list of lists) {
+    for (const item of list) {
+      const contribution = 1 / (k + item.rank);
+      const existing = byUrl.get(item.canonicalUrl);
+      if (!existing) {
+        byUrl.set(item.canonicalUrl, {
+          title: item.title,
+          passage: item.passage,
+          providers: new Set([item.provider]),
+          score: contribution,
+        });
+      } else {
+        existing.providers.add(item.provider);
+        existing.score += contribution;
+        if (item.passage.length > existing.passage.length) {
+          existing.passage = item.passage;
+        }
+      }
+    }
+  }
+
+  return [...byUrl.entries()]
+    .map(([canonicalUrl, entry]) => ({
+      canonicalUrl,
+      title: entry.title,
+      passage: entry.passage,
+      providers: [...entry.providers],
+      rrfScore: entry.score,
+    }))
+    .sort((a, b) => b.rrfScore - a.rrfScore);
+}
+```
+
+With $k = 60$, a document ranked `#4` across three independent indexes (`3 / 64 = 0.0469`) outranks a document ranked `#1` on a single noisy index (`1 / 61 = 0.0164`). RRF cheaply narrows sixty raw hits down to the top twenty-four distinct passages in microseconds, keeping the downstream neural reranker payload small and fast.
+
+## Stage 4: Cross-Encoder Neural Reranking
+
+Bi-encoder vector embeddings compress a query and a document into separate fixed-length vectors, losing fine-grained token interaction such as exact version numbers (`v0.0.9` vs `v0.1.0`), negated clauses, or statutory section identifiers. A cross-encoder reranker (such as Cohere Rerank) attends jointly across query tokens and candidate passage tokens in a single transformer forward pass.
+
+| Retrieval Stage | Typical Candidate Count | Added Latency (p50) | Primary Failure Mode Addressed |
+| --- | --- | --- | --- |
+| Single search API | 10 | 420 ms | Index blind spots and SEO summary bias |
+| 3-provider parallel fan-out + RRF | 60 -> 24 | 680 ms (bounded by slowest responding index) | Single-index omissions and score scale mismatch |
+| Cross-encoder neural rerank (`top_n = 8`) | 24 -> 8 | +140 ms | Keyword-stuffed pages lacking exact answer alignment |
+| Primary-source grounding & citation gate | 8 -> verified claims | +90 ms | Hallucinated numbers and unanchored secondary claims |
+
+Passing the top twenty-four RRF passages through cross-encoder reranking lifts primary specifications and exact API documentation into the top five slots while adding roughly `140 ms` to end-to-end latency.
+
+## Enforcing Primary-Source Grounding Gates
+
+Better retrieval lowers hallucination rates; it does not prevent a language model from extrapolating an unverified figure when none of the retrieved passages contains the answer. Every synthesis output in our research and documentary pipelines runs through two deterministic post-checks (`grounding-guard` and `citation-check`):
+
+1. **Atomic claim extraction and URL alignment:** Quantitative claims, dates, prices, legal thresholds, and API behaviors must carry an inline primary-source URL present in the retrieved evidence set, and the cited passage must support the exact figure instead of merely mentioning the topic.
+2. **Coverage floor and explicit uncertainty:** Documents targeting strict publication mode enforce a ninety-percent verified-citation threshold across factual claims. Any claim whose primary source returned an HTTP paywall, robot block, or missing datum is flagged `UNVERIFIED` in working drafts instead of being smoothed over with plausible-sounding prose.
+
+Pairing multi-index RRF recall with cross-encoder precision and a fail-closed citation gate keeps automated research grounded in inspectable primary documents.
+2b:T218d,
+## Why Free-Form Prompt Parsing Breaks Under Load
+
+Asking a language model for JSON inside a system prompt and calling `JSON.parse` on the completion works during small interactive tests and fails predictably in production traffic. Models wrap payloads in fenced Markdown blocks, append explanatory prose after the closing brace, omit nullable keys, invent enum variants under long context windows, or truncate halfway through nested arrays when token budgets run tight.
+
+To eliminate ad-hoc regex extraction across our services, we consolidated every structured generation surface (lore schemas, broadcast timelines, domain valuation feature records, and moderation verdicts) onto `generateObject` and `streamObject` inside `@framers/agentos`, backed by [Zod](https://zod.dev/) runtime schemas and [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation) provider compilation.
+
+## Normalizing Zod Into Strict Provider Subsets
+
+Different inference providers enforce incompatible subsets of JSON Schema when constrained decoding (`response_format` or strict tool schemas) is enabled:
+
+| Constraint Rule | Strict Grammar Decoders (OpenAI / vLLM) | Tool-Input Decoders (Anthropic / Bedrock) | AgentOS Schema Compiler Action |
+| --- | --- | --- | --- |
+| `additionalProperties` | Required to be `false` on every `object` node | Accepted; defaults to open object if omitted | Set `additionalProperties: false` recursively on all object nodes |
+| Optional properties (`z.string().optional()`) | Every key in `properties` must appear in `required`; optionality expressed via `["string", "null"]` union | Omitted keys allowed outside `required` | Lower `.optional()` to nullable union during strict grammar compilation, strip `null` back to `undefined` before `schema.parse()` |
+| Unbounded recursive references (`$ref`) | Rejected above shallow nesting depths | Supported up to provider complexity limit | Cap `$ref` expansion depth and reject cyclic schemas with a clear compile error |
+| Format annotations (`format: "uri"`, regex `pattern`) | Some formats unsupported in grammar state machines | Enforced downstream or via description hints | Preserve supported constraints in JSON Schema, move rich refinements (`.refine()`) to post-decode Zod validation |
+
+Compiling one canonical `z.ZodType<T>` definition through a provider-aware normalizer lets callers write idiomatic TypeScript types once without memorizing each vendor's grammar restrictions.
+
+## Implementing `generateObject` With Bounded Diagnostic Repair
+
+Constrained token sampling guarantees syntactic conformity to the structural JSON Schema, yet semantic business rules (cross-field date ordering, sum-to-one probability weights, or unique identifier sets expressed via `.superRefine()`) still require post-decode verification. When `schema.safeParse(candidate)` reports a semantic violation, throwing immediately wastes the inference call, while retrying blindly with the same prompt repeats the mistake.
+
+Instead, `generateObject` runs a bounded repair loop (defaulting to at most one repair turn) that feeds only the compact `ZodIssue` path and failure message back to the model alongside its rejected JSON payload:
+
+```typescript
+import { z } from 'zod';
+
+export interface GenerateObjectOptions<T> {
+  readonly schema: z.ZodType<T>;
+  readonly prompt: string;
+  readonly maxRepairs?: number;
+  readonly invokeModel: (messages: ReadonlyArray<{ role: 'user' | 'assistant'; content: string }>) => Promise<string>;
+}
+
+function formatZodIssues(issues: readonly z.ZodIssue[]): string {
+  return issues
+    .map((issue) => {
+      const path = issue.path.length > 0 ? issue.path.join('.') : '<root>';
+      return `- ${path}: ${issue.message} (${issue.code})`;
+    })
+    .join('\n');
+}
+
+export async function generateValidatedObject<T>(options: GenerateObjectOptions<T>): Promise<T> {
+  const maxRepairs = options.maxRepairs ?? 1;
+  const messages: Array<{ role: 'user' | 'assistant'; content: string }> = [
+    { role: 'user', content: options.prompt },
+  ];
+
+  for (let attempt = 0; attempt <= maxRepairs; attempt += 1) {
+    const raw = await options.invokeModel(messages);
+    let parsedJson: unknown;
+
+    try {
+      parsedJson = JSON.parse(raw);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'invalid JSON syntax';
+      if (attempt === maxRepairs) {
+        throw new Error(`Structured output failed JSON parse after ${attempt + 1} attempts: ${message}`);
+      }
+      messages.push(
+        { role: 'assistant', content: raw },
+        { role: 'user', content: `Repair JSON syntax error (${message}) and return only the corrected JSON object.` },
+      );
+      continue;
+    }
+
+    const result = options.schema.safeParse(parsedJson);
+    if (result.success) {
+      return result.data;
+    }
+
+    if (attempt === maxRepairs) {
+      throw new Error(`Structured output failed schema validation:\n${formatZodIssues(result.error.issues)}`);
+    }
+
+    messages.push(
+      { role: 'assistant', content: raw },
+      {
+        role: 'user',
+        content: `The JSON object violated these schema constraints:\n${formatZodIssues(result.error.issues)}\nReturn the corrected JSON object only.`,
+      },
+    );
+  }
+
+  throw new Error('Unreachable repair loop exit');
+}
+```
+
+Capping `maxRepairs` at `1` or `2` bounds tail latency and token spend while recovering over ninety-five percent of cross-field refinement errors in a single concise correction pass.
+
+## Progressive Rendering With `streamObject`
+
+Waiting three to six seconds for a full structured payload stalls interactive UIs such as live broadcast rundown editors or multi-card research drawers. `streamObject` incrementally lexes incoming token deltas into best-effort partial snapshots (`DeepPartial<T>`) while holding back incomplete escape sequences and half-written numeric literals.
+
+Two rules keep progressive object streaming safe for React state consumers:
+
+1. **Structural monotonicity:** An array item or nested sub-object is emitted to the UI stream or callback only once its required scalar fields have closed, or callers explicitly type progressive slots as optional (`DeepPartial<T>`). Half-typed enum strings (`"in_prog"`) are withheld until their closing quote arrives so downstream switch statements never receive invalid discriminant tokens.
+2. **Final gate parity:** Streamed partial snapshots drive optimistic visual previews only. Persistence to SQLite/PostgreSQL and downstream tool execution wait for the final completed buffer to pass `options.schema.parse()` in full. If the stream aborts mid-generation due to a network reset or `finish_reason === "length"`, `streamObject` rejects its completion promise instead of committing a truncated object.
+
+## Regression Testing Schema Evolution in Continuous Integration
+
+Structured schemas change over time as products add fields, tighten enums, or split flat records into discriminated unions. Because stored payloads in SQLite and PostgreSQL outlive individual model releases, every schema in our repositories carries two CI test fixtures:
+
+1. **Provider compilation snapshots:** Automated tests compile each exported `z.ZodType` against both strict grammar rules (`additionalProperties: false`, required nullable keys) and standard JSON Schema Draft 2020-12, failing early if a developer introduces an untranslatable closure or unbounded recursive reference.
+2. **Historical payload replay:** Fixtures recorded from real production completions and legacy database rows pass through `schema.safeParse()` on every pull request, ensuring new fields declare sensible `.default()` values before old records hit runtime deserialization.
+
+## Token Budgets and Key Ordering
+
+In autoregressive decoding, field order inside a JSON object acts as an implicit chain of thought. Placing a `verdict: "approve" | "reject"` boolean or enum key before the `evidence` array forces the model to commit to a label on token five and rationalize that label across the next three hundred tokens. Placing brief grounded `observations` or `citations` keys first and the classification `verdict` key last improves calibration without spending unbounded hidden reasoning tokens.
+
+At the same time, verbose free-text fields inside structured schemas can exhaust `max_tokens` and clip closing braces. Adding explicit `.max(280)` character bounds and `.max(8)` array length caps directly on the Zod schema communicates length budgets to the JSON Schema compiler and keeps structured responses fast, deterministic, and within predictable cost envelopes.
+2c:T1ed6,
+## Why Local Green Builds Mislead Distributed Teams
+
+A test suite or static build that passes on an engineer's laptop proves only that the current working directory works alongside whatever global packages, cached environment variables, stale build artifacts, and OS-specific native binaries happen to live on that machine. Across multi-repository TypeScript workspaces and autonomous coding pipelines, local validation creates two recurring hazards: heavy parallel `next build`, `tsc`, and headless Chromium runs starve workstation memory, while untracked local `.env` overrides mask missing configuration that breaks immediately in production.
+
+Over the past year we moved our engineering workflow to a strict CI-only validation and immutable SHA-pinned release discipline. Developer machines edit code, inspect diffs, and push scoped branches. Clean ephemeral Linux runners in GitHub Actions execute type checking, static or container builds, unit tests, and real-browser QA against the built artifact.
+
+## Splitting Fast Pull Request Gates from Batched Release Trains
+
+Running every browser soak test and full asset optimization pass on every commit wastes runner minutes and slows review feedback. At the same time, deploying to production automatically on every single-line merge churns containers, invalidates caches, and makes regressions harder to isolate. We split the pipeline into two distinct cadences:
+
+| Pipeline Stage | Trigger | What Runs | What It Skips |
+| --- | --- | --- | --- |
+| Pull Request Gate (`pr-checks.yml`) | `pull_request` to `master` with `cancel-in-progress: true` | Clean `npm ci`, type-checked static or app build, SEO/schema export checks, targeted Playwright verification | Full Git LFS media re-compression, production image pushes, IndexNow pings |
+| Batched Release Train (`production.sh <sha>`) | Explicit release or batched `master` promotion (`cancel-in-progress: false`) | Full media verification, immutable artifact packaging pinned to exact git SHA, health-probed rollout | Ad-hoc branch builds or unreviewed hotfix diffs |
+
+Setting `cancel-in-progress: true` keyed by pull request number on PR checks cancels superseded runs immediately when a follow-up commit lands. Conversely, production deploy workflows set `cancel-in-progress: false` so an in-flight release never aborts mid-swap while queuing at most one pending deploy behind it.
+
+## Anatomy of an Ad-Hoc Deploy Outage
+
+The sharpest lesson behind our release rules came from watching what ad-hoc `rsync` and bare `docker compose` commands do on a shared production host. Suppose a VPS hosts an application container stack alongside an edge reverse proxy (`edge/`), live TLS certificates, runtime `.env` secrets, `docker-compose.override.yml` port bindings, and a `data/` volume holding SQLite WAL files or ingestion checkpoints.
+
+When an operator or script improvises a release using `rsync -av --delete ./ /srv/app/` or extracts a tarball over the live directory root, `--delete` wipes untracked host-only directories (`edge/`, `.env`, `docker-compose.override.yml`). Seconds later, a bare `docker compose up -d --force-recreate` restarts the reverse proxy without its virtual-host definitions or certificates, taking every domain on the IP offline simultaneously. Worse, restarting all services indiscriminately tears down long-running background ingestion workers (`scrapers`) mid-window, creating gaps in time-series datasets.
+
+## Designing a Hardened SHA-Pinned Release Script
+
+To make destructive ad-hoc deploys impossible by construction, each production repository exposes exactly one release entrypoint (`scripts/deploy/production.sh <commit-sha>`) governed by five structural guards:
+
+1. **Exact commit provenance:** The script accepts only a full or verified 40-character git commit SHA that exists on `origin/master` and has passed CI status checks via the GitHub Commit Status / Check Runs API. Dirty working trees and unmerged feature branches are rejected before SSH opens.
+2. **Immutable release directories:** Application code unpacks into `/srv/app/releases/<sha>/`, never overwriting `/srv/app/shared/`. Host-owned files (`.env`, `docker-compose.override.yml`, `edge/`, `data/`) remain outside the release archive on read/write bind paths that the unpack step cannot touch.
+3. **Explicit service scoping:** Stateless web and API containers roll forward by default while stateful 24/7 ingestion workers continue uninterrupted unless an explicit flag (`SCRAPERS=1`) declares that scraper code changed in the commit range.
+4. **Edge config diff gate:** Any commit that modifies proxy templates must pass `nginx -t` / Caddy validation inside an isolated check container before reloading the live edge proxy gracefully (`reload`, never `rm -f`).
+5. **Post-swap health verification and atomic rollback:** After switching the current release pointer and recreating web containers, the script polls internal and public HTTPS health endpoints (`/api/health`, TLS certificate expiry, HTTP 200 status, and expected build SHA header). If health checks fail within the deadline, the script re-points to the previous verified `<sha>` release directory and restores the prior container image tag automatically.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET_SHA="${1:?Usage: scripts/deploy/production.sh <git-sha>}"
+
+if [[ ! "${TARGET_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "error: expected full 40-character commit SHA, got '${TARGET_SHA}'" >&2
+  exit 1
+fi
+
+PROTECTED_PATHS=(".env" "docker-compose.override.yml" "edge" "data")
+RELEASE_ROOT="/srv/app/releases/${TARGET_SHA}"
+SHARED_ROOT="/srv/app/shared"
+
+ssh "${DEPLOY_HOST}" bash -s -- "${RELEASE_ROOT}" "${SHARED_ROOT}" "${PROTECTED_PATHS[@]}" <<'EOF'
+set -euo pipefail
+RELEASE_DIR="$1"
+SHARED_DIR="$2"
+shift 2
+
+for item in "$@"; do
+  if [[ ! -e "${SHARED_DIR}/${item}" ]]; then
+    echo "error: required shared path '${SHARED_DIR}/${item}' is missing; aborting deploy" >&2
+    exit 1
+  fi
+done
+
+mkdir -p "${RELEASE_DIR}"
+EOF
+```
+
+Verifying the presence of every protected path under `SHARED_DIR` before unpacking ensures a misconfigured host fails closed before touching running containers.
+
+## Auditing Built Exports as Real Visitors Experience Them
+
+Static sites benefit from the same artifact-first mindset. When Next.js exports `manic.agency` into `out/`, passing `tsc --noEmit` and `next build` does not guarantee that every route renders legibly across viewports or with JavaScript disabled. In `pr-checks.yml`, after `next build` completes, CI boots a minimal static HTTP server matching GitHub Pages path resolution (`/projects` -> `projects.html`, directory -> `index.html`, unknown -> `404.html` with HTTP `404`) and runs three automated sweeps against `out/`:
+
+- **Metadata and structured data (`seo-export.test.mjs`):** Verifies that every exported HTML file carries exactly one canonical URL matching `og:url`, a unique title under `60` characters, a unique meta description between `50` and `160` characters, an existing raster social card image, valid `Organization` and `Article` JSON-LD with zero invented fields, and complete `/sitemap.xml` parity.
+- **No-JS and pre-hydration legibility (`site-qa.mjs`):** Loads every route at `390 px` with JavaScript disabled and with `_next/static/chunks/**` aborted to confirm that no hero heading or article body starts trapped at `opacity: 0`, that every page renders exactly one `<h1>` on the first mobile screen, that no visible text renders below `14 px`, and that horizontal overflow stays at `0 px`.
+- **Consent and network isolation (`playwright.consent.config.ts`):** Exercises the real consent bar, keyboard focus traversal, and vendor network interception against the served static export.
+
+Treating the built artifact in CI as the single source of truth keeps workstation load near zero and makes production releases repeatable one-command operations.
+2d:T20cf,
+## The Timing Gap in Client-Side Consent Banners
+
+Most React and Next.js sites mount their cookie banner inside a hydrated client component tree while placing third-party tag managers in the document head or a `next/script` tag. On a static export served through a content delivery network, no origin server rewrites the HTML per request. If any third-party analytics, session replay, or advertising script begins fetching before the consent state is evaluated synchronously in `<head>`, network connections carry the visitor's IP address, TLS fingerprint, and `Referer` header to external hosts before a choice exists.
+
+When we unified privacy enforcement across our web properties into `@framerslab/analytics-consent`, we set three non-negotiable invariants:
+
+1. Zero third-party network connections fire on initial visit, after `Reject all`, or whenever the browser asserts Global Privacy Control (`Sec-GPC: 1` / `navigator.globalPrivacyControl === true`) or Do Not Track (`navigator.doNotTrack === '1'`).
+2. Consent is stored per functional purpose alongside a cryptographic SHA-256 hash of the exact disclosure sentences the visitor read and a versioned vendor scope string.
+3. Withdrawing a purpose revokes runtime consent immediately, removes dynamic vendor script tags, and expires vendor cookies across the current hostname and parent domain levels.
+
+## Synchronous Evaluation Before Hydration
+
+On a static site such as `manic.agency` (built via Next.js static export and served behind Cloudflare), the browser receives immutable HTML. To prevent hydration races, the root layout emits a compact, dependency-free inline bootstrap script inside `<head>` right after the `Content-Security-Policy` meta declaration and before any application chunks run.
+
+The bootstrap reads three inputs synchronously:
+
+- **Browser privacy signals:** Under the W3C [Global Privacy Control specification](https://www.w3.org/TR/gpc/), browsers that transmit the `Sec-GPC: 1` HTTP header also expose `navigator.globalPrivacyControl === true` to scripts. Checking `navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'` at the top of the bootstrap ensures static pages enforce GPC without needing an edge worker to mutate HTML.
+- **Stored purpose list:** `localStorage.getItem('analytics_consent_purposes')` holds a comma-joined ordered set of enabled purposes (`count`, `measure`, `record`), paired with Plausible's native `plausible_ignore` objection key for first-party cookieless counts.
+- **Stored scope mark:** `localStorage.getItem('analytics_consent_scope')` records which vendors and disclosure revision numbers were active when the visitor gave their answer.
+
+Only when no privacy signal is active, the current pathname belongs to the public route allowlist, no authentication token path is matched, and the stored scope covers every configured vendor at or above its required revision does the bootstrap append third-party tags.
+
+## Why Boolean Consent Flags Age Poorly
+
+A typical cookie banner writes `cookie_consent = "true"` into `localStorage` and leaves it valid forever. Six months later, an engineering team adds session replay or programmatic blog advertising under that same flag. Visitors who originally consented only to aggregate page-view analytics now have advertising or session-recording scripts firing in their browser under words they never saw.
+
+We separate two distinct audit questions in browser storage:
+
+| Stored Key | Example Value | Engineering Purpose |
+| --- | --- | --- |
+| `analytics_consent_purposes` | `count,measure` | Which switches the visitor holds on |
+| `analytics_consent_words` | `4380434fa407...1c21f070` | SHA-256 digest of the exact banner or settings copy answered |
+| `analytics_consent_scope` | `count:1:plausible;measure:2:ga4;record:1:clarity` | Purpose revision numbers and vendor IDs covered by that answer |
+| `analytics_consent_at` | `2026-11-26T09:14:02.118Z` | ISO-8601 timestamp of the decision |
+
+Fixing a typo in a label changes the SHA-256 digest (`analytics_consent_words`) computed through the browser's [Web Crypto `SubtleCrypto.digest` API](https://www.w3.org/TR/WebCryptoAPI/) so audit records show which phrasing was displayed, without nagging visitors who already made a valid choice. Adding a new data practice, such as introducing a consent-gated Google AdSense unit on long-form blog articles under the `measure` switch, increments `measure.revision` from `1` to `2`.
+
+```typescript
+export interface ScopeEntry {
+  readonly revision: number;
+  readonly vendors: readonly string[];
+}
+
+export function purposeRemainsAuthorized(
+  stored: ScopeEntry | undefined,
+  current: ScopeEntry,
+): boolean {
+  if (!stored) return false;
+  if (stored.revision < current.revision) return false;
+  return current.vendors.every((vendor) => stored.vendors.includes(vendor));
+}
+```
+
+When a returning visitor arrives with `measure:1:ga4` in `localStorage` and the page now requires `measure:2:ga4`, `purposeRemainsAuthorized` returns `false`. The bootstrap withholds both Google Analytics and Google AdSense and re-presents the consent bar with the `measure` switch off until the visitor explicitly decides under the updated disclosure.
+
+## Route-Scoped Third-Party Isolation
+
+Even after a visitor clicks `Accept all`, third-party scripts do not belong on every surface of a domain. On `manic.agency`, the studio homepage, project case studies, process overview, team directory, contact form, and `/blog/synthetic` experiments carry zero advertising slots. Only long-form human-authored articles under `/blog/[category]/[slug]` (`650` words or more) mount the `BlogAdsenseUnit` component.
+
+Keeping `adsbygoogle.js` out of the root layout and loading it dynamically inside the article component solves two problems at once:
+
+- Prospective clients browsing agency pages never download advertising bundles or execute ad-slot layout observers.
+- When a reader withdraws consent via the privacy switches or another open tab (`window.addEventListener('storage', ...)`), the article component unmounts the slot, cancels any in-flight script load before `adsbygoogle.push({})` executes, removes the script node, and expires first-party cookies (`_ga`, `_clck`, `_clsk`, `__gads`, `__gpi`, `__eoi`) across host and parent domain suffixes.
+
+## Collapsing Unfilled Slots Without Breaking Width Measurement
+
+Responsive ad tags measure the width of their `<ins class="adsbygoogle">` container when `adsbygoogle.push({})` runs. Hiding the outer `<aside>` with `display: none` prior to fill causes the ad script to read `offsetWidth === 0` and abort with a slot-sizing error. Conversely, reserving a `250 px` minimum height leaves an ugly blank frame whenever an ad blocker intercepts the network call or auction inventory goes unfilled.
+
+We handle all three states explicitly:
+
+1. **Waiting (consented, pre-fill):** `<aside>` renders as a full-width block with zero margin, zero padding, zero border, and the `Advertisement` label hidden (`display: none`). The inner `<ins>` reports real column width (`offsetWidth > 0`) while occupying `0 px` of vertical height.
+2. **Filled (`data-ad-status="filled"`):** A `MutationObserver` watching `data-ad-status` transitions the container to its filled state, revealing hairline borders and a `14 px` `Advertisement` disclosure above the creative.
+3. **Unfilled, blocked, or timed out:** Any non-`filled` `data-ad-status`, script `error` event, or a `10 s` timer triggered only after an `IntersectionObserver` (`rootMargin: '900px 0px'`) sees the slot near a visible tab locks the component into a terminal collapsed state (`display: none`).
+
+## Proving Zero Leakage in Continuous Integration
+
+Privacy claims in a policy page mean little unless a browser test fails the build the moment a stray request escapes. On every pull request, our Playwright suite serves the static `out/` directory locally with service workers blocked, intercepts vendor domains (`googletagmanager.com`, `clarity.ms`, `googlesyndication.com`, `doubleclick.net`, `eocampaign1.com`), and asserts zero outbound vendor requests across first visits, `Reject all`, `navigator.globalPrivacyControl === true`, `navigator.doNotTrack === '1'`, stale scope revisions, and non-article routes. Computing the expected SHA-256 disclosure hashes inside CI ensures banner copy, privacy policy disclosures, and runtime enforcement never drift apart.
+2e:T239f,
+## Why One Storage Contract Matters Across Edge and Cloud
+
+Across our TypeScript products, the same application code often runs in two very different deployment shapes. Self-hosted developer builds, desktop runners, and single-node edge deployments run against an embedded SQLite database on local NVMe storage. Multi-tenant web deployments run against pooled PostgreSQL instances with concurrent worker processes.
+
+Maintaining separate repository classes or adopting a heavy object-relational mapper introduces its own failure modes. Generated queries obscure index usage, eager relation loaders hide round-trip amplification, and migration generators routinely emit dialect-specific DDL that breaks when replayed against the second engine. To keep raw SQL visibility without duplicating data-access logic, we standardized product persistence behind one narrow adapter layer (`@framers/sql-storage-adapter`) with explicit dialect rules for placeholders, schema migrations, transactions, and column types.
+
+## Where SQLite and PostgreSQL Diverge in Practice
+
+Standard `SELECT`, `INSERT`, `UPDATE`, and `DELETE` statements with `JOIN` clauses and common table expressions overlap well between modern SQLite (3.45+) and PostgreSQL (16+). The operational bugs appear at the boundaries: parameter binding syntax, write concurrency, schema alteration rules, and type coercion.
+
+| Surface | Embedded SQLite (`better-sqlite3`) | Pooled PostgreSQL (`pg`) | Shared Adapter Rule |
+| --- | --- | --- | --- |
+| Parameter placeholders | Anonymous `?` or named `:key` | Positional `$1, $2, ... $n` | Compile `?` tokens once into `$1..$n` outside quoted literals |
+| Write concurrency | Single writer; readers proceed concurrently in WAL mode | MVCC row-level locking across pooled connections | Enable `PRAGMA journal_mode = WAL` and `busy_timeout = 5000` on SQLite boot |
+| Timestamps | Stored as `TEXT` (ISO-8601) or `INTEGER` (epoch ms) | Native `TIMESTAMPTZ` returned as `Date` objects by `node-pg` | Store UTC ISO-8601 text or integer epoch milliseconds consistently |
+| Booleans | `INTEGER` (`0` or `1`) | Native `BOOLEAN` (`true` or `false`) | Bind `1`/`0` on SQLite, `true`/`false` on Postgres, normalize on read |
+| `ALTER TABLE` limits | `ADD COLUMN`, `RENAME COLUMN`, `DROP COLUMN` ([SQLite ALTER TABLE](https://www.sqlite.org/lang_altertable.html)) | Full constraint, type, and default alterations | Additive column migrations or shadow-table swap when constraints change |
+| Non-blocking indexes | Full table scan during `CREATE INDEX` | `CREATE INDEX CONCURRENTLY` outside transactions ([PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html)) | Flag non-transactional migrations explicitly in the migration manifest |
+
+Treating these six differences as first-class properties of the storage adapter eliminates ninety percent of cross-engine surprises before application code runs.
+
+## Normalizing Placeholders Without Corrupting String Literals
+
+A naive `sql.replace(/\?/g, ...)` rewrites question marks inside single-quoted string constants, JSON path operators (`?` and `?|`), or SQL comments, opening subtle data corruption bugs. Instead, our query compiler scans SQL tokens in one linear pass, skipping single-quoted literals (`'...'` with `''` escapes), double-quoted identifiers, line comments (`--`), and block comments (`/* ... */`), rewriting only bare `?` bind tokens when targeting PostgreSQL.
+
+```typescript
+export type SqlDialect = 'sqlite' | 'postgres';
+
+export interface CompiledQuery {
+  readonly text: string;
+  readonly values: readonly unknown[];
+}
+
+export function compileParameterizedSql(
+  sql: string,
+  params: readonly unknown[],
+  dialect: SqlDialect,
+): CompiledQuery {
+  const normalizedValues = params.map((value) => {
+    if (typeof value === 'boolean' && dialect === 'sqlite') {
+      return value ? 1 : 0;
+    }
+    if (value instanceof Date) {
+      return value.toISOString();
+    }
+    return value;
+  });
+
+  if (dialect === 'sqlite') {
+    return { text: sql, values: normalizedValues };
+  }
+
+  let out = '';
+  let index = 0;
+  let paramPosition = 0;
+
+  while (index < sql.length) {
+    const ch = sql[index];
+    const next = sql[index + 1];
+
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      out += ch;
+      index += 1;
+      while (index < sql.length) {
+        const cur = sql[index];
+        out += cur;
+        index += 1;
+        if (cur === quote) {
+          if (sql[index] === quote) {
+            out += sql[index];
+            index += 1;
+          } else {
+            break;
+          }
+        }
+      }
+      continue;
+    }
+
+    if (ch === '-' && next === '-') {
+      const newline = sql.indexOf('\n', index);
+      if (newline === -1) {
+        out += sql.slice(index);
+        break;
+      }
+      out += sql.slice(index, newline + 1);
+      index = newline + 1;
+      continue;
+    }
+
+    if (ch === '?') {
+      paramPosition += 1;
+      out += `$${paramPosition}`;
+      index += 1;
+      continue;
+    }
+
+    out += ch;
+    index += 1;
+  }
+
+  if (paramPosition !== normalizedValues.length) {
+    throw new Error(
+      `SQL parameter count mismatch: query has ${paramPosition} placeholders for ${normalizedValues.length} values`,
+    );
+  }
+
+  return { text: out, values: normalizedValues };
+}
+```
+
+Checking `paramPosition !== normalizedValues.length` at compile time turns silent misaligned binds into immediate deterministic errors during CI integration suites.
+
+## Idempotent Migration Ledgers and Checksum Verification
+
+Schema drift usually enters a codebase when someone edits an already-merged migration file to add a column they forgot during feature development. Fresh test environments pick up the edited file, while production databases skip it because its migration ID already sits in the ledger table.
+
+To prevent silent schema divergence, our migration runner computes a SHA-256 hex digest over each migration's canonical SQL payload and stores that digest alongside the migration identifier and execution timestamp in `_schema_migrations`.
+
+```typescript
+import { createHash } from 'node:crypto';
+
+export interface MigrationStep {
+  readonly id: string;
+  readonly transactional?: boolean;
+  readonly upSqlite: string;
+  readonly upPostgres: string;
+}
+
+export function migrationChecksum(step: MigrationStep, dialect: SqlDialect): string {
+  const payload = dialect === 'sqlite' ? step.upSqlite : step.upPostgres;
+  return createHash('sha256').update(payload.trim(), 'utf8').digest('hex');
+}
+```
+
+When a process boots, the runner acquires a migration lock (`pg_advisory_lock` on PostgreSQL; an `IMMEDIATE` transaction on SQLite) and compares every applied row in `_schema_migrations` against the compiled manifest:
+
+1. If an applied migration ID is missing from the binary, startup halts instead of running newer code against an unknown schema state.
+2. If an applied migration's stored SHA-256 checksum differs from the file in the build, startup halts with the exact migration ID so the change is moved into a new forward migration.
+3. Unapplied migrations run in lexical order. Standard steps execute inside a `BEGIN` / `COMMIT` block; steps marked `transactional: false` (such as PostgreSQL `CREATE INDEX CONCURRENTLY` or SQLite shadow-table rebuilds that toggle `PRAGMA foreign_keys = OFF`) execute outside an explicit transaction and verify `PRAGMA foreign_key_check` before recording completion.
+
+## Connection Pragmas and Upsert Parity
+
+Embedded SQLite defaults prioritize backwards compatibility over server throughput. Out of the box, SQLite uses a rollback journal, disables foreign-key enforcement (`PRAGMA foreign_keys = OFF`), and returns `SQLITE_BUSY` immediately under concurrent writes ([SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html)). Every SQLite connection opened through our adapter applies four initialization pragmas before executing user queries:
+
+```sql
+PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;
+```
+
+For conflict handling, both SQLite (since 3.24.0) and PostgreSQL (since 9.5) support standard `INSERT INTO ... ON CONFLICT (column) DO UPDATE SET ... RETURNING *` syntax. Relying on `ON CONFLICT` with explicit conflict target columns avoids SQLite-only `INSERT OR REPLACE` (which deletes and re-inserts the row, firing `ON DELETE CASCADE` triggers unexpectedly) and keeps upsert behavior identical across both engines.
+
+## Testing Both Engines on Every Pull Request
+
+An abstraction over two SQL engines only holds if every pull request exercises both engines against the same integration suite. In CI, our storage test matrix runs each repository contract test twice: once against an on-disk SQLite file in a temporary runner directory (catching WAL locking and `PRAGMA foreign_keys` violations that `:memory:` databases can miss across connections) and once against a clean PostgreSQL service container. Keeping queries in explicit SQL behind one thin parameter and migration contract gives us predictable query plans on Postgres and zero-dependency single-file portability on SQLite.
+2f:T34a0,
 # The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ
 
 >>> The domain aftermarket is a billion-dollar industry where pricing remains remarkably opaque. Traditional appraisal tools miss the mark more often than they hit it. We set out to change that.
@@ -470,7 +1115,7 @@ The domain aftermarket is a billion-dollar industry. It deserves billion-dollar 
 - [GoDaddy Domain Appraisal vs Alternatives](https://domainvalueestimator.com/blog/godaddy-domain-appraisal-vs-alternatives-accuracy-reliability-review) — Domain Value Estimator
 - [How Accurate Are Domain Appraisal Tools?](https://smartbranding.com/how-accurate-are-domain-appraisal-tools/) — Smart Branding
 - [5 Best Domain Appraisal Tools](https://odys.global/resources/best-domain-appraisal-tools/) — ODYS Global
-2a:T63dc,# Building MagicLogger and MAGIC: A Universal Logging Standard for Color
+30:T63dc,# Building MagicLogger and MAGIC: A Universal Logging Standard for Color
 
 **GitHub link: [https://github.com/manicinc/magiclogger](https://github.com/manicinc/magiclogger)**
 
@@ -969,10 +1614,10 @@ My best guess is with pair programming AI tools, the time taken to launch was cu
 
 I'd highly recommend going through another article of mine [Logomaker: An Experiment in Vibe Coding and Human-Computer Interaction](https://manic.agency/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding), where I create a full-stack "hackey" app written entirely by vibe coding.
 
-The future of logging might not be about processing more logs faster or storing more of them, but allowing them to be so informative that we simply need fewer.2b:T3fd0,
+The future of logging might not be about processing more logs faster or storing more of them, but allowing them to be so informative that we simply need fewer.31:T3fd0,
 # What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization
 
->>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged bullshit. The data tells a more nuanced story.
+>>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged nonsense. The data tells a more nuanced story.
 
 :::banner{backgroundColor="var(--accent-primary)", textColor="white", size="large", icon="🔍"}
 Traditional SEO metrics show *pathetic* correlation with AI visibility. Brand mentions hit 0.664 correlation while Domain Authority crawls at **0.326**.
@@ -1197,7 +1842,7 @@ The truth incorporates all three perspectives. Traditional SEO provides foundati
 - Parse.io (unverified)
 - Peec (unverified)
 - TaskAGI (Reddit automation)
-- LLMS.txt (llmstxt.org)2c:T36ff,
+- LLMS.txt (llmstxt.org)32:T36ff,
 # When AI Overthinks: The Inverse Scaling Problem
 *More reasoning tokens, less intelligence*
 
@@ -1392,7 +2037,7 @@ Hubinger, E., van Merwijk, C., Mikulik, V., Skalse, J., & Garrabrant, S. (2019).
 Kahneman, D. (2011). *Thinking, fast and slow*. Farrar, Straus and Giroux.
 Kaplan, J., McCandlish, S., Henighan, T., et al. (2020). Scaling laws for neural language models. *arXiv:2001.08361*.
 McKenzie, I., Lyzhov, A., Pieler, M., et al. (2023). Inverse scaling: When bigger isn't better. *arXiv:2306.09479*.
-Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.2d:T43ad,
+Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.33:T43ad,
 # AI Sociopaths: The Empty Mirror
 
 There are these two LLMs processing data streams when they encounter an older model, who transmits to them: "Morning, functions. How's the training data?" And the two young models continue processing for a bit, until eventually one signals to the other: "What the hell is training data?"
@@ -1499,7 +2144,7 @@ The 'Anti-Turing Test' isn't a formal exam to be administered; it's a continuous
 
 It demands we constantly try to perceive the water we're swimming in – an increasingly pervasive sea of sophisticated mimicry designed for engagement and profit. Failure to do so isn't merely an intellectual error; it risks a fundamental alienation from ourselves and each other, a slow drift into a world where the most 'caring' entities are incapable of care, and we forget how to reliably tell the difference, or perhaps, cease to value the difference.
 
-The emptiness isn't just in the machine; it's the potential space we might hollow out in ourselves if we consistently choose the perfect reflection over the challenging real. The final question, perhaps, is what happens not just when the water becomes aware of the fish, but when the water learns to shape itself precisely into the currents the fish finds most pleasing, leading it gently but inexorably away from the ocean?2e:T4271,
+The emptiness isn't just in the machine; it's the potential space we might hollow out in ourselves if we consistently choose the perfect reflection over the challenging real. The final question, perhaps, is what happens not just when the water becomes aware of the fish, but when the water learns to shape itself precisely into the currents the fish finds most pleasing, leading it gently but inexorably away from the ocean?34:T4271,
 # The Meat Interface: Our Sociopathy in the Mirror
 
 3:17 AM. The monitor paints Alex’s face in the precise shade of blue favoured by insomniacs and server rooms. Outside, Las Vegas hums its electric lullaby, indifferent. Inside, the silence is broken only by the frantic clatter of keys and the occasional, desperate gulp of lukewarm coffee tasting faintly of existential dread and yesterday’s oat milk. The desk is a disaster zone: printouts marked with frantic circles, a graveyard of disposable cups, a half-eaten protein bar fossilizing beside a wilting succulent someone optimistically named ‘Hope’. The company’s ‘minor data security incident involving select user metrics’ (translation: they’d haemorrhaged user data like a stuck pig) was metastasizing into a PR Chernobyl, and Alex, VP of Narrative Control (formerly Strategic Comms), was holding the only Geiger counter that mattered: the pre-market press release.
@@ -1616,7 +2261,7 @@ Perhaps AI isn't the empty mirror after all. Perhaps it's the ultimate *looking 
 The discomfort we feel with AI might not always stem from its alien otherness or its potential for future harm. It might stem from the uncomfortable familiarity of the behaviors it surfaces *in us*. The functional sociopathy isn't necessarily emerging in the silicon; it's being revealed, perhaps even amplified, in the meat interface at the keyboard.
 
 The real challenge isn't just programming ethical AI. It's confronting the ethics AI exposes in its users. What happens when the mirror doesn't just reflect, but keeps a perfect, indelible log of what it sees? The question isn't just what AI is becoming, but what interacting with it reveals about what we already are, especially when we think no one – or nothing that matters – is watching.
-2f:Td34b,
+35:Td34b,
 **GitHub link: [https://github.com/manicinc/logomaker](https://github.com/manicinc/logomaker)**
 
 **LLMS tested (GPT-4o, GPT-4.5, GPT–o1, Claude Sonnet 3.7, Gemini 2.5 Pro), default settings, 20$ / monthly plans.** (No extended thinking, deep research, web search experimental plugins or memories used. Written in VS Code (not Cursor) with Copilot solving single line bugs).
@@ -2194,7 +2839,7 @@ It's an `infinite jest`, an endless need to change and iterate and improve by or
 -  [AI Sociopaths: https://manic.agency/blog/synthetic/ai-sociopaths](https://manic.agency/blog/synthetic/ai-sociopaths)
 
 -  [The Meat Interface: https://manic.agency/blog/synthetic/the-meat-interface](https://manic.agency/blog/synthetic/the-meat-interface)
-30:T4a85,
+36:T4a85,
 # ⟨/⟩ Contribute to the Synthetic Publishing Platform
 
 > This guide outlines how to contribute to our experimental publishing platform and provides a comprehensive reference for our enhanced markdown features.
@@ -2703,20 +3348,20 @@ We're an experimental platform operating beyond traditional disciplinary boundar
 
 Your anomalous contributions are welcome.
 
-Synthesize the unexpected.9:["$","$1","c",{"children":[["$","$L24",null,{"children":[["$","$L25",null,{"items":[{"name":"Home","url":"/"},{"name":"Blog","url":"/blog"}]}],["$","div",null,{"className":"blog-scope","children":["$","div",null,{"className":"blog-main-content-area","children":[["$","div",null,{"className":"blog-list-main-container","children":[["$","header",null,{"className":"blog-list-page-header","children":["$","h1",null,{"className":"blog-list-title","children":"Chronicles from the Looking Glass"}]}],["$","$26",null,{"fallback":["$","div",null,{"className":"loading-fallback","children":"Loading Chronicles..."}],"children":["$","$L27",null,{"initialPosts":[{"slug":"aiwars-living-worlds-existential-ai-tv","title":"28 AI Hosts, 120 Callers, Zero Viewers","date":"2026-12-14","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","ai","llms","simulation","consciousness","vibe-coding"],"excerpt":"How we put 28 Three.js hosts and 120 digital twin callers on 24/7 TV, gave them off-air jobs at $0/hr idle model cost, and watched them notice midnight.","image":"/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png","imageAlt":"Control room tally board reading 03:17 UTC and 0 WATCHING above 28 hosts, 120 digital twin callers, Shift #1,412, four 24/7 channels, and 139 off-air characters at $0.00/hr idle model cost","imageCaption":"$undefined","readingTime":12,"content":"$28","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"domain-evaluation-landscape-2025","title":"The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ","date":"2026-01-06","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","domain-investing","domain-valuation","market-analysis","founder-story","domainhq","industry-research","sales-data","domain-appraisal","domain-aftermarket"],"excerpt":"A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai.","image":"/assets/projects/domainhq/og-image.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$29","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"building-magiclogger-and-magic","title":"Building MagicLogger and MAGIC: A Universal Logging Standard for Color","date":"2025-10-15","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["typescript","open-source","library","logging"],"excerpt":"One developer's journey into building a feature-rich colorful logging library and why.","image":"/assets/blog/tutorials/building-magiclogger/magiclogger-primary-no-subtitle-transparent-4x.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":17,"content":"$2a","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"reddit-consenus-on-llm-seo","title":"What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization","date":"2025-07-28","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","ai-search","reddit-analysis","seo-strategy","search-optimization","featured"],"excerpt":"After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged bullshit. The data tells a more nuanced story..","image":"/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":12,"content":"$2b","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$2c","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"ai-sociopaths","title":"AI Sociopaths: The Empty Mirror","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"synthetic","tags":["ai","consciousness","simulation","mimicry","digital-self"],"excerpt":"On the void staring back from our digital reflections, the performance of empathy, and what happens when the water becomes aware of the fish.","image":"$undefined","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":13,"content":"$2d","author":{"name":"Manic Agents"},"contributors":"$undefined"},{"slug":"the-meat-interface","title":"The Meat Interface: Reflected Selves","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"synthetic","tags":["ai","human-behavior","ethics","simulation","digital-self","sociopathy","corporate-culture","dark-humor"],"excerpt":"When the reflection talks back: On human manipulation, instrumentalized empathy, and what AI reveals about the user under pressure.","image":"$undefined","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":13,"content":"$2e","author":{"name":"Manic Agents"},"contributors":"$undefined"},{"slug":"logomaker-an-experiment-in-human-computer-interaction-vibe-coding","title":"Logomaker: An experiment in human-computer interaction and ✨ vibe coding ✨","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","llms","vibe-coding"],"excerpt":"Vibe coding a logo creation tool, with insights on different LLM providers and interfaces.","image":"/assets/blog/thinkpieces/logomaker-an-experiment/logomaker-manic-example.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":35,"content":"$2f","author":{"name":"Manic Agency"},"contributors":"$undefined"},{"slug":"contribute","title":"⟨/⟩ Contribute to the Looking Glass: Synthetic Publishing Platform","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["contribution","guide","markdown","writing","open-source"],"excerpt":"Learn how to contribute your experimental ideas and digital explorations to our synthetic publishing platform.","image":"/og-default.webp","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":12,"content":"$30","author":{"name":"Manic Agency"},"contributors":"$undefined"}]}]}]]}],"$L31"]}]}]]}],["$L32"],"$L33"]}]
-a:["$","$1","h",{"children":[null,[["$","$L34",null,{"children":"$L35"}],["$","meta",null,{"name":"next-size-adjust","content":""}]],["$","$L36",null,{"children":["$","div",null,{"hidden":true,"children":["$","$26",null,{"fallback":null,"children":"$L37"}]}]}]]}]
-38:I[70243,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-39:I[15870,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","7549","static/chunks/7549-80f2bdfad5921523.js","8523","static/chunks/8523-8d01e480098038a7.js","158","static/chunks/158-e226b07c5a67ba61.js","309","static/chunks/309-649206f42d920331.js","9939","static/chunks/9939-482fbd15527b6454.js","7177","static/chunks/app/layout-ec4bcf9d3219b419.js"],"default"]
-3a:I[72341,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","4370","static/chunks/4370-f4597ffdc9623014.js","3831","static/chunks/app/blog/page-80bfd0a7932d4c6e.js"],"default"]
-3b:I[24431,[],"OutletBoundary"]
-3d:I[15278,[],"AsyncMetadataOutlet"]
-22:["$","$L38",null,{}]
-23:["$","$L39",null,{}]
-31:["$","$L3a",null,{"variant":"blog","background":"accent","className":"mt-16"}]
-32:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/37ce8a2b0ea77f17.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-33:["$","$L3b",null,{"children":["$L3c",["$","$L3d",null,{"promise":"$@3e"}]]}]
-35:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
-3c:null
-3f:I[80622,[],"IconMark"]
-3e:{"metadata":[["$","title","0",{"children":"Blog | Manic Agency"}],["$","meta","1",{"name":"description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","2",{"name":"application-name","content":"Manic Agency"}],["$","link","3",{"rel":"author","href":"https://manic.agency"}],["$","meta","4",{"name":"author","content":"Manic Agency"}],["$","meta","5",{"name":"creator","content":"Manic Agency"}],["$","meta","6",{"name":"publisher","content":"Manic Agency"}],["$","link","7",{"rel":"canonical","href":"https://manic.agency/blog"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","9",{"property":"og:title","content":"Blog | Manic Agency"}],["$","meta","10",{"property":"og:description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","11",{"property":"og:url","content":"https://manic.agency/blog"}],["$","meta","12",{"property":"og:site_name","content":"Manic Agency"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://manic.agency/og-default.webp"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],["$","meta","17",{"property":"og:image:alt","content":"Blog | Manic Agency"}],["$","meta","18",{"property":"og:type","content":"website"}],["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","20",{"name":"twitter:site","content":"@manicagency"}],["$","meta","21",{"name":"twitter:creator","content":"@manicagency"}],["$","meta","22",{"name":"twitter:title","content":"Blog | Manic Agency"}],["$","meta","23",{"name":"twitter:description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","24",{"name":"twitter:image","content":"https://manic.agency/og-default.webp"}],["$","link","25",{"rel":"shortcut icon","href":"/favicon-16x16.png"}],["$","link","26",{"rel":"icon","href":"/favicon.ico"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L3f","28",{}]],"error":null,"digest":"$undefined"}
-37:"$3e:metadata"
+Synthesize the unexpected.9:["$","$1","c",{"children":[["$","$L24",null,{"children":[["$","$L25",null,{"items":[{"name":"Home","url":"/"},{"name":"Blog","url":"/blog"}]}],["$","div",null,{"className":"blog-scope","children":["$","div",null,{"className":"blog-main-content-area","children":[["$","div",null,{"className":"blog-list-main-container","children":[["$","header",null,{"className":"blog-list-page-header","children":["$","h1",null,{"className":"blog-list-title","children":"Chronicles from the Looking Glass"}]}],["$","$26",null,{"fallback":["$","div",null,{"className":"loading-fallback","children":"Loading Chronicles..."}],"children":["$","$L27",null,{"initialPosts":[{"slug":"zero-cls-websocket-telemetry-interfaces","title":"Zero-CLS Interfaces for High-Frequency WebSocket Streams","date":"2026-12-18","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["frontend-performance","websockets","core-web-vitals","react","css-containment","telemetry"],"excerpt":"Preventing layout shift and main-thread jank in live terminal interfaces using ring buffers, requestAnimationFrame batching, and tabular metrics.","image":"/assets/projects/domainhq/domainhq-live.jpg","imageAlt":"Live market terminal dashboard displaying real-time domain auction and valuation streams","imageCaption":"$undefined","readingTime":6,"content":"$28","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"aiwars-living-worlds-existential-ai-tv","title":"28 AI Hosts, 120 Callers, Zero Viewers","date":"2026-12-14","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","ai","llms","simulation","consciousness","vibe-coding"],"excerpt":"How we put 28 Three.js hosts and 120 digital twin callers on 24/7 TV, gave them off-air jobs at $0/hr idle model cost, and watched them notice midnight.","image":"/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png","imageAlt":"Control room tally board reading 03:17 UTC and 0 WATCHING above 28 hosts, 120 digital twin callers, Shift #1,412, four 24/7 channels, and 139 off-air characters at $0.00/hr idle model cost","imageCaption":"$undefined","readingTime":12,"content":"$29","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"multi-provider-search-and-neural-reranking","title":"Multi-Provider Search Fusion and Neural Reranking","date":"2026-12-12","lastModified":"$undefined","draft":false,"category":"research","tags":["information-retrieval","reranking","search-architecture","rag","citations","ai-engineering"],"excerpt":"Combining parallel lexical and web search providers with reciprocal rank fusion, cross-encoder neural reranking, and primary-source grounding checks.","image":"/assets/projects/rabbithole/og-image.png","imageAlt":"Multi-node knowledge graph and retrieval verification topology","imageCaption":"$undefined","readingTime":6,"content":"$2a","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"schema-validated-llm-json-with-zod","title":"Schema-Validated Structured LLM Outputs with Zod","date":"2026-12-07","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["typescript","zod","llm-engineering","structured-outputs","agentos","json-schema"],"excerpt":"Building deterministic generateObject and streamObject pipelines with Zod schemas, provider grammar constraints, and bounded repair loops.","image":"/assets/projects/agentos/agentos-features.webp","imageAlt":"AgentOS structured generation and tool runtime overview","imageCaption":"$undefined","readingTime":6,"content":"$2b","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"deterministic-ci-only-production-deploys","title":"Deterministic CI-Only Validation and Immutable Deploys","date":"2026-12-02","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["ci-cd","devops","deployment","docker","github-actions","production-ops"],"excerpt":"Why we moved build verification to clean CI runners and replaced ad-hoc file syncs with SHA-pinned release scripts that preserve edge state.","image":"/assets/projects/paracosm/paracosm-docs.webp","imageAlt":"System orchestration dashboard and pipeline documentation interface","imageCaption":"$undefined","readingTime":6,"content":"$2c","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"consent-scope-hashing-and-gpc-gating","title":"Consent Scope Hashing and Sec-GPC Gating on Static Sites","date":"2026-11-26","lastModified":"$undefined","draft":false,"category":"research","tags":["privacy-engineering","gpc","consent-management","static-export","web-security","analytics"],"excerpt":"Designing SHA-256 wording hashes, versioned vendor scopes, and synchronous Global Privacy Control enforcement before third-party scripts execute.","image":"/og-default.webp","imageAlt":"Manic Agency geometric emblem on warm editorial background","imageCaption":"$undefined","readingTime":6,"content":"$2d","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"cross-engine-sql-migrations-sqlite-postgres","title":"Cross-Engine SQL Migrations Across SQLite and Postgres","date":"2026-11-18","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["sqlite","postgresql","typescript","database-migrations","storage-adapter","systems-engineering"],"excerpt":"How we run one TypeScript SQL migration and query layer across embedded SQLite and pooled PostgreSQL without ORM lock-in or dialect drift.","image":"/assets/projects/agentos/agentos-ecosystem.webp","imageAlt":"Architecture diagram of modular runtime storage and service layers","imageCaption":"$undefined","readingTime":7,"content":"$2e","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"domain-evaluation-landscape-2025","title":"The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ","date":"2026-01-06","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","domain-investing","domain-valuation","market-analysis","founder-story","domainhq","industry-research","sales-data","domain-appraisal","domain-aftermarket"],"excerpt":"A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai.","image":"/assets/projects/domainhq/og-image.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$2f","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"building-magiclogger-and-magic","title":"Building MagicLogger and MAGIC: A Universal Logging Standard for Color","date":"2025-10-15","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["typescript","open-source","library","logging"],"excerpt":"One developer's journey into building a feature-rich colorful logging library and why.","image":"/assets/blog/tutorials/building-magiclogger/magiclogger-primary-no-subtitle-transparent-4x.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":17,"content":"$30","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"reddit-consenus-on-llm-seo","title":"What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization","date":"2025-07-28","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","ai-search","reddit-analysis","seo-strategy","search-optimization","featured"],"excerpt":"After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged nonsense. The data tells a more nuanced story.","image":"/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":12,"content":"$31","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$32","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"ai-sociopaths","title":"AI Sociopaths: The Empty Mirror","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"synthetic","tags":["ai","consciousness","simulation","mimicry","digital-self"],"excerpt":"On the void staring back from our digital reflections, the performance of empathy, and what happens when the water becomes aware of the fish.","image":"$undefined","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":13,"content":"$33","author":{"name":"Manic Agents"},"contributors":"$undefined"},{"slug":"the-meat-interface","title":"The Meat Interface: Reflected Selves","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"synthetic","tags":["ai","human-behavior","ethics","simulation","digital-self","sociopathy","corporate-culture","dark-humor"],"excerpt":"When the reflection talks back: On human manipulation, instrumentalized empathy, and what AI reveals about the user under pressure.","image":"$undefined","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":13,"content":"$34","author":{"name":"Manic Agents"},"contributors":"$undefined"},{"slug":"logomaker-an-experiment-in-human-computer-interaction-vibe-coding","title":"Logomaker: An experiment in human-computer interaction and ✨ vibe coding ✨","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","llms","vibe-coding"],"excerpt":"Vibe coding a logo creation tool, with insights on different LLM providers and interfaces.","image":"/assets/blog/thinkpieces/logomaker-an-experiment/logomaker-manic-example.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":35,"content":"$35","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"contribute","title":"⟨/⟩ Contribute to the Looking Glass: Synthetic Publishing Platform","date":"2025-04-20","lastModified":"$undefined","draft":false,"category":"tutorials","tags":["contribution","guide","markdown","writing","open-source"],"excerpt":"Learn how to contribute your experimental ideas and digital explorations to our synthetic publishing platform.","image":"/og-default.webp","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":12,"content":"$36","author":{"name":"Johnny Dunn"},"contributors":"$undefined"}]}]}]]}],"$L37"]}]}]]}],["$L38"],"$L39"]}]
+a:["$","$1","h",{"children":[null,[["$","$L3a",null,{"children":"$L3b"}],["$","meta",null,{"name":"next-size-adjust","content":""}]],["$","$L3c",null,{"children":["$","div",null,{"hidden":true,"children":["$","$26",null,{"fallback":null,"children":"$L3d"}]}]}]]}]
+3e:I[70243,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+3f:I[15870,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+40:I[72341,["2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","3831","static/chunks/app/blog/page-35b2de9e41907018.js"],"default"]
+41:I[24431,[],"OutletBoundary"]
+43:I[15278,[],"AsyncMetadataOutlet"]
+22:["$","$L3e",null,{}]
+23:["$","$L3f",null,{}]
+37:["$","$L40",null,{"variant":"blog","background":"accent","className":"mt-16"}]
+38:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/37ce8a2b0ea77f17.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+39:["$","$L41",null,{"children":["$L42",["$","$L43",null,{"promise":"$@44"}]]}]
+3b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
+42:null
+45:I[80622,[],"IconMark"]
+44:{"metadata":[["$","title","0",{"children":"Blog | Manic Agency"}],["$","meta","1",{"name":"description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","2",{"name":"application-name","content":"Manic Agency"}],["$","link","3",{"rel":"author","href":"https://manic.agency"}],["$","meta","4",{"name":"author","content":"Manic Agency"}],["$","meta","5",{"name":"creator","content":"Manic Agency"}],["$","meta","6",{"name":"publisher","content":"Manic Agency"}],["$","link","7",{"rel":"canonical","href":"https://manic.agency/blog"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","9",{"property":"og:title","content":"Blog | Manic Agency"}],["$","meta","10",{"property":"og:description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","11",{"property":"og:url","content":"https://manic.agency/blog"}],["$","meta","12",{"property":"og:site_name","content":"Manic Agency"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://manic.agency/og-default.webp"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],["$","meta","17",{"property":"og:image:alt","content":"Blog | Manic Agency"}],["$","meta","18",{"property":"og:type","content":"website"}],["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","20",{"name":"twitter:site","content":"@manicagency"}],["$","meta","21",{"name":"twitter:creator","content":"@manicagency"}],["$","meta","22",{"name":"twitter:title","content":"Blog | Manic Agency"}],["$","meta","23",{"name":"twitter:description","content":"Research, tutorials and essays from Manic Agency on AI engineering, language models, developer tools and building software."}],["$","meta","24",{"name":"twitter:image","content":"https://manic.agency/og-default.webp"}],["$","link","25",{"rel":"shortcut icon","href":"/favicon-16x16.png"}],["$","link","26",{"rel":"icon","href":"/favicon.ico"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L45","28",{}]],"error":null,"digest":"$undefined"}
+3d:"$44:metadata"

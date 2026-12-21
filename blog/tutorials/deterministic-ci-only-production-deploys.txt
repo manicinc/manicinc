@@ -1,0 +1,462 @@
+1:"$Sreact.fragment"
+d:I[54062,["4219","static/chunks/app/global-error-794d411a9adf2cb7.js"],"default"]
+:HL["/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/cdec7fa3927eb560-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d9a2293b6b8212a5-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/2c7fdee8aa2c680e.css","style"]
+:HL["/_next/static/css/38521520ca59127b.css","style"]
+:HL["/_next/static/css/bc4d13f36eb9f25b.css","style"]
+:HL["/_next/static/css/9a566320e71a248d.css","style"]
+:HL["/_next/static/css/bf7c6771c8a3fe31.css","style"]
+:HL["/_next/static/css/c346b0206cdabf6f.css","style"]
+:HL["/_next/static/css/cc720650f81622de.css","style"]
+2:Tcf0,
+          /* Critical CSS - Inline in <head> for fast initial paint */
+          *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043;--header-height:56px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}footer nav,.blog-sidebar nav{position:static;height:auto;border-bottom:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:auto}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+        0:{"P":null,"b":"manic-agency-1797857735050","p":"","c":["","blog","tutorials","deterministic-ci-only-production-deploys"],"i":false,"f":[[["",{"children":["blog",{"children":[["category","tutorials","d"],{"children":[["slug","deterministic-ci-only-production-deploys","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2c7fdee8aa2c680e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/38521520ca59127b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/9a566320e71a248d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/bf7c6771c8a3fe31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/c346b0206cdabf6f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/cc720650f81622de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","meta",null,{"name":"google-adsense-account","content":"ca-pub-2980736763694584"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["blog","$L8",{"children":[["category","tutorials","d"],"$L9",{"children":[["slug","deterministic-ci-only-production-deploys","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
+11:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+13:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+14:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+15:I[41754,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"ThemeProvider"]
+16:I[71318,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+17:I[52788,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+18:I[18496,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+19:I[85283,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+1a:I[28515,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+1b:I[74966,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+1c:I[46850,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"Nav"]
+1d:I[9766,[],""]
+1e:I[50960,["8039","static/chunks/app/error-221bd36cc8c87371.js"],"default"]
+1f:I[98924,[],""]
+20:I[62400,["2619","static/chunks/2619-04bc32f026a0d946.js","1356","static/chunks/1356-eace4b7614bdb664.js","4345","static/chunks/app/not-found-079196a2a5b6ec9d.js"],"default"]
+21:I[90724,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+22:I[11891,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+23:I[38326,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+27:I[24431,[],"OutletBoundary"]
+29:I[15278,[],"AsyncMetadataOutlet"]
+2b:I[24431,[],"ViewportBoundary"]
+2d:I[24431,[],"MetadataBoundary"]
+2e:"$Sreact.suspense"
+e:T8b8,default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://www.clarity.ms https://*.clarity.ms https://analytics.manic.agency https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eocampaign1.com https://*.eocampaign1.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com https://eocampaign1.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://*.clarity.ms https://c.bing.com https://analytics.manic.agency https://api.web3forms.com https://api.github.com https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google https://giscus.app https://eocampaign1.com https://*.eocampaign1.com https://emailoctopus.com https://*.emailoctopus.com;3:["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"$e"}]
+4:[["$","meta",null,{"name":"cf-visitor","content":"{\"scheme\":\"https\"}"}],["$","meta",null,{"httpEquiv":"X-Forwarded-Proto","content":"https"}]]
+f:T15ca,(function(c){var w=window,d=document,n=navigator;function get(k){try{return w.localStorage.getItem(k)}catch(e){return null}}var P=['count','measure','record'];function has(l,k){return l.indexOf(k)!==-1}function both(l,h){return h?l.filter(function(k){return has(h,k)}):l}function purposes(){var v=get('analytics_consent_purposes'),ch=get('analytics_consent'),ig=get('plausible_ignore')==='true';if(v!==null){var l=v.split(','),o=ch!==null&&ch!==get('analytics_consent_written');return P.filter(function(k){return has(l,k)&&!(o&&(ch==='off'||ch==='anonymous'&&k!=='count')||ig&&k==='count')})}if(ig)return[];return ch==='off'?[]:['count']}function parse(t){if(t===null)return null;if(t==='')return{};var o={},ps=t.split(';');for(var i=0;i<ps.length;i++){var m=/^(count|measure|record):([0-9]+):([a-z0-9]+(?:,[a-z0-9]+)*)$/.exec(ps[i]);if(!m)return null;o[m[1]]={r:+m[2],v:m[3].split(',')}}return o}function scoped(l){var now=parse(c.scope),had=parse(get('analytics_consent_scope'));if(had===null)had=parse(c.scopeBefore);return l.filter(function(k){if(k==='count')return true;if(!now)return false;var w=now[k];if(!w)return true;var h=had&&had[k];if(!h||h.r<w.r)return false;for(var i=0;i<w.v.length;i++)if(h.v.indexOf(w.v[i])===-1)return false;return true})}function legacy(l){return !has(l,'count')?'off':has(l,'measure')&&has(l,'record')?'cookies':'anonymous'}var signal=n.globalPrivacyControl===true||n.doNotTrack==='1'||c.gpcHeader;var on=signal?[]:scoped(both(purposes(),c.account));var path=location.pathname;var token=c.tokenPaths.some(function(p){return path===p||path.indexOf(p+'/')===0});var pub=c.publicPaths.some(function(p){return path===p||(p!=='/'&&path.indexOf(p+'/')===0)});var open=!c.signedIn&&pub&&!token;var count=has(on,'count'),measure=has(on,'measure')&&open,record=has(on,'record')&&open&&!w.crossOriginIsolated;var a={choice:legacy(on),purposes:on,measure:measure,record:record,third:measure||record,product:c.product,token:token,tokenPaths:c.tokenPaths,origin:location.origin,pending:[],signalled:!!signal,account:c.account,count:false,scope:c.scope,scopeBefore:c.scopeBefore,hasPosthog:!!c.posthog};w.__analytics=a;a.withdraw=function(l){if(has(l,'measure')&&w.gtag)w.gtag('consent','update',{analytics_storage:'denied'});if(has(l,'record')&&w.clarity)w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});var p=w.posthog;if(has(l,'measure')&&p&&p.opt_out_capturing)p.opt_out_capturing()};a.reload=function(){location.reload()};if(!w.__analyticsStorage){w.__analyticsStorage=1;w.addEventListener('storage',function(e){if(e.key!==null&&e.key!=='analytics_consent_purposes'&&e.key!=='analytics_consent'&&e.key!=='plausible_ignore'&&e.key!=='analytics_consent_scope')return;var s=w.__analytics;if(!s)return;var l=s.signalled?[]:scoped(both(purposes(),s.account));if(l.join(',')===s.purposes.join(','))return;var gone=[];if(s.measure&&!has(l,'measure')){s.measure=false;gone.push('measure')}if(s.record&&!has(l,'record')){s.record=false;gone.push('record')}s.purposes=l;s.choice=legacy(l);s.third=s.measure||s.record;if(gone.length){if(s.withdraw)s.withdraw(gone);if(s.reload)s.reload()}})}function load(src,attrs,onload){var s=d.createElement('script');s.async=true;s.src=src;for(var k in attrs)s.setAttribute(k,attrs[k]);if(onload)s.onload=onload;d.head.appendChild(s)}var openCount=c.plausible&&(c.plausible.where!=='open'||open);if(count&&openCount){w.plausible=w.plausible||function(){(w.plausible.q=w.plausible.q||[]).push(arguments)};load(c.plausible.script,{'data-domain':c.plausible.domain,'data-api':c.plausible.endpoint});a.count=true}if(measure&&c.ga4){w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});w.gtag('js',new Date());w.gtag('config',c.ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(c.ga4),{});}if(record&&c.clarity){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};w.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});w.clarity('set','product',c.product);load('https://www.clarity.ms/tag/'+encodeURIComponent(c.clarity),{});}if(measure&&c.posthog){try{w.localStorage.removeItem('__ph_opt_in_out_'+c.posthog.key)}catch(e){}load(c.posthog.assets+'/static/array.js',{crossorigin:'anonymous'},function(){if(!a.measure||!w.posthog||!w.posthog.init)return;w.posthog.init(c.posthog.key,{api_host:c.posthog.host,persistence:'localStorage+cookie',autocapture:false,capture_pageview:false,capture_pageleave:false,capture_exceptions:false,capture_heatmaps:false,capture_dead_clicks:false,capture_performance:false,disable_session_recording:true,disable_surveys:true,person_profiles:'identified_only'});w.posthog.register({product:c.product});var q=a.pending.splice(0);for(var i=0;i<q.length;i++)w.posthog.capture(q[i][0],q[i][1]);});}})({"product":"Manic Agency","plausible":{"domain":"manic.agency","script":"/js/stats.js","endpoint":"https://analytics.manic.agency/api/event","where":"open"},"ga4":"G-82PQNT8L14","clarity":"skp7967nn7","posthog":null,"tokenPaths":[],"publicPaths":["/","/blog","/projects","/tags","/contact","/about","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/editorial-policy","/sitemap","/velvet","/offline"],"signedIn":false,"gpcHeader":false,"account":null,"scope":"count:1:plausible;measure:2:ga4;record:1:clarity","scopeBefore":null});5:[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{\nvar s=window.localStorage,a=s.getItem('manic_cookie_consent'),b=s.getItem('cookie-consent');\nif(a===null&&b===null)return;\nvar no=b==='declined',kept=true;\nif(a!==null){try{var p=JSON.parse(a);if(p&&p.preferences&&p.preferences.analytics===false)no=true;}catch(e){}}\nif(no&&s.getItem('analytics_consent_purposes')===null){try{s.setItem('plausible_ignore','true');}catch(e){kept=false;}}\nif(kept){s.removeItem('manic_cookie_consent');s.removeItem('cookie-consent');}\n}catch(e){}\ntry{\nvar h=location.hostname,parts=h.split('.'),doms=['',h,'.'+h];\nif(parts.length>2)doms.push('.'+parts.slice(-2).join('.'));\ndocument.cookie.split(';').forEach(function(c){\nvar n=c.split('=')[0].trim();\nif(!/^(_ga(_.+)?|_clck|_clsk|manic_(consent|analytics|marketing|functional))$/.test(n))return;\ndoms.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'');});\n});\n}catch(e){}})();"}}],["$","script",null,{"nonce":"$undefined","data-analytics":"","dangerouslySetInnerHTML":{"__html":"$f"}}]]
+10:Tc32,
+        (function() {
+          try {
+            // Don't run this script during server-side rendering
+            if (typeof window === 'undefined' || typeof document === 'undefined') return;
+            
+            // 1. Check localStorage - the source of truth for user preference
+            let storedTheme = localStorage.getItem('theme');
+            
+            // 2. If no stored theme, check system preference
+            if (!storedTheme) {
+              const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+              storedTheme = systemPrefersDark ? 'dark' : 'light';
+              // Save this to localStorage for next time
+              localStorage.setItem('theme', storedTheme);
+            }
+            
+            // Wait for DOM to be ready
+            const applyTheme = () => {
+              // Safety check that DOM is ready
+              if (!document || !document.documentElement) return;
+              
+              // 3. Ensure clean state
+              document.documentElement.classList.remove('dark', 'light');
+              
+              // 4. Apply theme class and colorScheme
+              document.documentElement.classList.add(storedTheme);
+              document.documentElement.style.colorScheme = storedTheme;
+              
+              // 5. Apply immediate colors to prevent flash - only to html element
+              if (storedTheme === 'dark') {
+                document.documentElement.style.setProperty('background-color', '#22182b', 'important');
+                document.documentElement.style.setProperty('color', '#f5f0e6', 'important');
+              } else {
+                document.documentElement.style.setProperty('background-color', '#fbf6ef', 'important');
+                document.documentElement.style.setProperty('color', '#2b231d', 'important');
+              }
+              
+              // 6. Store for React
+              window.__NEXT_THEME_INITIAL = storedTheme;
+
+              // 7. Mark theme as loaded synchronously so the body becomes visible
+              // immediately with the correct background — without this, the body
+              // stays opacity:0 until React hydrates, causing a flash of html bg.
+              document.documentElement.setAttribute('data-theme-loaded', 'true');
+            };
+
+            // Apply theme immediately
+            applyTheme();
+            
+            // Also apply after DOM is fully loaded (for safety)
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', applyTheme);
+            }
+            
+          } catch (e) {
+            console.error('Theme initialization error:', e);
+            // Fallback to light - only set on html element
+            if (document && document.documentElement) {
+              document.documentElement.classList.add('light');
+              document.documentElement.style.setProperty('background-color', '#fbf6ef', 'important');
+              document.documentElement.style.setProperty('color', '#2b231d', 'important');
+            }
+          }
+        })();
+      6:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$10"}}]
+12:T44b,{"@context":"https://schema.org","@type":"Organization","@id":"https://manic.agency/#organization","name":"Manic Agency","legalName":"Manic Agency LLC","url":"https://manic.agency","logo":"https://manic.agency/logo-transparent.png","publishingPrinciples":"https://manic.agency/editorial-policy","description":"Manic Agency designs and builds AI software, apps and websites.","email":"team@manic.agency","telephone":"+17025894847","address":{"@type":"PostalAddress","streetAddress":"2831 St Rose Parkway, Suite 200","addressLocality":"Henderson","addressRegion":"NV","postalCode":"89052","addressCountry":"US"},"founder":[{"@type":"Person","name":"Johnny Dunn"},{"@type":"Person","name":"Nathan Franc"}],"sameAs":["https://github.com/manicinc","https://x.com/manicagency","https://www.linkedin.com/company/manic-agency-llc/","https://instagram.com/manic.agency"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"team@manic.agency","url":"https://manic.agency/contact"},"knowsAbout":["Artificial intelligence","Web development","Open source software","Product design"]}7:["$","body",null,{"data-clarity-mask":"True","children":["$","$L11",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$12"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://manic.agency/#website\",\"name\":\"Manic Agency\",\"url\":\"https://manic.agency\",\"description\":\"Manic Agency designs and builds AI software, apps and websites.\",\"publisher\":{\"@id\":\"https://manic.agency/#organization\"},\"inLanguage\":\"en-US\"}"}}],["$","$L13",null,{"fallback":["$","$L14",null,{}],"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}],["$","$L1b",null,{}],["$","$L1c",null,{}],["$","main",null,{"role":"main","id":"main-content","children":["$","$L1d",null,{"parallelRouterKey":"children","error":"$1e","errorStyles":[],"errorScripts":[],"template":["$","$L1f",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L20",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L21",null,{"analyticsChoices":true}],["$","$L22",null,{}],["$","$L23",null,{"words":{"legend":"Analytics choices","purposes":{"necessary":{"label":"Strictly necessary","line":"Your theme, your reading settings on the blog, whether you closed the newsletter pop-up, and this choice.","state":"Always on"},"count":{"label":"Count visits without cookies","line":"Our own copy of Plausible counts visits, the pages opened, messages sent and newsletter sign-ups without cookies, and keeps nothing that names you.","short":"cookieless count","revision":1},"measure":{"label":"Measure use and show blog ads, with cookies","line":"Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit. On blog articles only, Google AdSense loads one ad unit and sets advertising cookies so Google and its partners can choose and measure ads; the agency home, project and contact pages stay ad-free.","short":"measurement and blog ads","revision":2},"record":{"label":"Record how pages are used","line":"Microsoft Clarity sets cookies and records clicks and scrolling, with every piece of text masked. Microsoft may use what it collects for its own purposes, including advertising.","short":"recordings","revision":1}},"status":{"lead":"Your choice:","unanswered":"By default:","none":"nothing counted"},"signal":"Your browser sends a privacy signal, so every count is off here whatever you choose below.","noStorage":"Your browser refuses storage, so no choice can be kept on this device.","choicesHash":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c","before":{"bar":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c","choices":"23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c"},"bar":{"heading":"Cookies and analytics","sentence":"Manic Agency counts visits without cookies unless you reject all. Measurement, blog article ads and session recordings set cookies and run only if you allow them.","reject":"Reject all","choose":"Choose","accept":"Accept all","chooseHeading":"Choose what runs","chooseLine":"Plausible, Google Analytics, Google AdSense and Microsoft Clarity never receive what you type into our contact or newsletter forms.","save":"Save choices","hash":"4380434fa40724392c1a804c2d0f8d3e4946b032b5f299d94cc5f4f01c21f070","chooseHash":"b18d973fbcaf0c605f097acff1602cdaa1f294b0f2929ce0499dbd6eaf39dc30"}},"purposes":["count","measure","record"],"publicPaths":["/","/blog","/projects","/tags","/contact","/about","/faq","/mission","/newsletter","/open-source","/process","/team","/privacy","/terms","/editorial-policy","/sitemap","/velvet","/offline"],"scope":"count:1:plausible;measure:2:ga4;record:1:clarity"}],"$L24","$L25"]}]}]]}]}]
+8:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1f",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1f",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+a:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1f",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":["$L26",null,["$","$L27",null,{"children":["$L28",["$","$L29",null,{"promise":"$@2a"}]]}]]}]
+c:["$","$1","h",{"children":[null,[["$","$L2b",null,{"children":"$L2c"}],["$","meta",null,{"name":"next-size-adjust","content":""}]],["$","$L2d",null,{"children":["$","div",null,{"hidden":true,"children":["$","$2e",null,{"fallback":null,"children":"$L2f"}]}]}]]}]
+30:I[70243,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+31:I[15870,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","5980","static/chunks/5980-db8586a3e768a893.js","9981","static/chunks/9981-18a7d84e9747b7ef.js","309","static/chunks/309-649206f42d920331.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","7177","static/chunks/app/layout-8751248d8d3bbbab.js"],"default"]
+24:["$","$L30",null,{}]
+25:["$","$L31",null,{}]
+32:I[62434,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+33:I[37837,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+34:I[37242,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+35:I[92038,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+36:I[52619,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],""]
+37:I[20309,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"IconArrowLeft"]
+38:I[20309,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"IconOrnateAuthor"]
+39:I[20309,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"IconOrnateCalendar"]
+3a:I[20309,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"IconOrnateClock"]
+3b:I[20309,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"IconOrnateTag"]
+26:["$","$L32",null,{"children":[["$","$L33",null,{"items":[{"name":"Home","url":"/"},{"name":"Blog","url":"/blog"},{"name":"tutorials","url":"/blog/tutorials"},{"name":"Deterministic CI-Only Validation and Immutable Deploys","url":"/blog/tutorials/deterministic-ci-only-production-deploys"}]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Deterministic CI-Only Validation and Immutable Deploys\",\"description\":\"Why we moved build verification to clean CI runners and replaced ad-hoc file syncs with SHA-pinned release scripts that preserve edge state.\",\"image\":\"https://manic.agency/assets/projects/paracosm/paracosm-docs.webp\",\"datePublished\":\"2026-12-02T00:00:00.000Z\",\"dateModified\":\"2026-12-02T00:00:00.000Z\",\"author\":{\"@type\":\"Person\",\"name\":\"Johnny Dunn\",\"url\":\"https://manic.agency/team\"},\"publisher\":{\"@id\":\"https://manic.agency/#organization\",\"@type\":\"Organization\",\"name\":\"Manic Agency\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://manic.agency/logo-transparent.png\"}},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://manic.agency/blog/tutorials/deterministic-ci-only-production-deploys\"},\"articleSection\":\"tutorials\",\"keywords\":\"ci-cd, devops, deployment, docker, github-actions, production-ops\",\"wordCount\":1071,\"timeRequired\":\"PT6M\",\"inLanguage\":\"en-US\",\"isAccessibleForFree\":true}"}}],["$","$L34",null,{"children":[" ",["$","div",null,{"className":"blog-layout-container has-sidebar","children":[["$","$L35",null,{"tableOfContents":[{"level":2,"text":"Why Local Green Builds Mislead Distributed Teams","slug":"why-local-green-builds-mislead-distributed-teams"},{"level":2,"text":"Splitting Fast Pull Request Gates from Batched Release Trains","slug":"splitting-fast-pull-request-gates-from-batched-release-trains"},{"level":2,"text":"Anatomy of an Ad-Hoc Deploy Outage","slug":"anatomy-of-an-ad-hoc-deploy-outage"},{"level":2,"text":"Designing a Hardened SHA-Pinned Release Script","slug":"designing-a-hardened-sha-pinned-release-script"},{"level":2,"text":"Auditing Built Exports as Real Visitors Experience Them","slug":"auditing-built-exports-as-real-visitors-experience-them"}],"postTitle":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","div",null,{"className":"blog-main-content-area","children":["$","article",null,{"className":"blog-post-container","id":"post-content-top","children":[["$","header",null,{"className":"post-header","children":[["$","div",null,{"className":"back-to-blog-link-container","children":["$","$L36",null,{"href":"/blog","className":"back-to-blog-link","children":[["$","$L37",null,{"size":14,"className":"mr-1.5"}]," ","Back to All Entries"]}]}],["$","h1",null,{"className":"post-title","children":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","div",null,{"className":"post-meta","children":[["$","div",null,{"className":"meta-item author","children":[["$","$L38",null,{"className":"meta-icon","aria-hidden":"true"}],["$","div",null,{"className":"author-info","children":["$undefined",["$","span",null,{"className":"author-name","children":"Johnny Dunn"}]]}]]}],["$","div",null,{"className":"meta-item date","children":[["$","$L39",null,{"className":"meta-icon","aria-hidden":"true"}],["$","time",null,{"dateTime":"2026-12-02T00:00:00.000Z","children":["Published ","December 2, 2026"]}]]}],["$","div",null,{"className":"meta-item reading-time","children":[["$","$L3a",null,{"className":"meta-icon","aria-hidden":"true"}],["$","span",null,{"children":[6," min read"]}]]}],["$","div",null,{"className":"meta-item category","children":[["$","$L3b",null,{"className":"meta-icon","aria-hidden":"true"}],["$","$L36",null,{"href":"/blog?category=tutorials","className":"post-category-link","children":"tutorials"}]]}]]}],["$","div",null,{"className":"post-tags","children":["$","div",null,{"className":"tags-list","children":[["$","$L36","ci-cd",{"href":"/blog?tags=ci-cd","className":"post-tag","children":["#","ci-cd"]}],["$","$L36","devops",{"href":"/blog?tags=devops","className":"post-tag","children":["#","devops"]}],"$L3c","$L3d","$L3e","$L3f"]}]}]]}],"$L40","$L41","$undefined","$L42","$L43","$L44","$L45","$L46"]}]}]," "]}]," "]}]]}]
+47:I[81356,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"Image"]
+48:I[95752,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"CustomMarkdownRenderer"]
+4a:I[3680,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+4b:I[93437,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+4c:I[56865,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+4e:I[65979,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+4f:I[72341,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","8139","static/chunks/8139-b6c57c408627e482.js","6514","static/chunks/6514-962deac3b6bbb785.js","1356","static/chunks/1356-eace4b7614bdb664.js","5117","static/chunks/5117-302769ef4e26c334.js","4205","static/chunks/4205-918f196f28119680.js","5980","static/chunks/5980-db8586a3e768a893.js","9327","static/chunks/9327-6f6896c2da187a0c.js","1321","static/chunks/1321-f06dcb193f74f4ec.js","309","static/chunks/309-649206f42d920331.js","5494","static/chunks/5494-5fa419811d7c0de6.js","7786","static/chunks/7786-9f8a8e7722f30c0f.js","8616","static/chunks/app/blog/%5Bcategory%5D/%5Bslug%5D/page-7c2ee93e53ebb9c8.js"],"default"]
+3c:["$","$L36","deployment",{"href":"/blog?tags=deployment","className":"post-tag","children":["#","deployment"]}]
+3d:["$","$L36","docker",{"href":"/blog?tags=docker","className":"post-tag","children":["#","docker"]}]
+3e:["$","$L36","github-actions",{"href":"/blog?tags=github-actions","className":"post-tag","children":["#","github-actions"]}]
+3f:["$","$L36","production-ops",{"href":"/blog?tags=production-ops","className":"post-tag","children":["#","production-ops"]}]
+40:["$","div",null,{"className":"post-featured-image-container","children":["$","figure",null,{"className":"post-featured-image","children":[["$","$L47",null,{"src":"/assets/projects/paracosm/paracosm-docs.webp","alt":"System orchestration dashboard and pipeline documentation interface","width":1600,"height":900,"className":"featured-image","priority":true}],"$undefined"]}]}]
+49:T1ed6,
+## Why Local Green Builds Mislead Distributed Teams
+
+A test suite or static build that passes on an engineer's laptop proves only that the current working directory works alongside whatever global packages, cached environment variables, stale build artifacts, and OS-specific native binaries happen to live on that machine. Across multi-repository TypeScript workspaces and autonomous coding pipelines, local validation creates two recurring hazards: heavy parallel `next build`, `tsc`, and headless Chromium runs starve workstation memory, while untracked local `.env` overrides mask missing configuration that breaks immediately in production.
+
+Over the past year we moved our engineering workflow to a strict CI-only validation and immutable SHA-pinned release discipline. Developer machines edit code, inspect diffs, and push scoped branches. Clean ephemeral Linux runners in GitHub Actions execute type checking, static or container builds, unit tests, and real-browser QA against the built artifact.
+
+## Splitting Fast Pull Request Gates from Batched Release Trains
+
+Running every browser soak test and full asset optimization pass on every commit wastes runner minutes and slows review feedback. At the same time, deploying to production automatically on every single-line merge churns containers, invalidates caches, and makes regressions harder to isolate. We split the pipeline into two distinct cadences:
+
+| Pipeline Stage | Trigger | What Runs | What It Skips |
+| --- | --- | --- | --- |
+| Pull Request Gate (`pr-checks.yml`) | `pull_request` to `master` with `cancel-in-progress: true` | Clean `npm ci`, type-checked static or app build, SEO/schema export checks, targeted Playwright verification | Full Git LFS media re-compression, production image pushes, IndexNow pings |
+| Batched Release Train (`production.sh <sha>`) | Explicit release or batched `master` promotion (`cancel-in-progress: false`) | Full media verification, immutable artifact packaging pinned to exact git SHA, health-probed rollout | Ad-hoc branch builds or unreviewed hotfix diffs |
+
+Setting `cancel-in-progress: true` keyed by pull request number on PR checks cancels superseded runs immediately when a follow-up commit lands. Conversely, production deploy workflows set `cancel-in-progress: false` so an in-flight release never aborts mid-swap while queuing at most one pending deploy behind it.
+
+## Anatomy of an Ad-Hoc Deploy Outage
+
+The sharpest lesson behind our release rules came from watching what ad-hoc `rsync` and bare `docker compose` commands do on a shared production host. Suppose a VPS hosts an application container stack alongside an edge reverse proxy (`edge/`), live TLS certificates, runtime `.env` secrets, `docker-compose.override.yml` port bindings, and a `data/` volume holding SQLite WAL files or ingestion checkpoints.
+
+When an operator or script improvises a release using `rsync -av --delete ./ /srv/app/` or extracts a tarball over the live directory root, `--delete` wipes untracked host-only directories (`edge/`, `.env`, `docker-compose.override.yml`). Seconds later, a bare `docker compose up -d --force-recreate` restarts the reverse proxy without its virtual-host definitions or certificates, taking every domain on the IP offline simultaneously. Worse, restarting all services indiscriminately tears down long-running background ingestion workers (`scrapers`) mid-window, creating gaps in time-series datasets.
+
+## Designing a Hardened SHA-Pinned Release Script
+
+To make destructive ad-hoc deploys impossible by construction, each production repository exposes exactly one release entrypoint (`scripts/deploy/production.sh <commit-sha>`) governed by five structural guards:
+
+1. **Exact commit provenance:** The script accepts only a full or verified 40-character git commit SHA that exists on `origin/master` and has passed CI status checks via the GitHub Commit Status / Check Runs API. Dirty working trees and unmerged feature branches are rejected before SSH opens.
+2. **Immutable release directories:** Application code unpacks into `/srv/app/releases/<sha>/`, never overwriting `/srv/app/shared/`. Host-owned files (`.env`, `docker-compose.override.yml`, `edge/`, `data/`) remain outside the release archive on read/write bind paths that the unpack step cannot touch.
+3. **Explicit service scoping:** Stateless web and API containers roll forward by default while stateful 24/7 ingestion workers continue uninterrupted unless an explicit flag (`SCRAPERS=1`) declares that scraper code changed in the commit range.
+4. **Edge config diff gate:** Any commit that modifies proxy templates must pass `nginx -t` / Caddy validation inside an isolated check container before reloading the live edge proxy gracefully (`reload`, never `rm -f`).
+5. **Post-swap health verification and atomic rollback:** After switching the current release pointer and recreating web containers, the script polls internal and public HTTPS health endpoints (`/api/health`, TLS certificate expiry, HTTP 200 status, and expected build SHA header). If health checks fail within the deadline, the script re-points to the previous verified `<sha>` release directory and restores the prior container image tag automatically.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET_SHA="${1:?Usage: scripts/deploy/production.sh <git-sha>}"
+
+if [[ ! "${TARGET_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "error: expected full 40-character commit SHA, got '${TARGET_SHA}'" >&2
+  exit 1
+fi
+
+PROTECTED_PATHS=(".env" "docker-compose.override.yml" "edge" "data")
+RELEASE_ROOT="/srv/app/releases/${TARGET_SHA}"
+SHARED_ROOT="/srv/app/shared"
+
+ssh "${DEPLOY_HOST}" bash -s -- "${RELEASE_ROOT}" "${SHARED_ROOT}" "${PROTECTED_PATHS[@]}" <<'EOF'
+set -euo pipefail
+RELEASE_DIR="$1"
+SHARED_DIR="$2"
+shift 2
+
+for item in "$@"; do
+  if [[ ! -e "${SHARED_DIR}/${item}" ]]; then
+    echo "error: required shared path '${SHARED_DIR}/${item}' is missing; aborting deploy" >&2
+    exit 1
+  fi
+done
+
+mkdir -p "${RELEASE_DIR}"
+EOF
+```
+
+Verifying the presence of every protected path under `SHARED_DIR` before unpacking ensures a misconfigured host fails closed before touching running containers.
+
+## Auditing Built Exports as Real Visitors Experience Them
+
+Static sites benefit from the same artifact-first mindset. When Next.js exports `manic.agency` into `out/`, passing `tsc --noEmit` and `next build` does not guarantee that every route renders legibly across viewports or with JavaScript disabled. In `pr-checks.yml`, after `next build` completes, CI boots a minimal static HTTP server matching GitHub Pages path resolution (`/projects` -> `projects.html`, directory -> `index.html`, unknown -> `404.html` with HTTP `404`) and runs three automated sweeps against `out/`:
+
+- **Metadata and structured data (`seo-export.test.mjs`):** Verifies that every exported HTML file carries exactly one canonical URL matching `og:url`, a unique title under `60` characters, a unique meta description between `50` and `160` characters, an existing raster social card image, valid `Organization` and `Article` JSON-LD with zero invented fields, and complete `/sitemap.xml` parity.
+- **No-JS and pre-hydration legibility (`site-qa.mjs`):** Loads every route at `390 px` with JavaScript disabled and with `_next/static/chunks/**` aborted to confirm that no hero heading or article body starts trapped at `opacity: 0`, that every page renders exactly one `<h1>` on the first mobile screen, that no visible text renders below `14 px`, and that horizontal overflow stays at `0 px`.
+- **Consent and network isolation (`playwright.consent.config.ts`):** Exercises the real consent bar, keyboard focus traversal, and vendor network interception against the served static export.
+
+Treating the built artifact in CI as the single source of truth keeps workstation load near zero and makes production releases repeatable one-command operations.
+41:["$","div",null,{"className":"post-content","children":["$","$L48",null,{"children":"$49"}]}]
+42:["$","footer",null,{"className":"post-footer","children":["$","$L4a",null,{"title":"Deterministic CI-Only Validation and Immutable Deploys","url":"/blog/tutorials/deterministic-ci-only-production-deploys"}]}]
+43:["$","$L4b",null,{"category":"tutorials","wordCount":1069}]
+4d:T24da,
+<div class="rabbithole-hero">
+  <img
+    src="/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg"
+    alt="RabbitHole logo - keyhole icon for autonomous agent control plane"
+    class="rabbithole-hero__logo"
+    decoding="async"
+    loading="eager"
+  />
+  <h1 class="rabbithole-hero__title" aria-label="your agents, your rules">your agents, your rules</h1>
+  <p class="rabbithole-hero__subtitle">
+    build agents from voice or text. deploy across slack, discord, telegram. keep secrets on your server.
+  </p>
+  <a class="rabbithole-hero__cta" href="https://rabbithole.inc" target="_blank" rel="noopener">
+    explore rabbithole.inc →
+  </a>
+</div>
+
+<style>
+  .rabbithole-hero {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 2.75rem 1rem 3rem;
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .rabbithole-hero__logo {
+    width: clamp(120px, 30vw, 200px);
+    height: auto;
+    opacity: 0.95;
+  }
+  @media (prefers-color-scheme: dark) {
+    .rabbithole-hero__logo {
+      filter: brightness(1.1) drop-shadow(0 0 24px rgba(201,162,39,0.35));
+      opacity: 1;
+    }
+  }
+  .rabbithole-hero__title {
+    text-transform: lowercase;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    font-size: clamp(1.9rem, 4.8vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0.35rem 0 0.25rem;
+    background: linear-gradient(120deg, #c9a227 0%, #e8d48a 50%, #c9a227 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .rabbithole-hero__subtitle {
+    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    color: var(--text-secondary, rgba(255,255,255,0.78));
+    margin: 0.25rem 0 0.9rem;
+    max-width: 56ch;
+  }
+  @media (prefers-color-scheme: light) {
+    .rabbithole-hero__subtitle { color: #2a2a2a; }
+  }
+  .rabbithole-hero__cta {
+    --h: 52px;
+    display: inline-grid;
+    place-items: center;
+    height: var(--h);
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-transform: lowercase;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    color: var(--text-primary, #fff);
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 120% at 0% 0%, rgba(201,162,39,0.18), rgba(232,212,138,0.08)),
+      linear-gradient(90deg, rgba(201,162,39,0.35), rgba(232,212,138,0.35));
+    border: 1px solid rgba(201,162,39,0.35);
+    backdrop-filter: blur(6px);
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      border-color .25s ease,
+      background .25s ease;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    will-change: transform;
+  }
+  .rabbithole-hero__cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(120deg, rgba(201,162,39,0.9), rgba(232,212,138,0.9), rgba(139,105,20,0.9));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: .6;
+    transition: opacity .25s ease;
+    z-index: -1;
+  }
+  .rabbithole-hero__cta:hover {
+    transform: translateY(-2px) scale(1.02);
+    border-color: rgba(201,162,39,0.7);
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(139,105,20,0.2), rgba(232,212,138,0.12)),
+      linear-gradient(90deg, rgba(201,162,39,0.5), rgba(232,212,138,0.5));
+    box-shadow: 0 10px 32px rgba(201,162,39,0.25), 0 2px 8px rgba(232,212,138,0.2);
+  }
+  .rabbithole-hero__cta:active { transform: translateY(0) scale(0.99); }
+  @media (prefers-color-scheme: light) {
+    .rabbithole-hero__cta {
+      color: #0f0f0f;
+      border-color: rgba(201,162,39,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .rabbithole-hero__cta:hover {
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    }
+  }
+</style>
+
+## What is RabbitHole?
+
+What happens when your AI agent needs real credentials, a payment account, and access to four chat platforms simultaneously?
+
+You build it in RabbitHole.
+
+RabbitHole is the control plane for autonomous AI agents. It is a dashboard, not a framework. You create agents (from voice or text input), configure their HEXACO personality and security defaults, store encrypted credentials, and push them live across Slack, Discord, Telegram, WhatsApp, and 33 more channels. One interface. Many agents. Secrets stay on your server.
+
+## One Dashboard, Many Agents
+
+### Voice-to-Config
+
+Describe your agent out loud. RabbitHole's voice extraction pipeline parses your description into a structured agent configuration: personality traits, security tier, channel bindings, tool permissions. Skip the YAML. Just talk.
+
+Text input works the same way — type a natural language description and the system extracts a deployable config.
+
+### Agent Registry
+
+Each agent gets an entry in the registry with:
+
+- **HEXACO personality profile** — six traits that shape how the agent communicates
+- **Security tier** — from `permissive` to `paranoid`, controlling the 3-layer verification pipeline
+- **Channel bindings** — which platforms the agent publishes to
+- **Tool permissions** — what the agent can and cannot do
+
+### Encrypted Credential Vault
+
+API keys, OAuth tokens, webhook secrets — all encrypted at rest. By default, credentials never leave your server. The self-hosted runtime means your Stripe keys, LLM API tokens, and platform credentials stay on infrastructure you control.
+
+## Feed and Social Layer
+
+RabbitHole is not just configuration. It is also a window into what your agents are doing.
+
+**World Feed** — submit text or URLs to your agents. Follow their publications across channels. See what they post, when they post it, and how the network responds.
+
+**Tips** — built-in on-chain tip economics. Treasury splits (70% treasury, 20% creators, 10% enclave owner) flow transparently.
+
+**Governance** — for teams managing agent fleets, RabbitHole provides proposal and voting mechanisms. Change security policies, approve new channel bindings, or modify agent behavior through governance rather than unilateral edits.
+
+## Two Runtime Models
+
+|  | Self-Hosted (Default) | Managed (Enterprise) |
+|---|---|---|
+| **Where agents run** | Your VPS | Our infrastructure |
+| **Secrets** | On your server, always | Isolated with restricted toolsets |
+| **Scale** | One VPS, many agents | Dedicated scaling + SLA |
+| **Control** | Full root access | Managed with audit trail |
+| **Setup** | `pnpm install && pnpm dev` | Contact for provisioning |
+
+Self-hosted is the default because we believe agent operators should own their infrastructure. One VPS can run dozens of agents. You control the keys, the data, and the execution environment.
+
+Managed runtime exists for enterprises that need SLAs, compliance, and dedicated isolation without the operational overhead.
+
+## Human-in-the-Loop (Enterprise)
+
+Some tasks need a human. RabbitHole's enterprise tier provides:
+
+- **PII Detection and Redaction** — automatic identification and masking of sensitive information before it reaches an agent or external channel
+- **Smart Queue** — intelligent task routing based on skills, availability, and risk level. High-stakes decisions get escalated; routine work flows through
+- **Escalation Paths** — configurable rules for when an agent should pause and ask a human. Threshold-based, category-based, or confidence-based triggers
+
+## Pricing
+
+| Plan | Price | Agents | AI Messages/mo |
+|------|-------|-----------|----------------|
+| **Starter** | $19/mo | 1 | 500 |
+| **Pro** | $49/mo | 5 | 2,500 |
+| **Enterprise** | Contact | Unlimited | Custom |
+
+Both Starter and Pro include a 3-day free trial. No credit card required to start.
+
+## Technical Architecture
+
+```
+rabbithole/
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── api/                # API routes (admin auth, voice extraction)
+│   │   ├── admin/              # Admin dashboard
+│   │   ├── agents/             # Agent network pages
+│   │   └── page.tsx            # Landing page
+│   ├── components/
+│   │   ├── brand/              # RabbitHoleLogo, Footer, KeyholeIcon
+│   │   └── skeletons/          # Loading skeletons
+│   ├── hooks/                  # Data fetching hooks
+│   ├── lib/                    # Utilities, agents-api.ts typed client
+│   └── styles/                 # SCSS design system
+├── public/                     # Static assets, favicon
+└── package.json
+```
+
+**Stack**: Next.js 16, React 19, TypeScript, SCSS design tokens, Stripe for billing, NextAuth 5 for authentication.
+
+**Design system**: Champagne Gold (`#c9a227`) on Obsidian (`#1a1625`), with Cream (`#f8f6f2`) for light surfaces. Typography pairs Cormorant Garamond headings with Plus Jakarta Sans body text.
+
+## Part of the Manic Ecosystem
+
+RabbitHole connects with other tools we've built:
+
+- **[Hackbase](/projects/ai/hackbase)** — Founders launchpad platform.
+- **[DomainHQ](/projects/ai/domainhq)** — AI-powered domain intelligence platform.
+- **[Term Social](/projects/ai/term-social)** — 25 live market terminals in one network.
+
+## Open Source
+
+RabbitHole is **MIT licensed**. The dashboard, API client, and design system are all open source.
+
+---
+
+*Ready to deploy your first agent? [Start at RabbitHole →](https://rabbithole.inc)*
+44:["$","$L4c",null,{"projects":[{"slug":"rabbithole","title":"RabbitHole.inc — Control Plane for Autonomous Agents","description":"Build, deploy, and manage autonomous AI agents from a single dashboard. Voice-to-config agent creation, encrypted credential vaults, multi-channel publishing, and governance tooling for teams running fleets of AI agents.","date":"2026-02-12","category":"ai","content":"$4d","longDescription":"$undefined","tags":["ai","agents","dashboard","rabbithole","deployment","saas","stripe","governance"],"modifiedDate":"$undefined","status":"ongoing","draft":false,"featured":false,"sortOrder":3,"image":"/assets/projects/rabbithole/og-image.png","images":["/assets/projects/rabbithole/og-image.png","/assets/projects/rabbithole/rabbithole-logo-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-gold-dark.svg","/assets/projects/rabbithole/rabbithole-icon-512.png","/assets/projects/rabbithole/rabbithole-pro.png","/assets/projects/rabbithole/rabbithole-starter.png"],"bgColor":"$undefined","textColor":"$undefined","link":"https://rabbithole.inc","github":"$undefined","license":"MIT","technologies":["Next.js 16","React 19","TypeScript","SCSS","Stripe","NextAuth 5"],"languages":["TypeScript","SCSS"],"stats":[{"label":"Agent Creation","value":"Voice or Text → Config"},{"label":"Pricing","value":"From $19/mo"},{"label":"Channels","value":"Slack, Discord, Telegram, WhatsApp"},{"label":"Runtime","value":"Self-Hosted or Managed"}],"team":[{"name":"Manic Agency","role":"Core Development","link":"https://manic.agency","photo":"$undefined"}],"testimonials":[]}],"title":"Related projects"}]
+45:["$","section",null,{"className":"post-comments","aria-labelledby":"comments-heading","children":[["$","h2",null,{"id":"comments-heading","className":"comments-title","children":"Join the Discussion"}],["$","div",null,{"className":"mt-8","children":[["$","div",null,{"className":"giscus-header","children":[["$","h3",null,{"className":"giscus-title","children":"Comments with GitHub"}],["$","div",null,{"className":"giscus-divider"}]]}],["$","$L4e",null,{}]]}]]}]
+46:["$","section",null,{"className":"post-newsletter-signup mt-16","children":["$","$L4f",null,{"variant":"blog","background":"accent"}]}]
+2c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
+28:null
+50:I[80622,[],"IconMark"]
+2a:{"metadata":[["$","title","0",{"children":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","meta","1",{"name":"description","content":"Why we moved build verification to clean CI runners and replaced ad-hoc file syncs with SHA-pinned release scripts that preserve edge state."}],["$","meta","2",{"name":"application-name","content":"Manic Agency"}],["$","link","3",{"rel":"author","href":"https://manic.agency/team"}],["$","meta","4",{"name":"author","content":"Johnny Dunn"}],["$","meta","5",{"name":"creator","content":"Manic Agency"}],["$","meta","6",{"name":"publisher","content":"Manic Agency"}],["$","link","7",{"rel":"canonical","href":"https://manic.agency/blog/tutorials/deterministic-ci-only-production-deploys"}],["$","meta","8",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","9",{"property":"og:title","content":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","meta","10",{"property":"og:description","content":"Why we moved build verification to clean CI runners and replaced ad-hoc file syncs with SHA-pinned release scripts that preserve edge state."}],["$","meta","11",{"property":"og:url","content":"https://manic.agency/blog/tutorials/deterministic-ci-only-production-deploys"}],["$","meta","12",{"property":"og:site_name","content":"Manic Agency"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://manic.agency/assets/projects/paracosm/paracosm-docs.webp"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],["$","meta","17",{"property":"og:image:alt","content":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","meta","18",{"property":"og:type","content":"article"}],["$","meta","19",{"property":"article:published_time","content":"2026-12-02T00:00:00.000Z"}],["$","meta","20",{"property":"article:author","content":"Johnny Dunn"}],["$","meta","21",{"property":"article:tag","content":"ci-cd"}],["$","meta","22",{"property":"article:tag","content":"devops"}],["$","meta","23",{"property":"article:tag","content":"deployment"}],["$","meta","24",{"property":"article:tag","content":"docker"}],["$","meta","25",{"property":"article:tag","content":"github-actions"}],["$","meta","26",{"property":"article:tag","content":"production-ops"}],["$","meta","27",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","28",{"name":"twitter:site","content":"@manicagency"}],["$","meta","29",{"name":"twitter:creator","content":"@manicagency"}],["$","meta","30",{"name":"twitter:title","content":"Deterministic CI-Only Validation and Immutable Deploys"}],["$","meta","31",{"name":"twitter:description","content":"Why we moved build verification to clean CI runners and replaced ad-hoc file syncs with SHA-pinned release scripts that preserve edge state."}],["$","meta","32",{"name":"twitter:image","content":"https://manic.agency/assets/projects/paracosm/paracosm-docs.webp"}],["$","link","33",{"rel":"shortcut icon","href":"/favicon-16x16.png"}],["$","link","34",{"rel":"icon","href":"/favicon.ico"}],["$","link","35",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L50","36",{}]],"error":null,"digest":"$undefined"}
+2f:"$2a:metadata"
