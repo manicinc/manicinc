@@ -178,6 +178,18 @@ test('robots.txt points at the sitemap and carries no Host line', { skip }, () =
   assert.doesNotMatch(robots, /^Host:/m);
 });
 
+test('every exported page declares the Google AdSense publisher account and ads.txt matches', { skip }, () => {
+  const bad = [];
+  for (const { route, html } of pages()) {
+    if (meta(html, 'google-adsense-account') !== 'ca-pub-2980736763694584') {
+      bad.push(`${route}: missing google-adsense-account meta tag`);
+    }
+  }
+  assert.deepEqual(bad, []);
+  const adsTxt = readFileSync(join(out, 'ads.txt'), 'utf8').trim();
+  assert.equal(adsTxt, 'google.com, pub-2980736763694584, DIRECT, f08c47fec0942fa0');
+});
+
 test('the IndexNow key file is at the root and holds its own name', { skip }, () => {
   const keys = readdirSync(out).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
   assert.equal(keys.length, 1);
