@@ -88,6 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Other sites, the analytics services among them, see this site's origin as the referrer, never a page's path or query. */}
         <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="google-adsense-account" content="ca-pub-2980736763694584" />
 
         {/* No preconnect to another host: analytics hosts load after consent, and the newsletter's EmailOctopus host
             only when the visitor uses its form. */}
