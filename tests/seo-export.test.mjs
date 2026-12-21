@@ -229,8 +229,29 @@ test('editorial governance, named human Person authors, clean /team title, /velv
       bad.push(`${route}: expected @type Person human author, got ${JSON.stringify(articleLd.author)}`);
     }
   }
+  const stripElementBlocks = (input, tagName) => {
+    const openNeedle = `<${tagName}`;
+    const closeNeedle = `</${tagName}`;
+    let cursor = 0;
+    let outStr = '';
+    const lower = input.toLowerCase();
+    while (cursor < input.length) {
+      const start = lower.indexOf(openNeedle, cursor);
+      if (start === -1) {
+        outStr += input.slice(cursor);
+        break;
+      }
+      outStr += input.slice(cursor, start) + ' ';
+      const closeStart = lower.indexOf(closeNeedle, start + openNeedle.length);
+      if (closeStart === -1) break;
+      const closeEnd = lower.indexOf('>', closeStart + closeNeedle.length);
+      if (closeEnd === -1) break;
+      cursor = closeEnd + 1;
+    }
+    return outStr;
+  };
   for (const { route, html } of all) {
-    const visibleHtml = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    const visibleHtml = stripElementBlocks(stripElementBlocks(html, 'script'), 'style');
     if (/\bbullshit\b/i.test(visibleHtml)) bad.push(`${route}: contains profanity leak`);
     if (/status-coming-soon|>\s*\[?\s*coming soon!?\s*\]?\s*</i.test(visibleHtml)) bad.push(`${route}: contains coming-soon badge`);
   }
