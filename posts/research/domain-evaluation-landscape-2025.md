@@ -2,7 +2,7 @@
 title: "The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ"
 date: "2026-01-06"
 excerpt: "A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai."
-author: "Manic Agency"
+author: "Johnny Dunn"
 category: "research"
 tags: ["ai", "domain-investing", "domain-valuation", "market-analysis", "founder-story", "domainhq", "industry-research", "sales-data", "domain-appraisal", "domain-aftermarket"]
 image: "/assets/projects/domainhq/og-image.png"

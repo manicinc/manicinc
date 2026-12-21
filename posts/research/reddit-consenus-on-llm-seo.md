@@ -1,8 +1,8 @@
 ---
 title: "What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization"
 date: "2025-07-28"
-excerpt: "After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged bullshit. The data tells a more nuanced story.."
-author: "Manic Agency"
+excerpt: "After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged nonsense. The data tells a more nuanced story."
+author: "Johnny Dunn"
 category: "research"
 tags: ["ai", "ai-search", "reddit-analysis", "seo-strategy", "search-optimization", "featured"]
 image: "/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png"
@@ -11,7 +11,7 @@ featured: true
 
 # What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization
 
->>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged bullshit. The data tells a more nuanced story.
+>>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged nonsense. The data tells a more nuanced story.
 
 :::banner{backgroundColor="var(--accent-primary)", textColor="white", size="large", icon="🔍"}
 Traditional SEO metrics show *pathetic* correlation with AI visibility. Brand mentions hit 0.664 correlation while Domain Authority crawls at **0.326**.

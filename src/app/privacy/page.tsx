@@ -3,7 +3,7 @@ import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnalyticsChoices } from '@framerslab/analytics-consent/react';
-import { ANALYTICS_WORDS } from '@/lib/analytics/settings';
+import { ANALYTICS_WORDS, BLOG_ADSENSE_CLIENT, BLOG_ADSENSE_MIN_WORDS } from '@/lib/analytics/settings';
 import { SITE_ANALYTICS } from '@/lib/analytics/site';
 import { NEWSLETTER_WORDS } from '@/lib/newsletterWords';
 import { pageMetadata } from '@/lib/pageMetadata';
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Priva
 export default function PrivacyPolicyPage() {
   // The day this version took effect: the release that loads the newsletter form only when the visitor uses it.
   const effectiveDate = "14 December 2026";
-  const lastUpdated = "17 December 2026";
+  const lastUpdated = "21 December 2026";
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -303,7 +303,7 @@ export default function PrivacyPolicyPage() {
                 this browser&apos;s local storage.
               </p>
 
-              <p>Two other services run only after you say yes, each under its own switch:</p>
+              <p>Three other services run only after you say yes, under two switches:</p>
               <div className="space-y-4">
                 <div className="bg-bg-secondary rounded-xl p-5 border border-border">
                   <h3 className="font-semibold text-text-primary mb-2">Measurement: Google Analytics</h3>
@@ -313,6 +313,28 @@ export default function PrivacyPolicyPage() {
                     cookies <code>_ga</code> and <code>_ga_&lt;id&gt;</code> on manic.agency, which recognise this
                     browser on your next visit and last two years. Google signals and ad personalisation are off, and
                     the property keeps event data for two months.
+                  </p>
+                </div>
+                <div className="bg-bg-secondary rounded-xl p-5 border border-border">
+                  <h3 className="font-semibold text-text-primary mb-2">Blog advertising: Google AdSense (same switch as measurement)</h3>
+                  <p className="text-text-secondary">
+                    On long-form non-synthetic blog articles under <code>/blog/&lt;category&gt;/&lt;slug&gt;</code> ({BLOG_ADSENSE_MIN_WORDS} words
+                    or more, excluding <code>/blog/synthetic/*</code>) only, turning on
+                    measurement and blog ads allows Google AdSense (Google LLC, publisher
+                    account <code>{BLOG_ADSENSE_CLIENT}</code>) to load <code>adsbygoogle.js</code> from{' '}
+                    <code>pagead2.googlesyndication.com</code> and display one ad unit below the article. Third-party
+                    vendors, including Google, use cookies (such as <code>IDE</code> and <code>__gads</code>) to serve
+                    ads based on your prior visits to this website or other websites, only after your affirmative
+                    consent and never when Global Privacy Control (<code>Sec-GPC: 1</code>) or Do Not Track is active.
+                    Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on
+                    your visit to this site and/or other sites on the Internet. You may opt out of personalized
+                    advertising by visiting{' '}
+                    <a href="https://adssettings.google.com" className="underline" rel="noopener noreferrer">Google Ads Settings</a>{' '}
+                    (<a href="https://myadcenter.google.com" className="underline" rel="noopener noreferrer">My Ad Center</a>) or{' '}
+                    <a href="https://www.aboutads.info/choices/" className="underline" rel="noopener noreferrer">www.aboutads.info/choices</a>,
+                    and you can withdraw consent here at any time through Analytics choices in the footer or the
+                    switches below. The agency homepage, the blog index, project pages, process, team, contact and legal
+                    pages load no AdSense script and show no ads.
                   </p>
                 </div>
                 <div className="bg-bg-secondary rounded-xl p-5 border border-border">
@@ -327,13 +349,14 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <p>
-                Google processes this data for us as our processor. Microsoft is an independent controller of what
+                Google processes Google Analytics data for us as our processor, and acts as an independent controller
+                for Google AdSense advertising cookies and ad selection. Microsoft is an independent controller of what
                 Clarity collects (section 4(c) of the{' '}
                 <a href="https://clarity.microsoft.com/terms" className="underline" rel="noopener noreferrer">Clarity terms</a>), so the{' '}
                 <a href="https://privacy.microsoft.com/privacystatement" className="underline" rel="noopener noreferrer">Microsoft privacy statement</a>{' '}
                 covers its own use. Google explains its use in{' '}
                 <a href="https://policies.google.com/technologies/partner-sites" className="underline" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
-                None of the three receives what you type into our contact or newsletter forms.
+                None of these services receives what you type into our contact or newsletter forms.
               </p>
 
               <p>
@@ -583,8 +606,8 @@ export default function PrivacyPolicyPage() {
                       <td className="py-3">Until unsubscribe + 30 days</td>
                     </tr>
                     <tr className="border-b border-border">
-                      <td className="py-3">Analytics Data</td>
-                      <td className="py-3">Google Analytics: 2 months. Plausible: counts that name no one. Clarity: as Microsoft keeps it</td>
+                      <td className="py-3">Analytics and Blog Ads Data</td>
+                      <td className="py-3">Google Analytics: 2 months. Plausible: counts that name no one. Google AdSense (blog articles only): as Google retains advertising data. Clarity: as Microsoft keeps it</td>
                     </tr>
                     <tr>
                       <td className="py-3">Legal Records</td>

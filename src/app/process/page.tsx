@@ -625,7 +625,7 @@ const ProcessPage = () => {
                                <motion.div variants={fadeIn} className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-10">
                                    <Link href="/projects" legacyBehavior><a className={styles.styledLink}> [ Our Creations ] <ArrowRight /> </a></Link>
                                    <Link href="/blog" legacyBehavior><a className={styles.styledLink}> [ The Æther Log ] <ArrowRight /> </a></Link>
-                                   <span className={`${styles.styledLink} ${styles.comingSoon}`}> [ Case Studies ] <ArrowRight /> </span> {/* Apply coming soon styles */}
+                                   <Link href="/about" legacyBehavior><a className={styles.styledLink}> [ About the Studio ] <ArrowRight /> </a></Link>
                                </motion.div>
                            </motion.div>
                        </div>

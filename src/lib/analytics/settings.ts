@@ -7,7 +7,8 @@
  * consent tests read the same values.
  *
  * Three purposes run: `count` (Plausible, our own copy of its tracker posting to the shared instance at
- * analytics.manic.agency), `measure` (Google Analytics 4) and `record` (Microsoft Clarity).
+ * analytics.manic.agency), `measure` (Google Analytics 4 across public pages, and Google AdSense on blog articles only)
+ * and `record` (Microsoft Clarity).
  *
  * @module lib/analytics/settings
  */
@@ -24,6 +25,7 @@ export const PUBLIC_PATHS: readonly string[] = [
   '/projects',
   '/tags',
   '/contact',
+  '/about',
   '/faq',
   '/mission',
   '/newsletter',
@@ -32,6 +34,7 @@ export const PUBLIC_PATHS: readonly string[] = [
   '/team',
   '/privacy',
   '/terms',
+  '/editorial-policy',
   '/sitemap',
   '/velvet',
   '/offline',
@@ -45,6 +48,15 @@ export const PLAUSIBLE_ENDPOINT = 'https://analytics.manic.agency/api/event';
 
 /** The site's own copy of Plausible's tracker (`public/js/stats.js`). */
 export const PLAUSIBLE_SCRIPT = '/js/stats.js';
+
+/** The Google AdSense publisher account declared in `public/ads.txt` and `<meta name="google-adsense-account">`. */
+export const BLOG_ADSENSE_CLIENT = 'ca-pub-2980736763694584';
+
+/** The responsive Google AdSense display unit slot rendered below `/blog/[category]/[slug]` articles after consent. */
+export const BLOG_ADSENSE_SLOT = '4220874932';
+
+/** Minimum article body word count required before a non-synthetic blog article may render the AdSense unit. */
+export const BLOG_ADSENSE_MIN_WORDS = 650;
 
 /** The ids a build is made with, from its environment (CI's repository variables). An empty or missing id is off. */
 export interface AnalyticsIds {
@@ -93,7 +105,7 @@ export function analyticsConfig(ids: AnalyticsIds): AnalyticsConfig | null {
  * test (`tests/consent/words.spec.ts`), never from a developer's machine; the test fails with the right values when a
  * word changes.
  */
-const CHOICES_HASH = 'b07cdda5281f28669fa5ef3f2590beb24702c70115654f3aa6bf008cb5fe6239';
+const CHOICES_HASH = '23958195498edf81b125b17ec9ea2afb9abcb45c2d3788907653671e04a5d67c';
 
 /** Every word the bar, the footer's line and the privacy page's choices show. */
 export const ANALYTICS_WORDS: AnalyticsWords = {
@@ -111,10 +123,10 @@ export const ANALYTICS_WORDS: AnalyticsWords = {
       revision: 1,
     },
     measure: {
-      label: 'Measure how the site is used, with cookies',
-      line: 'Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit.',
-      short: 'measurement with cookies',
-      revision: 1,
+      label: 'Measure use and show blog ads, with cookies',
+      line: 'Google Analytics sees which pages you open, the site that sent you, and when you send a message or sign up for the newsletter, and sets cookies that recognise this browser on your next visit. On blog articles only, Google AdSense loads one ad unit and sets advertising cookies so Google and its partners can choose and measure ads; the agency home, project and contact pages stay ad-free.',
+      short: 'measurement and blog ads',
+      revision: 2,
     },
     record: {
       label: 'Record how pages are used',
@@ -133,14 +145,14 @@ export const ANALYTICS_WORDS: AnalyticsWords = {
   bar: {
     heading: 'Cookies and analytics',
     sentence:
-      'Manic Agency counts visits without cookies unless you reject all. Measurement and session recordings set cookies and run only if you allow them.',
+      'Manic Agency counts visits without cookies unless you reject all. Measurement, blog article ads and session recordings set cookies and run only if you allow them.',
     reject: 'Reject all',
     choose: 'Choose',
     accept: 'Accept all',
     chooseHeading: 'Choose what runs',
-    chooseLine: 'Plausible, Google Analytics and Microsoft Clarity never receive what you type into our contact or newsletter forms.',
+    chooseLine: 'Plausible, Google Analytics, Google AdSense and Microsoft Clarity never receive what you type into our contact or newsletter forms.',
     save: 'Save choices',
-    hash: '54047e116438639da96a6df39ea6c32358422065b1c7a7ffdbc681516e95e7fc',
-    chooseHash: 'ab70bf56823a6db5a20bf5d3d6794092ecbfa561c447f8fbfd97fb62fad69adc',
+    hash: '4380434fa40724392c1a804c2d0f8d3e4946b032b5f299d94cc5f4f01c21f070',
+    chooseHash: 'b18d973fbcaf0c605f097acff1602cdaa1f294b0f2929ce0499dbd6eaf39dc30',
   },
 };

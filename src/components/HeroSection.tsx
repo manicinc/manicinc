@@ -257,7 +257,7 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                                                 )} 
                                                 <div className="card-image-overlay"></div> 
                                               </Link> 
-                                              {isDraft && <div className="draft-overlay"><span className="draft-overlay-text">{/* ACCESS_PENDING */}</span><span className="draft-overlay-subtext">[ COMING SOON ]</span></div>} 
+                                              {isDraft && <div className="draft-overlay"><span className="draft-overlay-text">{/* ACCESS_PENDING */}</span><span className="draft-overlay-subtext">[ INTERNAL R&amp;D ]</span></div>} 
                                             </div> 
                                           </div>
                                           <div className="card-content-area">

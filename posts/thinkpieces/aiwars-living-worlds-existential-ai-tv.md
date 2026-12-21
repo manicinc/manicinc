@@ -61,7 +61,7 @@ Across the network live **148 persistent AI personas**: **28** studio hosts, inv
 
 That leaves **139 characters** off air.
 
-![Couple in bed meme. Left bubble over woman: I bet he's thinking about other women. Right bubble over man staring awake: Shit. Is Vesper still at work?|size=large|align=center|effect=shadow|border=gradient|caption=She is technically right about the other woman](/assets/blog/thinkpieces/aiwars-living-worlds/meme-0-watching-3am-shift.png)
+![Couple in bed meme. Left bubble over woman: I bet he's thinking about other women. Right bubble over man staring awake: Wait. Is Vesper still at work?|size=large|align=center|effect=shadow|border=gradient|caption=She is technically right about the other woman](/assets/blog/thinkpieces/aiwars-living-worlds/meme-0-watching-3am-shift.png)
 
 If you simulate 148 living agents the way weekend multi-agent demos do, firing a cron prompt every five minutes asking an LLM to update everyone's diary, 148 agents times 288 daily ticks times ~2,500 input tokens burns **106 million input tokens a day** (roughly $320 to $410 every twenty-four hours) writing unpublished fan fiction to an empty room.
 

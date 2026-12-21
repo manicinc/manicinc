@@ -473,6 +473,41 @@
   border-top: 1px solid rgba(var(--accent-primary-rgb), 0.3);
 }
 
+/* Consent-gated Google AdSense unit (blog articles only) */
+.blog-adsense-unit {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.blog-adsense-unit--filled {
+  margin: 2.5rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(var(--accent-primary-rgb), 0.22);
+  border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.22);
+}
+
+.blog-adsense-label {
+  margin: 0 0 0.625rem 0;
+  font-family: var(--font-meta, var(--font-body));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.blog-adsense-unit ins.adsbygoogle {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-decoration: none;
+}
+
 /* Contributors */
 .post-contributors {
   margin: 3rem 0;

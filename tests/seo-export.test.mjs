@@ -161,11 +161,17 @@ test('the sitemap lists exported pages only, with dates that are not all the bui
     return !existsSync(join(out, path === '' ? 'index.html' : `${path}.html`));
   });
   assert.deepEqual(missing, []);
-  // Every exported page is listed, except tag pages (thin lists of posts the
-  // sitemap already names one by one).
+  // Every indexable exported page is listed, except tag pages (thin lists of posts
+  // the sitemap already names one by one) and pages marked noindex (/velvet).
   const listed = new Set(locs.map((u) => norm(u.replace(SITE, '')) || '/'));
-  const omitted = pages().map((p) => p.route).filter((r) => !r.startsWith('/tags/') && !listed.has(r));
+  const omitted = pages()
+    .filter((p) => !p.route.startsWith('/tags/') && !/<meta name="robots" content="noindex/i.test(p.html))
+    .map((p) => p.route)
+    .filter((r) => !listed.has(r));
   assert.deepEqual(omitted, []);
+  assert.ok(listed.has('/about'), '/about missing from sitemap.xml');
+  assert.ok(listed.has('/editorial-policy'), '/editorial-policy missing from sitemap.xml');
+  assert.ok(!listed.has('/velvet'), '/velvet (noindex) must not appear in sitemap.xml');
   const now = Date.now() + 60_000;
   const badDates = mods.filter((d) => Number.isNaN(Date.parse(d)) || Date.parse(d) > now);
   assert.deepEqual(badDates, [], 'lastmod values that are not dates or lie in the future');
@@ -188,6 +194,68 @@ test('every exported page declares the Google AdSense publisher account and ads.
   assert.deepEqual(bad, []);
   const adsTxt = readFileSync(join(out, 'ads.txt'), 'utf8').trim();
   assert.equal(adsTxt, 'google.com, pub-2980736763694584, DIRECT, f08c47fec0942fa0');
+});
+
+test('editorial governance, named human Person authors, clean /team title, /velvet noindex, and zero coming-soon or profanity leaks', { skip }, () => {
+  const all = pages();
+  const byRoute = new Map(all.map((p) => [p.route, p.html]));
+  assert.ok(byRoute.has('/about'), '/about is not exported');
+  assert.ok(byRoute.has('/editorial-policy'), '/editorial-policy is not exported');
+
+  const velvetHtml = byRoute.get('/velvet') || '';
+  assert.match(head(velvetHtml), /<meta name="robots" content="noindex/i, '/velvet lacks noindex robots meta');
+
+  const teamHtml = byRoute.get('/team') || '';
+  const allTitlesOnTeam = [...teamHtml.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim());
+  assert.deepEqual(allTitlesOnTeam, ['Team | Manic Agency']);
+
+  const homeOrg = jsonLd(byRoute.get('/') || '')
+    .map((raw) => JSON.parse(raw))
+    .find((d) => d['@type'] === 'Organization');
+  assert.equal(homeOrg?.publishingPrinciples, 'https://manic.agency/editorial-policy');
+
+  const articlePages = all.filter((p) => /^\/blog\/[^/]+\/[^/]+$/.test(p.route));
+  assert.ok(articlePages.length >= 15, `expected >= 15 blog articles, found ${articlePages.length}`);
+
+  const bad = [];
+  for (const { route, html } of articlePages) {
+    if (route.startsWith('/blog/synthetic/')) continue;
+    const articleLd = jsonLd(html)
+      .map((raw) => JSON.parse(raw))
+      .find((d) => d['@type'] === 'Article');
+    if (!articleLd) {
+      bad.push(`${route}: missing Article JSON-LD`);
+    } else if (articleLd.author?.['@type'] !== 'Person' || !articleLd.author?.name || /^Manic Agen/i.test(articleLd.author.name)) {
+      bad.push(`${route}: expected @type Person human author, got ${JSON.stringify(articleLd.author)}`);
+    }
+  }
+  const stripElementBlocks = (input, tagName) => {
+    const openNeedle = `<${tagName}`;
+    const closeNeedle = `</${tagName}`;
+    let cursor = 0;
+    let outStr = '';
+    const lower = input.toLowerCase();
+    while (cursor < input.length) {
+      const start = lower.indexOf(openNeedle, cursor);
+      if (start === -1) {
+        outStr += input.slice(cursor);
+        break;
+      }
+      outStr += input.slice(cursor, start) + ' ';
+      const closeStart = lower.indexOf(closeNeedle, start + openNeedle.length);
+      if (closeStart === -1) break;
+      const closeEnd = lower.indexOf('>', closeStart + closeNeedle.length);
+      if (closeEnd === -1) break;
+      cursor = closeEnd + 1;
+    }
+    return outStr;
+  };
+  for (const { route, html } of all) {
+    const visibleHtml = stripElementBlocks(stripElementBlocks(html, 'script'), 'style');
+    if (/\bbullshit\b/i.test(visibleHtml)) bad.push(`${route}: contains profanity leak`);
+    if (/status-coming-soon|>\s*\[?\s*coming soon!?\s*\]?\s*</i.test(visibleHtml)) bad.push(`${route}: contains coming-soon badge`);
+  }
+  assert.deepEqual(bad, []);
 });
 
 test('the IndexNow key file is at the root and holds its own name', { skip }, () => {

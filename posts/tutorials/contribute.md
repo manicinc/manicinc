@@ -2,7 +2,7 @@
 title: "⟨/⟩ Contribute to the Looking Glass: Synthetic Publishing Platform"
 date: "2025-04-20"
 excerpt: "Learn how to contribute your experimental ideas and digital explorations to our synthetic publishing platform."
-author: "Manic Agency"
+author: "Johnny Dunn"
 category: "documentation"
 tags: ["contribution", "guide", "markdown", "writing", "open-source"]
 image: "/og-default.webp"
