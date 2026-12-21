@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 // Use lazy-loaded motion for better performance
 import { motion } from '@/components/LazyMotion';
 import Link from 'next/link';
-import { MapPin, Briefcase, BookOpen, Mail, Users as TeamIcon, Sparkles, GitBranch, Palette, BrainCircuit } from 'lucide-react';
+import { MapPin, Briefcase, BookOpen, Mail, GitBranch, Palette, BrainCircuit } from 'lucide-react';
 
 // Import CSS Module
 import styles from './Team.module.css';
@@ -22,9 +22,8 @@ const UsaMapHighlightSVG = ({ className = "" }: { className?: string }) => (
         viewBox="0 0 960 600"
         xmlns="http://www.w3.org/2000/svg"
         className={`w-full max-w-lg h-auto mx-auto ${className}`}
+        aria-hidden="true"
     >
-        <title>Map of the United States Highlighting Los Angeles, California</title>
-        <desc>A stylized map showing the continental US outline, with California highlighted and an animated pin over Los Angeles.</desc>
         <defs>
             <filter id="mapWobble" x="-10%" y="-10%" width="120%" height="120%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" result="turbulence" seed="20"/>
@@ -103,9 +102,8 @@ const ThreeBodyNexusSVG = ({ className = "" }: { className?: string }) => (
         viewBox="0 0 300 200"
         xmlns="http://www.w3.org/2000/svg"
         className={`w-full max-w-md h-auto mx-auto ${className}`}
+        aria-hidden="true"
     >
-        <title>Symbolic Representation of the Three-Body Problem</title>
-        <desc>An abstract SVG depicting three interconnected nodes with chaotic orbital paths, symbolizing complex interaction within a digital ether. One node pulses, representing the nexus point.</desc>
         <defs>
             <filter id="etherWobble" x="-20%" y="-20%" width="140%" height="140%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" result="turbulence" seed="88"/>
@@ -197,9 +195,8 @@ const AbstractUsaMapSVG = ({ className = "" }: { className?: string }) => (
         viewBox="0 0 300 180"
         xmlns="http://www.w3.org/2000/svg"
         className={`w-full max-w-xl h-auto mx-auto ${className}`}
+        aria-hidden="true"
     >
-        <title>Abstract Network Map representing US presence</title>
-        <desc>An abstract visualization using lines and shapes to suggest a network across the US, with an animated highlight indicating the West Coast / LA nexus.</desc>
         <defs>
             <filter id="networkWobble" x="-20%" y="-20%" width="140%" height="140%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.03 0.08" numOctaves="2" result="turbulence" seed="42"/>
@@ -447,19 +444,6 @@ const TeamsPage = () => {
                                     <div className={styles.cardBorderGlitch}></div>
                                 </motion.div>
                             ))}
-                             <motion.div variants={fadeIn} className={`${styles.teamCard} ${styles.placeholderCard}`}>
-                                  <div className="flex flex-col items-center justify-center h-full text-center p-4">
-                                      <div className={styles.placeholderIconWrapper}>
-                                          <TeamIcon className="w-10 h-10 mb-3 text-[color:var(--accent-muted1)] opacity-70"/>
-                                          <Sparkles className="w-5 h-5 absolute top-0 right-0 text-[color:var(--accent-highlight)] opacity-60 animate-pulse"/>
-                                      </div>
-                                      <p className="font-mono text-sm font-medium text-[color:var(--text-secondary)]">Extended Network</p>
-                                      <p className="text-sm text-[color:var(--text-muted)] mt-1">Collaborators & Future Allies</p>
-                                      <Link href="/contact" className={styles.placeholderCTA}>
-                                          Inquire Within &rarr;
-                                      </Link>
-                                  </div>
-                              </motion.div>
                         </motion.div>
                     </div>
                 </section>
@@ -469,7 +453,7 @@ const TeamsPage = () => {
                     <motion.div className="max-w-3xl mx-auto text-center mb-10 md:mb-12" initial={false} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer}>
                         <motion.h2 variants={fadeIn} className={`${styles.sectionTitle}`}>Operational Nexus</motion.h2>
                         <motion.p variants={fadeIn} className={`${styles.sectionSubtitle}`}>
-                            Manic operates in multiple hemispheres, with a seamless collaborative workflow ensnared within a collective consciousness.
+                            Manic Agency LLC is registered in Henderson, Nevada, with engineering and creative collaboration operating across Henderson, NV, Los Angeles, CA, and Melbourne, AU.
                         </motion.p>
                     </motion.div>
 
@@ -482,7 +466,7 @@ const TeamsPage = () => {
 
                         <div className={styles.locationLabel}>
                             <MapPin size={14} className="mr-1.5 inline-block" />
-                            Digital Nexus // Los Angeles Anchor
+                            Henderson, NV HQ // Los Angeles Studio Nexus
                         </div>
                     </motion.div>
                 </div>

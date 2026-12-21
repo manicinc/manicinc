@@ -16,6 +16,7 @@ export default function OrganizationSchema() {
     "legalName": company.legalName,
     "url": SITE_URL,
     "logo": `${SITE_URL}/logo-transparent.png`,
+    "publishingPrinciples": `${SITE_URL}/editorial-policy`,
     "description": "Manic Agency designs and builds AI software, apps and websites.",
     "email": company.email,
     "telephone": company.phoneE164,

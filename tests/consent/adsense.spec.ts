@@ -1,13 +1,15 @@
 /**
- * Consent-gated Google AdSense on blog articles (`/blog/[category]/[slug]`):
- * - Agency, showcase and index routes (`/`, `/blog`, `/blog/[category]`, `/projects`, `/process`, `/team`, `/contact`,
- *   `/privacy`) load zero AdSense scripts and render zero `.adsbygoogle` units even after Accept all.
+ * Consent-gated Google AdSense on long-form non-synthetic blog articles (`/blog/[category]/[slug]`):
+ * - Agency, showcase, legal, index, and synthetic persona routes (`/`, `/about`, `/editorial-policy`, `/blog`,
+ *   `/blog/[category]`, `/blog/synthetic/*`, `/projects`, `/process`, `/team`, `/contact`, `/privacy`) load zero
+ *   AdSense scripts and render zero `.adsbygoogle` units even after affirmative measurement consent is stored.
  * - Blog articles load zero AdSense scripts before consent, after Reject all, under Global Privacy Control
  *   (`navigator.globalPrivacyControl === true`), under Do Not Track (`navigator.doNotTrack === '1'`), or under an
  *   older `measure:1:ga4` consent scope that predates the AdSense disclosure.
- * - After affirmative `measure` consent on a blog article, `adsbygoogle.js?client=ca-pub-2980736763694584` loads once
- *   with measurable slot width (`offsetWidth > 0`), reveals the 14 px `Advertisement` label when `data-ad-status` is
- *   `filled`, and collapses the `<aside>` to `display: none` when `unfilled` or when the script is blocked.
+ * - After affirmative `measure` consent on an eligible blog article, `adsbygoogle.js?client=ca-pub-2980736763694584`
+ *   loads once with measurable slot width (`offsetWidth > 0`), reveals the 14 px `Advertisement` label when
+ *   `data-ad-status` is `filled`, collapses `<aside>` to `display: none` when `unfilled` or blocked, and disarms
+ *   cleanly if consent is withdrawn.
  */
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -21,6 +23,7 @@ import { scopeOf } from '@framerslab/analytics-consent';
 
 const ORIGIN = 'http://127.0.0.1:4321/';
 const ARTICLE_PATH = '/blog/tutorials/contribute';
+const SYNTHETIC_ARTICLE_PATH = '/blog/synthetic/ai-sociopaths';
 const ADSENSE_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${BLOG_ADSENSE_CLIENT}`;
 const CURRENT_SCOPE = scopeOf(
   analyticsConfig({ plausibleDomain: 'manic.agency', ga4: 'G-TEST000000', clarity: 'testclarity' })!,
@@ -32,7 +35,7 @@ const ADS_HOSTS = /(^|\.)(googlesyndication\.com|doubleclick\.net|adtrafficquali
 /**
  * Stand-in for `adsbygoogle.js`: inspects each queued `<ins class="adsbygoogle">` as Google's script does. If the
  * slot's `offsetWidth` is 0 when `push({})` runs (for example, an ancestor hidden with `display: none`), it records
- * `zero-width` rather than filling, matching `adsbygoogle.js`'s `availableWidth=0` refusal.
+ * `zero-width` instead of filling, matching `adsbygoogle.js`'s `availableWidth=0` refusal.
  */
 function adsenseStandIn(outcome: 'filled' | 'unfilled'): string {
   return [
@@ -59,7 +62,6 @@ function adsenseStandIn(outcome: 'filled' | 'unfilled'): string {
     'var q=window.adsbygoogle||[];',
     'if(Array.isArray(q)){for(var j=0;j<q.length;j++)handle();}',
     'window.adsbygoogle={push:function(){handle();},loaded:true};',
-    'handle();',
     '})();',
   ].join('');
 }
@@ -88,23 +90,35 @@ async function stubBaseVendors(page: Page): Promise<{ adRequests: string[] }> {
 
 const bar = (page: Page) => page.locator('section[data-consent-bar]:visible');
 
+async function acceptConsentAndVerifyStored(page: Page): Promise<void> {
+  await bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('analytics_consent_purposes')).catch(() => null))
+    .toBe('count,measure,record');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('analytics_consent_scope')).catch(() => null))
+    .toBe(CURRENT_SCOPE);
+  await page.waitForLoadState('load');
+  await expect(bar(page)).toHaveCount(0);
+}
+
 test.describe('blog article Google AdSense gating and collapse', () => {
-  test('agency, showcase and blog index routes stay 100% ad-free even after Accept all', async ({ page }) => {
+  test('agency, legal, blog index, and synthetic routes stay 100% ad-free even after measurement consent is persisted', async ({ page }) => {
     const { adRequests } = await stubBaseVendors(page);
     await page.route('https://pagead2.googlesyndication.com/**', (route) =>
       route.fulfill({ status: 200, contentType: 'text/javascript', body: adsenseStandIn('filled') }),
     );
 
     await page.goto(new URL('/', ORIGIN).toString());
-    await Promise.all([
-      page.waitForEvent('load'),
-      bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true }).click(),
-    ]);
+    await acceptConsentAndVerifyStored(page);
 
     for (const path of [
       '/',
+      '/about',
+      '/editorial-policy',
       '/blog',
       '/blog/research',
+      SYNTHETIC_ARTICLE_PATH,
       '/projects',
       '/projects/ai/domainhq',
       '/process',
@@ -114,6 +128,9 @@ test.describe('blog article Google AdSense gating and collapse', () => {
     ]) {
       await page.goto(new URL(path, ORIGIN).toString(), { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(300);
+      expect(await page.evaluate(() => localStorage.getItem('analytics_consent_purposes')), path).toBe(
+        'count,measure,record',
+      );
       await expect(page.locator('ins.adsbygoogle'), path).toHaveCount(0);
       await expect(page.locator('[data-blog-adsense]'), path).toHaveCount(0);
       await expect(page.locator('script[src*="adsbygoogle.js"]'), path).toHaveCount(0);
@@ -194,17 +211,14 @@ test.describe('blog article Google AdSense gating and collapse', () => {
     await expect(page.locator('ins.adsbygoogle')).toHaveCount(0);
   });
 
-  test('Accept all on a blog article loads adsbygoogle.js with measurable width and shows the 14 px Advertisement label when filled', async ({ page }) => {
+  test('Accept all on a blog article loads adsbygoogle.js with measurable width, renders 14 px Advertisement label, and disarms on withdrawal', async ({ page }) => {
     const { adRequests } = await stubBaseVendors(page);
     await page.route('https://pagead2.googlesyndication.com/**', (route) =>
       route.fulfill({ status: 200, contentType: 'text/javascript', body: adsenseStandIn('filled') }),
     );
 
     await page.goto(new URL(ARTICLE_PATH, ORIGIN).toString());
-    await Promise.all([
-      page.waitForEvent('load'),
-      bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true }).click(),
-    ]);
+    await acceptConsentAndVerifyStored(page);
 
     const aside = page.locator('aside[data-blog-adsense="filled"]');
     await expect(aside).toBeVisible();
@@ -232,6 +246,14 @@ test.describe('blog article Google AdSense gating and collapse', () => {
     });
     expect(metrics.fontSize).toBeGreaterThanOrEqual(14);
     expect(metrics.labelBottom).toBeLessThanOrEqual(metrics.slotTop + 1);
+
+    // Simulate consent withdrawal in-tab and verify immediate unmount + script removal
+    await page.evaluate(() => {
+      localStorage.setItem('analytics_consent_purposes', 'count');
+      window.dispatchEvent(new Event('analytics-consent:choice'));
+    });
+    await expect(page.locator('[data-blog-adsense]')).toHaveCount(0);
+    await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
   });
 
   test('unfilled inventory and blocked AdSense scripts both collapse the <aside> cleanly to display: none', async ({ browser }) => {

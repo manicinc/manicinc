@@ -34,6 +34,7 @@ import {
 // Styles
 import "@/app/styles/blogs.css"; // Modularized blog specific styles
 import { pageMetadata, clampDescription } from '@/lib/pageMetadata';
+import { BLOG_ADSENSE_MIN_WORDS } from '@/lib/analytics/settings';
 
 // Props for the page component and metadata function
 type PageProps = {
@@ -63,6 +64,11 @@ export async function generateMetadata(
         return { title: 'Post Not Found' };
     }
 
+    const isSynthetic = (post.category || '').toLowerCase() === 'synthetic';
+    const resolvedAuthorName =
+        post.author?.name && (isSynthetic || !/^Manic Agen/i.test(post.author.name))
+            ? post.author.name
+            : 'Johnny Dunn';
     const meta = pageMetadata({
         path: `/blog/${post.category || 'uncategorized'}/${post.slug}`,
         title: post.title || 'Untitled post',
@@ -71,14 +77,21 @@ export async function generateMetadata(
         type: 'article',
         publishedTime: post.date ? new Date(post.date).toISOString() : undefined,
         modifiedTime: post.lastModified ? new Date(post.lastModified).toISOString() : undefined,
-        authors: post.author ? [post.author.name] : undefined,
+        authors: [resolvedAuthorName],
         tags: post.tags,
     });
     return {
         ...meta,
-        authors: post.author
-            ? [{ name: post.author.name, url: post.author.githubUsername ? `https://github.com/${post.author.githubUsername}` : undefined }]
-            : [{ name: 'Manic Agency' }],
+        authors: [
+            {
+                name: resolvedAuthorName,
+                url: post.author?.githubUsername
+                    ? `https://github.com/${post.author.githubUsername}`
+                    : !isSynthetic
+                      ? 'https://manic.agency/team'
+                      : undefined,
+            },
+        ],
     };
 }
 
@@ -100,6 +113,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     
     // Get related projects for internal linking
     const relatedProjects = getRelatedProjectsForPost(post, 3);
+    const articleWordCount = (post.content || '').trim().split(/\s+/).filter(Boolean).length;
+    const postCategory = (post.category || category || '').toLowerCase();
+    const showBlogAdsense = postCategory !== 'synthetic' && category.toLowerCase() !== 'synthetic' && articleWordCount >= BLOG_ADSENSE_MIN_WORDS;
 
     return (
         <BlogNewsletterWrapper>
@@ -255,8 +271,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                                 <ShareButtons title={post.title || ''} url={`/blog/${post.category || 'uncategorized'}/${post.slug}`} />
                             </footer>
 
-                            {/* Consent-gated Google AdSense unit (blog article pages only; collapses when unfilled) */}
-                            <BlogAdsenseUnit />
+                            {/* Consent-gated Google AdSense unit (long-form non-synthetic blog articles >= 650 words only) */}
+                            {showBlogAdsense && (
+                                <BlogAdsenseUnit category={postCategory} wordCount={articleWordCount} />
+                            )}
                             
                             {/* Related Projects for Internal Linking */}
                             {relatedProjects.length > 0 && (

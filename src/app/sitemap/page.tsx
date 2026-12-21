@@ -28,6 +28,7 @@ export default function SitemapPage() {
                     <div className="section-header"><h2>Agency</h2></div>
                     <ul>
                         <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
                         <li><a href="/mission">Mission</a></li>
                         <li><a href="/team">Team</a></li>
                         <li><a href="/process">Process</a></li>
@@ -66,6 +67,7 @@ export default function SitemapPage() {
                         <li><a href="/projects">All projects</a></li>
                         <li><a href="/blog">All blog posts</a></li>
                         <li><a href="/tags">Tags</a></li>
+                        <li><a href="/editorial-policy">Editorial policy</a></li>
                         <li><a href="/privacy">Privacy policy</a></li>
                         <li><a href="/terms">Terms of service</a></li>
                     </ul>

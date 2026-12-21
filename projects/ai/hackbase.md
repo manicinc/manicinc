@@ -13,7 +13,7 @@ images: [
 ]
 featured: false
 draft: false
-status: coming-soon
+status: archived
 license: MIT
 stats:
   - label: "AI Debate Agents"

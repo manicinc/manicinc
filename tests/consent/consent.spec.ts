@@ -149,8 +149,10 @@ test.describe('the site', () => {
   });
 
   test('the served HTML carries no Google or Microsoft script tag; only the bootstrap and the site\'s own tracker copy', async ({ request }) => {
-    for (const path of ['/', '/projects', '/privacy', '/blog', '/blog/tutorials/contribute']) {
-      const html = await (await request.get(new URL(path, ORIGIN).toString())).text();
+    for (const path of ['/', '/about', '/editorial-policy', '/projects', '/privacy', '/blog', '/blog/tutorials/contribute']) {
+      const response = await request.get(new URL(path, ORIGIN).toString());
+      expect(response.ok(), `${path} returned HTTP ${response.status()}`).toBe(true);
+      const html = await response.text();
       expect(html, path).not.toMatch(/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|pagead2\.googlesyndication\.com|[a-z0-9.-]*clarity\.ms)/);
       expect(html, path).toMatch(/<script[^>]*data-analytics=""/);
       expect(html, path).toMatch(/<body[^>]*data-clarity-mask="True"/);

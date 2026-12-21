@@ -3,7 +3,7 @@ import InPageNav from '@/components/InPageNav';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnalyticsChoices } from '@framerslab/analytics-consent/react';
-import { ANALYTICS_WORDS, BLOG_ADSENSE_CLIENT } from '@/lib/analytics/settings';
+import { ANALYTICS_WORDS, BLOG_ADSENSE_CLIENT, BLOG_ADSENSE_MIN_WORDS } from '@/lib/analytics/settings';
 import { SITE_ANALYTICS } from '@/lib/analytics/site';
 import { NEWSLETTER_WORDS } from '@/lib/newsletterWords';
 import { pageMetadata } from '@/lib/pageMetadata';
@@ -318,7 +318,8 @@ export default function PrivacyPolicyPage() {
                 <div className="bg-bg-secondary rounded-xl p-5 border border-border">
                   <h3 className="font-semibold text-text-primary mb-2">Blog advertising: Google AdSense (same switch as measurement)</h3>
                   <p className="text-text-secondary">
-                    On long-form blog articles under <code>/blog/&lt;category&gt;/&lt;slug&gt;</code> only, turning on
+                    On long-form non-synthetic blog articles under <code>/blog/&lt;category&gt;/&lt;slug&gt;</code> ({BLOG_ADSENSE_MIN_WORDS} words
+                    or more, excluding <code>/blog/synthetic/*</code>) only, turning on
                     measurement and blog ads allows Google AdSense (Google LLC, publisher
                     account <code>{BLOG_ADSENSE_CLIENT}</code>) to load <code>adsbygoogle.js</code> from{' '}
                     <code>pagead2.googlesyndication.com</code> and display one ad unit below the article. Third-party

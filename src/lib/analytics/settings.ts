@@ -25,6 +25,7 @@ export const PUBLIC_PATHS: readonly string[] = [
   '/projects',
   '/tags',
   '/contact',
+  '/about',
   '/faq',
   '/mission',
   '/newsletter',
@@ -33,6 +34,7 @@ export const PUBLIC_PATHS: readonly string[] = [
   '/team',
   '/privacy',
   '/terms',
+  '/editorial-policy',
   '/sitemap',
   '/velvet',
   '/offline',
@@ -52,6 +54,9 @@ export const BLOG_ADSENSE_CLIENT = 'ca-pub-2980736763694584';
 
 /** The responsive Google AdSense display unit slot rendered below `/blog/[category]/[slug]` articles after consent. */
 export const BLOG_ADSENSE_SLOT = '4220874932';
+
+/** Minimum article body word count required before a non-synthetic blog article may render the AdSense unit. */
+export const BLOG_ADSENSE_MIN_WORDS = 650;
 
 /** The ids a build is made with, from its environment (CI's repository variables). An empty or missing id is off. */
 export interface AnalyticsIds {

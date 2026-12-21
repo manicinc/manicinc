@@ -46,7 +46,8 @@ export const footerNavigationData: FooterSection[] = [
   {
     title: 'Company',
     links: [ /* ... your main company links ... */
-        { title: 'About Us', href: '/team' },
+        { title: 'About', href: '/about' },
+        { title: 'Team', href: '/team' },
         { title: 'Mission', href: '/mission' },
         { title: 'Process', href: '/process' },
         { title: 'FAQ', href: '/faq' },
@@ -56,6 +57,7 @@ export const footerNavigationData: FooterSection[] = [
   {
     title: 'Legal',
     links: [ /* ... your legal links ... */
+        { title: 'Editorial Policy', href: '/editorial-policy' },
         { title: 'Privacy Policy', href: '/privacy' },
         { title: 'Terms of Service', href: '/terms' },
     ],
@@ -78,6 +80,7 @@ export const blogFooterNavigationData: FooterSection[] = [
   {
     title: 'Through the Mirror', // The specific title you wanted
     links: [
+      { title: 'About Manic Agency', href: '/about' },
       { title: 'Contribute', href: '/blog/tutorials/contribute' },
       { title: 'Agency Home', href: '/' }, // Link back to main site
     ],
@@ -91,6 +94,7 @@ export const blogFooterNavigationData: FooterSection[] = [
   {
     title: 'Legal', // Keep legal section consistent
     links: [
+      { title: 'Editorial Policy', href: '/editorial-policy' },
       { title: 'Privacy Policy', href: '/privacy' },
       { title: 'Terms of Service', href: '/terms' },
     ],

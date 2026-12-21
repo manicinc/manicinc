@@ -108,8 +108,8 @@ import { createWinstonCompatible } from 'magiclogger';
 const logger = createWinstonCompatible({ verbose: true });
 ```
 
-## Coming Soon!
+## Open Source Release
 
-MagicLogger is currently in development and will be available soon. Stay tuned for its release!
+MagicLogger ships on GitHub and npm with universal TypeScript support across modern browsers and Node.js runtimes.
 
 Built with ❤️ by [Manic Agency](https://manic.agency) - We do experimental design & development

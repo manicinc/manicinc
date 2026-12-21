@@ -158,7 +158,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                 {/* SHARP "COMING SOON" Overlay - Renders on top of blurred content for drafts */}
                 {isDraft && (
                     <div className="draft-coming-soon-overlay">
-                         <span className="draft-coming-soon-text">COMING SOON</span>
+                         <span className="draft-coming-soon-text">INTERNAL R&amp;D</span>
                     </div>
                 )}
 
@@ -198,7 +198,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   )}
                   {/* Add placeholder if no description and draft */}
                   {isDraft && !activeProject.description && (
-                    <p className="slide-description placeholder-text">Description coming soon.</p>
+                    <p className="slide-description placeholder-text">Internal R&amp;D summary.</p>
                   )}
 
                   {/* **FIXED:** Always render Metrics wrapper */}

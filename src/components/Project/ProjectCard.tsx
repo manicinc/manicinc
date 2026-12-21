@@ -25,7 +25,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const isDraft = draft === true;
   const hasGithub = !!github;
   const isOpenSource = hasGithub;
-  const displayStatus = !isDraft && (status === 'ongoing' || status === 'concept' || status === 'coming-soon') ? status : null;
+  const displayStatus = !isDraft && (status === 'ongoing' || status === 'concept' || status === 'archived' || status === 'coming-soon') ? status : null;
+  const statusLabel = displayStatus === 'coming-soon' ? 'internal R&D' : displayStatus === 'archived' ? 'archived lab' : displayStatus ? displayStatus.replace('-', ' ') : null;
+  const statusSlug = displayStatus === 'coming-soon' ? 'internal-rd' : displayStatus;
   const projectYear = date ? new Date(date).getFullYear() : null;
   const githubStars = hasGithub ? getStatValue(project, 'Stars') : 0;
   const githubForks = hasGithub ? getStatValue(project, 'Forks') : 0;
@@ -40,7 +42,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       href={linkUrl}
       prefetch={false}
       className={`project-card-link group ${isDraft ? 'is-draft-link' : ''}`}
-      title={isDraft ? `${title} (Coming Soon)` : `View project: ${title}`}
+      title={isDraft ? `${title} (Internal R&D)` : `View project: ${title}`}
       aria-disabled={isDraft}
       onClick={(e) => { if (isDraft) e.preventDefault(); }}
       tabIndex={isDraft ? -1 : 0}
@@ -60,7 +62,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         {/* COMING SOON Overlay - Rendered only for drafts, positioned absolutely */}
          {isDraft && (
              <div className="draft-coming-soon-overlay">
-                 <span className="draft-coming-soon-text">COMING SOON</span>
+                 <span className="draft-coming-soon-text">INTERNAL R&amp;D</span>
              </div>
          )}
 
@@ -82,7 +84,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                  <div className="card-meta">
                      {category && <span className="category-tag">{category}</span>}
                      {projectYear && <span className="year-tag">{projectYear}</span>}
-                     {displayStatus && <span className={`status-chip status-${displayStatus}`}>{displayStatus.replace('-', ' ')}</span>}
+                     {displayStatus && statusLabel && <span className={`status-chip status-${statusSlug}`}>{statusLabel}</span>}
                  </div>
                  <h3 className={`project-title ${!isDraft ? 'text-shadow-glow' : ''}`}>{title}</h3>
                  {/* Description */}
@@ -104,7 +106,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                  {/* Placeholder text specific for draft state */}
                  {isDraft && (
                      <div className="draft-content-placeholder">
-                         <p className="card-description placeholder">Description coming soon.</p>
+                         <p className="card-description placeholder">Internal R&amp;D summary.</p>
                      </div>
                  )}
              </div>

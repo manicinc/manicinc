@@ -11,7 +11,8 @@ const POSTS_DIR = path.join(process.cwd(), "posts"); // Your posts directory
 const IS_EXPORT = process.env.NEXT_EXPORT === 'true' || process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
 const USE_GIT_FALLBACK = !IS_EXPORT && process.env.USE_GIT_FALLBACK !== 'false'; // Disable in export/CI unless explicitly enabled
 const GIT_TIMEOUT_MS = Number(process.env.GIT_TIMEOUT_MS ?? '1500');
-const DEFAULT_AUTHOR_NAME = "Manic Agency"; // Default author name
+const DEFAULT_AUTHOR_NAME = "Johnny Dunn"; // Default human author for non-synthetic engineering articles
+const SYNTHETIC_AUTHOR_NAME = "Manic Agents"; // Default label for /blog/synthetic persona experiments
 
 // --- Helper Functions ---
 
@@ -60,26 +61,33 @@ export function calculateReadingTime(content: string | undefined): number {
  * @param gitAuthorName Fallback author name from Git.
  * @returns AuthorInfo object.
  */
-function parseAuthorInfo(frontmatterData: any, gitAuthorName: string | null): AuthorInfo {
-    const defaultAuthor: AuthorInfo = { name: DEFAULT_AUTHOR_NAME };
+function parseAuthorInfo(frontmatterData: any, gitAuthorName: string | null, category?: string): AuthorInfo {
+    const isSynthetic = (category || '').toLowerCase() === 'synthetic';
+    const defaultAuthor: AuthorInfo = isSynthetic
+        ? { name: SYNTHETIC_AUTHOR_NAME }
+        : { name: DEFAULT_AUTHOR_NAME };
     const authorData = frontmatterData?.author;
 
     if (typeof authorData === 'object' && authorData !== null && authorData.name) {
-        // If frontmatter provides an author object with a name, use it
+        const rawName = String(authorData.name).trim();
+        if (!isSynthetic && /^Manic Agen/i.test(rawName)) {
+            return defaultAuthor;
+        }
         return {
-            name: String(authorData.name),
+            name: rawName,
             avatarUrl: typeof authorData.avatarUrl === 'string' ? authorData.avatarUrl : undefined,
             bio: typeof authorData.bio === 'string' ? authorData.bio : undefined,
             githubUsername: typeof authorData.githubUsername === 'string' ? authorData.githubUsername : undefined,
         };
     } else if (typeof authorData === 'string' && authorData.trim()) {
-        // If frontmatter provides just a name string
-        return { name: authorData.trim() };
-    } else if (gitAuthorName) {
-        // Fallback to Git author name
+        const rawName = authorData.trim();
+        if (!isSynthetic && /^Manic Agen/i.test(rawName)) {
+            return defaultAuthor;
+        }
+        return { name: rawName };
+    } else if (gitAuthorName && !/^Manic Agen/i.test(gitAuthorName)) {
         return { name: gitAuthorName };
     } else {
-        // Final fallback
         return defaultAuthor;
     }
 }
@@ -184,7 +192,7 @@ export function getAllPosts(): BlogPost[] {
 
                         // --- Author & Contributor Parsing ---
                         const gitAuthorName = getGitLastCommitInfo(filePath, '%an');
-                        const authorInfo = parseAuthorInfo(data, gitAuthorName);
+                        const authorInfo = parseAuthorInfo(data, gitAuthorName, categoryFromFile);
                         const contributorsInfo = parseContributors(data);
 
                         // --- Other Fields ---
