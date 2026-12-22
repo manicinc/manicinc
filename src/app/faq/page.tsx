@@ -33,7 +33,7 @@ const faqData = [
   },
   {
     question: "How do I stay updated on your latest developments?",
-    answer: "Follow our blog at manic.agency/blog for the latest insights and updates. You can also join our Discord community, follow us on social media, or subscribe to our newsletter for regular updates about new features and releases."
+    answer: "Follow our blog at manic.agency/blog for the latest insights and updates. You can also follow us on social media, or subscribe to our newsletter for regular updates about new features and releases."
   },
   {
     question: "What technologies do you primarily work with?",
@@ -90,14 +90,6 @@ export default function FAQPage() {
               className="px-6 py-3 bg-[var(--accent-primary)] text-[var(--bg-primary)] font-semibold rounded-lg hover:opacity-90 transition-opacity"
             >
               Contact Us
-            </a>
-            <a
-              href="https://discord.gg/DzNgXdYm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 border-2 border-[var(--accent-primary)] text-[var(--accent-primary)] font-semibold rounded-lg hover:bg-[var(--accent-primary)] hover:text-[var(--bg-primary)] transition-all"
-            >
-              Join Discord
             </a>
           </div>
         </div>
