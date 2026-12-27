@@ -1,0 +1,345 @@
+{
+  "snapshotDate": "2026-12-27",
+  "org": {
+    "login": "manicinc",
+    "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+    "html_url": "https://github.com/manicinc",
+    "name": "Manic Agency",
+    "bio": "Independent software engineering, AI systems, and product design studio.",
+    "blog": "https://manic.agency",
+    "followers": 5,
+    "following": 0,
+    "public_repos": 6,
+    "total_public_repos": 9,
+    "location": "Henderson, NV \u00b7 Los Angeles, CA",
+    "twitter_username": "manicagency"
+  },
+  "repositories": [
+    {
+      "id": 1132573352,
+      "name": "synthstack",
+      "full_name": "manicinc/synthstack",
+      "html_url": "https://github.com/manicinc/synthstack",
+      "description": "Community Edition TypeScript and Vue application starter with modular service templates.",
+      "homepage": "https://synthstack.app",
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "language": "TypeScript",
+      "topics": [
+        "typescript",
+        "starter",
+        "fullstack"
+      ],
+      "updated_at": "2026-01-23T04:19:03Z",
+      "created_at": "2026-01-12T06:39:55Z",
+      "pushed_at": "2026-12-27T05:00:29Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "archived": false,
+      "size": 11557,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 957068992,
+      "name": "logomaker",
+      "full_name": "manicinc/logomaker",
+      "html_url": "https://github.com/manicinc/logomaker",
+      "description": "Zero-dependency browser and desktop vector logo playground with lazy font-chunk loading and SVG/PNG export.",
+      "homepage": "https://manicinc.github.io/logomaker/",
+      "stargazers_count": 15,
+      "watchers_count": 15,
+      "forks_count": 4,
+      "open_issues_count": 0,
+      "language": "JavaScript",
+      "topics": [
+        "design",
+        "electron",
+        "logo",
+        "offline",
+        "typography"
+      ],
+      "updated_at": "2026-11-28T08:09:46Z",
+      "created_at": "2025-03-29T13:35:06Z",
+      "pushed_at": "2026-12-24T10:29:46Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "archived": false,
+      "size": 132991,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 968715593,
+      "name": "manicinc",
+      "full_name": "manicinc/manicinc",
+      "html_url": "https://github.com/manicinc/manicinc",
+      "description": "Static-exported Next.js engineering studio site, technical research blog, and automated browser accessibility/SEO harness.",
+      "homepage": "https://manic.agency",
+      "stargazers_count": 3,
+      "watchers_count": 3,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "TypeScript",
+      "topics": [
+        "agency-website",
+        "blog",
+        "seo-friendly"
+      ],
+      "updated_at": "2026-11-02T18:14:08Z",
+      "created_at": "2025-04-18T15:43:01Z",
+      "pushed_at": "2026-12-22T07:05:42Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "archived": false,
+      "size": 150637,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 962799720,
+      "name": "portapack",
+      "full_name": "manicinc/portapack",
+      "html_url": "https://github.com/manicinc/portapack",
+      "description": "CLI and Node.js bundler that packs HTML, CSS, JavaScript, images, and fonts into one self-contained offline HTML file.",
+      "homepage": "https://github.com/manicinc/portapack#readme",
+      "stargazers_count": 2,
+      "watchers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 0,
+      "language": "TypeScript",
+      "topics": [
+        "bundler",
+        "html",
+        "typescript"
+      ],
+      "updated_at": "2026-12-14T09:25:14Z",
+      "created_at": "2025-04-08T17:33:56Z",
+      "pushed_at": "2026-12-10T18:25:12Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "archived": false,
+      "size": 3616,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 1008480119,
+      "name": "magiclogger",
+      "full_name": "manicinc/magiclogger",
+      "html_url": "https://github.com/manicinc/magiclogger",
+      "description": "Zero-dependency structured and styled logger for Node.js and browsers with OpenTelemetry transport compatibility.",
+      "homepage": "https://magiclog.io",
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "TypeScript",
+      "topics": [
+        "logger",
+        "logging"
+      ],
+      "updated_at": "2026-11-03T02:33:51Z",
+      "created_at": "2025-06-25T15:53:54Z",
+      "pushed_at": "2026-12-05T07:37:40Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "archived": false,
+      "size": 8097,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 1442408279,
+      "name": ".github",
+      "full_name": "manicinc/.github",
+      "html_url": "https://github.com/manicinc/.github",
+      "description": "Default issue forms and pull request template for Manic Agency repositories",
+      "homepage": null,
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": null,
+      "topics": [],
+      "updated_at": "2026-11-02T02:21:31Z",
+      "created_at": "2026-11-02T02:05:14Z",
+      "pushed_at": "2026-11-02T02:21:27Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": null
+      },
+      "archived": false,
+      "size": 5,
+      "is_meta": true,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 1151123910,
+      "name": "wunderland-feedback-hub",
+      "full_name": "manicinc/wunderland-feedback-hub",
+      "html_url": "https://github.com/manicinc/wunderland-feedback-hub",
+      "description": "Human feedback discussions for Wunderland (GitHub-linked identity)",
+      "homepage": null,
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": null,
+      "topics": [],
+      "updated_at": "2026-02-06T05:17:25Z",
+      "created_at": "2026-02-06T04:39:59Z",
+      "pushed_at": "2026-02-06T05:17:22Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": null
+      },
+      "archived": false,
+      "size": 1,
+      "is_meta": true,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 1135299278,
+      "name": "synthstack-discussions",
+      "full_name": "manicinc/synthstack-discussions",
+      "html_url": "https://github.com/manicinc/synthstack-discussions",
+      "description": "Giscus comments and threads for synthstack.",
+      "homepage": null,
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": null,
+      "topics": [],
+      "updated_at": "2026-01-15T22:56:32Z",
+      "created_at": "2026-01-15T22:56:19Z",
+      "pushed_at": "2026-01-15T22:56:20Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": null
+      },
+      "archived": false,
+      "size": 0,
+      "is_meta": true,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    },
+    {
+      "id": 1006280371,
+      "name": "drug-wars",
+      "full_name": "manicinc/drug-wars",
+      "html_url": "https://github.com/manicinc/drug-wars",
+      "description": "Browser remake of the classic graphing-calculator market strategy game with local saves and zero tracking.",
+      "homepage": "https://manicinc.github.io/drug-wars/",
+      "stargazers_count": 0,
+      "watchers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "HTML",
+      "topics": [
+        "sim-games",
+        "text-game"
+      ],
+      "updated_at": "2025-07-08T12:01:25Z",
+      "created_at": "2025-06-21T22:38:14Z",
+      "pushed_at": "2025-07-08T12:01:22Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "url": null
+      },
+      "archived": false,
+      "size": 985,
+      "is_meta": false,
+      "owner": {
+        "login": "manicinc",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
+        "html_url": "https://github.com/manicinc"
+      }
+    }
+  ],
+  "ecosystemContributions": [
+    {
+      "name": "@framers/agentos",
+      "ownerLabel": "Framers Lab (Upstream Contribution)",
+      "description": "An open-source AgentOS runtime we contribute to for persistent multi-agent orchestration, guardrails, and schema-validated structured generation.",
+      "language": "TypeScript",
+      "license": "Apache-2.0 / MIT",
+      "repoUrl": "https://github.com/framerslab/agentos",
+      "homepage": "https://agentos.sh",
+      "topics": [
+        "ai-runtime",
+        "typescript",
+        "structured-outputs",
+        "agents"
+      ]
+    },
+    {
+      "name": "@framers/sql-storage-adapter",
+      "ownerLabel": "Framers Lab (Upstream Contribution)",
+      "description": "Cross-engine parameterized SQL migration and storage adapter running across local SQLite and production PostgreSQL.",
+      "language": "TypeScript",
+      "license": "MIT",
+      "repoUrl": "https://github.com/framerslab/sql-storage-adapter",
+      "homepage": "https://github.com/framerslab/sql-storage-adapter",
+      "topics": [
+        "sqlite",
+        "postgresql",
+        "typescript",
+        "sql"
+      ]
+    }
+  ]
+}
