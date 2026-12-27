@@ -409,8 +409,8 @@ async function run() {
         };
       });
       if (midState.y + 8 < midTarget) fail(posts[0], 'js-1440', `desktop blog scroll settled at ${Math.round(midState.y)}px below ${midTarget}px`);
-      if (midState.tocCount > 1 && midState.href === '#post-content-top') {
-        fail(posts[0], 'js-1440', 'desktop left sidebar TOC active link remained stuck on #post-content-top at 55% article scroll');
+      if (midState.tocCount > 1 && (!midState.href || midState.href === '#post-content-top')) {
+        fail(posts[0], 'js-1440', `desktop left sidebar TOC active link failed to advance (${midState.href || 'null'}) at 55% article scroll`);
       }
 
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

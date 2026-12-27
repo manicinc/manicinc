@@ -47,6 +47,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
     const isDesktopOpenRef = useRef<boolean>(true);
     const isPointerInSidebarRef = useRef<boolean>(false);
     const lastManualSidebarScrollRef = useRef<number>(0);
+    const programmaticSidebarScrollUntilRef = useRef<number>(0);
     const headingOffsetsRef = useRef<Array<{ id: string; top: number }>>([]);
 
     // Hydrate saved preferences after mount so SSR and initial hydration always match
@@ -137,8 +138,14 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
         const viewBottom = viewTop + container.clientHeight;
 
         if (offsetTopInContainer < viewTop + 16) {
+            if (typeof performance !== 'undefined') {
+                programmaticSidebarScrollUntilRef.current = performance.now() + 120;
+            }
             container.scrollTop = Math.max(0, offsetTopInContainer - 16);
         } else if (elemBottom > viewBottom - 16) {
+            if (typeof performance !== 'undefined') {
+                programmaticSidebarScrollUntilRef.current = performance.now() + 120;
+            }
             container.scrollTop = elemBottom - container.clientHeight + 16;
         }
     }, []);
@@ -363,6 +370,16 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
         }
     }, []);
 
+    const handleSidebarScroll = useCallback(() => {
+        if (typeof performance !== 'undefined') {
+            const now = performance.now();
+            if (now < programmaticSidebarScrollUntilRef.current) {
+                return;
+            }
+            lastManualSidebarScrollRef.current = now;
+        }
+    }, []);
+
     const renderTocList = useCallback(
         (listRef: React.RefObject<HTMLUListElement | null>) => (
             <ul className={`toc-list ${showNumbering ? 'numbered' : ''}`} ref={listRef}>
@@ -428,7 +445,8 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                 <div
                     className="sidebar-content"
                     ref={sidebarContentRef}
-                    onScroll={markManualSidebarScroll}
+                    onWheel={markManualSidebarScroll}
+                    onScroll={handleSidebarScroll}
                     onTouchMove={markManualSidebarScroll}
                 >
                     <div className="toc-navigation">

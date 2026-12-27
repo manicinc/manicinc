@@ -15,6 +15,13 @@ interface Props {
   projects: Project[];
 }
 
+// Helper to sanitize individual internal route segments
+const safePathSegment = (raw: string | undefined | null): string => {
+  if (!raw || typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  return trimmed ? encodeURIComponent(trimmed) : '';
+};
+
 // Helper to validate external http/https URLs before rendering anchor hrefs
 const safeExternalHref = (raw: string | undefined | null): string | null => {
   if (!raw || typeof raw !== 'string') return null;
@@ -151,7 +158,9 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   const imageSrc = activeProject.image || null;
   const thumbSrc = imageSrc ? cardThumb(imageSrc) : null;
   const resolvedImageSrc = imageSrc ? (!thumbFailed && thumbSrc ? thumbSrc : imageSrc) : null;
-  const linkUrl = `/projects/${activeProject.category?.toLowerCase()}/${activeProject.slug}`;
+  const categorySegment = safePathSegment(activeProject.category?.toLowerCase());
+  const slugSegment = safePathSegment(activeProject.slug);
+  const linkUrl = categorySegment && slugSegment ? `/projects/${categorySegment}/${slugSegment}` : null;
   const liveHref = !isDraft ? safeExternalHref(activeProject.link) : null;
   const githubHref = !isDraft ? safeExternalHref(activeProject.github) : null;
 
@@ -248,7 +257,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   {/* Action Buttons - Always shown, disabled via CSS/TSX for drafts or missing links */}
                   <div className="slide-actions">
                     {/* Only real links render: no disabled icon-only squares */}
-                    {!isDraft && (
+                    {!isDraft && linkUrl && (
                       <Link href={linkUrl} prefetch={false} className="slide-action slide-action-primary">
                         Case Study <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                       </Link>
