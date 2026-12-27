@@ -212,12 +212,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         .card-image-placeholder .ascii-art { font-size: 0.4rem; line-height: 1; color: var(--accent-primary); opacity: 0.5; max-width: 100%; max-height: 100%; overflow: hidden; }
 
         /* Card Content */
-        .card-content { padding: 0.4rem 0.6rem; flex-grow: 1; display: flex; flex-direction: column; gap: 0.2rem; }
-        .project-title { font-size: 1rem; line-height: 1.25; margin-bottom: 0.1rem; font-weight: 600; font-family: var(--font-display); color: var(--text-heading); }
+        .card-content { padding: 0.65rem 0.8rem 0.75rem; flex-grow: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+        .project-title { font-size: 1.125rem; line-height: 1.3; margin-bottom: 0.1rem; font-weight: 600; font-family: var(--font-display); color: var(--text-heading); }
         .card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.15rem; }
         .category-tag { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 5px; border-radius: 2px; background-color: var(--accent-primary); color: var(--bg-primary); border: 1px solid rgba(var(--bg-primary-rgb), 0.3); box-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.2); font-weight: 600; line-height: 1.2; }
         .year-tag { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; padding: 1px 4px; border-radius: 2px; background-color: rgba(var(--bg-tertiary-rgb), 0.6); color: var(--text-secondary); line-height: 1.2; }
-        .card-description { font-family: var(--font-body); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 0.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+        .card-description { font-family: var(--font-body); font-size: 0.9375rem; color: var(--text-primary); line-height: 1.5; margin-bottom: 0.35rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
 
         /* Stats */
         .card-stats { display: flex; gap: 0.4rem; margin: 0.15rem 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); flex-wrap: wrap; }

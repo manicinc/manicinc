@@ -58,10 +58,9 @@
   right: 1.8rem;
   top: 10rem;
   z-index: 100;
-  background-color: rgba(var(--bg-secondary-rgb), 0.9);
-  backdrop-filter: blur(4px);
+  background-color: var(--bg-secondary);
   color: var(--text-secondary);
-  border: 1px solid rgba(var(--bg-tertiary-rgb), 0.7);
+  border: 1px solid rgba(var(--bg-tertiary-rgb), 0.85);
   border-radius: 50%;
   width: 48px;
   height: 48px;

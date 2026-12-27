@@ -152,7 +152,7 @@ team:
 
 ## What is DomainHQ?
 
-DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **320,000+ recorded sales** and real-time market intelligence.
+DomainHQ is an **AI-powered domain sales intelligence platform** built for investors, brokers, and businesses acquiring domain names. Every valuation is backed by **320,000+ recorded sales** and real-time market intelligence.
 
 The domain aftermarket is a **$4+ billion industry** where pricing remains remarkably opaque. Traditional appraisal tools rely on outdated algorithms and ignore crucial context like brand sentiment, SEO value, and comparable sales patterns. DomainHQ changes that.
 
@@ -174,7 +174,7 @@ DomainHQ solves all of this with AI.
 
 ### 💰 AI Valuations with Comparables
 
-Our valuation engine doesn't just spit out a number—it shows its work.
+Our valuation engine shows its work on every estimate.
 
 - **Multi-Factor Analysis** — 50+ signals including TLD, length, keywords, brandability
 - **Historical Comparables** — See what similar domains actually sold for
@@ -257,7 +257,7 @@ Filter, sort, export. Build your own analysis.
 
 - **Portfolio Valuation** — Know what your holdings are actually worth
 - **Acquisition Research** — Find underpriced domains before others
-- **Exit Strategy** — Price domains to sell, not to sit
+- **Exit Strategy** — Price domains against comparable sales so listings clear
 
 ### For Domain Brokers
 
@@ -312,7 +312,7 @@ Traditional domain appraisals fail because they ignore context. Our AI model con
 4. **Market Timing** — What's hot in 2026 isn't what was hot in 2020
 5. **Brandability Scoring** — Pronounceable, memorable, defensible
 
-This isn't simple string matching. It's genuine natural language understanding applied to the domain aftermarket.
+The model reads each name by meaning and category, the way a buyer would, and prices it against comparable sales.
 
 ## Why We Built DomainHQ
 

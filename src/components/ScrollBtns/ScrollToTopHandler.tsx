@@ -1,51 +1,52 @@
-// src/components/ScrollToTopHandler.tsx
+// src/components/ScrollBtns/ScrollToTopHandler.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import ScrollToTop from './ScrollToTop';
 
 export default function ScrollToTopHandler() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const shownRef = useRef(false);
   const pathname = usePathname();
-  
-  // Check if the current page is a blog page
-  const isBlogPage = pathname?.startsWith('/blog') && !pathname?.endsWith("/blog");
-  
-  // Only show ScrollToTop on non-blog pages
+
+  const isBlogPage = Boolean(pathname?.startsWith('/blog') && !pathname?.endsWith('/blog'));
   const shouldShowButton = !isBlogPage;
-  
+
   useEffect(() => {
-    // Function to handle scroll event
-    const handleScroll = () => {
-      // Show button when user scrolls down 300px from the top
-      const scrollPosition = window.scrollY;
-      setShowBackToTop(scrollPosition > 300);
+    if (!shouldShowButton) return;
+
+    let rafId = 0;
+    const check = () => {
+      rafId = 0;
+      const next = window.scrollY > 300;
+      if (next !== shownRef.current) {
+        shownRef.current = next;
+        setShowBackToTop(next);
+      }
     };
-    
-    // Add scroll event listener
-    window.addEventListener('scroll', handleScroll);
-    
-    // Initial check
-    handleScroll();
-    
-    // Clean up event listener
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(check);
+      }
+    };
+
+    check();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
-  
-  // Function to scroll back to top
+  }, [shouldShowButton]);
+
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  
-  // Only render the component if we're not on a blog page
+
   if (!shouldShowButton) return null;
-  
+
   return (
     <ScrollToTop
       type="other"

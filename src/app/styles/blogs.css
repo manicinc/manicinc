@@ -79,28 +79,9 @@ html.dark {
    Global performance improvements
    ============================================ */
 
-/* Optimize scroll performance */
-.blog-layout-container,
-.blog-main-content-area,
+/* Keep scroll containers native without promoting multi-thousand-pixel layout wrappers onto separate GPU textures */
 .sidebar-content {
   -webkit-overflow-scrolling: touch;
-  will-change: scroll-position;
-}
-
-/* Optimize animations */
-.blog-card,
-.sort-button,
-.blog-category-filter,
-.blog-tag-filter {
-  will-change: transform;
-}
-
-/* Disable transitions during scroll for performance */
-.is-scrolling .blog-card,
-.is-scrolling .sort-button,
-.is-scrolling .blog-category-filter,
-.is-scrolling .blog-tag-filter {
-  transition: none !important;
 }
 
 /* ============================================

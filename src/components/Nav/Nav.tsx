@@ -21,56 +21,32 @@ export const Nav = () => {
     const isBlog = typeof pathname === 'string' && (pathname === '/blog' || pathname.startsWith('/blog/'));
     const isBlogPost = isBlog && pathname.split('/').filter(Boolean).length > 2;
 
-    // --- Scroll Detection for Nav Styling ---
+    // --- Scroll Detection for Nav Styling (rAF-throttled, zero redundant state updates) ---
     useEffect(() => {
         const threshold = navRef.current ? navRef.current.offsetHeight / 2 : 30;
         let lastIsScrolled = window.scrollY > threshold;
         setIsScrolled(lastIsScrolled);
+        let rafId = 0;
 
         const handleScroll = () => {
-            const newIsScrolled = window.scrollY > threshold;
-            if (newIsScrolled !== lastIsScrolled) {
-                lastIsScrolled = newIsScrolled;
-                setIsScrolled(newIsScrolled);
-            }
+            if (rafId) return;
+            rafId = window.requestAnimationFrame(() => {
+                rafId = 0;
+                const newIsScrolled = window.scrollY > threshold;
+                if (newIsScrolled !== lastIsScrolled) {
+                    lastIsScrolled = newIsScrolled;
+                    setIsScrolled(newIsScrolled);
+                }
+            });
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
 
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []); // Run only once on mount
-
-
-    // --- Vine Animation Scroll Logic ---
-     useEffect(() => {
-        const vineSvg = document.getElementById('blog-vine-svg');
-        if (!vineSvg) {
-            // console.warn("BlogVine SVG not found.");
-            return;
-        }
-        const handleVineScroll = () => {
-            if (!vineSvg) return;
-            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const currentScroll = window.scrollY;
-            const progress = scrollableHeight > 0 ? Math.max(0, Math.min(currentScroll / scrollableHeight, 1)) : 0;
-            requestAnimationFrame(() => {
-                vineSvg.style.setProperty('--scroll-progress', progress.toString());
-            });
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (rafId) window.cancelAnimationFrame(rafId);
         };
-
-        if (!isBlogPost) {
-            requestAnimationFrame(() => {
-               if (vineSvg) vineSvg.style.setProperty('--scroll-progress', '1');
-            });
-            return () => {};
-        } else {
-            window.addEventListener('scroll', handleVineScroll, { passive: true });
-            handleVineScroll();
-            return () => {
-                window.removeEventListener('scroll', handleVineScroll);
-            };
-        }
-    }, [isBlogPost]); // Re-run if isBlogPost changes
+    }, []);
 
     // --- Menu Toggle ---
     const toggleMenu = useCallback(() => setIsMenuOpen(prev => !prev), []);

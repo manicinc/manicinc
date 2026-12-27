@@ -286,12 +286,13 @@
   margin: 0;
   padding: 1.35rem 1.5rem;
   font-family: var(--font-mono);
-  font-size: 0.93rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.72;
   background: rgba(var(--bg-secondary-rgb), 0.5);
   color: var(--text-muted);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   overflow-x: auto;
+  white-space: pre;
 }
 
 .dark .code-block-placeholder {
