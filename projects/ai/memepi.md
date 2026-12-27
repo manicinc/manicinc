@@ -13,7 +13,7 @@ featured: true
 draft: false
 stats:
   - label: "One Finished Meme"
-    value: "3 units ($0.018)"
+    value: "3 units at most ($0.018)"
   - label: "Free Plan"
     value: "30 memes a month"
   - label: "Formats"
@@ -42,6 +42,6 @@ Name the audience you post to and record what you used. Ask for that audience ag
 
 ## For people and for programs
 
-The [Make page](https://memepi.io/make) does all of this in a browser. The [API](https://memepi.io/docs) does it from your own code, with one key and a price counted in units: one unit to find the pictures that fit a line, one to draw your words, and nothing for uploads, searches and lists. [Pricing](https://memepi.io/pricing) starts with a free plan of 30 finished memes a month.
+The [Make page](https://memepi.io/make) does all of this in a browser. The [API](https://memepi.io/docs) does it from your own code, with one key and a price counted in units: a finished meme takes 3 units at the most, and uploads, searches and lists take nothing. [Pricing](https://memepi.io/pricing) starts with a free plan of 30 finished memes a month.
 
 [Open memepi.io →](https://memepi.io)
