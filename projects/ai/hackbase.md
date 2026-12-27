@@ -296,7 +296,7 @@ Local semantic search powered by:
 - **SQLite-backed vector storage** for persistence
 - **Automatic document chunking** and indexing
 
-All your validation data, debate transcripts, and brainstorm sessions are indexed and searchable semantically—not just keyword matching.
+All your validation data, debate transcripts, and brainstorm sessions are indexed for vector and keyword search.
 
 ## Part of Super Cloud MCP
 

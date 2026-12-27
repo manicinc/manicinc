@@ -394,6 +394,25 @@ async function run() {
         return Math.round(nav.getBoundingClientRect().bottom - sb.getBoundingClientRect().top);
       });
       if (topOverlap > 1) fail(posts[0], 'js-1440', `blog sidebar overlaps top nav by ${topOverlap}px`);
+
+      // Scroll partway down and verify active TOC link advances beyond #post-content-top without yanking scroll back
+      const midTarget = await page.evaluate(() => Math.round(Math.max(0, document.documentElement.scrollHeight - innerHeight) * 0.55));
+      await page.evaluate((y) => window.scrollTo(0, y), midTarget);
+      await page.waitForTimeout(450);
+      const midState = await page.evaluate(() => {
+        const active = document.querySelector('.blog-sidebar .toc-link.active');
+        const tocCount = document.querySelectorAll('.blog-sidebar .toc-link').length;
+        return {
+          y: window.scrollY,
+          href: active ? active.getAttribute('href') : null,
+          tocCount,
+        };
+      });
+      if (midState.y + 8 < midTarget) fail(posts[0], 'js-1440', `desktop blog scroll settled at ${Math.round(midState.y)}px below ${midTarget}px`);
+      if (midState.tocCount > 1 && midState.href === '#post-content-top') {
+        fail(posts[0], 'js-1440', 'desktop left sidebar TOC active link remained stuck on #post-content-top at 55% article scroll');
+      }
+
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(800);
       const footerOverlap = await page.evaluate(() => {

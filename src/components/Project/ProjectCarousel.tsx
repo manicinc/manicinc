@@ -15,6 +15,20 @@ interface Props {
   projects: Project[];
 }
 
+// Helper to validate external http/https URLs before rendering anchor hrefs
+const safeExternalHref = (raw: string | undefined | null): string | null => {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+};
+
 // Helper to safely parse numeric stats (handles 'k', 'm', commas)
 const parseNumericStat = (value: string | number | undefined): number => {
   if (typeof value === 'number') return value;
@@ -138,6 +152,8 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   const thumbSrc = imageSrc ? cardThumb(imageSrc) : null;
   const resolvedImageSrc = imageSrc ? (!thumbFailed && thumbSrc ? thumbSrc : imageSrc) : null;
   const linkUrl = `/projects/${activeProject.category?.toLowerCase()}/${activeProject.slug}`;
+  const liveHref = !isDraft ? safeExternalHref(activeProject.link) : null;
+  const githubHref = !isDraft ? safeExternalHref(activeProject.github) : null;
 
   const handleImageLoad = () => setIsImageLoading(false);
   const handleImageError = () => {
@@ -237,13 +253,13 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                         Case Study <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                       </Link>
                     )}
-                    {activeProject.link && !isDraft && (
-                      <a href={activeProject.link} target="_blank" rel="noopener noreferrer" className="slide-action">
+                    {liveHref && (
+                      <a href={liveHref} target="_blank" rel="noopener noreferrer" className="slide-action">
                         <ExternalLink size={15} strokeWidth={2} aria-hidden="true" /> Open Live Product
                       </a>
                     )}
-                    {activeProject.github && !isDraft && (
-                      <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="slide-action">
+                    {githubHref && (
+                      <a href={githubHref} target="_blank" rel="noopener noreferrer" className="slide-action">
                         <Github size={15} strokeWidth={2} aria-hidden="true" /> Source Code
                       </a>
                     )}

@@ -22,23 +22,18 @@
   flex-grow: 1;
 }
 
-/* Post Container */
+/* Post Container — solid paper surface (no 15,000px backdrop-filter blur during scroll) */
 .blog-post-container {
   max-width: var(--blog-content-max-width, 900px);
   margin: 0 auto;
   padding: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 6vw, 5rem);
-  background-color: rgba(var(--bg-blog-paper-rgb), 0.95);
-  backdrop-filter: blur(8px);
+  background-color: var(--bg-blog-paper);
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 20px -8px var(--shadow-color),
-              0 20px 40px -20px rgba(var(--accent-primary-rgb), 0.15),
-              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 1;
   border: 1px solid rgba(var(--accent-highlight-rgb), 0.2);
-  background-image: linear-gradient(to bottom,
-                    rgba(var(--bg-blog-paper-rgb), 0.98) 0%,
-                    rgba(var(--bg-blog-paper-rgb), 0.95) 100%);
 }
 
 /* List Page Container */
@@ -67,18 +62,17 @@
   width: var(--sidebar-width);
   flex-shrink: 0;
   align-self: flex-start;
-  background: rgba(var(--bg-secondary-rgb), 0.95);
-  backdrop-filter: blur(10px);
+  background-color: var(--bg-secondary);
   border-right: 2px solid rgba(var(--accent-highlight-rgb), 0.3);
-  box-shadow: 5px 0 15px -5px var(--shadow-color),
+  box-shadow: 4px 0 12px -4px var(--shadow-color),
               inset -1px 0 0 rgba(var(--accent-primary-rgb), 0.2);
   overflow: hidden;
+  contain: layout paint;
   display: none;
   flex-direction: column;
   z-index: 90;
-  transition: width 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition: width 0.25s ease;
   opacity: 1;
-  transform: translateX(0);
 }
 
 @media (min-width: 1024px) {
@@ -103,14 +97,14 @@
 
 /* Sidebar Header */
 .sidebar-header {
-  padding: 0.5rem;
-  border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.3);
-  background: rgba(var(--bg-secondary-rgb), 0.98);
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.28);
+  background-color: var(--bg-secondary);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: var(--sidebar-width-collapsed);
+  height: 48px;
   position: relative;
   overflow: hidden;
 }
@@ -137,18 +131,19 @@
   transform: scale(1.1);
 }
 
-/* Sidebar Content */
+/* Sidebar Content — overscroll-behavior-y: auto chains wheel scrolling smoothly to the article */
 .sidebar-content {
   padding: 0;
   flex-grow: 1;
   overflow-y: auto;
+  overscroll-behavior-y: auto;
   min-height: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--accent-muted1) transparent;
   position: relative;
   z-index: 2;
   opacity: 1;
-  transition: opacity 0.3s ease-out;
+  transition: opacity 0.2s ease-out;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -166,9 +161,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid rgba(var(--accent-muted1-rgb), 0.3);
-  background-color: transparent; /* Make header area transparent to blend with section */
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid rgba(var(--accent-muted1-rgb), 0.25);
+  background-color: transparent;
   flex-shrink: 0;
 }
 
@@ -200,15 +195,15 @@
 /* TOC List */
 .toc-list {
   list-style: none;
-  padding: 1.2rem 1rem 1.5rem 1rem;
+  padding: 0.75rem 0.85rem 1rem 0.85rem;
   margin: 0;
   counter-reset: toc-level-1;
 }
 
 .toc-item {
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.05rem;
   position: relative;
-  padding-left: calc(var(--level-indent, 0px) + 1.8rem);
+  padding-left: calc(var(--level-indent, 0px) + 1.65rem);
 }
 
 .toc-link {
@@ -216,12 +211,12 @@
   display: block;
   position: relative;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   text-decoration: none;
-  padding: 0.6rem 0.8rem;
+  padding: 0.4rem 0.65rem;
   border-radius: var(--radius-base);
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-  line-height: 1.6;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  line-height: 1.42;
   white-space: normal;
   border-left: 3px solid transparent;
   margin-left: -3px;
@@ -285,14 +280,14 @@
 
 /* Sidebar Footer */
 .sidebar-footer {
-  padding: 1rem 1rem 0.8rem;
+  padding: 0.65rem 0.85rem;
   margin-top: auto;
-  border-top: 1px dashed rgba(var(--text-muted-rgb), 0.5);
+  border-top: 1px dashed rgba(var(--text-muted-rgb), 0.45);
   flex-shrink: 0;
-  background-color: rgba(var(--bg-primary-rgb), 0.5);
+  background-color: var(--bg-secondary);
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.35rem;
   align-items: flex-start;
 }
 

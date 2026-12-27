@@ -152,7 +152,7 @@ team:
 
 ## What is DomainHQ?
 
-DomainHQ is an **AI-powered domain sales intelligence platform** that transforms how investors, brokers, and businesses approach domain acquisitions. Instead of guessing based on gut instinct, you get data-driven valuations backed by **320,000+ recorded sales** and real-time market intelligence.
+DomainHQ is an **AI-powered domain sales intelligence platform** built for investors, brokers, and businesses acquiring domain names. Every valuation is backed by **320,000+ recorded sales** and real-time market intelligence.
 
 The domain aftermarket is a **$4+ billion industry** where pricing remains remarkably opaque. Traditional appraisal tools rely on outdated algorithms and ignore crucial context like brand sentiment, SEO value, and comparable sales patterns. DomainHQ changes that.
 
@@ -257,7 +257,7 @@ Filter, sort, export. Build your own analysis.
 
 - **Portfolio Valuation** — Know what your holdings are actually worth
 - **Acquisition Research** — Find underpriced domains before others
-- **Exit Strategy** — Price domains to sell, not to sit
+- **Exit Strategy** — Price domains against comparable sales so listings clear
 
 ### For Domain Brokers
 

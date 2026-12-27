@@ -169,43 +169,119 @@ const CustomQuote: React.FC<CustomQuoteProps> = ({ children, attribution }) => {
 // === Syntax Highlighter Helpers ===
 // ==================================
 
-type PrismComponent = typeof import('react-syntax-highlighter')['Prism'] | null;
-type PrismStyle = Record<string, any> | null;
+type PrismComponent = typeof import('react-syntax-highlighter')['Prism'];
+type PrismThemes = { dark: Record<string, any>; light: Record<string, any> };
 
-const useLazySyntaxHighlighter = (shouldLoad: boolean, isDarkMode: boolean) => {
-    const [highlighter, setHighlighter] = useState<PrismComponent>(null);
-    const [style, setStyle] = useState<PrismStyle>(null);
+let cachedPrism: PrismComponent | null = null;
+let cachedThemes: PrismThemes | null = null;
+let prismLoadPromise: Promise<void> | null = null;
+
+function ensurePrismLoaded(): Promise<void> {
+    if (cachedPrism && cachedThemes) return Promise.resolve();
+    if (!prismLoadPromise) {
+        prismLoadPromise = Promise.all([
+            import('react-syntax-highlighter'),
+            import('react-syntax-highlighter/dist/esm/styles/prism'),
+        ])
+            .then(([{ Prism }, themeModule]) => {
+                cachedPrism = Prism;
+                cachedThemes = { dark: themeModule.coldarkDark, light: themeModule.prism };
+            })
+            .catch((error) => {
+                prismLoadPromise = null;
+                console.error('Failed to load syntax highlighter', error);
+            });
+    }
+    return prismLoadPromise;
+}
+
+interface MarkdownCodeBlockProps {
+    language: string;
+    codeString: string;
+    isDarkMode: boolean;
+}
+
+const MarkdownCodeBlock = React.memo(({ language, codeString, isDarkMode }: MarkdownCodeBlockProps) => {
+    const [ready, setReady] = useState<boolean>(() => Boolean(cachedPrism && cachedThemes));
 
     useEffect(() => {
-        if (!shouldLoad || (highlighter && style)) return;
-
+        if (cachedPrism && cachedThemes) {
+            if (!ready) setReady(true);
+            return;
+        }
         let cancelled = false;
+        const schedule =
+            typeof window !== 'undefined' && 'requestIdleCallback' in window
+                ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 600 })
+                : (cb: () => void) => setTimeout(cb, 120);
+        const cancelSchedule =
+            typeof window !== 'undefined' && 'cancelIdleCallback' in window
+                ? (id: any) => (window as any).cancelIdleCallback(id)
+                : (id: any) => clearTimeout(id);
 
-        const load = async () => {
-            try {
-                const [{ Prism }, themeModule] = await Promise.all([
-                    import('react-syntax-highlighter'),
-                    import('react-syntax-highlighter/dist/esm/styles/prism')
-                ]);
-
-                if (!cancelled) {
-                    setHighlighter(() => Prism);
-                    setStyle(isDarkMode ? themeModule.coldarkDark : themeModule.prism);
+        const handle = schedule(() => {
+            ensurePrismLoaded().then(() => {
+                if (!cancelled && cachedPrism && cachedThemes) {
+                    setReady(true);
                 }
-            } catch (error) {
-                console.error('Failed to load syntax highlighter', error);
-            }
-        };
-
-        load();
+            });
+        });
 
         return () => {
             cancelled = true;
+            cancelSchedule(handle);
         };
-    }, [shouldLoad, isDarkMode, highlighter, style]);
+    }, [ready]);
 
-    return { highlighter, style };
-};
+    const handleCopy = () =>
+        navigator.clipboard.writeText(codeString).catch((err) => console.error('Failed to copy code:', err));
+
+    const activeStyle = cachedThemes ? (isDarkMode ? cachedThemes.dark : cachedThemes.light) : null;
+
+    return (
+        <div className="code-block-wrapper">
+            <div className="code-block-header">
+                <span className="code-language">{language}</span>
+                <button
+                    type="button"
+                    className="code-copy-button"
+                    onClick={handleCopy}
+                    aria-label="Copy code to clipboard"
+                >
+                    <Copy size={14} />
+                </button>
+            </div>
+            {ready && cachedPrism && activeStyle ? (
+                React.createElement(cachedPrism, {
+                    style: activeStyle,
+                    language,
+                    PreTag: 'div',
+                    customStyle: {
+                        borderRadius: '0 0 var(--radius-lg) var(--radius-lg)',
+                        marginTop: 0,
+                        marginBottom: 0,
+                        padding: '1.35rem 1.5rem',
+                        border: 'none',
+                        background: 'transparent',
+                    },
+                    codeTagProps: {
+                        style: {
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.95rem',
+                            lineHeight: 1.72,
+                        },
+                    },
+                    children: codeString,
+                })
+            ) : (
+                <pre className="code-block-placeholder">
+                    <code>{codeString}</code>
+                </pre>
+            )}
+        </div>
+    );
+});
+MarkdownCodeBlock.displayName = 'MarkdownCodeBlock';
 
 
 
@@ -518,75 +594,7 @@ export function CustomMarkdownRenderer({ children: rawMarkdown, className = "" }
             }
 
             const language = match ? match[1] : 'text';
-            const wrapperRef = useRef<HTMLDivElement | null>(null);
-            const [isVisible, setIsVisible] = useState(false);
-
-            useEffect(() => {
-                const element = wrapperRef.current;
-                if (!element) return;
-
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                setIsVisible(true);
-                                observer.disconnect();
-                            }
-                        });
-                    },
-                    { rootMargin: '200px' }
-                );
-
-                observer.observe(element);
-                return () => observer.disconnect();
-            }, []);
-
-            const { highlighter, style } = useLazySyntaxHighlighter(isVisible, isDarkMode);
-            const handleCopy = () =>
-                navigator.clipboard.writeText(codeString).catch(err => console.error('Failed to copy code:', err));
-
-            return (
-                <div className="code-block-wrapper" ref={wrapperRef}>
-                    <div className="code-block-header">
-                        <span className="code-language">{language}</span>
-                        <button
-                            type="button"
-                            className="code-copy-button"
-                            onClick={handleCopy}
-                            aria-label="Copy code to clipboard"
-                        >
-                            <Copy size={14} />
-                        </button>
-                    </div>
-                    {highlighter && style ? (
-                        React.createElement(highlighter, {
-                            style,
-                            language,
-                            PreTag: 'div',
-                            customStyle: {
-                                borderRadius: '0 0 var(--radius-lg) var(--radius-lg)',
-                                marginTop: 0,
-                                marginBottom: 0,
-                                padding: '1.2rem 1.5rem',
-                                border: 'none',
-                                background: 'transparent'
-                            },
-                            codeTagProps: {
-                                style: {
-                                    fontFamily: 'var(--font-mono)',
-                                    fontSize: '0.95rem',
-                                    lineHeight: 1.7
-                                }
-                            },
-                            children: codeString
-                        })
-                    ) : (
-                        <pre className="code-block-placeholder">
-                            <code>{codeString}</code>
-                        </pre>
-                    )}
-                </div>
-            );
+            return <MarkdownCodeBlock language={language} codeString={codeString} isDarkMode={isDarkMode} />;
         },
 
         // Override 'img' for Custom Image Handling (Zoom, Effects, Borders, Captions)

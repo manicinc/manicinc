@@ -146,38 +146,21 @@ const formatBytes = (bytes: number, decimals = 1): string => {
 };
 
 /**
- * Converts a date/timestamp into a relative time string (e.g., "2 hrs ago", "3 mos ago").
- * @param date - The date string, number timestamp, or Date object.
- * @returns A relative time string, or "N/A" if the date is invalid.
+ * Formats a date/timestamp deterministically in UTC so SSR and client hydration always match.
  */
-const timeAgo = (date: string | number | Date | undefined): string => {
+const formatDateUTC = (date: string | number | Date | undefined): string => {
     if (!date) return 'N/A';
     try {
         const dateObj = new Date(date);
-        const seconds = Math.floor((new Date().getTime() - dateObj.getTime()) / 1000);
-
-        if (seconds < 0) return 'in the future'; // Handle future dates if necessary
-        if (seconds < 60) return `${seconds} sec ago`;
-
-        let interval = seconds / 31536000; // Years
-        if (interval >= 1) return `${Math.floor(interval)} yr${Math.floor(interval) > 1 ? 's' : ''} ago`;
-
-        interval = seconds / 2592000; // Months
-        if (interval >= 1) return `${Math.floor(interval)} mo${Math.floor(interval) > 1 ? 's' : ''} ago`;
-
-        interval = seconds / 86400; // Days
-        if (interval >= 1) return `${Math.floor(interval)} day${Math.floor(interval) > 1 ? 's' : ''} ago`;
-
-        interval = seconds / 3600; // Hours
-        if (interval >= 1) return `${Math.floor(interval)} hr${Math.floor(interval) > 1 ? 's' : ''} ago`;
-
-        interval = seconds / 60; // Minutes
-        if (interval >= 1) return `${Math.floor(interval)} min${Math.floor(interval) > 1 ? 's' : ''} ago`;
-
-        return `${Math.floor(seconds)} sec ago`;
-    } catch (error) {
-        console.error("Error parsing date for timeAgo:", error);
-        return "N/A";
+        if (Number.isNaN(dateObj.getTime())) return 'N/A';
+        return dateObj.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'UTC',
+        });
+    } catch {
+        return 'N/A';
     }
 };
 
@@ -475,8 +458,8 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                                              <div className="stat-item"><AlertTriangle size={15} className="icon text-orange-400"/><span>Open Issues:</span> <strong>{openIssues > 0 ? openIssues.toLocaleString() : '0'}</strong></div>
                                              <div className="stat-item"><ShieldCheck size={15} className="icon text-teal-400"/><span>License:</span> <strong>{license || 'N/A'}</strong></div>
                                              <div className="stat-item"><Layers size={15} className="icon text-indigo-400"/><span>Repo Size:</span> <strong>{repoSize > 0 ? formatBytes(repoSize * 1024) : '-'}</strong></div>
-                                             {createdAt && <div className="stat-item"><CalendarDays size={15} className="icon text-gray-400"/><span>Created:</span> <strong title={new Date(createdAt).toLocaleString()}>{timeAgo(createdAt)}</strong></div>}
-                                             {pushedAt && <div className="stat-item"><Activity size={15} className="icon text-gray-400"/><span>Last Push:</span> <strong title={new Date(pushedAt).toLocaleString()}>{timeAgo(pushedAt)}</strong></div>}
+                                             {createdAt && <div className="stat-item"><CalendarDays size={15} className="icon text-gray-400"/><span>Created:</span> <strong>{formatDateUTC(createdAt)}</strong></div>}
+                                             {pushedAt && <div className="stat-item"><Activity size={15} className="icon text-gray-400"/><span>Last Push:</span> <strong>{formatDateUTC(pushedAt)}</strong></div>}
                                              {githubMeta.homepage && <div className="stat-item sm:col-span-2 lg:col-span-1"><ExternalLink size={15} className="icon text-cyan-400"/><span>Homepage:</span> <strong><a href={githubMeta.homepage} target="_blank" rel="noopener noreferrer" className="link-hover">{githubMeta.homepage}</a></strong></div>}
 
                                              {/* Languages Section */}
