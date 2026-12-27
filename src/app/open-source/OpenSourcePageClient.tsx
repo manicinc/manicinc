@@ -266,7 +266,7 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
     for (const r of visiblePool) {
       if (r.language) langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
     }
-    const langs = [...langCounts.entries()]
+    const langs = Array.from(langCounts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([lang, count]) => ({
         kind: 'language' as const,
@@ -345,7 +345,7 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
       if (r.language) counts.set(r.language, (counts.get(r.language) || 0) + 1);
     }
     const denom = Math.max(1, visiblePool.filter((r) => r.language).length);
-    return [...counts.entries()]
+    return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1])
       .map(([lang, count]) => ({
         lang,
@@ -361,7 +361,7 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
         counts.set(t, (counts.get(t) || 0) + 1);
       }
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [visiblePool]);
 
   const toggleDetails = useCallback((id: number) => {
