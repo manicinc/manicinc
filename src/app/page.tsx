@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     ...pageMetadata({
         path: '/',
         absoluteTitle: true,
-        title: 'Manic Agency | AI Agency in Los Angeles',
-        description: 'Manic Agency designs and builds AI software, apps and websites: AI engineering, web and mobile development, design and data work, from Los Angeles.',
+        title: 'Manic Agency | Production AI Systems, Software & Web Apps',
+        description: 'We design, ship, and run production AI systems, live data terminals, and web and mobile software from Henderson, NV and Los Angeles, CA.',
     }),
     robots: {
         index: true,
@@ -48,10 +48,11 @@ async function getFeaturedItems(): Promise<HeroFeedItem[]> {
     const allPosts: BlogPost[] = getAllPosts();
     const allProjects: Project[] = getAllProjects();
 
-    // Filter posts: Check for 'featured' tag (case-insensitive) or a featured flag if your type has one
+    // Filter posts: Check for 'featured' tag (case-insensitive) or a featured flag, excluding drafts
     const featuredPosts = allPosts.filter(post =>
-        (post.tags && post.tags.map(t => t.toLowerCase()).includes('featured')) ||
-        (post as any).featured === true // Add this if your BlogPost type might have a 'featured' boolean
+        !post.draft &&
+        ((post.tags && post.tags.map(t => t.toLowerCase()).includes('featured')) ||
+        (post as any).featured === true)
     );
 
     // Filter projects: Check for featured flag and ensure not draft

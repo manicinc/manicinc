@@ -140,9 +140,9 @@ async function run() {
     const errors = [];
     page.on('pageerror', (e) => errors.push(`uncaught: ${String(e.message).slice(0, 160)}`));
     page.on('console', (m) => { if (m.type() === 'error' && /SyntaxError|Minified React error|Hydration/i.test(m.text())) errors.push(`console: ${m.text().slice(0, 160)}`); });
-    // Project pages carry their GitHub stats in the HTML: no visitor's browser calls the API.
+    // Project pages and Open Source carry their GitHub stats in the HTML: no visitor's browser calls the API.
     page.on('request', (r) => {
-      if (/^https:\/\/api\.github\.com\//.test(r.url()) && /^\/projects\/[^/]+\/[^/]+$/.test(route)) errors.push(`the browser called ${r.url().slice(0, 80)}`);
+      if (/^https:\/\/api\.github\.com\//.test(r.url()) && /^(\/open-source|\/projects\/[^/]+\/[^/]+)$/.test(route)) errors.push(`the browser called ${r.url().slice(0, 80)}`);
     });
     page.on('requestfailed', (r) => {
       const u = new URL(r.url());
@@ -403,6 +403,27 @@ async function run() {
         return Math.round(sb.getBoundingClientRect().bottom - footer.getBoundingClientRect().top);
       });
       if (footerOverlap > 1) fail(posts[0], 'js-1440', `blog sidebar overlaps footer by ${footerOverlap}px`);
+    });
+  }
+
+  // Open Source page: zero layout shift from build-time snapshot, L/R arrows on overflowing filter rail, and upstream section.
+  for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
+    await visit(ctx, '/open-source', mode, async (page) => {
+      await page.waitForTimeout(1500);
+      const osCheck = await page.evaluate(() => {
+        const cls = window.__cls || 0;
+        const rail = document.querySelector('[role="toolbar"][aria-label*="Filter" i]');
+        const leftBtn = document.querySelector('button[aria-label*="Scroll filter pills left" i]');
+        const rightBtn = document.querySelector('button[aria-label*="Scroll filter pills right" i]');
+        const overflows = rail ? rail.scrollWidth > rail.clientWidth + 2 : false;
+        const upstream = !!document.querySelector('#upstream-heading');
+        const cards = document.querySelectorAll('article').length;
+        return { cls, overflows, hasArrows: !!(leftBtn && rightBtn), upstream, cards };
+      });
+      if (osCheck.cls > 0.05) fail('/open-source', mode, `layout shift ${osCheck.cls.toFixed(3)} while loading (want 0.05 or less)`);
+      if (osCheck.overflows && !osCheck.hasArrows) fail('/open-source', mode, 'filter pill rail overflows horizontally without Left/Right carousel arrows');
+      if (!osCheck.upstream) fail('/open-source', mode, 'missing Upstream Ecosystem Contributions section');
+      if (osCheck.cards < 8) fail('/open-source', mode, `expected >= 8 package + upstream cards, found ${osCheck.cards}`);
     });
   }
 

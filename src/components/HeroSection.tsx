@@ -168,8 +168,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
         triggerQuoteChange(newQuote); // Trigger change + glitch
     }, [triggerQuoteChange]); // No need to depend on currentQuote anymore
 
-    // --- Terminal Logic ---
-    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setTerminalText(abbreviateText(files[currentIndex])); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; }; cycleToNextFile(); cycleIntervalRef.current = setInterval(cycleToNextFile, 6000); }, [featuredItems]);
+    // --- Terminal Logic (respects prefers-reduced-motion) ---
+    const startTitleCycle = useCallback(() => { if (cycleIntervalRef.current) clearInterval(cycleIntervalRef.current); if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); if (!featuredItems?.length) { setTerminalText(abbreviateText("feed_offline::no_items")); setIsDecryptingTerminal(false); return; } const files = featuredItems.map(item => { const typePrefix = item.type === 'blog' ? 'LOG' : 'PRJ'; const safeSlug = item.slug?.toLowerCase().replace(/[^a-z0-9_-]/g, '_') || 'unknown'; return `${typePrefix}_${safeSlug}.dat`; }); let currentIndex = 0; const cycleToNextFile = () => { if (decryptIntervalRef.current) clearInterval(decryptIntervalRef.current); setTerminalText(abbreviateText(files[currentIndex])); setIsDecryptingTerminal(false); currentIndex = (currentIndex + 1) % files.length; }; cycleToNextFile(); if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return; cycleIntervalRef.current = setInterval(cycleToNextFile, 6000); }, [featuredItems]);
     useEffect(() => {
         if (!mounted) return;
         const cleanup = () => {
@@ -191,7 +191,15 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     }, [mounted, featuredItems, startTitleCycle]);
 
     // --- Other Logic ---
-    const handleDecodeClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, urlPath: string | null, isDraft: boolean) => { if (isDraft || !urlPath) { e.preventDefault(); return; } e.preventDefault(); if (decryptingLink === urlPath) return; setDecryptingLink(urlPath); setTimeout(() => { router.push(urlPath); setTimeout(() => setDecryptingLink(null), 150); }, 400); }, [decryptingLink, router]);
+    // Let modified clicks (Cmd/Ctrl/Shift/middle-click) open tabs natively; navigate directly on normal primary clicks
+    const handleDecodeClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, urlPath: string | null, isDraft: boolean) => {
+        if (isDraft || !urlPath) { e.preventDefault(); return; }
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        if (decryptingLink === urlPath) return;
+        setDecryptingLink(urlPath);
+        router.push(urlPath);
+    }, [decryptingLink, router]);
     // Content is visible in the server HTML: no hide-until-hydration and no staggered fade-in.
     const animationClass = (_delay = 'delay-0') => '';
 
@@ -206,20 +214,55 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
 
             <div className="hero-container">
                 <div className="hero-content-main compact-top">
-                    {/* What the agency does, first, as the page's one h1. */}
-                    <h1 className="hero-headline">Manic Agency designs and builds AI software, apps and websites.</h1>
-                    <p className="mania-title mania-glitch-text">
-                        <span data-text="[ Mania-Driven Development ]">[ Mania-Driven Development ]</span>
+                    {/* Clear first-person team h1 passing the first-time-visitor test */}
+                    <h1 className="hero-headline">
+                        We design, ship, and run production AI systems, data terminals, and software products.
+                    </h1>
+                    <p className="hero-lead">
+                        Led by co-founders Johnny Dunn and Nathan Franc with our engineering team across Henderson and Los Angeles, we build client software from architecture to release alongside our own live platforms:{' '}
+                        <Link prefetch={false} href="/projects/ai/domainhq" className="hero-inline-link">DomainHQ.ai</Link>,{' '}
+                        <Link prefetch={false} href="/projects/ai/term-social" className="hero-inline-link">Term Social</Link>, and{' '}
+                        <Link prefetch={false} href="/projects/ai/aiwars" className="hero-inline-link">AIWars.TV</Link>.
                     </p>
-                    {/* Quote Display */}
-                    <div className={`quote-wrapper ${animationClass('delay-100')}`} onClick={handleQuoteClick} title="Click for another quote" >
-                        <p className={`quote-text ${glitchingQuote ? 'quote-glitch-active' : ''}`} data-text={currentQuote} > {currentQuote} </p>
-                    </div>
+                    <ul className="hero-proof-strip" aria-label="Production operating metrics">
+                        <li>
+                            <Link prefetch={false} href="/projects/ai/domainhq" className="hero-proof-chip">
+                                320k+ DomainHQ sales indexed
+                            </Link>
+                        </li>
+                        <li>
+                            <Link prefetch={false} href="/projects/ai/term-social" className="hero-proof-chip">
+                                25 live Term Social desks
+                            </Link>
+                        </li>
+                        <li>
+                            <Link prefetch={false} href="/projects/ai/aiwars" className="hero-proof-chip">
+                                148 persistent AI personas
+                            </Link>
+                        </li>
+                        <li>
+                            <Link prefetch={false} href="/team" className="hero-proof-chip">
+                                Senior engineers · team@manic.agency
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
-                {/* Terminal & Contact */}
+                {/* Terminal & Dual Conversion CTAs */}
                 <div className={`terminal-contact-row compact-row ${animationClass('delay-300')}`}>
                     <div className="terminal-container"> <div className="terminal-header"><div className="terminal-buttons"><div className="terminal-button red"></div><div className="terminal-button yellow"></div><div className="terminal-button green"></div></div><div className="terminal-label">{/* ACTIVE_FEED */} <span className="ellipsis-anim"></span></div></div> <div ref={terminalRef} className="terminal-text-area"><span className="terminal-prompt">{'>'}</span><span className={`terminal-text ${isDecryptingTerminal ? 'decrypting' : ''}`} data-text={terminalText}>{terminalText}</span><span className="terminal-cursor">_</span></div> <div className="terminal-scanline"></div> </div>
-                    <Link prefetch={false} href="/contact" className={`contact-btn ${animationClass('delay-350')} `}><span className="contact-btn-content">Establish Connection<ArrowUpRight className="contact-btn-icon" /></span><span className="contact-btn-glow"></span></Link>
+                    <div className="hero-cta-group">
+                        <Link prefetch={false} href="/contact" className={`contact-btn ${animationClass('delay-350')}`}>
+                            <span className="contact-btn-content">Start a Project<ArrowUpRight className="contact-btn-icon" aria-hidden="true" /></span>
+                            <span className="contact-btn-glow"></span>
+                        </Link>
+                        <Link prefetch={false} href="/projects" className="secondary-hero-btn">
+                            <span>View Shipped Systems</span>
+                            <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                        <Link prefetch={false} href="/open-source" className="tertiary-hero-link">
+                            Open Source
+                        </Link>
+                    </div>
                 </div>
                 {/* Featured Items */}
                  {displayItems.length > 0 && (
@@ -274,8 +317,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  )}
                  {/* Empty State */}
                  {(!displayItems || displayItems.length === 0) && mounted && ( <div className={`empty-state compact-area ${animationClass('delay-500')}`}><p>{/* NO FEATURED TRANSMISSIONS */}</p><p>[ Awaiting Signal Acquisition ]</p></div> )}
-                {/* Enter Archives Button */}
-                 <div className={`text-center mt-8 md:mt-10 ${animationClass('delay-700')}`}> <Link prefetch={false} href="/blog" className="rabbit-trail group"> <span className="rabbit-trail-text">Enter the Archives</span> <div className="rabbit-hole-animation"> <Rabbit size={18} className="rabbit-icon"/> <div className="rabbit-hole-wrapper"><div className="rabbit-hole-spiral"></div><div className="rabbit-hole-spiral spiral-2"></div><div className="rabbit-hole-spiral spiral-3"></div><div className="rabbit-hole-center"></div></div> </div> </Link> </div>
+                {/* Blog & Research Link */}
+                 <div className={`text-center mt-8 md:mt-10 ${animationClass('delay-700')}`}> <Link prefetch={false} href="/blog" className="rabbit-trail group"> <span className="rabbit-trail-text">Read Engineering Research &amp; Tutorials</span> <div className="rabbit-hole-animation"> <Rabbit size={18} className="rabbit-icon" aria-hidden="true"/> <div className="rabbit-hole-wrapper" aria-hidden="true"><div className="rabbit-hole-spiral"></div><div className="rabbit-hole-spiral spiral-2"></div><div className="rabbit-hole-spiral spiral-3"></div><div className="rabbit-hole-center"></div></div> </div> </Link> </div>
             </div> {/* End Container */}
            
 
@@ -356,9 +399,19 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                 text-align: center !important;
                 padding: 2rem 1rem !important;
                 }
-                 .hero-content-main.compact-top { margin-bottom: 1.5rem; margin-top: 0; text-align: center; }
-                 .hero-headline { font-family: var(--font-display); font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.15; font-weight: 700; color: var(--text-heading); max-width: 22ch; margin: 0 auto 0.75rem; letter-spacing: -0.01em; text-wrap: balance; }
-                 .hero-content-main .mania-title { margin-bottom: 1rem !important; }
+                 .hero-content-main.compact-top { margin-bottom: 1.4rem; margin-top: 0; text-align: center; padding: 0 1rem; max-width: 1120px; }
+                 .hero-headline { font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 3.1rem); line-height: 1.15; font-weight: 800; color: var(--text-heading); max-width: 26ch; margin: 0 auto 0.9rem; letter-spacing: -0.02em; text-wrap: balance; }
+                 .hero-lead { font-family: var(--font-body); font-size: clamp(1.125rem, 1.55vw, 1.25rem); line-height: 1.6; color: var(--text-primary); max-width: 68ch; margin: 0 auto 1.15rem; text-wrap: pretty; }
+                 .hero-inline-link { color: var(--accent-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; border-bottom: none; }
+                 .hero-inline-link:hover { color: var(--accent-highlight); }
+                 .hero-proof-strip { list-style: none; padding: 0; margin: 0 auto 0.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55rem; max-width: 1080px; }
+                 .hero-proof-chip { display: inline-flex; align-items: center; min-height: 38px; padding: 0.35rem 0.85rem; border-radius: 6px; border: 1px solid rgba(var(--accent-primary-rgb), 0.35); background: rgba(var(--bg-secondary-rgb), 0.82); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.35); transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+                 .hero-proof-chip:hover { border-color: var(--accent-highlight); color: var(--text-primary); background: rgba(var(--bg-tertiary-rgb), 0.92); transform: translateY(-1px); }
+                 .hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
+                 .secondary-hero-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.65rem 1.2rem; border-radius: 5px; border: 1.5px solid var(--accent-highlight); background: rgba(var(--bg-secondary-rgb), 0.85); color: var(--text-primary); font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+                 .secondary-hero-btn:hover { background: rgba(var(--accent-highlight-rgb), 0.14); border-color: var(--accent-primary); color: var(--text-primary); transform: translateY(-1px); }
+                 .tertiary-hero-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.65rem; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; border-bottom: none; }
+                 .tertiary-hero-link:hover { color: var(--accent-highlight); }
 
                 /* --- Minimal Quote Styling --- */
                  .quote-wrapper { display: block; margin-bottom: 1.5rem; cursor: pointer; background: none; border: none; padding: 0; user-select: none; max-width: 65ch; margin-left: auto; margin-right: auto; min-height: 1.6em; position: relative; text-align: center; }
@@ -395,10 +448,10 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                   @media (min-width: 768px) { .terminal-container { width: 400px; max-width: 400px; margin: 0; flex-shrink: 0; } }
                   .terminal-header { display: flex; align-items: center; height: 1.1rem; margin-bottom: 0.3rem; padding: 0 0.15rem; }
                   .terminal-buttons { display: flex; gap: 0.35rem; } .terminal-button { width: 0.55rem; height: 0.55rem; border-radius: 50%; opacity: 0.9; } .terminal-button.red { background-color: #ff5f57; } .terminal-button.yellow { background-color: #febc2e; } .terminal-button.green { background-color: #28c840; }
-                  .terminal-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-left: auto; opacity: 0.8; padding-right: 0.2rem; }
+                  .terminal-label { font-family: var(--font-mono); font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-left: auto; opacity: 0.85; padding-right: 0.2rem; }
                   .ellipsis-anim::after { content: '.'; animation: ellipsis-anim 1.5s infinite steps(3, end); display: inline-block; vertical-align: bottom; overflow: hidden; width: 1.2em; }
                   @keyframes ellipsis-anim { 0% { width: 0.3em; } 33% { width: 0.6em; } 66%, 100% { width: 0.9em; } }
-                  .terminal-text-area { display: flex; align-items: baseline; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.45; color: var(--accent-terminal-text, var(--accent-primary)); padding: 0.3rem 0.4rem 0.15rem 0.4rem; min-height: 1.9rem; width: 100%; overflow: hidden; background: rgba(var(--bg-primary-rgb), 0.3); border-radius: 2px; border: 1px solid rgba(var(--accent-terminal-border, var(--accent-secondary-rgb)), 0.2); }
+                  .terminal-text-area { display: flex; align-items: baseline; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.45; color: var(--accent-terminal-text, var(--accent-primary)); padding: 0.3rem 0.45rem 0.2rem 0.45rem; min-height: 2rem; width: 100%; overflow: hidden; background: rgba(var(--bg-primary-rgb), 0.3); border-radius: 2px; border: 1px solid rgba(var(--accent-terminal-border, var(--accent-secondary-rgb)), 0.2); }
                   .terminal-prompt { color: var(--accent-terminal-prompt, var(--accent-secondary)); margin-right: 0.3rem; flex-shrink: 0; }
                   .terminal-text { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; position: relative; vertical-align: baseline; }
                   /* Slowed from 0.08s to 0.4s and applied to text only (was triggering
@@ -410,12 +463,14 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                   @keyframes scan-anim { from { background-position: 0 0; } to { background-position: 0 70px; } }
                   @keyframes cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
                   @keyframes terminal-decrypt { 0% { filter: brightness(1.2) contrast(1.1); } 50% { filter: brightness(0.9) contrast(0.9) } 100% { filter: none; } }
-                  .contact-btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.6rem 1.3rem; border-radius: 4px; border: 1px solid var(--accent-primary); color: var(--bg-primary); background: linear-gradient(45deg, var(--accent-primary), var(--accent-highlight)); box-shadow: 2px 2px 0px rgba(var(--accent-primary-rgb), 0.6), 0 0 15px rgba(var(--accent-highlight-rgb), 0.2); transition: all 0.2s ease-out; text-decoration: none; position: relative; overflow: hidden; margin-top: 0.5rem; }
+                  .contact-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.65rem 1.35rem; border-radius: 5px; border: 1.5px solid var(--accent-primary); color: var(--bg-primary); background: var(--accent-primary); box-shadow: 2px 2px 0px rgba(var(--accent-primary-rgb), 0.45); transition: all 0.2s ease-out; text-decoration: none; position: relative; overflow: hidden; margin-top: 0; }
+                  :global(html.dark) .contact-btn, :global(html.dark) .contact-btn .contact-btn-content { color: var(--bg-primary) !important; }
                   @media (min-width: 768px) { .contact-btn { margin-top: 0; } }
                   .contact-btn-content { display: inline-flex; align-items: center; gap: 0.5rem; position: relative; z-index: 2; }
                   .contact-btn-icon { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
                   .contact-btn:hover .contact-btn-icon { transform: translateX(2px) translateY(-2px); }
-                  .contact-btn:hover { border-color: white; color: white; transform: translate(-1px, -1px); box-shadow: 3px 3px 0px rgba(var(--accent-primary-rgb), 0.8), 0 0 20px rgba(var(--accent-highlight-rgb), 0.4); background: linear-gradient(45deg, var(--accent-highlight), var(--accent-primary)); }
+                  .contact-btn:hover { border-color: var(--accent-highlight); color: var(--bg-primary); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px rgba(var(--accent-primary-rgb), 0.8), 0 0 20px rgba(var(--accent-highlight-rgb), 0.35); filter: brightness(1.06); }
+                  :global(html.dark) .contact-btn:hover, :global(html.dark) .contact-btn:hover .contact-btn-content { color: var(--bg-primary) !important; }
                   .contact-btn-glow { position: absolute; inset: -2px; z-index: 1; background: radial-gradient(circle, rgba(var(--accent-highlight-rgb), 0.5) 0%, transparent 70%); filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
                   .contact-btn:hover .contact-btn-glow { opacity: 0.6; }
 
@@ -484,8 +539,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  .holographic-card:hover { box-shadow: 0 10px 25px rgba(var(--shadow-color), 0.25), inset 0 0 8px rgba(var(--bg-primary-rgb), 0.1), 0 0 15px rgba(var(--accent-highlight-rgb), 0.1); transform: var(--card-transform, translateY(-3px)) scale(1.015); }
                  .card-header { padding: 0.3rem 0.5rem; display: flex; align-items: center; gap: 0.35rem; border-bottom: 1px solid rgba(var(--text-primary-rgb), 0.05); background: rgba(var(--bg-secondary-rgb), 0.25); }
                  .card-header .icon { width: 14px; height: 14px; flex-shrink: 0; } 
-                 .card-type-label { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; } 
-                 .card-category-badge { padding: 0.1rem 0.4rem; font-size: 0.78rem; font-weight: 600; border-radius: 3px; text-transform: capitalize; margin-left: auto; }
+                 .card-type-label { font-family: var(--font-mono); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.9; } 
+                 .card-category-badge { padding: 0.12rem 0.45rem; font-size: 0.875rem; font-weight: 600; border-radius: 3px; text-transform: capitalize; margin-left: auto; }
                  
                  .card-is-blog .card-header .icon { color: var(--accent-secondary); } .card-is-blog .card-category-badge { background-color: rgba(var(--accent-secondary-rgb), 0.2); color: var(--accent-secondary); border: 1px solid rgba(var(--accent-secondary-rgb), 0.3); }
                  .card-is-blog .card-image-container { border-color: rgba(var(--accent-secondary-rgb), 0.2); }
@@ -506,17 +561,17 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  .group:hover .card-image-container::after { opacity: 1; }
                  .draft-overlay { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(var(--bg-primary-rgb), 0.88); backdrop-filter: blur(1.5px); color: var(--accent-alert); text-align: center; font-family: var(--font-mono); opacity: 0; animation: fade-in-draft-overlay 0.4s ease forwards; border-top: 1px dashed rgba(var(--accent-alert-rgb), 0.4); }
                  @keyframes fade-in-draft-overlay { from { opacity: 0; } to { opacity: 1; } }
-                 .draft-overlay-text { font-size: 0.78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; text-shadow: 0 0 4px var(--accent-alert); }
-                 .draft-overlay-subtext { font-size: 0.78rem; opacity: 0.8; letter-spacing: 0.05em; }
-                 .card-content-area { padding: 0.6rem 0.7rem 0.7rem 0.7rem; flex-grow: 1; display: flex; flex-direction: column; }
-                 .card-title { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.35rem; font-weight: 600; color: var(--text-heading); }
-                 .card-title a { color: inherit; text-decoration: none; }
+                 .draft-overlay-text { font-size: 0.875rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; text-shadow: 0 0 4px var(--accent-alert); }
+                 .draft-overlay-subtext { font-size: 0.875rem; opacity: 0.85; letter-spacing: 0.04em; }
+                 .card-content-area { padding: 0.65rem 0.8rem 0.8rem 0.8rem; flex-grow: 1; display: flex; flex-direction: column; }
+                 .card-title { font-size: 1.08rem; line-height: 1.32; margin-bottom: 0.4rem; font-weight: 700; color: var(--text-heading); }
+                 .card-title a { color: inherit; text-decoration: none; border-bottom: none; }
                  .draft-title { color: var(--text-muted); }
-                 .card-excerpt { font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.6rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+                 .card-excerpt { font-size: 0.9375rem; line-height: 1.55; margin-bottom: 0.65rem; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
                  
                  .draft-excerpt { filter: blur(1.2px); opacity: 0.65; mask-image: none; -webkit-mask-image: none; color: var(--text-muted); }
-                 .card-link-wrapper { padding-top: 0.3rem; border-top: 1px solid rgba(var(--accent-primary-rgb), 0.1); text-align: right; margin-top: auto; }
-                 .decrypt-link { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-primary); transition: color 0.2s ease, letter-spacing 0.2s ease; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+                 .card-link-wrapper { padding-top: 0.4rem; border-top: 1px solid rgba(var(--accent-primary-rgb), 0.14); text-align: right; margin-top: auto; }
+                 .decrypt-link { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent-primary); transition: color 0.2s ease, letter-spacing 0.2s ease; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; border-bottom: none; }
                  .group\/link:hover .decrypt-link { color: var(--accent-highlight); letter-spacing: 0.07em; }
                  .decrypting-text { display: inline-flex; align-items: center; color: var(--accent-highlight); font-style: italic; }
                  .decrypt-spinner { width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; animation: spin 1s linear infinite; }
