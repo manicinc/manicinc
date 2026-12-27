@@ -286,12 +286,12 @@
     height: 24px !important;
   }
 
-  /* Mobile reading mode toggle: sit neatly beside mobile TOC button at bottom-left, never over article h1 */
+  /* Mobile reading mode toggle: sit neatly beside mobile TOC button at bottom-left, lifted above consent bar when shown */
   .reading-mode-toggle {
     width: 48px !important;
     height: 48px !important;
     left: 4.5rem !important;
-    bottom: 1rem !important;
+    bottom: calc(1rem + var(--consent-room, 0px)) !important;
     right: auto !important;
     top: auto !important;
   }

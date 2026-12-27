@@ -80,7 +80,8 @@ body {
 
 @media (max-width: 768px) {
   .ornate-back-to-top,
-  .mobile-toc-toggle-button {
+  .mobile-toc-toggle-button,
+  .reading-mode-toggle {
     bottom: calc(1rem + var(--consent-room, 0px)) !important;
   }
 }

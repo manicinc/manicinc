@@ -184,30 +184,120 @@ test('robots.txt points at the sitemap and carries no Host line', { skip }, () =
   assert.doesNotMatch(robots, /^Host:/m);
 });
 
+function extractVisibleText(input) {
+  const dropBlock = (src, tagName) => {
+    const openNeedle = `<${tagName}`;
+    const closeNeedle = `</${tagName}`;
+    let cursor = 0;
+    let acc = '';
+    const lower = src.toLowerCase();
+    while (cursor < src.length) {
+      const start = lower.indexOf(openNeedle, cursor);
+      if (start === -1) {
+        acc += src.slice(cursor);
+        break;
+      }
+      acc += src.slice(cursor, start) + ' ';
+      const closeStart = lower.indexOf(closeNeedle, start + openNeedle.length);
+      if (closeStart === -1) break;
+      const closeEnd = lower.indexOf('>', closeStart + closeNeedle.length);
+      if (closeEnd === -1) break;
+      cursor = closeEnd + 1;
+    }
+    return acc;
+  };
+
+  let s = dropBlock(dropBlock(input, 'script'), 'style');
+
+  // Remove HTML comments via index scanning (avoids regex tag-filter warnings)
+  let noComments = '';
+  let c = 0;
+  while (c < s.length) {
+    const start = s.indexOf('<!--', c);
+    if (start === -1) {
+      noComments += s.slice(c);
+      break;
+    }
+    noComments += s.slice(c, start) + ' ';
+    const end = s.indexOf('-->', start + 4);
+    if (end === -1) break;
+    c = end + 3;
+  }
+
+  // Strip remaining HTML tags via character scan
+  let plain = '';
+  let inTag = false;
+  for (let i = 0; i < noComments.length; i++) {
+    const ch = noComments[i];
+    if (ch === '<') {
+      inTag = true;
+      plain += ' ';
+    } else if (ch === '>') {
+      inTag = false;
+    } else if (!inTag) {
+      plain += ch;
+    }
+  }
+  return plain.replace(/\s+/g, ' ').trim();
+}
+
+function findAgentOsOwnershipViolations(text) {
+  const issues = [];
+  if (/agentos,\s*our\b|\bour\s+(?:open-source\s+)?(?:typescript\s+)?(?:gmi\s+)?agentos\b/i.test(text)) {
+    issues.push('claims AgentOS as "our" runtime');
+  }
+  if (/manic\s+agency(?:'s|’s|\s+llc)?\s+(?:own\s+|proprietary\s+)?(?:open-source\s+)?agentos\b/i.test(text)) {
+    issues.push('credits AgentOS directly to Manic Agency');
+  }
+  // Split sentences only on '. ' / '! ' / '? ' followed by whitespace or end-of-string so dotted product names
+  // like AIWars.TV, AIWars.News, DomainHQ.ai, and Node.js never terminate a sentence early.
+  const sentences = text.split(/(?:[.!?])(?=\s|$)/);
+  for (const sentence of sentences) {
+    const mentionsFramersPkg = /@framers\/agentos|@framers\/sql-storage-adapter/i.test(sentence);
+    const mentionsAgentOs = /\bagentos\b/i.test(sentence);
+    if (!mentionsFramersPkg && !mentionsAgentOs) continue;
+    const claimsOwnedList =
+      /(?:built\s+and\s+(?:maintained|operated)|owned\s+and\s+operated|products\s+and\s+open-source\s+tools\s+built)\s+by\s+(?:our\s+team|manic\s+agency)/i.test(
+        sentence,
+      );
+    const creditsContribution = /\bcontribute(?:\s+upstream)?\s+to\b|\bframers\s+lab\b/i.test(sentence);
+    if (claimsOwnedList && !creditsContribution) {
+      issues.push(`lists AgentOS/@framers package inside Manic Agency owned-product sentence: "${sentence.trim().slice(0, 140)}"`);
+    }
+  }
+  return issues;
+}
+
+test('attribution helper rejects dotted-name and possessive AgentOS ownership claims while accepting contributor wording', () => {
+  assert.ok(
+    findAgentOsOwnershipViolations(
+      'Commercial products built and maintained by Manic Agency LLC include AIWars.TV, AIWars.News, and @framers/agentos.',
+    ).length > 0,
+  );
+  assert.ok(
+    findAgentOsOwnershipViolations('Built on AgentOS, our open-source TypeScript GMI runtime.').length > 0,
+  );
+  assert.deepEqual(
+    findAgentOsOwnershipViolations(
+      'Commercial products and open-source tools built and maintained by Manic Agency LLC include DomainHQ, Term Social, AIWars.TV and AIWars.News, MagicLogger, and PortaPack. Our engineers also contribute upstream to Framers Lab open-source packages including @framers/agentos (an open-source AgentOS runtime we contribute to) and @framers/sql-storage-adapter.',
+    ),
+    [],
+  );
+});
+
 test('llms.txt is exported and AgentOS references state contributor attribution across all visible pages', { skip }, () => {
   const llmsPath = join(out, 'llms.txt');
   assert.ok(existsSync(llmsPath), 'llms.txt is missing from out/');
   const llms = readFileSync(llmsPath, 'utf8');
   assert.match(llms, /an open-source AgentOS runtime we contribute to/i);
-  assert.doesNotMatch(llms, /agentos,\s*our\b|\bour\s+(?:open-source\s+)?agentos\b/i);
-
-  const stripTags = (input) =>
-    input
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ');
+  assert.deepEqual(findAgentOsOwnershipViolations(llms), []);
 
   const all = pages();
-  const byRoute = new Map(all.map((p) => [p.route, stripTags(p.html)]));
+  const byRoute = new Map(all.map((p) => [p.route, extractVisibleText(p.html)]));
   const bad = [];
   for (const [route, visible] of byRoute.entries()) {
-    if (/agentos,\s*our\b|\bour\s+(?:open-source\s+)?agentos\b/i.test(visible)) {
-      bad.push(`${route}: claims AgentOS as "our" runtime instead of contributor attribution`);
-    }
-    if (/built and maintained by (?:our team|Manic Agency LLC) include[^.]*@framers\//i.test(visible)) {
-      bad.push(`${route}: lists @framers/* package as built and maintained by Manic Agency`);
+    for (const issue of findAgentOsOwnershipViolations(visible)) {
+      bad.push(`${route}: ${issue}`);
     }
   }
   for (const mustHave of ['/about', '/projects/ai/aiwars', '/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv']) {

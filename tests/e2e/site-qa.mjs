@@ -360,9 +360,13 @@ async function run() {
         const targetY = Math.round(totalH * ratio);
         await page.evaluate((yy) => window.scrollTo(0, yy), targetY);
         await page.waitForTimeout(ratio >= 0.9 ? 3500 : 700);
-        const curY = await page.evaluate(() => window.scrollY);
-        if (curY + 4 < maxSeen && !jumpedBack) {
-          jumpedBack = `scrollY dropped from ${Math.round(maxSeen)}px to ${Math.round(curY)}px at ${Math.round(ratio * 100)}% scroll`;
+        const { curY, currentMax } = await page.evaluate(() => ({
+          curY: window.scrollY,
+          currentMax: Math.max(0, document.documentElement.scrollHeight - innerHeight),
+        }));
+        const expectedFloor = Math.max(maxSeen, Math.min(targetY, currentMax));
+        if (curY + 8 < expectedFloor && !jumpedBack) {
+          jumpedBack = `scrollY settled at ${Math.round(curY)}px below expected ${Math.round(expectedFloor)}px at ${Math.round(ratio * 100)}% scroll`;
         }
         if (curY > maxSeen) maxSeen = curY;
       }

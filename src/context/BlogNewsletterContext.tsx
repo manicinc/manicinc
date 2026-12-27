@@ -1,7 +1,6 @@
 'use client';
 
-import React, { createContext, useContext } from 'react';
-import { useBlogNewsletterModal } from '@/hooks/useBlogNewsletterModal';
+import React, { createContext, useCallback, useContext, useMemo } from 'react';
 
 interface BlogNewsletterContextType {
   markAsSignedUp: () => void;
@@ -10,6 +9,7 @@ interface BlogNewsletterContextType {
   neverShowAgain: () => void;
 }
 
+const noop = () => {};
 const BlogNewsletterContext = createContext<BlogNewsletterContextType | null>(null);
 
 export function useBlogNewsletterContext() {
@@ -25,15 +25,28 @@ interface BlogNewsletterProviderProps {
 }
 
 export function BlogNewsletterProvider({ children }: BlogNewsletterProviderProps) {
-  const { showModal, closeModal, neverShowAgain, markAsSignedUp } = useBlogNewsletterModal();
+  const markAsSignedUp = useCallback(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('manic_blog_newsletter_subscribed', 'true');
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  const value = useMemo<BlogNewsletterContextType>(
+    () => ({
+      markAsSignedUp,
+      showModal: false,
+      closeModal: noop,
+      neverShowAgain: noop,
+    }),
+    [markAsSignedUp],
+  );
 
   return (
-    <BlogNewsletterContext.Provider value={{
-      markAsSignedUp,
-      showModal,
-      closeModal,
-      neverShowAgain
-    }}>
+    <BlogNewsletterContext.Provider value={value}>
       {children}
     </BlogNewsletterContext.Provider>
   );

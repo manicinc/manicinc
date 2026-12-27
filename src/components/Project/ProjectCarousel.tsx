@@ -71,16 +71,19 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   const [[activeIndex, direction], setActiveIndexState] = useState<[number, number]>([0, 0]);
   const [hasMoreThanOne, setHasMoreThanOne] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true); // Track image load state
+  const [thumbFailed, setThumbFailed] = useState(false);
 
-  // Keep initial slide deterministic (index 0) so the server-rendered priority LCP image never swaps on hydration
+  // Keep initial slide deterministic (index 0) for LCP, and clamp activeIndex if projects shrink
   useEffect(() => {
     setHasMoreThanOne(projects.length > 1);
+    setActiveIndexState((prev) => (projects.length > 0 && prev[0] >= projects.length ? [0, 0] : prev));
   }, [projects]);
 
-  // Reset image loading state when index changes
+  // Reset image loading and thumbnail fallback state when slide changes
   useEffect(() => {
     setIsImageLoading(true);
-  }, [activeIndex]);
+    setThumbFailed(false);
+  }, [activeIndex, projects]);
 
   // Pagination logic
   const paginate = useCallback((newDirection: number) => {
@@ -123,7 +126,8 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   }
 
 
-  const activeProject = projects[activeIndex];
+  const safeIndex = Math.min(activeIndex, projects.length - 1);
+  const activeProject = projects[safeIndex];
   if (!activeProject) return null;
 
   const isDraft = activeProject.draft === true;
@@ -131,10 +135,19 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   const stars = getStatValue(activeProject, 'Stars');
   const forks = getStatValue(activeProject, 'Forks');
   const imageSrc = activeProject.image || null;
+  const thumbSrc = imageSrc ? cardThumb(imageSrc) : null;
+  const resolvedImageSrc = imageSrc ? (!thumbFailed && thumbSrc ? thumbSrc : imageSrc) : null;
   const linkUrl = `/projects/${activeProject.category?.toLowerCase()}/${activeProject.slug}`;
 
   const handleImageLoad = () => setIsImageLoading(false);
-  const handleImageError = () => { setIsImageLoading(false); console.error(`Failed to load carousel image: ${imageSrc}`); };
+  const handleImageError = () => {
+    if (!thumbFailed && thumbSrc && thumbSrc !== imageSrc) {
+      setThumbFailed(true);
+      return;
+    }
+    setIsImageLoading(false);
+    console.error(`Failed to load carousel image: ${imageSrc}`);
+  };
 
   return (
     <div className="project-carousel-wrapper">
@@ -162,9 +175,9 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                 {/* Media Preview Area - Content inside gets blurred via CSS if draft */}
                 <div className="media-preview">
                   {/* Render image or placeholder regardless of draft status */}
-                  {imageSrc ? (
+                  {resolvedImageSrc ? (
                     <div className={`media-box ${isImageLoading ? 'loading' : ''}`}>
-                      <Image src={cardThumb(imageSrc) || imageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'cover' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={activeIndex === 0} fetchPriority={activeIndex === 0 ? 'high' : 'auto'} loading={activeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
+                      <Image src={resolvedImageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'cover' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={safeIndex === 0} fetchPriority={safeIndex === 0 ? 'high' : 'auto'} loading={safeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
                       {isImageLoading && <div className="media-loader"></div>}
                     </div>
                   ) : (
