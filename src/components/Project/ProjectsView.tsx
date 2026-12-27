@@ -45,11 +45,8 @@ export default function ProjectsView({
                     <div className="container mx-auto max-w-4xl px-4 sm:px-6 relative z-10">
                         <div className="text-center">
                             <h1 className="projects-title">
-                                Our Works<span className="accent-dot">.</span>
+                                Projects &amp; Shipped Systems<span className="accent-dot">.</span>
                             </h1>
-                            {/* <p className="projects-subtitle projects-subtitle-glitch" data-text="Experimental projects combining AI, creative coding, and emerging technologies"> */}
-                                {/* Experimental projects combining AI, creative coding, and emerging technologies */}
-                            {/* </p> */}
                         </div>
                     </div>
                 </section>

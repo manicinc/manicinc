@@ -35,7 +35,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
     return (
         <div
             id={id} // Use the id prop here
-            className={`${styles.mobileMenuWrapper} xl:hidden ${ // Changed breakpoint to xl
+            className={`${styles.mobileMenuWrapper} lg:hidden ${
                 isMenuOpen ? styles.mobileMenuOpen : ''
             }`}
             // Apply inert attribute when closed for accessibility
@@ -72,14 +72,19 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
                         </>
                     )}
 
-                    {/* --- ABOUT LINK REMOVED as requested --- */}
-
-                    {/* --- Blog Link (Always Shown) --- */}
+                    {/* --- Blog & About Links (Always Shown) --- */}
                     <Link href="/blog" legacyBehavior>
-                        <a className={`${styles.mobileNavLink} ${isActivePath('/blog') && !isActivePath('/blog/tutorials/contribute') ? styles.navActive : ''}`}
+                        <a className={`${styles.mobileNavLink} ${isActivePath('/blog') ? styles.navActive : ''}`}
                            data-nav-id="blog"
                            onClick={closeAndNavigate}>
                              <span>Blog</span>
+                        </a>
+                    </Link>
+                    <Link href="/about" legacyBehavior>
+                        <a className={`${styles.mobileNavLink} ${isActivePath('/about') ? styles.navActive : ''}`}
+                           data-nav-id="about"
+                           onClick={closeAndNavigate}>
+                             <span>About</span>
                         </a>
                     </Link>
 

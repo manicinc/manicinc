@@ -53,16 +53,18 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ toc }) => {
     return () => { observedElements.forEach(el => currentObserver?.unobserve(el)); currentObserver?.disconnect(); };
   }, [toc]);
 
-  // Auto-scroll Active Link into View
+  // Auto-scroll Active Link inside the TOC container only (never window)
    useEffect(() => {
-     if (activeSlug && tocContainerRef.current) {
-       const activeLink = tocContainerRef.current.querySelector<HTMLAnchorElement>(`a[href="#${activeSlug}"]`);
-       if (activeLink) {
-           const containerRect = tocContainerRef.current.getBoundingClientRect();
-           const linkRect = activeLink.getBoundingClientRect();
-           const isVisible = linkRect.top >= containerRect.top && linkRect.bottom <= containerRect.bottom;
-           if (!isVisible) { activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-       }
+     const container = tocContainerRef.current;
+     if (!activeSlug || !container) return;
+     const activeLink = container.querySelector<HTMLAnchorElement>(`a[href="#${CSS.escape(activeSlug)}"]`);
+     if (!activeLink) return;
+     const containerRect = container.getBoundingClientRect();
+     const linkRect = activeLink.getBoundingClientRect();
+     if (linkRect.top < containerRect.top + 8) {
+       container.scrollTop -= (containerRect.top + 8 - linkRect.top);
+     } else if (linkRect.bottom > containerRect.bottom - 8) {
+       container.scrollTop += (linkRect.bottom - (containerRect.bottom - 8));
      }
    }, [activeSlug]);
 

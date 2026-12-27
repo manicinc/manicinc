@@ -43,16 +43,6 @@ export default function DirectThemeToggle({ className = '', size = 'md' }: Theme
     }, 350);
   };
 
-  // SSR placeholder
-  if (!mounted) {
-    return (
-      <div
-        className={`${buttonSize} flex items-center justify-center bg-transparent ${className}`}
-        aria-hidden="true"
-      />
-    );
-  }
-
   return (
     <div className={`relative ${className}`}>
       <button
@@ -62,15 +52,22 @@ export default function DirectThemeToggle({ className = '', size = 'md' }: Theme
                     focus:outline-none transition-all duration-300
                     theme-toggle relative overflow-hidden z-10
                     hover:shadow-md hover:border-accent-primary`}
-        aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={mounted ? (isDarkMode ? "Switch to light mode" : "Switch to dark mode") : "Toggle color theme"}
         disabled={isTransitioning}
         type="button"
       >
         {!isTransitioning ? (
-          isDarkMode ? (
-            <Zap className={`${iconSize} text-accent-primary`} />
+          mounted ? (
+            isDarkMode ? (
+              <Zap className={`${iconSize} text-accent-primary`} />
+            ) : (
+              <ZapOff className={`${iconSize} text-accent-highlight`} />
+            )
           ) : (
-            <ZapOff className={`${iconSize} text-accent-highlight`} />
+            <>
+              <Zap className={`${iconSize} text-accent-primary theme-icon-dark`} />
+              <ZapOff className={`${iconSize} text-accent-highlight theme-icon-light`} />
+            </>
           )
         ) : (
           <div className="circuit-loader">

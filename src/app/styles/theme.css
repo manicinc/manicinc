@@ -305,11 +305,19 @@ html.theme-transitioning div {
    Base HTML & Body Styles
    ========================================================================== */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   font-size: var(--global-font-size-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* SSR-safe theme toggle icons */
+html.dark .theme-icon-light {
+  display: none !important;
+}
+html:not(.dark) .theme-icon-dark {
+  display: none !important;
 }
 body {
   margin: 0;

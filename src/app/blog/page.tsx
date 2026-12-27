@@ -31,9 +31,7 @@ export default function BlogIndexPage() {
                 <div className="blog-main-content-area">
                     <div className="blog-list-main-container">
                         <header className="blog-list-page-header">
-                            {/* Use metadata title, but keep h1 for semantics */}
-                            <h1 className="blog-list-title">Chronicles from the Looking Glass</h1>
-                            {/* <p className="blog-list-subtitle">Discpatches, Discoveries, and Coded Visions</p> */}
+                            <h1 className="blog-list-title">Engineering Blog — The Looking Glass</h1>
                         </header>
 
                         {/* Suspense boundary is still good practice for client components */}

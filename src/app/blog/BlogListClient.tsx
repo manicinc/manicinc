@@ -196,8 +196,9 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
     TagButton.displayName = 'TagButton';
 
     // Memoized Blog Card Component for better performance
-    const BlogCard = React.memo(({ post, onCategoryClick, onTagClick }: {
+    const BlogCard = React.memo(({ post, index, onCategoryClick, onTagClick }: {
         post: BlogPost;
+        index: number;
         onCategoryClick: (category: string | null) => void;
         onTagClick: (tag: string) => void;
     }) => (
@@ -210,7 +211,9 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
                             alt={post.title || 'Blog post image'}
                             width={400}
                             height={250}
-                            loading="lazy"
+                            loading={index < 3 ? "eager" : "lazy"}
+                            priority={index < 3}
+                            fetchPriority={index < 3 ? "high" : "auto"}
                             decoding="async"
                             sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
                             className="blog-card-img"
@@ -343,10 +346,11 @@ const BlogListClient = React.memo(({ initialPosts }: BlogListClientProps) => {
             {/* Blog Post Grid */}
             {filteredAndSortedPosts.length > 0 ? (
                 <div className="blog-grid">
-                    {filteredAndSortedPosts.map(post => (
+                    {filteredAndSortedPosts.map((post, index) => (
                         <BlogCard
                             key={post.slug}
                             post={post}
+                            index={index}
                             onCategoryClick={handleCategoryClick}
                             onTagClick={handleTagClick}
                         />

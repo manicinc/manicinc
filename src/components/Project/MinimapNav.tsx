@@ -127,11 +127,21 @@ const MinimapNav: React.FC<MinimapNavProps> = ({ toc }) => {
     requestAnimationFrame(() => monitorScroll());
   };
 
-  // --- Auto-scroll Minimap Indicator ---
+  // --- Auto-scroll Minimap Indicator inside container using unscaled layout coordinates ---
   useEffect(() => {
-    if (activeSlug && minimapContainerRef.current) {
-        const activeIndicator = minimapContainerRef.current.querySelector<HTMLButtonElement>(`[data-slug="${activeSlug}"]`);
-        if (activeIndicator) { activeIndicator.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    const container = minimapContainerRef.current;
+    if (!activeSlug || !container) return;
+    const activeIndicator = container.querySelector<HTMLButtonElement>(`[data-slug="${CSS.escape(activeSlug)}"]`);
+    if (!activeIndicator) return;
+    const pad = 6;
+    const itemTop = activeIndicator.offsetTop;
+    const itemBottom = itemTop + activeIndicator.offsetHeight;
+    const viewTop = container.scrollTop;
+    const viewBottom = viewTop + container.clientHeight;
+    if (itemTop < viewTop + pad) {
+      container.scrollTop = Math.max(0, itemTop - pad);
+    } else if (itemBottom > viewBottom - pad) {
+      container.scrollTop = itemBottom - container.clientHeight + pad;
     }
   }, [activeSlug]);
 

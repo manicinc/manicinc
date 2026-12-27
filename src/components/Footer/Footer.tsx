@@ -5,7 +5,6 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
-import OrnamentalThemeToggle from "../Theme/OrnamentalThemeToggle";
 import ThemeToggle from "../Theme/ThemeToggle";
 
 // --- Import the child components ---
@@ -57,11 +56,9 @@ const Footer = ({ analyticsChoices = false }: { analyticsChoices?: boolean }) =>
                         {/* Theme Toggle */}
                         <div className="mt-4">
                              <h3 className={`footer-heading mb-2 ${isBlog ? 'blog-footer-heading' : ''}`}>
-                                 {isBlog ? 'Reality Mode' : 'Display Mode'}
+                                 Display Mode
                              </h3>
-                             {isBlog ? 
-                             <OrnamentalThemeToggle size="sm" />
-                             : <ThemeToggle size="sm"/>}
+                             <ThemeToggle size="sm" />
                         </div>
                     </div>
                 </div> {/* End Grid */}

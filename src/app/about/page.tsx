@@ -46,7 +46,7 @@ export default function AboutPage() {
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="privacy-content space-y-12 text-text-secondary leading-relaxed">
+        <div className="privacy-content space-y-12 text-text-primary leading-relaxed">
           <section id="studio" className="scroll-mt-24 space-y-4">
             <h2 className="text-2xl font-display font-semibold text-text-primary">Who We Are</h2>
             <p>
@@ -88,8 +88,9 @@ export default function AboutPage() {
               <div className="bg-bg-secondary rounded-xl p-6 border border-border space-y-2">
                 <h3 className="font-semibold text-text-primary">Autonomous AI Runtimes &amp; Pipelines</h3>
                 <p>
-                  Persistent multi-agent runtimes (<code>@framers/agentos</code>), schema-validated structured outputs,
-                  multi-provider retrieval and neural reranking pipelines, and real-time voice and media orchestration.
+                  Persistent multi-agent workflows built on an open-source AgentOS runtime we contribute to (
+                  <code>@framers/agentos</code>), schema-validated structured outputs, multi-provider retrieval and
+                  neural reranking pipelines, and real-time voice and media orchestration.
                 </p>
               </div>
               <div className="bg-bg-secondary rounded-xl p-6 border border-border space-y-2">
@@ -135,13 +136,17 @@ export default function AboutPage() {
               every release.
             </p>
             <p>
-              Products and open-source tools built and maintained by our team include{' '}
-              <code>@framers/agentos</code> (persistent multi-agent and structured-generation runtime),{' '}
-              <code>@framers/sql-storage-adapter</code> (cross-engine SQL storage layer), <code>MagicLogger</code>{' '}
-              (universal structured logging), <code>DomainHQ</code> (aftermarket domain valuation and live auction
-              intelligence), and <code>Term Social</code> (real-time multi-vertical research and broadcast terminals).
-              Lessons from operating these systems in production directly inform our client architecture work and the
-              engineering research we publish on our blog.
+              Commercial products and open-source tools built and maintained by {company.legalName} include{' '}
+              <code>DomainHQ</code> (aftermarket domain valuation and live auction intelligence),{' '}
+              <code>Term Social</code> (real-time multi-vertical research and broadcast terminals),{' '}
+              <code>AIWars.TV</code> and <code>AIWars.News</code> (24/7 3D AI broadcast television and adversarial
+              research dossiers), <code>MagicLogger</code> (universal structured logging), and <code>PortaPack</code>{' '}
+              (single-file portable HTML bundling). Our engineers also contribute upstream to Framers Lab open-source
+              packages including <code>@framers/agentos</code> (an open-source AgentOS runtime we contribute to for
+              persistent multi-agent orchestration and structured generation) and{' '}
+              <code>@framers/sql-storage-adapter</code> (cross-engine SQL persistence). Lessons from operating these
+              systems in production directly inform our client architecture work and the engineering research we publish
+              on our blog.
             </p>
           </section>
 

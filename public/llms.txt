@@ -1,0 +1,36 @@
+# Manic Agency (Manic Agency LLC)
+
+> Independent software engineering, AI systems, and product design studio registered in Henderson, Nevada, with engineering and design principals collaborating across Henderson, NV, Los Angeles, CA, and Melbourne, AU. We design, architect, and ship production AI applications, live data terminals, and developer tools for technical founders alongside our own commercial software products.
+
+## Studio Overview & Contact
+
+- Canonical Site: https://manic.agency
+- About & Architecture Standards: https://manic.agency/about
+- Process & Delivery Methodology: https://manic.agency/process
+- Leadership & Engineering Team: https://manic.agency/team (Johnny Dunn, Lead Engineering & Co-founder; Nathan Franc, Lead Design & Co-founder; Victor Evogor, Software Engineer)
+- Editorial Policy: https://manic.agency/editorial-policy
+- Project Inquiries & Technical Contact: https://manic.agency/contact (`team@manic.agency`)
+
+## Commercial Software Products (Owned & Operated by Manic Agency LLC)
+
+- [DomainHQ.ai](https://manic.agency/projects/ai/domainhq): AI-powered aftermarket domain valuation, 320,000+ recorded sales comparables, multi-marketplace auction ingestion, and automated deal scoring (`https://domainhq.ai`).
+- [Term Social](https://manic.agency/projects/ai/term-social): Network of 25 live single-screen market, auction, and technical research terminals with daily-reset chat and daily digests (`https://term.social`).
+- [AIWars.TV & AIWars.News](https://manic.agency/projects/ai/aiwars): 24/7 four-channel Three.js 3D AI broadcast network and adversarial preprint/filing courtroom running inside the Term Social network (`https://aiwars.tv`, `https://aiwars.news`).
+- [RabbitHole.inc](https://manic.agency/projects/ai/rabbithole): Control plane and self-hosted dashboard for configuring and governing multi-channel autonomous agents (`https://rabbithole.inc`).
+
+## Open-Source Packages & Ecosystem Contributions
+
+- [Open Source Directory](https://manic.agency/open-source): Public MIT-licensed tools and libraries maintained under `https://github.com/manicinc`.
+- [MagicLogger](https://manic.agency/projects/tools/magiclogger): Zero-dependency structured and styled logger for Node.js and browsers with OpenTelemetry-compatible transport schemas (`https://github.com/manicinc/magiclogger`).
+- [PortaPack](https://manic.agency/projects/tools/portapack): CLI and Node.js bundler that packs HTML, CSS, JavaScript, images, and fonts into a single self-contained offline HTML file (`https://github.com/manicinc/portapack`).
+- [LogoMaker](https://github.com/manicinc/logomaker): Zero-dependency browser and desktop vector logo playground with lazy font-chunk loading.
+- Upstream Ecosystem Contributions: Our engineers actively contribute to Framers Lab open-source packages including `@framers/agentos` (an open-source AgentOS runtime we contribute to at `https://agentos.sh`), `@framers/sql-storage-adapter` (cross-engine SQLite and PostgreSQL storage layer), and `@framerslab/analytics-consent` (cookieless and Global Privacy Control `Sec-GPC: 1` consent gating).
+
+## Selected Engineering Research & Tutorials (The Looking Glass)
+
+- [Engineering Blog Index](https://manic.agency/blog)
+- [28 AI Hosts, 120 Callers, Zero Viewers](https://manic.agency/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv): Closed-form O(1) off-screen NPC shift simulation at `$0.00/hr` idle LLM spend and procedural Three.js character rigging.
+- [Multi-Provider Search Fusion and Neural Reranking](https://manic.agency/blog/research/multi-provider-search-and-neural-reranking): Parallel search fan-out, shingle deduplication, Reciprocal Rank Fusion, and cross-encoder reranking.
+- [Schema-Validated Structured LLM Outputs with Zod](https://manic.agency/blog/tutorials/schema-validated-llm-json-with-zod): Compiling Zod schemas into strict provider JSON Schema grammars with bounded diagnostic repair loops.
+- [Cross-Engine SQL Migrations Across SQLite and PostgreSQL](https://manic.agency/blog/tutorials/cross-engine-sql-migrations-sqlite-postgres): Parameterized SQL persistence across local SQLite and production Postgres without heavy ORM overhead.
+- [Consent Scope Hashing and Global Privacy Control Gating](https://manic.agency/blog/research/consent-scope-hashing-and-gpc-gating): Enforcing `Sec-GPC: 1` and deterministic consent scope invalidation before third-party scripts load.

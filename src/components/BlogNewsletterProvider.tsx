@@ -1,21 +1,7 @@
 'use client';
 
+import React from 'react';
 import { BlogNewsletterProvider } from '@/context/BlogNewsletterContext';
-import BlogNewsletterModal from './BlogNewsletterModal';
-import { useBlogNewsletterModal } from '@/hooks/useBlogNewsletterModal';
-
-function BlogNewsletterModalWrapper() {
-  const { showModal, closeModal, neverShowAgain } = useBlogNewsletterModal();
-
-  if (!showModal) return null;
-
-  return (
-    <BlogNewsletterModal
-      onClose={closeModal}
-      onNeverShow={neverShowAgain}
-    />
-  );
-}
 
 interface BlogNewsletterWrapperProps {
   children: React.ReactNode;
@@ -25,7 +11,6 @@ export default function BlogNewsletterWrapper({ children }: BlogNewsletterWrappe
   return (
     <BlogNewsletterProvider>
       {children}
-      <BlogNewsletterModalWrapper />
     </BlogNewsletterProvider>
   );
 }

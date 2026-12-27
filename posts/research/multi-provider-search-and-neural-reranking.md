@@ -13,7 +13,7 @@ imageAlt: "Multi-node knowledge graph and retrieval verification topology"
 
 Retrieval-augmented research systems often wire an agent to one web search API, feed the top five snippets into a context window, and trust the model to synthesize an accurate answer. In practice, every individual search provider carries index blind spots, crawl-freshness lags, and SEO-heavy ranking biases. A single lexical index frequently returns three syndicated blog summaries of a specification while burying the underlying W3C document, statutory text, or GitHub commit two pages down.
 
-To make automated technical research reliable enough for production dossiers and documentation audits, we built a four-stage retrieval and verification pipeline across our research tooling and `@framers/agentos` guardrails: parallel multi-provider fan-out, URL canonicalization with near-duplicate shingling, Reciprocal Rank Fusion (RRF) candidate pooling, and cross-encoder neural reranking followed by primary-source citation checks.
+To make automated technical research reliable enough for production dossiers and documentation audits, we built a four-stage retrieval and verification pipeline across our research tooling and guardrails in `@framers/agentos` (an open-source AgentOS runtime we contribute to): parallel multi-provider fan-out, URL canonicalization with near-duplicate shingling, Reciprocal Rank Fusion (RRF) candidate pooling, and cross-encoder neural reranking followed by primary-source citation checks.
 
 ## Stage 1: Parallel Provider Fan-Out With Bounded Deadlines
 

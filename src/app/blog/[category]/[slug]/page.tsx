@@ -284,18 +284,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                                 />
                             )}
 
-                            {/* Comments Sections */}
+                            {/* Discussion & Technical Feedback Section */}
                             <section className="post-comments" aria-labelledby="comments-heading">
-                                <h2 id="comments-heading" className="comments-title">Join the Discussion</h2>
-                                
-                                {/* Giscus Comments */}
-                                <div className="mt-8">
-                                    <div className="giscus-header">
-                                        <h3 className="giscus-title">Comments with GitHub</h3>
-                                        <div className="giscus-divider"></div>
-                                    </div>
-                                    <GiscusClient />
-                                </div>
+                                <h2 id="comments-heading" className="comments-title">Technical Feedback &amp; Discussion</h2>
+                                <GiscusClient />
                             </section>
 
                             {/* Newsletter signup for blog posts - moved after comments */}

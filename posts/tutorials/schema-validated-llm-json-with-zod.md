@@ -13,7 +13,7 @@ imageAlt: "AgentOS structured generation and tool runtime overview"
 
 Asking a language model for JSON inside a system prompt and calling `JSON.parse` on the completion works during small interactive tests and fails predictably in production traffic. Models wrap payloads in fenced Markdown blocks, append explanatory prose after the closing brace, omit nullable keys, invent enum variants under long context windows, or truncate halfway through nested arrays when token budgets run tight.
 
-To eliminate ad-hoc regex extraction across our services, we consolidated every structured generation surface (lore schemas, broadcast timelines, domain valuation feature records, and moderation verdicts) onto `generateObject` and `streamObject` inside `@framers/agentos`, backed by [Zod](https://zod.dev/) runtime schemas and [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation) provider compilation.
+To eliminate ad-hoc regex extraction across our services, we consolidated every structured generation surface (lore schemas, broadcast timelines, domain valuation feature records, and moderation verdicts) onto `generateObject` and `streamObject` inside `@framers/agentos` (an open-source AgentOS runtime we contribute to), backed by [Zod](https://zod.dev/) runtime schemas and [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation) provider compilation.
 
 ## Normalizing Zod Into Strict Provider Subsets
 

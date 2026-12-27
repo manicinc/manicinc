@@ -42,18 +42,29 @@ const ManicAgencyLogo = () => {
             </defs>
 
             <g transform="translate(0, 5)">
-                {/* Base Text Style Attributes */}
+                {/* Steady brand mark (visible ~99.7% of the 165s cycle) */}
                 <text
                     textAnchor="middle" x="190" y="50%" dominantBaseline="central"
                     fontFamily="var(--font-logo, Mona Sans, sans-serif)"
                     fontWeight="900" letterSpacing="3" lengthAdjust="spacingAndGlyphs"
                     fill={`url(#${gradientId})`}
-                    style={{ fontSize: 'inherit' }} // Use the responsive font size from parent
+                    className={navStyles.manicSteadyText}
+                    style={{ fontSize: 'inherit' }}
                 >
-                    {/* Steady name: no MANIC/PANIC flip, so the link reads the same as it looks. */}
                     <tspan>MANIC AGENCY</tspan>
                 </text>
-
+                {/* Rare ~2.75-minute glitch flash (~420ms burst, disabled under prefers-reduced-motion) */}
+                <text
+                    textAnchor="middle" x="190" y="50%" dominantBaseline="central"
+                    fontFamily="var(--font-logo, Mona Sans, sans-serif)"
+                    fontWeight="900" letterSpacing="3" lengthAdjust="spacingAndGlyphs"
+                    fill={`url(#${gradientId}-alert)`}
+                    className={navStyles.panicFlashText}
+                    aria-hidden="true"
+                    style={{ fontSize: 'inherit' }}
+                >
+                    <tspan>PANIC AGENCY</tspan>
+                </text>
             </g>
         </svg>
         // *** REMOVED the sr-only span, label is handled by the Link in NavLogo ***

@@ -50,6 +50,17 @@ export function pageMetadata(o: PageMetadataOptions): Metadata {
   return {
     title: { absolute: shown },
     description: o.description,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     alternates: { canonical: o.path },
     openGraph: {
       type: o.type || 'website',
