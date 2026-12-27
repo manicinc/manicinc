@@ -184,6 +184,41 @@ test('robots.txt points at the sitemap and carries no Host line', { skip }, () =
   assert.doesNotMatch(robots, /^Host:/m);
 });
 
+test('llms.txt is exported and AgentOS references state contributor attribution across all visible pages', { skip }, () => {
+  const llmsPath = join(out, 'llms.txt');
+  assert.ok(existsSync(llmsPath), 'llms.txt is missing from out/');
+  const llms = readFileSync(llmsPath, 'utf8');
+  assert.match(llms, /an open-source AgentOS runtime we contribute to/i);
+  assert.doesNotMatch(llms, /agentos,\s*our\b|\bour\s+(?:open-source\s+)?agentos\b/i);
+
+  const stripTags = (input) =>
+    input
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+
+  const all = pages();
+  const byRoute = new Map(all.map((p) => [p.route, stripTags(p.html)]));
+  const bad = [];
+  for (const [route, visible] of byRoute.entries()) {
+    if (/agentos,\s*our\b|\bour\s+(?:open-source\s+)?agentos\b/i.test(visible)) {
+      bad.push(`${route}: claims AgentOS as "our" runtime instead of contributor attribution`);
+    }
+    if (/built and maintained by (?:our team|Manic Agency LLC) include[^.]*@framers\//i.test(visible)) {
+      bad.push(`${route}: lists @framers/* package as built and maintained by Manic Agency`);
+    }
+  }
+  for (const mustHave of ['/about', '/projects/ai/aiwars', '/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv']) {
+    const visible = byRoute.get(mustHave) || '';
+    if (!/an open-source AgentOS runtime we contribute to/i.test(visible)) {
+      bad.push(`${mustHave}: missing "an open-source AgentOS runtime we contribute to"`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('every exported page declares the Google AdSense publisher account and ads.txt matches', { skip }, () => {
   const bad = [];
   for (const { route, html } of pages()) {

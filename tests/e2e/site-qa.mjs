@@ -349,11 +349,24 @@ async function run() {
     if (overlaps.length) fail('/projects', 'js-390', `footer text overlaps: ${overlaps.slice(0, 3).join('; ')}`);
   });
 
-  // No popup covers a post while it is read.
+  // No popup covers a post while it is read, scrolling down never jumps back up,
+  // and the desktop contents sidebar never collides with the header or footer.
   if (posts[0]) {
     await visit(ctx390, posts[0], 'js-390', async (page) => {
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.45));
-      await page.waitForTimeout(6000);
+      let maxSeen = 0;
+      let jumpedBack = null;
+      const totalH = await page.evaluate(() => Math.max(0, document.documentElement.scrollHeight - innerHeight));
+      for (const ratio of [0.25, 0.5, 0.75, 0.92]) {
+        const targetY = Math.round(totalH * ratio);
+        await page.evaluate((yy) => window.scrollTo(0, yy), targetY);
+        await page.waitForTimeout(ratio >= 0.9 ? 3500 : 700);
+        const curY = await page.evaluate(() => window.scrollY);
+        if (curY + 4 < maxSeen && !jumpedBack) {
+          jumpedBack = `scrollY dropped from ${Math.round(maxSeen)}px to ${Math.round(curY)}px at ${Math.round(ratio * 100)}% scroll`;
+        }
+        if (curY > maxSeen) maxSeen = curY;
+      }
+      if (jumpedBack) fail(posts[0], 'js-390', jumpedBack);
       const cover = await page.evaluate(() => {
         let worst = 0; let what = '';
         for (const el of document.querySelectorAll('body *')) {
@@ -365,8 +378,27 @@ async function run() {
         }
         return { worst, what };
       });
-      if (cover.worst > 0.2) fail(posts[0], 'js-390', `a fixed panel covers ${Math.round(cover.worst * 100)}% of the screen mid-read ("${cover.what}")`);
+      if (cover.worst > 0.2) fail(posts[0], 'js-390', `a fixed panel covers ${Math.round(cover.worst * 100)}% of the screen near post bottom ("${cover.what}")`);
       await snap(page, posts[0], 'js-390', { suffix: '-midread' });
+    });
+
+    await visit(ctx1440, posts[0], 'js-1440', async (page) => {
+      const topOverlap = await page.evaluate(() => {
+        const nav = document.querySelector('body > div nav, nav');
+        const sb = document.querySelector('.blog-sidebar');
+        if (!nav || !sb || !window.__qa.shown(sb)) return 0;
+        return Math.round(nav.getBoundingClientRect().bottom - sb.getBoundingClientRect().top);
+      });
+      if (topOverlap > 1) fail(posts[0], 'js-1440', `blog sidebar overlaps top nav by ${topOverlap}px`);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(800);
+      const footerOverlap = await page.evaluate(() => {
+        const footer = document.querySelector('footer');
+        const sb = document.querySelector('.blog-sidebar');
+        if (!footer || !sb || !window.__qa.shown(sb)) return 0;
+        return Math.round(sb.getBoundingClientRect().bottom - footer.getBoundingClientRect().top);
+      });
+      if (footerOverlap > 1) fail(posts[0], 'js-1440', `blog sidebar overlaps footer by ${footerOverlap}px`);
     });
   }
 

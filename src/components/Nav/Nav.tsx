@@ -104,11 +104,11 @@ export const Nav = () => {
     return (
         <nav ref={navRef} className={`${styles.navContainer} ${isScrolled ? styles.navScrolled : ''}`}>
 
-            {/* Main container: Uses Tailwind. Adjusted breakpoints (lg) and wrapping */}
+            {/* Main container: single-row desktop nav from lg (1024px) upward */}
             <div className={`
-                container mx-auto flex items-center justify-between flex-wrap xl:flex-nowrap
-                px-3 sm:px-4 py-0 xl:py-1.5 /* Remove vertical padding on mobile for full-height button */
-                relative z-10 h-full /* Ensure content is above potential background elements */
+                container mx-auto flex items-center justify-between flex-nowrap
+                px-3 sm:px-4 py-0 lg:py-1.5
+                relative z-10 h-full
             `}>
 
                 {/* Logo Area: Wrapped in Link, independent of mobile button */}
@@ -122,8 +122,8 @@ export const Nav = () => {
                 </div>
 
 
-                {/* Desktop Links & Actions Area: Hidden below LG */}
-                <div className="order-3 xl:order-2 hidden xl:flex flex-grow-0 xl:ml-auto items-stretch">
+                {/* Desktop Links & Actions Area: Shown from lg (1024px+) */}
+                <div className="order-3 lg:order-2 hidden lg:flex flex-grow-0 lg:ml-auto items-stretch">
                      <NavLinksDesktop
                          isBlog={false}
                          isActivePath={isActivePath}
@@ -132,8 +132,8 @@ export const Nav = () => {
                      />
                 </div>
 
-                {/* Mobile Menu Button Area: Shows only below LG */}
-                <div className="order-2 xl:hidden flex items-stretch ml-auto h-full">
+                {/* Mobile Menu Button Area: Shows only below lg */}
+                <div className="order-2 lg:hidden flex items-stretch ml-auto h-full">
                     <button
                         aria-label="Toggle Menu"
                         aria-expanded={isMenuOpen}

@@ -1,60 +1,41 @@
-// src/components/GiscusComments.tsx
+// src/components/Blog/GiscusClient.tsx
 'use client';
 
-import React, { useState, useEffect } from 'react'; // Import useState, useEffect
-import Giscus from '@giscus/react';
-import { GISCUS_CONFIG } from '@/lib/constants';
-import { useTheme } from '@/context/ThemeContext'; // <--- Make sure this path is correct
+import React from 'react';
+import Link from 'next/link';
+import { Github, Mail } from 'lucide-react';
+import { company } from '@/lib/company';
 
 export default function GiscusComments() {
-    // --- CORRECTED: Destructure isDarkMode ---
-    const { isDarkMode } = useTheme(); // Get boolean theme state
-
-    // State to hold the theme string for Giscus ('light', 'dark', 'transparent_dark', etc.)
-    // Initialize with a sensible default based on your site's non-JS/initial state
-    const [giscusTheme, setGiscusTheme] = useState('transparent_dark'); // Defaulting to dark
-
-    // This effect runs on the client after mount and when isDarkMode changes
-    useEffect(() => {
-        // --- CORRECTED: Use isDarkMode to determine the theme string ---
-        const currentGiscusTheme = isDarkMode ? 'transparent_dark' : 'light'; // Or use 'dark'
-        setGiscusTheme(currentGiscusTheme);
-
-        // console.log(`GiscusComments: isDarkMode=${isDarkMode}, setting Giscus theme to '${currentGiscusTheme}'`); // For debugging
-
-    }, [isDarkMode]); // --- CORRECTED: Dependency array uses isDarkMode ---
-
-
-    // Configuration check (keep your existing logic)
-    if (!GISCUS_CONFIG.REPO || !GISCUS_CONFIG.REPO_ID || !GISCUS_CONFIG.CATEGORY || !GISCUS_CONFIG.CATEGORY_ID) {
-         console.error("Giscus constants configuration values are missing.");
-         return <p>Error loading comments: Configuration missing.</p>;
-     }
-
-    // Reminder: The postMessage logic MUST ALSO be updated in your theme toggling function
-    // to use the isDarkMode boolean correctly when sending the message.
-
     return (
-        <div className="giscus-container mt-12 pt-8 border-t border-dashed border-bg-tertiary">
-            {/* Optional: Add a title styled by your theme */}
-            {/* <h3 className="text-2xl font-heading-blog mb-6">Comments</h3> */}
-            <Giscus
-                id="comments"
-                repo={GISCUS_CONFIG.REPO}
-                repoId={GISCUS_CONFIG.REPO_ID}
-                category={GISCUS_CONFIG.CATEGORY}
-                categoryId={GISCUS_CONFIG.CATEGORY_ID}
-                mapping={GISCUS_CONFIG.MAPPING}
-                strict={GISCUS_CONFIG.STRICT}
-                reactionsEnabled={GISCUS_CONFIG.REACTIONS}
-                emitMetadata={GISCUS_CONFIG.EMIT_METADATA}
-                inputPosition={GISCUS_CONFIG.INPUT_POSITION}
-                // --- Use the dynamic state variable (no change here) ---
-                theme={giscusTheme}
-                // --- ------------------------------------------------ ---
-                lang={GISCUS_CONFIG.LANG}
-                loading={GISCUS_CONFIG.LOADING}
-            />
+        <div className="giscus-container mt-6 rounded-xl border border-border bg-bg-secondary/70 p-6">
+            <p className="text-base leading-relaxed text-text-secondary mb-4">
+                Have a technical question, benchmark note, or erratum on this article? Open an issue on GitHub or write directly to our engineering team.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+                <a
+                    href="https://github.com/manicinc/manicinc/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-bg-tertiary px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:border-accent-primary"
+                >
+                    <Github size={16} aria-hidden="true" />
+                    <span>Discuss on GitHub</span>
+                </a>
+                <a
+                    href={`mailto:${company.email}`}
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-bg-tertiary px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:border-accent-highlight"
+                >
+                    <Mail size={16} aria-hidden="true" />
+                    <span>{company.email}</span>
+                </a>
+                <Link
+                    href="/editorial-policy"
+                    className="inline-flex items-center px-2 py-2 text-sm font-medium text-text-secondary underline hover:text-text-primary"
+                >
+                    Editorial Policy
+                </Link>
+            </div>
         </div>
     );
 }

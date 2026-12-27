@@ -65,7 +65,9 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
         return true;
     });
     const sidebarRef = useRef<HTMLElement>(null);
-    const tocListRef = useRef<HTMLUListElement>(null);
+    const sidebarContentRef = useRef<HTMLDivElement>(null);
+    const desktopTocListRef = useRef<HTMLUListElement>(null);
+    const mobileTocListRef = useRef<HTMLUListElement>(null);
     const mobileOverlayRef = useRef<HTMLDivElement>(null);
 
     // --- Effects and Callbacks ---
@@ -229,18 +231,22 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
             if (nextHeading) { const slug = nextHeading.slug || generateSlug(nextHeading.text); if (slug) scrollToElement(slug); }
         }
       }, [findActiveIndex, tableOfContents, scrollToElement, scrollToTop]);
-    useEffect(() => { /* ... scroll active TOC item into view effect ... */
-        if (activeHeading && tocListRef.current) {
-            const activeElement = tocListRef.current.querySelector(`a[href="#${activeHeading}"]`) as HTMLElement;
-            if (activeElement) {
-                const tocRect = tocListRef.current.getBoundingClientRect();
-                const elemRect = activeElement.getBoundingClientRect();
-                if (elemRect.top < tocRect.top || elemRect.bottom > tocRect.bottom) {
-                    activeElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-            }
+    useEffect(() => {
+        if (!activeHeading || !isDesktopSidebarOpen) return;
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
+        const container = sidebarContentRef.current;
+        const list = desktopTocListRef.current;
+        if (!container || !list) return;
+        const activeElement = list.querySelector<HTMLElement>(`a[href="#${CSS.escape(activeHeading)}"]`);
+        if (!activeElement) return;
+        const containerRect = container.getBoundingClientRect();
+        const elemRect = activeElement.getBoundingClientRect();
+        if (elemRect.top < containerRect.top + 12) {
+            container.scrollTop -= (containerRect.top + 12 - elemRect.top);
+        } else if (elemRect.bottom > containerRect.bottom - 12) {
+            container.scrollTop += (elemRect.bottom - (containerRect.bottom - 12));
         }
-      }, [activeHeading]);
+      }, [activeHeading, isDesktopSidebarOpen]);
     const toggleNumbering = useCallback(() => {
         setShowNumbering(prev => {
             const newState = !prev;
@@ -273,26 +279,23 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
         })).filter(item => item.slug),
     [filteredToc, minLevel]);
 
-    // Use effect to update active classes via DOM instead of re-rendering
+    // Use effect to update active classes on both desktop and mobile TOC lists via DOM instead of re-rendering
     useEffect(() => {
-        if (!tocListRef.current) return;
-        
-        // Remove all active classes
-        const activeItems = tocListRef.current.querySelectorAll('.active');
-        activeItems.forEach(item => item.classList.remove('active'));
-        
-        // Add active class to current heading
-        const activeLink = tocListRef.current.querySelector(`a[href="#${activeHeading}"]`);
-        if (activeLink) {
-            activeLink.classList.add('active');
-            activeLink.closest('.toc-item')?.classList.add('active');
+        for (const list of [desktopTocListRef.current, mobileTocListRef.current]) {
+            if (!list) continue;
+            list.querySelectorAll('.active').forEach(item => item.classList.remove('active'));
+            const activeLink = list.querySelector(`a[href="#${CSS.escape(activeHeading)}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+                activeLink.closest('.toc-item')?.classList.add('active');
+            }
         }
     }, [activeHeading]);
 
     // Render TOC list only when structure changes (not on active heading change)
-    const renderTocList = React.useCallback(() => {
+    const renderTocList = React.useCallback((listRef: React.RefObject<HTMLUListElement | null>) => {
         return (
-            <ul className={`toc-list ${showNumbering ? 'numbered' : ''}`} ref={tocListRef}>
+            <ul className={`toc-list ${showNumbering ? 'numbered' : ''}`} ref={listRef}>
                 {/* Static "Top" Link */}
                 <li key="top" className="toc-item level-1 top-link">
                     <a 
@@ -335,7 +338,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                         <ChevronsLeft className="close-icon"/> <ChevronsRight className="open-icon"/>
                     </button>
                 </div>
-                <div className="sidebar-content">
+                <div className="sidebar-content" ref={sidebarContentRef}>
                     <div className="toc-navigation"> {/* ... prev/next buttons ... */}
                         <button onClick={() => navigateSection('prev')} aria-label="Previous Section" title="Previous Section"><IconPageTurnPrev /></button>
                         <span className="toc-nav-label">Section</span>
@@ -343,10 +346,10 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     </div>
                     {/* Render the updated TOC list */}
                     {tableOfContents.length > 0 ? (
-                        <nav aria-label="Article Sections">{renderTocList()}</nav>
+                        <nav aria-label="Article Sections">{renderTocList(desktopTocListRef)}</nav>
                     ) : (
                         <nav aria-label="Article Sections">
-                            {renderTocList()} {/* Will render only the Top link */}
+                            {renderTocList(desktopTocListRef)} {/* Will render only the Top link */}
                             <p className="toc-empty">No sections found.</p>
                         </nav>
                      )}
@@ -382,7 +385,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                         </button>
                     </div>
                     {/* Render the updated TOC list */}
-                    <nav aria-label="Article Sections Mobile">{renderTocList()}</nav>
+                    <nav aria-label="Article Sections Mobile">{renderTocList(mobileTocListRef)}</nav>
                     <div className="mobile-toc-footer"> {/* ... mobile numbering toggle ... */}
                         <button onClick={toggleNumbering} className="sidebar-footer-link numbering-toggle-btn" aria-pressed={showNumbering} title={showNumbering ? "Hide Section Numbers" : "Show Section Numbers"}><Hash size={16} aria-hidden="true"/><span>{showNumbering ? "Hide Numbers" : "Show Numbers"}</span></button>
                     </div>

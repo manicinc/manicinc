@@ -5,6 +5,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { cardThumb } from '@/lib/thumbs';
 import { ArrowLeft, ArrowRight, Clock, EyeOff, Github, ExternalLink, Star, GitFork } from 'lucide-react';
 import { Project } from '@/types/project'; // Assuming this type definition exists
 // Use lazy-loaded motion for better performance
@@ -71,12 +72,8 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
   const [hasMoreThanOne, setHasMoreThanOne] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true); // Track image load state
 
-  // Initialize or update when projects change
+  // Keep initial slide deterministic (index 0) so the server-rendered priority LCP image never swaps on hydration
   useEffect(() => {
-    if (projects.length > 0) {
-      // Start at a random project for variety on load
-      setActiveIndexState([Math.floor(Math.random() * projects.length), 0]);
-    }
     setHasMoreThanOne(projects.length > 1);
   }, [projects]);
 
@@ -167,7 +164,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   {/* Render image or placeholder regardless of draft status */}
                   {imageSrc ? (
                     <div className={`media-box ${isImageLoading ? 'loading' : ''}`}>
-                      <Image src={imageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'cover' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={activeIndex === 0} loading={activeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
+                      <Image src={cardThumb(imageSrc) || imageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'cover' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={activeIndex === 0} fetchPriority={activeIndex === 0 ? 'high' : 'auto'} loading={activeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
                       {isImageLoading && <div className="media-loader"></div>}
                     </div>
                   ) : (

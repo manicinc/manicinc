@@ -3,8 +3,16 @@
    Core styles and theme overrides for blog pages
    ============================================ */
 
-/* Blog Body Theme */
+/* Blog Body Theme: background only on body so <nav> and <footer> keep site-wide Mona Sans */
 body.is-blog {
+  color: var(--text-primary);
+  background-color: var(--bg-blog-paper);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Editorial typography scoped strictly inside the blog content wrapper */
+.blog-scope,
+.blog-layout-container {
   --font-body: var(--font-body-blog);
   --font-display: var(--font-heading-blog);
   --font-meta: var(--font-meta-blog);
@@ -12,12 +20,8 @@ body.is-blog {
 
   font-family: var(--font-body);
   font-size: var(--blog-font-size-base, 20px);
-  line-height: 1.9;
+  line-height: 1.85;
   color: var(--text-primary);
-
-  /* Simplified background - removed fixed attachment for mobile performance */
-  background-color: var(--bg-blog-paper);
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Enhanced background only on desktop where it performs well */

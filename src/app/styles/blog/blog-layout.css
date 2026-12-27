@@ -59,12 +59,14 @@
    ============================================ */
 
 .blog-sidebar {
-  position: fixed;
-  top: var(--header-height, 60px);
+  position: sticky;
+  top: var(--header-height, 56px);
   left: 0;
-  margin-top: -30px;
-  height: calc(100vh - var(--header-height, 60px) + 30px);
+  margin-top: 0;
+  height: calc(100vh - var(--header-height, 56px));
   width: var(--sidebar-width);
+  flex-shrink: 0;
+  align-self: flex-start;
   background: rgba(var(--bg-secondary-rgb), 0.95);
   backdrop-filter: blur(10px);
   border-right: 2px solid rgba(var(--accent-highlight-rgb), 0.3);
@@ -84,14 +86,11 @@
     display: flex;
   }
 
-  .blog-layout-container.has-sidebar .blog-main-content-area {
-    margin-left: var(--sidebar-width);
-    width: calc(100% - var(--sidebar-width));
-  }
-
+  .blog-layout-container.has-sidebar .blog-main-content-area,
   .blog-layout-container.has-sidebar.desktop-sidebar-closed .blog-main-content-area {
-    margin-left: var(--sidebar-width-collapsed);
-    width: calc(100% - var(--sidebar-width-collapsed));
+    margin-left: 0;
+    width: auto;
+    min-width: 0;
   }
 }
 
@@ -357,19 +356,19 @@
 
 .mobile-toc-overlay {
   position: fixed;
-  top: 0;
+  top: var(--header-height, 52px);
   left: 0;
   width: 100%;
-  height: 100%;
-  background-color: rgba(var(--bg-primary-rgb), 0.95);
-  z-index: 1100;
+  height: calc(100vh - var(--header-height, 52px));
+  background-color: rgba(var(--bg-primary-rgb), 0.98);
+  z-index: 10005;
   display: flex;
   flex-direction: column;
   overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 
 .mobile-toc-overlay.visible {

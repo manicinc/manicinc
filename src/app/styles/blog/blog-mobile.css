@@ -286,12 +286,14 @@
     height: 24px !important;
   }
 
-  /* Mobile reading mode toggle */
+  /* Mobile reading mode toggle: sit neatly beside mobile TOC button at bottom-left, never over article h1 */
   .reading-mode-toggle {
-    width: 42px !important;
-    height: 42px !important;
-    right: 1rem !important;
-    top: 8rem !important;
+    width: 48px !important;
+    height: 48px !important;
+    left: 4.5rem !important;
+    bottom: 1rem !important;
+    right: auto !important;
+    top: auto !important;
   }
 
   .reading-mode-toggle svg {

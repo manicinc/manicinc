@@ -166,6 +166,50 @@
   100% { background-position: 100% 50%; }
 }
 
+/* Occasional MANIC -> PANIC glitch burst (~420ms once every 165s / ~2m45s; first flash ~42s after page open) */
+.manicSteadyText {
+    opacity: 1;
+    animation: manicSteadyCycle 165s linear infinite;
+    animation-delay: -40s;
+}
+
+.panicFlashText {
+    opacity: 0;
+    pointer-events: none;
+    animation: panicFlashCycle 165s linear infinite;
+    animation-delay: -40s;
+}
+
+@keyframes manicSteadyCycle {
+    0%, 49.68% { opacity: 1; transform: translateX(0); }
+    49.70%, 49.80% { opacity: 0; }
+    49.82%, 49.86% { opacity: 1; }
+    49.88%, 49.96% { opacity: 0; }
+    49.98%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes panicFlashCycle {
+    0%, 49.68% { opacity: 0; transform: translateX(0); }
+    49.70% { opacity: 1; transform: translateX(-1.5px); }
+    49.76% { opacity: 0.92; transform: translateX(1.5px); }
+    49.80% { opacity: 0; transform: translateX(0); }
+    49.88% { opacity: 1; transform: translateX(1px); }
+    49.95% { opacity: 0.88; transform: translateX(-1px); }
+    49.98%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .manicSteadyText {
+        opacity: 1 !important;
+        animation: none !important;
+    }
+    .panicFlashText {
+        display: none !important;
+        opacity: 0 !important;
+        animation: none !important;
+    }
+}
+
 /* Tagline Styles */
 .tagline {
     font-family: var(--font-mono);
@@ -1348,14 +1392,14 @@
    hamburger button sits flush to the viewport edge between 640px and the xl
    breakpoint where the desktop nav takes over. Without this the button leaves
    a ~4px gap on the right edge on tablet-sized viewports. */
-@media (min-width: 640px) and (max-width: 1279px) {
+@media (min-width: 640px) and (max-width: 1023px) {
     .mobileMenuBtn {
         margin-right: -1rem;
     }
 }
 
-/* Remove margin compensation on xl and up where the mobile button is hidden */
-@media (min-width: 1280px) {
+/* Remove margin compensation on lg and up where the mobile button is hidden */
+@media (min-width: 1024px) {
     .mobileMenuBtn {
         margin-right: 0 !important;
     }
