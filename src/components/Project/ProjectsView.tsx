@@ -4,6 +4,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import ProjectGrid from '@/components/Project/ProjectGrid'; // Ensure path is correct
 import ProjectCarousel from '@/components/Project/ProjectCarousel'; // Ensure path is correct
 import { Project } from '@/types/project'; // Ensure path is correct
@@ -47,6 +48,13 @@ export default function ProjectsView({
                             <h1 className="projects-title">
                                 Projects &amp; Shipped Systems<span className="accent-dot">.</span>
                             </h1>
+                            <p className="projects-lead">
+                                Products we run in production, client builds, and the open-source tools behind them. Each page links to the live product and, where it is public, the source.
+                            </p>
+                            <div className="projects-hero-actions">
+                                <Link prefetch={false} href="/contact" className="projects-cta-primary">Start a Project <span aria-hidden="true">↗</span></Link>
+                                <Link prefetch={false} href="/open-source" className="projects-cta-secondary">Browse Open Source <span aria-hidden="true">→</span></Link>
+                            </div>
                         </div>
                     </div>
                 </section>

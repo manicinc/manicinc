@@ -174,7 +174,7 @@ DomainHQ solves all of this with AI.
 
 ### 💰 AI Valuations with Comparables
 
-Our valuation engine doesn't just spit out a number—it shows its work.
+Our valuation engine shows its work on every estimate.
 
 - **Multi-Factor Analysis** — 50+ signals including TLD, length, keywords, brandability
 - **Historical Comparables** — See what similar domains actually sold for
@@ -312,7 +312,7 @@ Traditional domain appraisals fail because they ignore context. Our AI model con
 4. **Market Timing** — What's hot in 2026 isn't what was hot in 2020
 5. **Brandability Scoring** — Pronounceable, memorable, defensible
 
-This isn't simple string matching. It's genuine natural language understanding applied to the domain aftermarket.
+The model reads each name by meaning and category, the way a buyer would, and prices it against comparable sales.
 
 ## Why We Built DomainHQ
 

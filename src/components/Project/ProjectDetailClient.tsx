@@ -325,7 +325,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                         {/* Back Link */}
                         <Link href="/projects" className="back-link group mb-5">
                             <ArrowLeft size={15} className="icon"/>
-                            <span>Return to Matrix</span>
+                            <span>All Projects</span>
                         </Link>
                         <div className="header-main">
                             <div className="header-content">
@@ -338,7 +338,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                                     {github && forks > 0 && <span className="meta-chip github-stat" title={`${forks.toLocaleString()} Forks`}> <GitFork size={12} className="icon"/> {forks.toLocaleString()} </span> }
                                 </div>
                                 {/* Project Title (with optional popout effect) */}
-                                <h1 className="project-title project-title-popout" data-text={title}>{title}</h1>
+                                <h1 className="project-title">{title}</h1>
                                 {/* Project Description */}
                                 <p className="project-description">{displayDescription}</p>
                             </div>
@@ -580,6 +580,16 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                            </section>
                        )}
 
+                    {/* Conversion CTA */}
+                    <section className="project-cta-card" aria-labelledby="project-cta-heading">
+                        <h2 id="project-cta-heading" className="project-cta-title">Want something like this built?</h2>
+                        <p className="project-cta-copy">We take client builds from architecture through release, and we run what we ship. Tell us what you need at team@manic.agency or through the contact form.</p>
+                        <div className="project-cta-actions">
+                            <Link prefetch={false} href="/contact" className="project-cta-primary">Start a Project <span aria-hidden="true">↗</span></Link>
+                            <Link prefetch={false} href="/open-source" className="project-cta-secondary">Explore Open Source <span aria-hidden="true">→</span></Link>
+                        </div>
+                    </section>
+
                     {/* Related Projects Section */}
                      {relatedProjects.length > 0 && (
                            <section className="related-projects mt-12 md:mt-16">
@@ -625,7 +635,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
 
                 /* --- Header Elements --- */
                 .project-header { border-bottom: 1px solid var(--bg-tertiary); padding-bottom: 2rem; margin-bottom: 2.5rem; }
-                .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1.2rem; transition: color var(--transition-fast), transform var(--transition-fast); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+                .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.2rem; transition: color var(--transition-fast), transform var(--transition-fast); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
                 .back-link:hover { color: var(--accent-highlight); } .back-link .icon { transition: transform 0.2s ease-out; } .back-link:hover .icon { transform: translateX(-4px); }
                 .meta-info { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1rem; }
                 .category-badge { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background-color: var(--accent-secondary); color: var(--bg-primary); padding: 5px 10px; border-radius: 4px; box-shadow: 1px 1px 2px rgba(0,0,0,0.3); white-space: nowrap; border: 1px solid rgba(var(--bg-primary-rgb, 255, 255, 255), 0.3); /* Added fallback RGB */ }
@@ -640,7 +650,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 /* Optional: Popout effect - remove if too ornate for projects */
                 .project-title-popout { display: inline-block; transform-style: preserve-3d; transform: translateZ(20px) rotateX(-7deg); text-shadow: 1px 1px 0px rgba(0,0,0, 0.18), 2px 2px 0px rgba(0,0,0, 0.15), 3px 3px 0px rgba(0,0,0, 0.12), 4px 4px 0px rgba(0,0,0, 0.09), 0 0 20px rgba(var(--accent-highlight-rgb, 184, 142, 98), 0.4); /* Added fallback RGB */ transition: text-shadow 0.3s ease-out, transform 0.3s ease-out; }
                 .project-title-popout:hover { transform: translateZ(24px) rotateX(-8deg); text-shadow: 1px 1px 0px rgba(0,0,0, 0.22), 2px 2px 0px rgba(0,0,0, 0.20), 3px 3px 0px rgba(0,0,0, 0.18), 4px 4px 0px rgba(0,0,0, 0.16), 5px 5px 0px rgba(0,0,0, 0.14), 0 0 25px rgba(var(--accent-highlight-rgb, 184, 142, 98), 0.5); /* Added fallback RGB */ }
-                .project-description { font-size: clamp(1rem, 2.1vw, 1.2rem); color: var(--text-secondary); margin-top: 0.8rem; margin-bottom: 1.8rem; max-width: 70ch; line-height: 1.7; opacity: 0.95; }
+                .project-description { font-size: clamp(1.0625rem, 2.1vw, 1.2rem); color: var(--text-primary); margin-top: 0.8rem; margin-bottom: 1.8rem; max-width: 70ch; line-height: 1.7; opacity: 0.95; }
 
                 /* --- Visuals --- */
                 .project-visuals { margin-bottom: 2rem; }
@@ -740,6 +750,17 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                 .testimonial-quote::before { content: none; /* Removed large quote mark */ }
                 .testimonial-author { font-weight: 600; color: var(--text-primary); font-size: 0.9rem; display: block; text-align: right; margin-top: 1rem; }
                 .testimonial-role { font-size: 0.8rem; color: var(--text-secondary); opacity: 0.8; display: inline; }
+
+                /* --- Conversion CTA --- */
+                .project-cta-card { margin-top: 3rem; padding: 1.75rem 1.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(var(--accent-primary-rgb, 182, 104, 128), 0.35); background: rgba(var(--bg-secondary-rgb, 245, 237, 225), 0.9); }
+                .project-cta-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; color: var(--text-heading); margin: 0 0 0.5rem; }
+                .project-cta-copy { font-size: 1.0625rem; line-height: 1.6; color: var(--text-primary); margin: 0 0 1.1rem; max-width: 62ch; }
+                .project-cta-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+                .project-cta-card :global(.project-cta-primary), .project-cta-card :global(.project-cta-secondary) { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.6rem 1.15rem; border-radius: 6px; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; text-decoration: none; border: 1.5px solid var(--accent-primary); }
+                .project-cta-card :global(.project-cta-primary) { background: var(--accent-primary); color: var(--bg-primary); }
+                :global(html.dark) .project-cta-card :global(.project-cta-primary) { color: var(--bg-primary) !important; }
+                .project-cta-card :global(.project-cta-secondary) { background: transparent; color: var(--text-primary); border-color: rgba(var(--accent-primary-rgb, 182, 104, 128), 0.45); }
+                .project-cta-card :global(.project-cta-secondary:hover) { border-color: var(--accent-highlight); color: var(--text-heading); }
 
                 /* --- Related Projects --- */
                 .related-projects { border-top: 1px solid var(--bg-tertiary); padding-top: 2.5rem; margin-top: 3rem; }

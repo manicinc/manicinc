@@ -177,7 +177,7 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   {/* Render image or placeholder regardless of draft status */}
                   {resolvedImageSrc ? (
                     <div className={`media-box ${isImageLoading ? 'loading' : ''}`}>
-                      <Image src={resolvedImageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'cover' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={safeIndex === 0} fetchPriority={safeIndex === 0 ? 'high' : 'auto'} loading={safeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
+                      <Image src={resolvedImageSrc} alt={`${activeProject.title} preview`} fill sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 380px" style={{ objectFit: 'contain' }} className="media-img" onLoad={handleImageLoad} onError={handleImageError} priority={safeIndex === 0} fetchPriority={safeIndex === 0 ? 'high' : 'auto'} loading={safeIndex === 0 ? 'eager' : 'lazy'} decoding="async"/>
                       {isImageLoading && <div className="media-loader"></div>}
                     </div>
                   ) : (
@@ -231,57 +231,22 @@ const ProjectCarousel: React.FC<Props> = ({ projects = [] }) => {
                   {/* Action Buttons - Disabled via CSS/TSX for drafts */}
                   {/* Action Buttons - Always shown, disabled via CSS/TSX for drafts or missing links */}
                   <div className="slide-actions">
-                    {/* Live Site Link - Always rendered, disabled if no link or draft */}
-                    <a
-                      // Set href to '#' if no link or draft, otherwise use the actual link
-                      href={activeProject.link && !isDraft ? activeProject.link : '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      // Add 'disabled' class if link is missing OR if it's a draft
-                      className={`btn-outline mini-btn ${!activeProject.link || isDraft ? 'disabled' : ''}`}
-                      aria-label="View live site"
-                      // Make non-interactive if disabled
-                      tabIndex={!activeProject.link || isDraft ? -1 : 0}
-                      // Prevent default click action (navigation) if disabled
-                      onClick={e => { if (!activeProject.link || isDraft) e.preventDefault(); }}
-                      // Add aria-disabled for accessibility
-                      aria-disabled={!activeProject.link || isDraft}
-                    >
-                      {/* Icon remains visible */}
-                      <ExternalLink size={12} strokeWidth={2} />
-                    </a>
-
-                    {/* GitHub Link - Always rendered, disabled if no link or draft */}
-                    <a
-                      // Set href to '#' if no link or draft, otherwise use the actual link
-                      href={activeProject.github && !isDraft ? activeProject.github : '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      // Add 'disabled' class if link is missing OR if it's a draft
-                      className={`btn-outline mini-btn ${!activeProject.github || isDraft ? 'disabled' : ''}`}
-                      aria-label="View source code"
-                      // Make non-interactive if disabled
-                      tabIndex={!activeProject.github || isDraft ? -1 : 0}
-                      // Prevent default click action (navigation) if disabled
-                      onClick={e => { if (!activeProject.github || isDraft) e.preventDefault(); }}
-                      // Add aria-disabled for accessibility
-                      aria-disabled={!activeProject.github || isDraft}
-                    >
-                      {/* Icon remains visible */}
-                      <Github size={12} strokeWidth={2} />
-                    </a>
-
-                    {/* Details Link - Original logic, disabled only if draft */}
-                    <Link
-                      href={isDraft ? '#' : linkUrl}
-                      prefetch={false}
-                      className={`btn-glow slide-button ${isDraft ? 'disabled' : ''}`}
-                      aria-disabled={isDraft}
-                      onClick={e => { if (isDraft) e.preventDefault(); }}
-                      tabIndex={isDraft ? -1 : 0}
-                    >
-                      Details <ArrowRight size={12} strokeWidth={2} className="ml-1" />
-                    </Link>
+                    {/* Only real links render: no disabled icon-only squares */}
+                    {!isDraft && (
+                      <Link href={linkUrl} prefetch={false} className="slide-action slide-action-primary">
+                        Case Study <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                      </Link>
+                    )}
+                    {activeProject.link && !isDraft && (
+                      <a href={activeProject.link} target="_blank" rel="noopener noreferrer" className="slide-action">
+                        <ExternalLink size={15} strokeWidth={2} aria-hidden="true" /> Open Live Product
+                      </a>
+                    )}
+                    {activeProject.github && !isDraft && (
+                      <a href={activeProject.github} target="_blank" rel="noopener noreferrer" className="slide-action">
+                        <Github size={15} strokeWidth={2} aria-hidden="true" /> Source Code
+                      </a>
+                    )}
                   </div>
 
                 </div> {/* End slide-body */}

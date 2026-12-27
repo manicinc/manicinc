@@ -133,7 +133,7 @@ const ProjectGrid: React.FC<Props> = ({ projects = [], categories = [] }) => {
                     <button onClick={handleToggleFilters} className={styles.filterToggleButton} aria-expanded={showFilters} aria-controls="filter-content-area" title={showFilters ? "Hide Filters & Sort" : "Show Filters & Sort"}> <Filter size={16} /> <span>{showFilters ? 'Collapse' : 'Filters'}</span> {filtersAreActive && <span className={styles.activeFilterIndicator} title="Filters Active">!</span>} </button>
                     <div className={styles.searchInputWrapper}> 
                       {/* <Search size={16} className={styles.searchIcon} /> */}
-                      <input type="search" id="searchTerm" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search Matrix..." className={`${styles.filterInput} ${styles.searchInput}`} aria-label="Search projects by keyword" style={{ paddingLeft: '2.4rem' }}/> </div>
+                      <input type="search" id="searchTerm" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search projects..." className={`${styles.filterInput} ${styles.searchInput}`} aria-label="Search projects by keyword" style={{ paddingLeft: '2.4rem' }}/> </div>
                     <button onClick={resetFilters} className={styles.resetButton} title="Reset Filters & Sort" disabled={!filtersAreActive && sortBy === 'date' && sortDirection === 'desc'}> <RotateCcw size={18} strokeWidth={filtersAreActive ? 2.5 : 2}/> <span className={styles.resetButtonText}>Reset</span> </button>
                 </div>
                 {showFilters && (
@@ -185,7 +185,7 @@ const ProjectGrid: React.FC<Props> = ({ projects = [], categories = [] }) => {
                 ) : (
                     <div className={styles.noResultsMessage}>
                         <div className={styles.noResultsIcon}></div>
-                        <span className={styles.noResultsText}> /// NO MATCHING DATA STREAMS FOUND ///{'\n'} /// Try adjusting filter parameters or search query. /// </span>
+                        <span className={styles.noResultsText}>No projects match these filters. Clear a filter or try a different search.</span>
                     </div>
                 )}
             </div>
