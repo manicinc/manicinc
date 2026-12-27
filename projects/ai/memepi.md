@@ -1,6 +1,6 @@
 ---
 title: "memepi: A Meme API With a Library That Files Itself"
-description: "Send a line and get a finished meme. memepi finds the picture in your library that fits, draws your words on it, records who holds the right in it, and never sends the same audience the same picture twice."
+description: "Send a line and get a finished meme. memepi finds the picture in your library that fits, draws your words on it, records who holds the right in it, and leaves out what an audience has already had."
 date: 2026-12-27
 category: ai
 tags: [ai, meme-api, meme-generator, image-library, digital-asset-management, developer-tools, api, saas]
@@ -16,7 +16,7 @@ stats:
     value: "3 units at most ($0.018)"
   - label: "Free Plan"
     value: "30 memes a month"
-  - label: "Formats"
+  - label: "The Library Holds"
     value: "Stills, GIFs, clips"
   - label: "Uploads and Search"
     value: "Free"
@@ -26,7 +26,7 @@ team:
     link: "https://manic.agency"
 ---
 
-[memepi](https://memepi.io) is a meme API with a library behind it. You send a line the way you would say it, such as "And then the board found out". memepi reads its tone, answers with the pictures in your library that fit, best first, and gives the reason each one was picked. Pick one and it draws your words on it, sized to fit, and files the result as a picture of its own.
+[memepi](https://memepi.io) is a meme API with a library behind it. You send a line the way you would say it, such as "And then the board found out". memepi reads its tone, answers with the pictures in your library that fit, best first, and gives the reason each one was picked. Pick a still and it draws your words on it, sized to fit, and files the result as a picture of its own.
 
 ## A library that files itself
 
@@ -42,6 +42,6 @@ Name the audience you post to and record what you used. Ask for that audience ag
 
 ## For people and for programs
 
-The [Make page](https://memepi.io/make) does all of this in a browser. The [API](https://memepi.io/docs) does it from your own code, with one key and a price counted in units: a finished meme takes 3 units at the most, and uploads, searches and lists take nothing. [Pricing](https://memepi.io/pricing) starts with a free plan of 30 finished memes a month.
+The [Make page](https://memepi.io/make) does all of this in a browser. The [API](https://memepi.io/docs) does it from your own code, with one key and a price counted in units: a finished meme takes 3 units at the most, and uploads, searches and lists take nothing. [Pricing](https://memepi.io/pricing) starts with a free plan of 30 finished memes a month. Sign-in opens shortly.
 
 [Open memepi.io →](https://memepi.io)
