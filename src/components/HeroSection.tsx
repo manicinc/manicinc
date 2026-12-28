@@ -214,55 +214,21 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
 
             <div className="hero-container">
                 <div className="hero-content-main compact-top">
-                    {/* Clear first-person team h1 passing the first-time-visitor test */}
                     <h1 className="hero-headline">
-                        We design, ship, and run production AI systems, data terminals, and software products.
+                        We design and build software, websites, and AI systems.
                     </h1>
-                    <p className="hero-lead">
-                        Led by co-founders Johnny Dunn and Nathan Franc with our engineering team across Henderson and Los Angeles, we build client software from architecture to release alongside our own live platforms:{' '}
-                        <Link prefetch={false} href="/projects/ai/domainhq" className="hero-inline-link">DomainHQ.ai</Link>,{' '}
-                        <Link prefetch={false} href="/projects/ai/term-social" className="hero-inline-link">Term Social</Link>, and{' '}
-                        <Link prefetch={false} href="/projects/ai/aiwars" className="hero-inline-link">AIWars.TV</Link>.
+                    <p className="mania-title mania-glitch-text">
+                        <span data-text="[ Mania-Driven Development ]">[ Mania-Driven Development ]</span>
                     </p>
-                    <ul className="hero-proof-strip" aria-label="Production operating metrics">
-                        <li>
-                            <Link prefetch={false} href="/projects/ai/domainhq" className="hero-proof-chip">
-                                320k+ DomainHQ sales indexed
-                            </Link>
-                        </li>
-                        <li>
-                            <Link prefetch={false} href="/projects/ai/term-social" className="hero-proof-chip">
-                                25 live Term Social desks
-                            </Link>
-                        </li>
-                        <li>
-                            <Link prefetch={false} href="/projects/ai/aiwars" className="hero-proof-chip">
-                                148 persistent AI personas
-                            </Link>
-                        </li>
-                        <li>
-                            <Link prefetch={false} href="/team" className="hero-proof-chip">
-                                Senior engineers · team@manic.agency
-                            </Link>
-                        </li>
-                    </ul>
+                    {/* Quote Display */}
+                    <div className={`quote-wrapper ${animationClass('delay-100')}`} onClick={handleQuoteClick} title="Click for another quote">
+                        <p className={`quote-text ${glitchingQuote ? 'quote-glitch-active' : ''}`} data-text={currentQuote}> {currentQuote} </p>
+                    </div>
                 </div>
-                {/* Terminal & Dual Conversion CTAs */}
+                {/* Terminal & Contact */}
                 <div className={`terminal-contact-row compact-row ${animationClass('delay-300')}`}>
                     <div className="terminal-container"> <div className="terminal-header"><div className="terminal-buttons"><div className="terminal-button red"></div><div className="terminal-button yellow"></div><div className="terminal-button green"></div></div><div className="terminal-label">{/* ACTIVE_FEED */} <span className="ellipsis-anim"></span></div></div> <div ref={terminalRef} className="terminal-text-area"><span className="terminal-prompt">{'>'}</span><span className={`terminal-text ${isDecryptingTerminal ? 'decrypting' : ''}`} data-text={terminalText}>{terminalText}</span><span className="terminal-cursor">_</span></div> <div className="terminal-scanline"></div> </div>
-                    <div className="hero-cta-group">
-                        <Link prefetch={false} href="/contact" className={`contact-btn ${animationClass('delay-350')}`}>
-                            <span className="contact-btn-content">Start a Project<ArrowUpRight className="contact-btn-icon" aria-hidden="true" /></span>
-                            <span className="contact-btn-glow"></span>
-                        </Link>
-                        <Link prefetch={false} href="/projects" className="secondary-hero-btn">
-                            <span>View Shipped Systems</span>
-                            <ArrowRight size={16} aria-hidden="true" />
-                        </Link>
-                        <Link prefetch={false} href="/open-source" className="tertiary-hero-link">
-                            Open Source
-                        </Link>
-                    </div>
+                    <Link prefetch={false} href="/contact" className={`contact-btn ${animationClass('delay-350')}`}><span className="contact-btn-content">Establish Connection<ArrowUpRight className="contact-btn-icon" aria-hidden="true" /></span><span className="contact-btn-glow"></span></Link>
                 </div>
                 {/* Featured Items */}
                  {displayItems.length > 0 && (
@@ -317,8 +283,8 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  )}
                  {/* Empty State */}
                  {(!displayItems || displayItems.length === 0) && mounted && ( <div className={`empty-state compact-area ${animationClass('delay-500')}`}><p>{/* NO FEATURED TRANSMISSIONS */}</p><p>[ Awaiting Signal Acquisition ]</p></div> )}
-                {/* Blog & Research Link */}
-                 <div className={`text-center mt-8 md:mt-10 ${animationClass('delay-700')}`}> <Link prefetch={false} href="/blog" className="rabbit-trail group"> <span className="rabbit-trail-text">Read Engineering Research &amp; Tutorials</span> <div className="rabbit-hole-animation"> <Rabbit size={18} className="rabbit-icon" aria-hidden="true"/> <div className="rabbit-hole-wrapper" aria-hidden="true"><div className="rabbit-hole-spiral"></div><div className="rabbit-hole-spiral spiral-2"></div><div className="rabbit-hole-spiral spiral-3"></div><div className="rabbit-hole-center"></div></div> </div> </Link> </div>
+                {/* Enter Archives Button */}
+                 <div className={`text-center mt-8 md:mt-10 ${animationClass('delay-700')}`}> <Link prefetch={false} href="/blog" className="rabbit-trail group"> <span className="rabbit-trail-text">Enter the Archives</span> <div className="rabbit-hole-animation"> <Rabbit size={18} className="rabbit-icon" aria-hidden="true"/> <div className="rabbit-hole-wrapper" aria-hidden="true"><div className="rabbit-hole-spiral"></div><div className="rabbit-hole-spiral spiral-2"></div><div className="rabbit-hole-spiral spiral-3"></div><div className="rabbit-hole-center"></div></div> </div> </Link> </div>
             </div> {/* End Container */}
            
 
@@ -399,23 +365,13 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                 text-align: center !important;
                 padding: 2rem 1rem !important;
                 }
-                 .hero-content-main.compact-top { margin-bottom: 1.4rem; margin-top: 0; text-align: center; padding: 0 1rem; max-width: 1120px; }
-                 .hero-headline { font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 3.1rem); line-height: 1.15; font-weight: 800; color: var(--text-heading); max-width: 26ch; margin: 0 auto 0.9rem; letter-spacing: -0.02em; text-wrap: balance; }
-                 .hero-lead { font-family: var(--font-body); font-size: clamp(1.125rem, 1.55vw, 1.25rem); line-height: 1.6; color: var(--text-primary); max-width: 68ch; margin: 0 auto 1.15rem; text-wrap: pretty; }
-                 .hero-inline-link { color: var(--accent-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; border-bottom: none; }
-                 .hero-inline-link:hover { color: var(--accent-highlight); }
-                 .hero-proof-strip { list-style: none; padding: 0; margin: 0 auto 0.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55rem; max-width: 1080px; }
-                 .hero-proof-chip { display: inline-flex; align-items: center; min-height: 38px; padding: 0.35rem 0.85rem; border-radius: 6px; border: 1px solid rgba(var(--accent-primary-rgb), 0.35); background: rgba(var(--bg-secondary-rgb), 0.82); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.35); transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
-                 .hero-proof-chip:hover { border-color: var(--accent-highlight); color: var(--text-primary); background: rgba(var(--bg-tertiary-rgb), 0.92); transform: translateY(-1px); }
-                 .hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
-                 .secondary-hero-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.65rem 1.2rem; border-radius: 5px; border: 1.5px solid var(--accent-highlight); background: rgba(var(--bg-secondary-rgb), 0.85); color: var(--text-primary); font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
-                 .secondary-hero-btn:hover { background: rgba(var(--accent-highlight-rgb), 0.14); border-color: var(--accent-primary); color: var(--text-primary); transform: translateY(-1px); }
-                 .tertiary-hero-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.65rem; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; border-bottom: none; }
-                 .tertiary-hero-link:hover { color: var(--accent-highlight); }
+                 .hero-content-main.compact-top { margin-bottom: 1.5rem; margin-top: 0; text-align: center; padding: 0 1rem; }
+                 .hero-headline { font-family: var(--font-display); font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.15; font-weight: 700; color: var(--text-heading); max-width: 24ch; margin: 0 auto 0.75rem; letter-spacing: -0.01em; text-wrap: balance; }
+                 .hero-content-main .mania-title { margin-bottom: 1rem !important; }
 
                 /* --- Minimal Quote Styling --- */
                  .quote-wrapper { display: block; margin-bottom: 1.5rem; cursor: pointer; background: none; border: none; padding: 0; user-select: none; max-width: 65ch; margin-left: auto; margin-right: auto; min-height: 1.6em; position: relative; text-align: center; }
-                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.9rem); line-height: 1.6; color: var(--text-secondary); opacity: 1; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); }
+                 .quote-text { font-family: var(--font-mono); font-size: clamp(0.875rem, 1.6vw, 0.95rem); line-height: 1.6; color: var(--text-secondary); opacity: 1; transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; position: relative; display: inline-block; padding: 0.1rem 0.3rem; text-shadow: 0 0 3px rgba(var(--bg-primary-rgb), 0.5); }
                  .quote-wrapper:hover .quote-text:not(.quote-glitch-active) { opacity: 0.9; color: var(--accent-highlight); text-shadow: 0 0 8px rgba(var(--accent-highlight-rgb), 0.3); animation-play-state: paused; }
                  @keyframes subtle-flicker { 0%, 100% { opacity: 0.6; filter: brightness(0.9); } 30% { opacity: 0.65; filter: brightness(1); } 70% { opacity: 0.55; filter: brightness(0.95); } }
                  /* Glitch Effect */
@@ -463,13 +419,13 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                   @keyframes scan-anim { from { background-position: 0 0; } to { background-position: 0 70px; } }
                   @keyframes cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
                   @keyframes terminal-decrypt { 0% { filter: brightness(1.2) contrast(1.1); } 50% { filter: brightness(0.9) contrast(0.9) } 100% { filter: none; } }
-                  .contact-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.65rem 1.35rem; border-radius: 5px; border: 1.5px solid var(--accent-primary); color: var(--bg-primary); background: var(--accent-primary); box-shadow: 2px 2px 0px rgba(var(--accent-primary-rgb), 0.45); transition: all 0.2s ease-out; text-decoration: none; position: relative; overflow: hidden; margin-top: 0; }
+                  .contact-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.6rem 1.3rem; border-radius: 4px; border: 1px solid var(--accent-primary); color: var(--bg-primary); background: linear-gradient(45deg, var(--accent-primary), var(--accent-highlight)); box-shadow: 2px 2px 0px rgba(var(--accent-primary-rgb), 0.6), 0 0 15px rgba(var(--accent-highlight-rgb), 0.2); transition: all 0.2s ease-out; text-decoration: none; position: relative; overflow: hidden; margin-top: 0.5rem; }
                   :global(html.dark) .contact-btn, :global(html.dark) .contact-btn .contact-btn-content { color: var(--bg-primary) !important; }
                   @media (min-width: 768px) { .contact-btn { margin-top: 0; } }
                   .contact-btn-content { display: inline-flex; align-items: center; gap: 0.5rem; position: relative; z-index: 2; }
                   .contact-btn-icon { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
                   .contact-btn:hover .contact-btn-icon { transform: translateX(2px) translateY(-2px); }
-                  .contact-btn:hover { border-color: var(--accent-highlight); color: var(--bg-primary); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px rgba(var(--accent-primary-rgb), 0.8), 0 0 20px rgba(var(--accent-highlight-rgb), 0.35); filter: brightness(1.06); }
+                  .contact-btn:hover { border-color: white; color: white; transform: translate(-1px, -1px); box-shadow: 3px 3px 0px rgba(var(--accent-primary-rgb), 0.8), 0 0 20px rgba(var(--accent-highlight-rgb), 0.4); background: linear-gradient(45deg, var(--accent-highlight), var(--accent-primary)); }
                   :global(html.dark) .contact-btn:hover, :global(html.dark) .contact-btn:hover .contact-btn-content { color: var(--bg-primary) !important; }
                   .contact-btn-glow { position: absolute; inset: -2px; z-index: 1; background: radial-gradient(circle, rgba(var(--accent-highlight-rgb), 0.5) 0%, transparent 70%); filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
                   .contact-btn:hover .contact-btn-glow { opacity: 0.6; }

@@ -31,7 +31,7 @@ export default function BlogIndexPage() {
                 <div className="blog-main-content-area">
                     <div className="blog-list-main-container">
                         <header className="blog-list-page-header">
-                            <h1 className="blog-list-title">Engineering Blog — The Looking Glass</h1>
+                            <h1 className="blog-list-title">Chronicles from the Looking Glass</h1>
                         </header>
 
                         {/* Suspense boundary is still good practice for client components */}

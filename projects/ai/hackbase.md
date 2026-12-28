@@ -162,7 +162,7 @@ HackBase is a **Founders Launchpad**—an AI-powered platform that helps indie m
 2. **Directory** — A mini Product Hunt for indie products with upvoting, comments, and moderation
 3. **Founders Launchpad** — AI-powered validation engine with psychometric assessments and multi-agent debates
 
-HackBase puts your idea through a **12-agent advisory board debate**, complete with a Devil's Advocate, Red Team, and Finance Expert arguing different perspectives before synthesizing actionable recommendations.
+Unlike typical idea validation tools that give you a single score, HackBase puts your idea through a **12-agent advisory board debate**, complete with a Devil's Advocate, Red Team, and Finance Expert arguing different perspectives before synthesizing actionable recommendations.
 
 ## The Indie Maker's Dilemma
 
@@ -296,7 +296,7 @@ Local semantic search powered by:
 - **SQLite-backed vector storage** for persistence
 - **Automatic document chunking** and indexing
 
-All your validation data, debate transcripts, and brainstorm sessions are indexed for vector and keyword search.
+All your validation data, debate transcripts, and brainstorm sessions are indexed and searchable semantically—not just keyword matching.
 
 ## Part of Super Cloud MCP
 
@@ -360,7 +360,7 @@ HackBase exists because we believe **indie makers deserve the same validation to
 
 Y Combinator has advisors and a network. Funded startups have boards and mentors. Solo founders have... Google and gut instinct?
 
-HackBase gives solo founders:
+Not anymore. HackBase gives you:
 - An **AI advisory board** that debates your ideas from 12 perspectives
 - **Psychometric profiles** that help you understand your strengths and blind spots
 - **Real-time validation** from the places your customers actually hang out

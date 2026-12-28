@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ThemeToggle from '../Theme/ThemeToggle'; // Standard Toggle
+import OrnamentalThemeToggle from '../Theme/OrnamentalThemeToggle'; // Ornate Toggle
 import {
     HourglassIcon,
     ServiceHoverAnimation,
@@ -20,7 +21,7 @@ interface NavLinksDesktopProps {
     handleContactClick: () => void;
 }
 
-const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isActivePath, closeMenu }) => {
+const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isBlog, isActivePath, closeMenu }) => {
     return (
         <div className={`
             flex items-stretch
@@ -64,7 +65,7 @@ const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isActivePath, closeMe
 
             <Link href="/contact" legacyBehavior>
                  <a
-                     className={`${styles.contactBtnFinal} ml-1 xl:ml-2`}
+                     className={`${styles.contactBtnFinal} ${isBlog ? styles.blogContact : ''} ml-1 xl:ml-2`}
                      data-nav-id="contact"
                      onClick={closeMenu}
                  >
@@ -76,7 +77,11 @@ const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isActivePath, closeMe
             </Link>
 
             <div className={`ml-1 xl:ml-2 flex items-center self-center ${styles.themeToggleNavWrapper}`}>
-                 <ThemeToggle size="md" />
+                 {isBlog ? (
+                     <OrnamentalThemeToggle size="md" />
+                 ) : (
+                     <ThemeToggle size="md" />
+                 )}
             </div>
         </div>
     );

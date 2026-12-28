@@ -46,15 +46,8 @@ export default function ProjectsView({
                     <div className="container mx-auto max-w-4xl px-4 sm:px-6 relative z-10">
                         <div className="text-center">
                             <h1 className="projects-title">
-                                Projects &amp; Shipped Systems<span className="accent-dot">.</span>
+                                Our Works<span className="accent-dot">.</span>
                             </h1>
-                            <p className="projects-lead">
-                                Products we run in production, client builds, and the open-source tools behind them. Each page links to the live product and, where it is public, the source.
-                            </p>
-                            <div className="projects-hero-actions">
-                                <Link prefetch={false} href="/contact" className="projects-cta-primary">Start a Project <span aria-hidden="true">↗</span></Link>
-                                <Link prefetch={false} href="/open-source" className="projects-cta-secondary">Browse Open Source <span aria-hidden="true">→</span></Link>
-                            </div>
                         </div>
                     </div>
                 </section>

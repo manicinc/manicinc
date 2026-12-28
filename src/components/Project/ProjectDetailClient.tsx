@@ -308,7 +308,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                         {/* Back Link */}
                         <Link href="/projects" className="back-link group mb-5">
                             <ArrowLeft size={15} className="icon"/>
-                            <span>All Projects</span>
+                            <span>Return to Matrix</span>
                         </Link>
                         <div className="header-main">
                             <div className="header-content">
@@ -562,16 +562,6 @@ export default function ProjectDetailClient({ project, relatedProjects = [], toc
                                </div>
                            </section>
                        )}
-
-                    {/* Conversion CTA */}
-                    <section className="project-cta-card" aria-labelledby="project-cta-heading">
-                        <h2 id="project-cta-heading" className="project-cta-title">Want something like this built?</h2>
-                        <p className="project-cta-copy">We take client builds from architecture through release, and we run what we ship. Tell us what you need at team@manic.agency or through the contact form.</p>
-                        <div className="project-cta-actions">
-                            <Link prefetch={false} href="/contact" className="project-cta-primary">Start a Project <span aria-hidden="true">↗</span></Link>
-                            <Link prefetch={false} href="/open-source" className="project-cta-secondary">Explore Open Source <span aria-hidden="true">→</span></Link>
-                        </div>
-                    </section>
 
                     {/* Related Projects Section */}
                      {relatedProjects.length > 0 && (

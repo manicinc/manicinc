@@ -455,6 +455,30 @@ async function run() {
     });
   }
 
+  // Brand identity checks: /blog switches top nav & footer mark to The Looking Glass; homepage hero keeps Mania-Driven Development & quote console.
+  for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
+    await visit(ctx, '/blog', mode, async (page) => {
+      const blogBrand = await page.evaluate(() => {
+        const nav = document.querySelector('nav');
+        const navText = nav ? (nav.textContent || '') : '';
+        return { hasLookingGlassInNav: /The Looking Glass/i.test(navText) };
+      });
+      if (!blogBrand.hasLookingGlassInNav) fail('/blog', mode, 'top nav did not switch logo to The Looking Glass on /blog');
+    });
+    await visit(ctx, '/', mode, async (page) => {
+      const heroCheck = await page.evaluate(() => {
+        const hero = document.getElementById('hero-section');
+        const txt = hero ? (hero.innerText || '') : '';
+        return {
+          hasMania: /Mania-Driven Development/i.test(txt),
+          hasQuote: Boolean(hero && hero.querySelector('.quote-wrapper')),
+        };
+      });
+      if (!heroCheck.hasMania) fail('/', mode, 'homepage hero is missing [ Mania-Driven Development ]');
+      if (!heroCheck.hasQuote) fail('/', mode, 'homepage hero is missing interactive quote console');
+    });
+  }
+
   // Project pages: code keeps its line breaks, the contents list follows the
   // title on phones, and the page does not shift while it loads.
   for (const route of projectPages) {

@@ -76,7 +76,6 @@ export const Nav = () => {
     }, [closeMenu]);
 
 
-    // The blog uses the site header: same logo and links on every page.
     return (
         <nav ref={navRef} className={`${styles.navContainer} ${isScrolled ? styles.navScrolled : ''}`}>
 
@@ -90,7 +89,7 @@ export const Nav = () => {
                 {/* Logo Area: Wrapped in Link, independent of mobile button */}
                  <div className="order-1 flex-shrink-1 flex items-center"> {/* Container for logo+tagline */}
                     {/* Render the NavLogo component directly - it handles its own links */}
-                    <NavLogo isBlog={false} toggleMenu={closeMenu}/>
+                    <NavLogo isBlog={isBlog} toggleMenu={closeMenu}/>
                     {/* Tagline can be included here if NavLogo doesn't render it */}
                     {/* <span className={`${styles.tagline} ${isBlog ? styles.taglineBlog : ''} hidden sm:inline-flex items-center`}>
                          (metaverses intersect here)
@@ -101,7 +100,7 @@ export const Nav = () => {
                 {/* Desktop Links & Actions Area: Shown from lg (1024px+) */}
                 <div className="order-3 lg:order-2 hidden lg:flex flex-grow-0 lg:ml-auto items-stretch">
                      <NavLinksDesktop
-                         isBlog={false}
+                         isBlog={isBlog}
                          isActivePath={isActivePath}
                          closeMenu={closeMenu}
                          handleContactClick={handleContactClick}
@@ -114,10 +113,11 @@ export const Nav = () => {
                         aria-label="Toggle Menu"
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-menu-content" // Ensure this ID matches NavLinksMobile
-                        className={`
-                            ${styles.mobileMenuBtn}
-                            ${isMenuOpen ? styles.menuOpen : ''}
-                        `}
+                    className={`
+                        ${styles.mobileMenuBtn}
+                        ${isMenuOpen ? styles.menuOpen : ''}
+                        ${isBlog ? styles.blogModeActive : ''}
+                    `}
                         onClick={toggleMenu}
                     >
                          {/* Hamburger Icon Structure (CSS handles appearance) */}
@@ -136,7 +136,7 @@ export const Nav = () => {
                     isActivePath={isActivePath}
                     toggleMenu={toggleMenu} // Pass toggle to allow closing from link click
                     handleContactClick={handleContactClick}
-                    isBlog={false}
+                    isBlog={isBlog}
                 />
 
             </div>
