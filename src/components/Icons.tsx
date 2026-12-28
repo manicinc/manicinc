@@ -146,35 +146,58 @@ export const AnimatedAscii = ({
 
     useEffect(() => {
         if (chars.length <= 1) return;
-        if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-            return;
-        }
+        const mql = typeof window !== 'undefined' && window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+        let intervalId: ReturnType<typeof setInterval> | null = null;
 
-        if (randomize) {
-            let timerId: ReturnType<typeof setTimeout>;
-            const scheduleNext = () => {
-                const span = Math.max(0, maxDelay - minDelay);
-                const delay = minDelay + Math.round(Math.random() * span);
-                timerId = setTimeout(() => {
-                    setIndex((prev) => {
-                        if (chars.length <= 1) return 0;
-                        let next = prev;
-                        while (next === prev) {
-                            next = Math.floor(Math.random() * chars.length);
-                        }
-                        return next;
-                    });
-                    scheduleNext();
-                }, delay);
-            };
-            scheduleNext();
-            return () => clearTimeout(timerId);
-        }
+        const stop = () => {
+            if (timerId !== null) {
+                clearTimeout(timerId);
+                timerId = null;
+            }
+            if (intervalId !== null) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        };
 
-        const intervalId = setInterval(() => {
-            setIndex((prevIndex) => (prevIndex + 1) % chars.length);
-        }, interval);
-        return () => clearInterval(intervalId);
+        const start = () => {
+            stop();
+            if (mql?.matches) return;
+            if (randomize) {
+                const scheduleNext = () => {
+                    const span = Math.max(0, maxDelay - minDelay);
+                    const delay = minDelay + Math.round(Math.random() * span);
+                    timerId = setTimeout(() => {
+                        setIndex((prev) => {
+                            if (chars.length <= 1) return 0;
+                            let next = prev;
+                            while (next === prev) {
+                                next = Math.floor(Math.random() * chars.length);
+                            }
+                            return next;
+                        });
+                        scheduleNext();
+                    }, delay);
+                };
+                scheduleNext();
+            } else {
+                intervalId = setInterval(() => {
+                    setIndex((prevIndex) => (prevIndex + 1) % chars.length);
+                }, interval);
+            }
+        };
+
+        start();
+        const handleMotionChange = () => start();
+        mql?.addEventListener?.('change', handleMotionChange);
+
+        return () => {
+            stop();
+            mql?.removeEventListener?.('change', handleMotionChange);
+        };
     }, [chars, interval, randomize, minDelay, maxDelay]);
 
     return (

@@ -10,18 +10,19 @@ import styles from './Nav.module.css';
 
 const BLOG_TAGLINE_CHARS = ['✧', '◈', '*', '·', '+'];
 
+const BlogTagline: React.FC = () => (
+    <>
+        <AnimatedAscii chars={BLOG_TAGLINE_CHARS} randomize minDelay={5500} maxDelay={15000} />
+        <span>Read impossible things</span>
+    </>
+);
+
 interface NavLogoProps {
     toggleMenu: () => void;
     isBlog?: boolean;
 }
 
 const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => {
-    const BlogTagline = () => (
-        <>
-            <AnimatedAscii chars={BLOG_TAGLINE_CHARS} randomize minDelay={5500} maxDelay={15000} />
-            <span>Read impossible things</span>
-        </>
-    );
 
     return (
         <div className={`${!isBlog ? 'flex items-center space-x-2 md:space-x-3' : ''} flex-shrink min-w-0 relative`}>

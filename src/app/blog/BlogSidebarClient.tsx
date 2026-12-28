@@ -509,7 +509,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
             {isMobileTocOpen && (
                 <div
                     className="mobile-toc-backdrop"
-                    onClick={toggleMobileToc}
+                    onClick={closeMobileToc}
                     aria-hidden="true"
                 />
             )}
@@ -527,7 +527,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     <h2 id="mobile-toc-title" className="mobile-toc-title">
                         Sections
                     </h2>
-                    <button onClick={toggleMobileToc} className="mobile-toc-close" aria-label="Close Table of Contents">
+                    <button onClick={closeMobileToc} className="mobile-toc-close" aria-label="Close Table of Contents">
                         <X size={20} />
                     </button>
                 </div>
@@ -544,7 +544,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     <nav aria-label="Article Sections Mobile">{renderTocList(mobileTocListRef)}</nav>
                 </div>
                 <div className="mobile-toc-footer">
-                    <button onClick={() => { scrollToTop(); setIsMobileTocOpen(false); }} className="sidebar-footer-link" title="Scroll to Top">
+                    <button onClick={scrollToTop} className="sidebar-footer-link" title="Scroll to Top">
                         <IconOrnateUpArrow width={15} height={15} aria-hidden="true" />
                         <span>Top</span>
                     </button>
@@ -557,7 +557,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                         <Hash size={15} aria-hidden="true" />
                         <span>{showNumbering ? 'Hide #' : 'Show #'}</span>
                     </button>
-                    <Link href="/blog" className="sidebar-footer-link" onClick={() => setIsMobileTocOpen(false)}>
+                    <Link href="/blog" className="sidebar-footer-link" onClick={closeMobileToc}>
                         <IconOrnateList width={15} height={15} aria-hidden="true" />
                         <span>All</span>
                     </Link>
