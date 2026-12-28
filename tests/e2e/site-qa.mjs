@@ -462,16 +462,27 @@ async function run() {
         const nav = document.querySelector('nav');
         if (!nav) return { hasVisibleLookingGlassInNav: false, hasWordmark: false, hasTagline: false, clipped: true };
         const navRect = nav.getBoundingClientRect();
-        const svgs = [...nav.querySelectorAll('svg')];
-        const lgSvg = svgs.find((s) => /The Looking Glass/i.test(s.textContent || ''));
         const brandEl = nav.querySelector('[data-brand="looking-glass"]');
-        const brandText = brandEl ? (brandEl.textContent || '') : '';
+        const svgs = [...(brandEl || nav).querySelectorAll('svg')];
+        const lgSvg = svgs.find((s) => /The Looking Glass/i.test(s.textContent || ''));
+        const wordmarkEl = lgSvg
+          ? [...lgSvg.querySelectorAll('text, tspan')].find((el) => /The Looking Glass/i.test(el.textContent || ''))
+          : null;
+        const taglineEl = brandEl
+          ? [...brandEl.querySelectorAll('div, span')].find(
+              (el) => /Read impossible things/i.test(el.innerText || '') && window.__qa.shown(el) && window.__qa.effOpacity(el) > 0.5,
+            )
+          : null;
         const brandRect = brandEl ? brandEl.getBoundingClientRect() : null;
+        const taglineRect = taglineEl ? taglineEl.getBoundingClientRect() : null;
         return {
           hasVisibleLookingGlassInNav: Boolean(lgSvg && window.__qa.shown(lgSvg) && window.__qa.effOpacity(lgSvg) > 0.5),
-          hasWordmark: /The Looking Glass/i.test(brandText),
-          hasTagline: /Read impossible things/i.test(brandText),
-          clipped: brandRect ? brandRect.bottom > navRect.bottom + 2 : true,
+          hasWordmark: Boolean(wordmarkEl && window.__qa.shown(wordmarkEl) && window.__qa.effOpacity(wordmarkEl) > 0.5),
+          hasTagline: Boolean(taglineEl),
+          clipped:
+            !brandRect ||
+            brandRect.bottom > navRect.bottom + 2 ||
+            (taglineRect ? taglineRect.bottom > navRect.bottom + 2 : false),
         };
       });
       if (!blogBrand.hasVisibleLookingGlassInNav) fail('/blog', mode, 'top nav did not render a visible Looking Glass logo on /blog');
