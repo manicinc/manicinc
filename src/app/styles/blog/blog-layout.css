@@ -117,23 +117,35 @@ html:not(.dark) .blog-sidebar {
   box-shadow: 2px 0 8px -4px rgba(var(--shadow-color-rgb), 0.35);
 }
 
-/* Sidebar Header */
+/* Sidebar Header (combined section jump + collapse toggle = 46px single bar) */
 .sidebar-header {
-  padding: 0.35rem 0.5rem;
+  padding: 0.25rem 0.45rem 0.25rem 0.55rem;
   border-bottom: 1px solid rgba(214, 179, 112, 0.22);
   background-color: var(--bg-secondary);
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  height: 48px;
+  justify-content: space-between;
+  gap: 0.25rem;
+  height: 46px;
   position: relative;
   overflow: hidden;
 }
 
+.sidebar-header-nav {
+  flex: 1 1 auto;
+  padding: 0 !important;
+  border-bottom: none !important;
+  min-width: 0;
+}
+
 .blog-sidebar.closed .sidebar-header {
   justify-content: center;
-  padding: 0.35rem 0.25rem;
+  padding: 0.25rem;
+}
+
+.blog-sidebar.closed .sidebar-header-nav {
+  display: none;
 }
 
 .sidebar-toggle-button {
@@ -143,13 +155,14 @@ html:not(.dark) .blog-sidebar {
   border: 1px solid transparent;
   color: var(--accent-highlight);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
+  margin-left: 0;
   transition: transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -259,6 +272,18 @@ html:not(.dark) .blog-sidebar {
   border-bottom: 1px dashed rgba(var(--accent-muted1-rgb), 0.28);
 }
 
+/* Reset global sticky header <nav> styles inside both desktop sidebar and mobile TOC drawer */
+.blog-sidebar nav,
+.mobile-toc-overlay nav {
+  position: static !important;
+  height: auto !important;
+  border-bottom: none !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: auto !important;
+}
+
 .toc-link {
   font-family: var(--font-meta);
   display: flex;
@@ -266,12 +291,13 @@ html:not(.dark) .blog-sidebar {
   gap: 0.45rem;
   position: relative;
   color: var(--text-secondary);
-  font-size: 0.92rem;
-  text-decoration: none;
-  padding: 0.42rem 0.6rem;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  padding: 0.36rem 0.55rem;
   border-radius: var(--radius-base);
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-  line-height: 1.42;
+  line-height: 1.38;
   white-space: normal;
   word-break: break-word;
   border-left: 3px solid transparent;
@@ -288,6 +314,8 @@ html:not(.dark) .blog-sidebar {
   color: var(--accent-highlight);
   background-color: rgba(var(--accent-highlight-rgb), 0.08);
   border-left-color: rgba(var(--accent-highlight-rgb), 0.4);
+  border-bottom: none !important;
+  text-decoration: none !important;
 }
 
 .toc-link.active {
@@ -329,7 +357,7 @@ html:not(.dark) .blog-sidebar {
   content: counter(toc-level-1, upper-roman) ".";
   position: absolute;
   left: -1.95rem;
-  top: 0.42rem;
+  top: 0.36rem;
   width: 1.65rem;
   text-align: right;
   font-size: 0.875rem;
@@ -339,53 +367,61 @@ html:not(.dark) .blog-sidebar {
   opacity: 0.82;
 }
 
-/* Sidebar Footer */
+/* Sidebar Footer (single compact horizontal toolbar row = 46px tall) */
 .sidebar-footer {
-  padding: 0.65rem 0.75rem;
+  padding: 0.45rem 0.55rem;
   margin-top: auto;
-  border-top: 1px dashed rgba(var(--text-muted-rgb, 194, 184, 209), 0.35);
+  border-top: 1px solid rgba(214, 179, 112, 0.22);
   flex-shrink: 0;
   background-color: var(--bg-secondary);
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  align-items: flex-start;
+  flex-direction: row;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .sidebar-footer-link {
   font-family: var(--font-meta);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  text-decoration: none;
+  text-decoration: none !important;
+  border-bottom: none !important;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: center;
+  gap: 0.35rem;
   transition: color 0.2s ease, background-color 0.2s ease;
   border-radius: var(--radius-base);
-  padding: 0.42rem 0.6rem;
+  padding: 0.38rem 0.5rem;
   background: none;
   border: none;
   cursor: pointer;
-  width: 100%;
-  text-align: left;
+  flex: 1 1 auto;
+  text-align: center;
   white-space: nowrap;
 }
 
 .sidebar-footer-link:hover {
   color: var(--accent-highlight);
   background-color: rgba(var(--accent-highlight-rgb), 0.1);
+  border-bottom: none !important;
+  text-decoration: none !important;
 }
 
 .blog-sidebar.closed .sidebar-footer {
+  flex-direction: column;
   align-items: center;
-  padding: 0.65rem 0.3rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.25rem;
 }
 
 .blog-sidebar.closed .sidebar-footer-link {
+  flex: 0 0 auto;
   justify-content: center;
-  padding: 0.5rem;
-  width: 40px;
-  height: 40px;
+  padding: 0.45rem;
+  width: 38px;
+  height: 38px;
 }
 
 .blog-sidebar.closed .sidebar-footer-link span {
@@ -395,6 +431,18 @@ html:not(.dark) .blog-sidebar {
 /* ============================================
    MOBILE & TABLET TOC OVERLAY (<= 1199px)
    ============================================ */
+
+.mobile-toc-backdrop {
+  position: fixed;
+  top: var(--header-height, 68px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 6, 16, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 10004;
+}
 
 .mobile-toc-toggle-button {
   display: none;
@@ -431,11 +479,11 @@ html:not(.dark) .blog-sidebar {
   position: fixed;
   top: var(--header-height, 68px);
   left: 0;
-  width: min(100%, 380px);
+  width: min(100%, 360px);
   height: calc(100vh - var(--header-height, 68px));
-  background-color: rgba(var(--bg-primary-rgb), 0.98);
+  background-color: #1d1429;
   border-right: 1px solid rgba(214, 179, 112, 0.35);
-  box-shadow: 12px 0 32px -10px rgba(6, 3, 12, 0.65);
+  box-shadow: 12px 0 32px -10px rgba(6, 3, 12, 0.72);
   z-index: 10005;
   display: flex;
   flex-direction: column;
@@ -445,6 +493,11 @@ html:not(.dark) .blog-sidebar {
   transform: translateX(-16px);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+html:not(.dark) .mobile-toc-overlay {
+  background-color: #faf3e9;
+  border-right-color: rgba(140, 98, 40, 0.3);
 }
 
 .mobile-toc-overlay.visible {
@@ -459,7 +512,7 @@ html:not(.dark) .blog-sidebar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
   background: var(--bg-secondary);
   border-bottom: 1px solid rgba(214, 179, 112, 0.3);
   flex-shrink: 0;
@@ -479,8 +532,8 @@ html:not(.dark) .blog-sidebar {
   border: 1px solid rgba(214, 179, 112, 0.35);
   border-radius: 50%;
   color: var(--text-primary);
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -494,10 +547,10 @@ html:not(.dark) .blog-sidebar {
 }
 
 .mobile-toc-content {
-  flex-grow: 1;
+  flex: 1 1 auto;
   overflow-y: auto;
   background-color: transparent;
-  padding-bottom: 1.5rem;
+  padding-bottom: 1rem;
   -webkit-overflow-scrolling: touch;
   min-height: 0;
   scrollbar-width: thin;
@@ -505,9 +558,15 @@ html:not(.dark) .blog-sidebar {
 }
 
 .mobile-toc-footer {
-  padding: 0.75rem 1rem;
-  border-top: 1px dashed rgba(var(--accent-muted1-rgb), 0.35);
-  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(214, 179, 112, 0.26);
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {

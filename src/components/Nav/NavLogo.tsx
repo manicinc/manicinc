@@ -3,10 +3,12 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { AnimatedAscii, IconOrnateSearch } from '../Icons';
+import { AnimatedAscii } from '../Icons';
 import ManicAgencyLogo from './ManicAgencyLogo';
 import LookingGlassLogo from './LookingGlassLogo/LookingGlassLogo';
 import styles from './Nav.module.css';
+
+const BLOG_TAGLINE_CHARS = ['✧', '◈', '*', '·', '+'];
 
 interface NavLogoProps {
     toggleMenu: () => void;
@@ -16,8 +18,7 @@ interface NavLogoProps {
 const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => {
     const BlogTagline = () => (
         <>
-            <IconOrnateSearch className={styles.taglineScopeIcon} aria-hidden="true" />
-            <AnimatedAscii chars={['+', '*', '~', '✧', '◈']} interval={180} />
+            <AnimatedAscii chars={BLOG_TAGLINE_CHARS} randomize minDelay={5500} maxDelay={15000} />
             <span>Read impossible things</span>
         </>
     );
