@@ -213,7 +213,7 @@
 /* Tagline Styles */
 .tagline {
     font-family: var(--font-mono);
-    font-size: 0.78rem; /* Smaller */
+    font-size: 0.875rem; /* >=14px floor */
     letter-spacing: 0.06em;
     opacity: 0.8;
     transition: opacity var(--transition-fast), color var(--transition-fast);

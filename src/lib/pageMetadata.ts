@@ -97,7 +97,7 @@ export function clampDescription(text: string, max = 160): string {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { template: `%s${TITLE_SUFFIX}`, default: SITE_NAME },
-  description: 'We design, ship, and run production AI systems, live data terminals, and web and mobile software.',
+  description: 'We design and build software, websites, and AI systems.',
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,

@@ -4,23 +4,50 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import LookingGlassLogo from '../Nav/LookingGlassLogo/LookingGlassLogo';
 import ManicAgencyLogo from '../Nav/ManicAgencyLogo';
 
 const FooterBranding = () => {
   const pathname = usePathname();
-  const isBlog = pathname.startsWith('/blog');
-  const tagline = isBlog
-    ? 'The Looking Glass · Engineering & Research'
-    : 'Henderson, NV · Los Angeles, CA';
+  const isBlog = typeof pathname === 'string' && pathname.startsWith('/blog');
+
+  const BrandLogo = isBlog ? () => (
+    <div className="looking-glass-wrapper mb-1">
+      <LookingGlassLogo scale={0.85} />
+    </div>
+  ) : () => (
+    <Link href="/" aria-label="Manic Agency Home" className="inline-block footer-logo">
+      <ManicAgencyLogo />
+    </Link>
+  );
+
+  const brandName = isBlog ? 'Looking Glass' : 'Manic Agency';
+  const tagline = isBlog ? 'Curiouser and curiouser...' : 'Metaverses intersect here';
 
   return (
     <div className="footer-branding text-center">
       <div className="mb-3">
-        <Link href="/" aria-label="Manic Agency Home" className="inline-block footer-logo">
-          <ManicAgencyLogo />
-        </Link>
+        <BrandLogo />
       </div>
-      <p className="text-sm tracking-wide font-mono text-[color:var(--text-primary)]">
+
+      {isBlog && (
+        <h3
+          className={`
+            text-lg font-bold mb-1
+            transition-colors duration-300
+            font-script-blog text-[color:var(--text-heading,var(--text-primary))]
+          `}
+        >
+          {brandName}
+        </h3>
+      )}
+
+      <p
+        className={`
+          text-sm tracking-wide text-[color:var(--text-primary)]
+          ${isBlog ? 'font-meta-blog italic' : 'font-mono'}
+        `}
+      >
         {tagline}
       </p>
     </div>

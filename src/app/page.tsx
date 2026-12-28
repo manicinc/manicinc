@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     ...pageMetadata({
         path: '/',
         absoluteTitle: true,
-        title: 'Manic Agency | Production AI Systems, Software & Web Apps',
-        description: 'We design, ship, and run production AI systems, live data terminals, and web and mobile software from Henderson, NV and Los Angeles, CA.',
+        title: 'Manic Agency | Software, Websites & AI Systems',
+        description: 'We design and build software, websites, and AI systems from architecture to release.',
     }),
     robots: {
         index: true,
