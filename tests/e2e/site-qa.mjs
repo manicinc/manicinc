@@ -336,7 +336,7 @@ async function run() {
   // The footer's text does not overlap at 390.
   await visit(ctx390, '/projects', 'js-390', async (page) => {
     const overlaps = await page.evaluate(() => {
-      const q = window.__qa; const f = document.querySelector('footer'); if (!f) return [];
+      const q = window.__qa; const f = document.querySelector('footer.site-footer') || document.querySelector('footer'); if (!f) return [];
       const els = q.textEls(f).filter((el) => q.effOpacity(el) > 0.2); const out = [];
       for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
         const a = els[i], b = els[j]; if (a.contains(b) || b.contains(a)) continue;
@@ -400,15 +400,24 @@ async function run() {
       await page.evaluate((y) => window.scrollTo(0, y), midTarget);
       await page.waitForTimeout(450);
       const midState = await page.evaluate(() => {
+        const hasSidebar = Boolean(document.querySelector('.blog-layout-container.has-sidebar'));
+        const sb = document.querySelector('.blog-sidebar');
+        const sbRect = sb && window.__qa.shown(sb) ? sb.getBoundingClientRect() : null;
         const active = document.querySelector('.blog-sidebar .toc-link.active');
         const tocCount = document.querySelectorAll('.blog-sidebar .toc-link').length;
         return {
           y: window.scrollY,
           href: active ? active.getAttribute('href') : null,
           tocCount,
+          hasSidebar,
+          sbTop: sbRect ? Math.round(sbRect.top) : null,
+          sbBottom: sbRect ? Math.round(sbRect.bottom) : null,
         };
       });
       if (midState.y + 8 < midTarget) fail(posts[0], 'js-1440', `desktop blog scroll settled at ${Math.round(midState.y)}px below ${midTarget}px`);
+      if (midState.hasSidebar && (midState.sbTop === null || midState.sbTop < 40 || midState.sbTop > 100 || (midState.sbBottom ?? 0) < 400)) {
+        fail(posts[0], 'js-1440', `desktop left sidebar missing or failed to stay sticky at 55% article scroll (top=${midState.sbTop}px, bottom=${midState.sbBottom}px)`);
+      }
       if (midState.tocCount > 1 && (!midState.href || midState.href === '#post-content-top')) {
         fail(posts[0], 'js-1440', `desktop left sidebar TOC active link failed to advance (${midState.href || 'null'}) at 55% article scroll`);
       }
@@ -416,7 +425,7 @@ async function run() {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(800);
       const footerOverlap = await page.evaluate(() => {
-        const footer = document.querySelector('footer');
+        const footer = document.querySelector('footer.site-footer');
         const sb = document.querySelector('.blog-sidebar');
         if (!footer || !sb || !window.__qa.shown(sb)) return 0;
         return Math.round(sb.getBoundingClientRect().bottom - footer.getBoundingClientRect().top);

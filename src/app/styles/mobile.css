@@ -4,9 +4,9 @@
 /* Mobile Overrides & Fixes                 */
 /* ======================================== */
 
-/* --- Prevent Horizontal Overflow (Comprehensive) --- */
+/* --- Prevent Horizontal Overflow without breaking position: sticky on descendants --- */
 html, body, #__next, .main-page-wrapper, main {
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100vw;
     box-sizing: border-box;
