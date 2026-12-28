@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ThemeToggle from '../Theme/ThemeToggle';
+import OrnamentalThemeToggle from '../Theme/OrnamentalThemeToggle';
 import { HourglassIcon } from './Icons'; // Assuming Icons.tsx is in the same dir or adjust path
 import styles from './Nav.module.css';
 import { scrollToServicesOnHome } from './helpers';
@@ -46,31 +47,27 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
             <div className={styles.mobileMenuContent}>
                 {/* Link/Button Container */}
                  <div className="flex flex-col py-2">
-                    {/* --- Standard Links (Not on Blog Pages) --- */}
-                    {!isBlog && (
-                        <>
-                            <a href="/#services"
-                               className={`${styles.mobileNavLink} ${isActivePath('/#services') ? styles.navActive : ''}`}
-                               data-nav-id="services"
-                               onClick={(e) => { scrollToServicesOnHome(e); closeAndNavigate(); }}>
-                                <span>Services</span>
-                            </a>
-                            <Link href="/projects" legacyBehavior>
-                                <a className={`${styles.mobileNavLink} ${isActivePath('/projects') ? styles.navActive : ''}`}
-                                   data-nav-id="projects"
-                                   onClick={closeAndNavigate}>
-                                    <span>Projects</span>
-                                </a>
-                            </Link>
-                            <Link href="/open-source" legacyBehavior>
-                                <a className={`${styles.mobileNavLink} ${isActivePath('/open-source') ? styles.navActive : ''}`}
-                                   data-nav-id="open-source"
-                                   onClick={closeAndNavigate}>
-                                    <span>Open Source</span>
-                                </a>
-                            </Link>
-                        </>
-                    )}
+                    {/* --- Primary Navigation Links (Consistent Across All Routes) --- */}
+                    <a href="/#services"
+                       className={`${styles.mobileNavLink} ${isActivePath('/#services') ? styles.navActive : ''}`}
+                       data-nav-id="services"
+                       onClick={(e) => { scrollToServicesOnHome(e); closeAndNavigate(); }}>
+                        <span>Services</span>
+                    </a>
+                    <Link href="/projects" legacyBehavior>
+                        <a className={`${styles.mobileNavLink} ${isActivePath('/projects') ? styles.navActive : ''}`}
+                           data-nav-id="projects"
+                           onClick={closeAndNavigate}>
+                            <span>Projects</span>
+                        </a>
+                    </Link>
+                    <Link href="/open-source" legacyBehavior>
+                        <a className={`${styles.mobileNavLink} ${isActivePath('/open-source') ? styles.navActive : ''}`}
+                           data-nav-id="open-source"
+                           onClick={closeAndNavigate}>
+                            <span>Open Source</span>
+                        </a>
+                    </Link>
 
                     {/* --- Blog & About Links (Always Shown) --- */}
                     <Link href="/blog" legacyBehavior>
@@ -108,7 +105,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
 
                     {/* Theme Toggle */}
                     <div className="mobile-nav-theme-toggle">
-                        <ThemeToggle size="lg" />
+                        {isBlog ? <OrnamentalThemeToggle size="lg" /> : <ThemeToggle size="lg" />}
                     </div>
                 </div>
 

@@ -460,10 +460,14 @@ async function run() {
     await visit(ctx, '/blog', mode, async (page) => {
       const blogBrand = await page.evaluate(() => {
         const nav = document.querySelector('nav');
-        const navText = nav ? (nav.textContent || '') : '';
-        return { hasLookingGlassInNav: /The Looking Glass/i.test(navText) };
+        if (!nav) return { hasVisibleLookingGlassInNav: false };
+        const svgs = [...nav.querySelectorAll('svg')];
+        const lgSvg = svgs.find((s) => /The Looking Glass/i.test(s.textContent || ''));
+        return {
+          hasVisibleLookingGlassInNav: Boolean(lgSvg && window.__qa.shown(lgSvg) && window.__qa.effOpacity(lgSvg) > 0.5),
+        };
       });
-      if (!blogBrand.hasLookingGlassInNav) fail('/blog', mode, 'top nav did not switch logo to The Looking Glass on /blog');
+      if (!blogBrand.hasVisibleLookingGlassInNav) fail('/blog', mode, 'top nav did not render a visible Looking Glass logo on /blog');
     });
     await visit(ctx, '/', mode, async (page) => {
       const heroCheck = await page.evaluate(() => {
