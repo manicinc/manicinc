@@ -327,8 +327,6 @@ So we built what we wished existed:
 
 We've been using DomainHQ internally for 18 months. Now it's ready for everyone.
 
-*For a deep dive into the domain valuation landscape and why existing tools fail, read our [full industry analysis](/blog/research/domain-evaluation-landscape-2025).*
-
 ## Get Started
 
 1. **Free Account** — [Sign up at domainhq.ai](https://domainhq.ai) (no credit card required)

@@ -89,10 +89,14 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
     }, []);
 
     const getHeaderOffset = useCallback((): number => {
-        if (typeof window === 'undefined') return 80;
+        if (typeof window === 'undefined') return 92;
+        const navHeight = document.querySelector('nav')?.getBoundingClientRect().height;
+        if (navHeight && Number.isFinite(navHeight) && navHeight > 40) {
+            return Math.round(navHeight) + 24;
+        }
         const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
         const parsed = parseInt(raw, 10);
-        return (Number.isFinite(parsed) ? parsed : 60) + 24;
+        return (Number.isFinite(parsed) ? parsed : 68) + 24;
     }, []);
 
     // Update active TOC link directly on DOM nodes without triggering React re-renders on scroll

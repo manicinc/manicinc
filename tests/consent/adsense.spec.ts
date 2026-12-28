@@ -22,8 +22,7 @@ import {
 import { scopeOf } from '@framerslab/analytics-consent';
 
 const ORIGIN = 'http://127.0.0.1:4321/';
-const ARTICLE_PATH = '/blog/tutorials/contribute';
-const SYNTHETIC_ARTICLE_PATH = '/blog/synthetic/ai-sociopaths';
+const ARTICLE_PATH = '/blog/tutorials/building-magiclogger-and-magic';
 const ADSENSE_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${BLOG_ADSENSE_CLIENT}`;
 const CURRENT_SCOPE = scopeOf(
   analyticsConfig({ plausibleDomain: 'manic.agency', ga4: 'G-TEST000000', clarity: 'testclarity' })!,
@@ -118,7 +117,8 @@ test.describe('blog article Google AdSense gating and collapse', () => {
       '/editorial-policy',
       '/blog',
       '/blog/research',
-      SYNTHETIC_ARTICLE_PATH,
+      '/blog/tutorials',
+      '/blog/thinkpieces',
       '/projects',
       '/projects/ai/domainhq',
       '/process',

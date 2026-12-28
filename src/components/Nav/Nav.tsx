@@ -77,7 +77,10 @@ export const Nav = () => {
 
 
     return (
-        <nav ref={navRef} className={`${styles.navContainer} ${isScrolled ? styles.navScrolled : ''}`}>
+        <nav
+            ref={navRef}
+            className={`${styles.navContainer} ${isBlog ? styles.navContainerBlog : ''} ${isScrolled ? styles.navScrolled : ''}`}
+        >
 
             {/* Main container: single-row desktop nav from lg (1024px) upward */}
             <div className={`

@@ -36,7 +36,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
     return (
         <div
             id={id} // Use the id prop here
-            className={`${styles.mobileMenuWrapper} lg:hidden ${
+            className={`${styles.mobileMenuWrapper} ${isBlog ? styles.isBlogMenu : ''} lg:hidden ${
                 isMenuOpen ? styles.mobileMenuOpen : ''
             }`}
             // Apply inert attribute when closed for accessibility
@@ -90,7 +90,7 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
                     <Link href="/contact" legacyBehavior>
                         <a
                             onClick={closeAndNavigate} // Close menu on click
-                            className={`${styles.contactBtnFinal} ${styles.mobileContact}`}
+                            className={`${styles.contactBtnFinal} ${styles.mobileContact} ${isBlog ? styles.blogContact : ''}`}
                             data-nav-id="contact"
                         >
                             <span className={styles.contactText}>
@@ -112,10 +112,10 @@ const NavLinksMobile: React.FC<NavLinksMobileProps> = ({
                 {/* Footer */}
                 <div className={styles.mobileMenuFooter}>
                     <p className={styles.footerText}>
-                        © {currentYear} Manic Agency. 
+                        © {currentYear} {isBlog ? 'The Looking Glass · Manic Agency.' : 'Manic Agency.'}
                         <br />
                         <span className={styles.footerTagline}>
-                            metaverses intersect here
+                            {isBlog ? 'Read impossible things' : 'metaverses intersect here'}
                         </span>
                     </p>
                 </div>

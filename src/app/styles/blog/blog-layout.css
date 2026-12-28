@@ -5,10 +5,18 @@
 
 /* Main Layout Container */
 .blog-layout-container {
+  --header-height: 68px;
   display: flex;
   position: relative;
   width: 100%;
-  min-height: calc(100vh - var(--header-height, 60px));
+  min-height: calc(100vh - var(--header-height, 68px));
+}
+
+@media (max-width: 768px) {
+  .blog-layout-container,
+  .blog-list-main-container {
+    --header-height: 58px;
+  }
 }
 
 /* Main Content Area */
@@ -38,7 +46,8 @@
 
 /* List Page Container */
 .blog-list-main-container {
-  padding-top: calc(var(--header-height, 60px) + 0.5rem);
+  --header-height: 68px;
+  padding-top: calc(var(--header-height, 68px) + 0.75rem);
   position: relative;
   z-index: 1;
   max-width: 1300px;
