@@ -400,15 +400,22 @@ async function run() {
       await page.evaluate((y) => window.scrollTo(0, y), midTarget);
       await page.waitForTimeout(450);
       const midState = await page.evaluate(() => {
+        const sb = document.querySelector('.blog-sidebar');
+        const sbRect = sb && window.__qa.shown(sb) ? sb.getBoundingClientRect() : null;
         const active = document.querySelector('.blog-sidebar .toc-link.active');
         const tocCount = document.querySelectorAll('.blog-sidebar .toc-link').length;
         return {
           y: window.scrollY,
           href: active ? active.getAttribute('href') : null,
           tocCount,
+          sbTop: sbRect ? Math.round(sbRect.top) : null,
+          sbBottom: sbRect ? Math.round(sbRect.bottom) : null,
         };
       });
       if (midState.y + 8 < midTarget) fail(posts[0], 'js-1440', `desktop blog scroll settled at ${Math.round(midState.y)}px below ${midTarget}px`);
+      if (midState.sbTop !== null && (midState.sbTop < 40 || midState.sbTop > 100 || (midState.sbBottom ?? 0) < 400)) {
+        fail(posts[0], 'js-1440', `desktop left sidebar failed to stay sticky at 55% article scroll (top=${midState.sbTop}px, bottom=${midState.sbBottom}px)`);
+      }
       if (midState.tocCount > 1 && (!midState.href || midState.href === '#post-content-top')) {
         fail(posts[0], 'js-1440', `desktop left sidebar TOC active link failed to advance (${midState.href || 'null'}) at 55% article scroll`);
       }
