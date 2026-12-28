@@ -154,8 +154,65 @@
 .lookingGlassWrapper:hover .hourHand { transform: rotate(45deg) scale(1.1); transition-delay: 0.1s; }
 .lookingGlassWrapper:hover .minuteHand { transform: rotate(180deg) scale(0.9); transition-delay: 0.25s; }
 
+/* Compact antique-brass mirror crest for the stylized Looking Glass top nav */
+.lookingGlassCrestWrapper {
+    --lg-logo-color: #e6c88a;
+    --lg-logo-color-rgb: 230, 200, 138;
+    --lg-mirror-core: #35294f;
+    --lg-mirror-mid: #1a112b;
+    --lg-mirror-edge: #0c0716;
+    --lg-mirror-sheen: rgba(246, 225, 173, 0.16);
+    --lg-mirror-star: #f6e1ad;
+    margin: 0 !important;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+:global(html:not(.dark)) .lookingGlassCrestWrapper {
+    --lg-logo-color: #8c6228;
+    --lg-logo-color-rgb: 140, 98, 40;
+    --lg-mirror-core: #24574a;
+    --lg-mirror-mid: #173a32;
+    --lg-mirror-edge: #0e2520;
+    --lg-mirror-sheen: rgba(255, 244, 214, 0.22);
+    --lg-mirror-star: #f7e6bb;
+}
+
+.lookingGlassCrestSvg {
+    height: 46px;
+    width: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.35s ease;
+}
+
+:global(html:not(.dark)) .lookingGlassCrestSvg {
+    filter: drop-shadow(0 1px 3px rgba(43, 35, 29, 0.2));
+}
+
+.lookingGlassCrestWrapper:hover .lookingGlassCrestSvg {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(230, 200, 138, 0.45));
+}
+
+.mirrorGlint {
+    transition: opacity 0.4s ease;
+}
+
+@media (max-width: 768px) {
+    .lookingGlassCrestSvg {
+        height: 40px;
+    }
+}
+
 /* Light theme: a darker teal so the name reads on the cream ground (the mint is kept for the dark theme). */
-:global(html:not(.dark)) .lookingGlassWrapper {
+:global(html:not(.dark)) .lookingGlassWrapper:not(.lookingGlassCrestWrapper) {
     --lg-logo-color: #1d6f5f;
     --lg-logo-color-rgb: 29, 111, 95;
 }

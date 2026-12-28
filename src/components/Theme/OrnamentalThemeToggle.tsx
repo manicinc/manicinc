@@ -19,10 +19,18 @@ const VictorianSunIcon = ({ className }: { className?: string }) => (
 );
 
 const VictorianMoonIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        <path d="M18 6 C 19 7, 19 8, 18 9" fill="none"/>
-        <path d="M19 11 C 20 12, 20 13, 19 14" fill="none"/>
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"
+            fill="currentColor"
+            stroke="currentColor"
+            strokeLinejoin="round"
+        />
+        <path
+            d="M17.2 4.5l.65 1.85L19.7 7l-1.85.65-.65 1.85-.65-1.85L14.7 7l1.85-.65.65-1.85z"
+            fill="currentColor"
+            stroke="none"
+        />
     </svg>
 );
 
@@ -38,9 +46,9 @@ export default function DirectOrnamentalThemeToggle({ className = '', size = 'md
     const [mounted, setMounted] = useState<boolean>(false);
 
     const iconSizes = {
-        sm: { button: 'w-10 h-10', icon: 'w-5 h-5' },
-        md: { button: 'w-12 h-12', icon: 'w-6 h-6' },
-        lg: { button: 'w-14 h-14', icon: 'w-7 h-7' }
+        sm: { button: 'w-9 h-9', icon: 'w-4 h-4' },
+        md: { button: 'w-[42px] h-[42px]', icon: 'w-5 h-5' },
+        lg: { button: 'w-12 h-12', icon: 'w-6 h-6' }
     };
     const { button: buttonSize, icon: iconSize } = iconSizes[size];
 

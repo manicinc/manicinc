@@ -460,14 +460,24 @@ async function run() {
     await visit(ctx, '/blog', mode, async (page) => {
       const blogBrand = await page.evaluate(() => {
         const nav = document.querySelector('nav');
-        if (!nav) return { hasVisibleLookingGlassInNav: false };
+        if (!nav) return { hasVisibleLookingGlassInNav: false, hasWordmark: false, hasTagline: false, clipped: true };
+        const navRect = nav.getBoundingClientRect();
         const svgs = [...nav.querySelectorAll('svg')];
         const lgSvg = svgs.find((s) => /The Looking Glass/i.test(s.textContent || ''));
+        const brandEl = nav.querySelector('[data-brand="looking-glass"]');
+        const brandText = brandEl ? (brandEl.innerText || '') : '';
+        const brandRect = brandEl ? brandEl.getBoundingClientRect() : null;
         return {
           hasVisibleLookingGlassInNav: Boolean(lgSvg && window.__qa.shown(lgSvg) && window.__qa.effOpacity(lgSvg) > 0.5),
+          hasWordmark: /The Looking Glass/i.test(brandText),
+          hasTagline: /Read impossible things/i.test(brandText),
+          clipped: brandRect ? brandRect.bottom > navRect.bottom + 2 : true,
         };
       });
       if (!blogBrand.hasVisibleLookingGlassInNav) fail('/blog', mode, 'top nav did not render a visible Looking Glass logo on /blog');
+      if (!blogBrand.hasWordmark) fail('/blog', mode, 'top nav is missing "The Looking Glass" title on /blog');
+      if (!blogBrand.hasTagline) fail('/blog', mode, 'top nav is missing "Read impossible things" tagline on /blog');
+      if (blogBrand.clipped) fail('/blog', mode, 'Looking Glass masthead overflows below the nav bottom border');
     });
     await visit(ctx, '/', mode, async (page) => {
       const heroCheck = await page.evaluate(() => {

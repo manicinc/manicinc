@@ -27,6 +27,7 @@ const NavLinksDesktop: React.FC<NavLinksDesktopProps> = ({ isBlog, isActivePath,
             flex items-stretch
             gap-x-0.5 xl:gap-x-1.5
             ${styles.navDesktop}
+            ${isBlog ? styles.navDesktopBlog : ''}
         `}>
             <a href="/#services"
                className={`${styles.navLink} ${isActivePath('/#services') ? styles.navActive : ''}`}

@@ -227,13 +227,10 @@
     margin-top: -2px; /* Fine-tune vertical alignment */
 }
 
-/* Blog tagline styling */
+/* Blog tagline legacy fallback */
 .taglineBlog {
     color: var(--accent-secondary);
-     text-shadow: 0 0 4px rgba(var(--accent-secondary-rgb), 0.3);
-     margin-top: -40px;
-     margin-left: 80px;
-     /* Removed specific positioning - handled by flex layout */
+    text-shadow: 0 0 4px rgba(var(--accent-secondary-rgb), 0.3);
 }
 
 .tagline:hover {
@@ -1445,4 +1442,413 @@
         display: flex !important;
         align-items: center !important;
     }
+}
+
+/* ======================================== */
+/* The Looking Glass Editorial Masthead     */
+/* ======================================== */
+.navContainerBlog {
+    min-height: 68px;
+    height: 68px;
+    background-image: linear-gradient(180deg, rgba(31, 20, 44, 0.96) 0%, rgba(21, 13, 31, 0.98) 100%);
+    background-color: #180f23;
+    border-bottom: 1px solid rgba(214, 179, 112, 0.44);
+    border-image-source: none;
+    box-shadow:
+        inset 0 1px 0 rgba(246, 225, 173, 0.1),
+        inset 0 -1px 0 rgba(214, 179, 112, 0.16),
+        0 10px 28px -12px rgba(6, 3, 12, 0.72);
+}
+
+.navContainerBlog.navScrolled {
+    background-image: linear-gradient(180deg, rgba(28, 18, 40, 0.98) 0%, rgba(18, 11, 27, 0.99) 100%);
+    border-bottom-color: rgba(214, 179, 112, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(246, 225, 173, 0.12),
+        0 12px 32px -12px rgba(4, 2, 10, 0.82);
+}
+
+:global(.light) .navContainerBlog {
+    background: linear-gradient(180deg, rgba(252, 248, 240, 0.97) 0%, rgba(245, 237, 224, 0.98) 100%);
+    background-blend-mode: normal;
+    border-image-source: none;
+    border-bottom: 1px solid rgba(140, 98, 40, 0.36);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 8px 22px -12px rgba(43, 35, 29, 0.22);
+}
+
+:global(.light) .navContainerBlog.navScrolled {
+    background: linear-gradient(180deg, rgba(252, 248, 240, 0.99) 0%, rgba(243, 234, 219, 0.99) 100%);
+    border-bottom-color: rgba(140, 98, 40, 0.48);
+}
+
+@media (max-width: 768px) {
+    .navContainerBlog {
+        min-height: 58px;
+        height: 58px;
+    }
+}
+
+.blogLogoTaglineWrapper {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.logoLinkBlog {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.15rem 0;
+    color: inherit;
+    text-shadow: none;
+}
+
+.logoLinkBlog:hover {
+    filter: brightness(1.06);
+    transform: translateZ(0);
+}
+
+.blogBrandText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.1;
+}
+
+.blogBrandTitle {
+    font-family: var(--font-heading-blog, 'Playfair Display', Georgia, serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.12;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #f7e4b4 0%, #dfc07f 65%, #c79f59 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+:global(.light) .blogBrandTitle {
+    background: linear-gradient(180deg, #1b5a4b 0%, #154338 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.blogBrandTagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-family: var(--font-meta-blog, 'EB Garamond', 'Playfair Display', Georgia, serif);
+    font-style: italic;
+    font-size: 0.875rem; /* 14px minimum readability floor */
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    line-height: 1.15;
+    color: #9fd2c3;
+    white-space: nowrap;
+}
+
+:global(.light) .blogBrandTagline {
+    color: #2c5c4e;
+}
+
+.blogTaglineSpark {
+    color: #e6c88a;
+    font-style: normal;
+    font-size: 0.85em;
+    line-height: 1;
+}
+
+:global(.light) .blogTaglineSpark {
+    color: #8c6228;
+}
+
+@media (max-width: 768px) {
+    .logoLinkBlog {
+        gap: 0.5rem;
+    }
+
+    .blogBrandTitle {
+        font-size: 1.08rem;
+    }
+
+    .blogBrandTagline {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .blogBrandTagline {
+        display: none;
+    }
+}
+
+/* Editorial Desktop Navigation Links on /blog */
+.navDesktopBlog {
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.navDesktopBlog .navLink {
+    font-family: var(--font-heading-blog, 'Playfair Display', Georgia, serif);
+    font-size: 0.96rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #f5efe2;
+    padding: 0 0.85rem;
+    min-height: 44px;
+    height: auto;
+}
+
+:global(.light) .navDesktopBlog .navLink {
+    color: #2b231d;
+}
+
+.navDesktopBlog .navLink .hoverAnimationSvg {
+    display: none !important;
+}
+
+.navDesktopBlog .navLink[data-nav-id="open-source"] .linkText::before,
+.navDesktopBlog .navLink[data-nav-id="open-source"] .linkText::after {
+    display: none !important;
+    content: none !important;
+}
+
+.navDesktopBlog .navLink:hover .linkText,
+.navDesktopBlog .navLink[data-nav-id]:hover .linkText {
+    color: #f3d999;
+    text-shadow: 0 0 12px rgba(230, 200, 138, 0.35);
+    transform: none;
+    animation: none;
+}
+
+:global(.light) .navDesktopBlog .navLink:hover .linkText,
+:global(.light) .navDesktopBlog .navLink[data-nav-id]:hover .linkText {
+    color: #1c5749;
+    text-shadow: none;
+}
+
+.navDesktopBlog .navLink.navActive .linkText,
+.navDesktopBlog .navLink[data-nav-id].navActive .linkText {
+    color: #f3d999 !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    text-shadow: 0 0 10px rgba(230, 200, 138, 0.25) !important;
+}
+
+:global(.light) .navDesktopBlog .navLink.navActive .linkText,
+:global(.light) .navDesktopBlog .navLink[data-nav-id].navActive .linkText {
+    color: #1c5749 !important;
+    text-shadow: none !important;
+}
+
+.navDesktopBlog .navLink.navActive::before {
+    content: '';
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 6px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214, 179, 112, 0.92) 22%, rgba(214, 179, 112, 0.92) 78%, transparent);
+    pointer-events: none;
+}
+
+.navDesktopBlog .navLink.navActive::after {
+    content: '◆';
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    transform: translateX(-50%);
+    font-size: 7px;
+    line-height: 1;
+    color: #f3d999;
+    pointer-events: none;
+}
+
+:global(.light) .navDesktopBlog .navLink.navActive::before {
+    background: linear-gradient(90deg, transparent, rgba(140, 98, 40, 0.88) 22%, rgba(140, 98, 40, 0.88) 78%, transparent);
+}
+
+:global(.light) .navDesktopBlog .navLink.navActive::after {
+    color: #8c6228;
+}
+
+/* Tailored Gilded Editorial "REACH US" CTA on /blog */
+.contactBtnFinal.blogContact {
+    font-family: var(--font-heading-blog, 'Playfair Display', Georgia, serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f6ebd1;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    border: 1.5px solid #d6b370;
+    background: linear-gradient(180deg, rgba(38, 24, 54, 0.96) 0%, rgba(23, 14, 34, 0.98) 100%);
+    box-shadow:
+        inset 0 0 0 3px rgba(23, 14, 34, 0.92),
+        inset 0 0 0 4px rgba(214, 179, 112, 0.42),
+        0 4px 14px rgba(6, 3, 12, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.contactBtnFinal.blogContact .hourglassSvg {
+    color: #e6c88a;
+    opacity: 0.96;
+    filter: drop-shadow(0 0 4px rgba(230, 200, 138, 0.35));
+}
+
+.contactBtnFinal.blogContact:hover,
+.contactBtnFinal.blogContact:focus-visible {
+    background: linear-gradient(180deg, rgba(55, 35, 76, 0.98) 0%, rgba(33, 20, 48, 0.98) 100%);
+    border-color: #f3d999;
+    color: #fff8e7;
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 0 0 3px rgba(33, 20, 48, 0.92),
+        inset 0 0 0 4px rgba(243, 217, 153, 0.65),
+        0 6px 18px rgba(214, 179, 112, 0.24);
+    text-shadow: 0 0 8px rgba(243, 217, 153, 0.3);
+}
+
+.contactBtnFinal.blogContact:active {
+    transform: translateY(0);
+    background: linear-gradient(180deg, rgba(30, 18, 43, 0.98) 0%, rgba(20, 12, 30, 0.98) 100%);
+}
+
+:global(.light) .contactBtnFinal.blogContact {
+    color: #2b2016;
+    border-color: #8c6228;
+    background: linear-gradient(180deg, #fbf6ea 0%, #efe4cf 100%);
+    box-shadow:
+        inset 0 0 0 3px #f6edd9,
+        inset 0 0 0 4px rgba(140, 98, 40, 0.38),
+        0 3px 10px rgba(43, 35, 29, 0.12);
+    text-shadow: none;
+}
+
+:global(.light) .contactBtnFinal.blogContact .hourglassSvg {
+    color: #7c4f1d;
+    filter: none;
+}
+
+:global(.light) .contactBtnFinal.blogContact:hover,
+:global(.light) .contactBtnFinal.blogContact:focus-visible {
+    background: linear-gradient(180deg, #1c5749 0%, #143f35 100%);
+    border-color: #143f35;
+    color: #faf5ea;
+    box-shadow:
+        inset 0 0 0 3px rgba(20, 63, 53, 0.9),
+        inset 0 0 0 4px rgba(230, 200, 138, 0.55),
+        0 5px 14px rgba(20, 63, 53, 0.25);
+}
+
+:global(.light) .contactBtnFinal.blogContact:hover .hourglassSvg,
+:global(.light) .contactBtnFinal.blogContact:focus-visible .hourglassSvg {
+    color: #f3d999;
+}
+
+/* Blog Mobile Hamburger & Drawer Styling */
+.mobileMenuBtn.blogModeActive {
+    background: linear-gradient(180deg, rgba(36, 23, 51, 0.96) 0%, rgba(22, 14, 32, 0.98) 100%);
+    border-left: 1px solid rgba(214, 179, 112, 0.36);
+    box-shadow: -2px 0 8px rgba(6, 3, 12, 0.45);
+    min-height: 58px;
+}
+
+:global(.light) .mobileMenuBtn.blogModeActive {
+    background: linear-gradient(180deg, #faf4e7 0%, #eee2cc 100%);
+    border-left-color: rgba(140, 98, 40, 0.32);
+    box-shadow: -2px 0 6px rgba(43, 35, 29, 0.1);
+}
+
+.mobileMenuBtn.blogModeActive .bar {
+    background-color: #e6c88a;
+    box-shadow: 0 0 6px rgba(230, 200, 138, 0.32);
+    height: 2.5px;
+}
+
+:global(.light) .mobileMenuBtn.blogModeActive .bar {
+    background-color: #6b4517;
+    box-shadow: none;
+}
+
+.mobileMenuBtn.blogModeActive.menuOpen .bar {
+    background-color: #f6e1ad;
+}
+
+:global(.light) .mobileMenuBtn.blogModeActive.menuOpen .bar {
+    background-color: #1c5749;
+}
+
+.mobileMenuWrapper.isBlogMenu {
+    background: linear-gradient(180deg, rgba(28, 18, 40, 0.98) 0%, rgba(19, 12, 28, 0.99) 100%);
+    border: 1px solid rgba(214, 179, 112, 0.36);
+    border-top: none;
+    box-shadow: 0 18px 36px -12px rgba(4, 2, 10, 0.78);
+}
+
+:global(.light) .mobileMenuWrapper.isBlogMenu {
+    background: linear-gradient(180deg, rgba(252, 248, 240, 0.98) 0%, rgba(244, 235, 220, 0.99) 100%);
+    border-color: rgba(140, 98, 40, 0.34);
+    box-shadow: 0 16px 32px -12px rgba(43, 35, 29, 0.24);
+}
+
+.mobileMenuWrapper.isBlogMenu .mobileNavLink {
+    font-family: var(--font-heading-blog, 'Playfair Display', Georgia, serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f5efe2;
+}
+
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileNavLink {
+    color: #2b231d;
+}
+
+.mobileMenuWrapper.isBlogMenu .mobileNavLink:hover,
+.mobileMenuWrapper.isBlogMenu .mobileNavLink:focus-visible {
+    background-color: rgba(214, 179, 112, 0.14);
+    color: #f3d999;
+    box-shadow: none;
+}
+
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileNavLink:hover,
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileNavLink:focus-visible {
+    background-color: rgba(28, 87, 73, 0.1);
+    color: #1c5749;
+}
+
+.mobileMenuWrapper.isBlogMenu .mobileNavLink.navActive,
+.mobileMenuWrapper.isBlogMenu .mobileNavLink[data-nav-id].navActive {
+    color: #f3d999 !important;
+    text-decoration-color: #d6b370;
+}
+
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileNavLink.navActive,
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileNavLink[data-nav-id].navActive {
+    color: #1c5749 !important;
+    text-decoration-color: #8c6228;
+}
+
+.mobileMenuWrapper.isBlogMenu .mobileMenuFooter {
+    font-family: var(--font-meta-blog, 'EB Garamond', Georgia, serif);
+    font-style: italic;
+    font-size: 0.875rem;
+    color: #d6cbb8;
+    background-color: rgba(14, 8, 22, 0.55);
+    border-top-color: rgba(214, 179, 112, 0.26);
+}
+
+:global(.light) .mobileMenuWrapper.isBlogMenu .mobileMenuFooter {
+    color: #4f4338;
+    background-color: rgba(236, 226, 208, 0.72);
+    border-top-color: rgba(140, 98, 40, 0.24);
 }

@@ -149,7 +149,7 @@ test.describe('the site', () => {
   });
 
   test('the served HTML carries no Google or Microsoft script tag; only the bootstrap and the site\'s own tracker copy', async ({ request }) => {
-    for (const path of ['/', '/about', '/editorial-policy', '/projects', '/privacy', '/blog', '/blog/tutorials/contribute']) {
+    for (const path of ['/', '/about', '/editorial-policy', '/projects', '/privacy', '/blog', '/blog/tutorials/building-magiclogger-and-magic']) {
       const response = await request.get(new URL(path, ORIGIN).toString());
       expect(response.ok(), `${path} returned HTTP ${response.status()}`).toBe(true);
       const html = await response.text();
@@ -209,7 +209,7 @@ test.describe('the site', () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     await answerVendors(page);
-    for (const path of ['/', '/blog/tutorials/contribute']) {
+    for (const path of ['/', '/blog/tutorials/building-magiclogger-and-magic']) {
       await page.goto(new URL(path, ORIGIN).toString());
       await expect(bar(page).getByRole('button', { name: ANALYTICS_WORDS.bar.accept, exact: true })).toBeVisible();
       await page.mouse.wheel(0, 900);

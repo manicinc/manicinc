@@ -340,7 +340,7 @@ test('editorial governance, named human Person authors, clean /team title, /velv
   assert.equal(homeOrg?.publishingPrinciples, 'https://manic.agency/editorial-policy');
 
   const articlePages = all.filter((p) => /^\/blog\/[^/]+\/[^/]+$/.test(p.route));
-  assert.ok(articlePages.length >= 15, `expected >= 15 blog articles, found ${articlePages.length}`);
+  assert.ok(articlePages.length >= 5, `expected >= 5 blog articles, found ${articlePages.length}`);
 
   const bad = [];
   for (const { route, html } of articlePages) {
@@ -389,8 +389,16 @@ test('the IndexNow key file is at the root and holds its own name', { skip }, ()
   assert.equal(readFileSync(join(out, keys[0]), 'utf8').trim(), keys[0].replace(/\.txt$/, ''));
 });
 
-test('removed project pages send visitors to a live page', { skip }, () => {
-  for (const from of ['projects/ai/synthstack', 'projects/ai/voice-chat-assistant', 'projects/tools/seostory']) {
+test('removed project and blog pages send visitors to a live page', { skip }, () => {
+  for (const from of [
+    'projects/ai/synthstack',
+    'projects/ai/voice-chat-assistant',
+    'projects/tools/seostory',
+    'blog/research/domain-evaluation-landscape-2025',
+    'blog/tutorials/contribute',
+    'blog/tutorials/zero-cls-websocket-telemetry-interfaces',
+    'blog/synthetic/ai-sociopaths',
+  ]) {
     const file = join(out, `${from}.html`);
     assert.ok(existsSync(file), `${from} has no page`);
     const html = readFileSync(file, 'utf8');

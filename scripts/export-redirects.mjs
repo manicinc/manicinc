@@ -20,14 +20,25 @@ export const REMOVED = {
   '/projects/tools/seostory': '/projects/tools',
   '/projects/tools/logomaker': '/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding',
   '/projects/social': '/projects',
+  '/blog/research/domain-evaluation-landscape-2025': '/projects/ai/domainhq',
+  '/blog/research/multi-provider-search-and-neural-reranking': '/blog',
+  '/blog/research/consent-scope-hashing-and-gpc-gating': '/blog',
+  '/blog/tutorials/zero-cls-websocket-telemetry-interfaces': '/blog',
+  '/blog/tutorials/schema-validated-llm-json-with-zod': '/blog',
+  '/blog/tutorials/deterministic-ci-only-production-deploys': '/blog',
+  '/blog/tutorials/cross-engine-sql-migrations-sqlite-postgres': '/blog',
+  '/blog/tutorials/contribute': '/blog',
+  '/blog/synthetic': '/blog',
+  '/blog/synthetic/ai-sociopaths': '/blog',
+  '/blog/synthetic/the-meat-interface': '/blog',
 };
 
-// Redirects are literal project paths or HTTPS product pages. Reject any
+// Redirects are literal project or blog paths, or HTTPS product pages. Reject any
 // mapping that could escape the export tree or change the stub's markup.
 for (const [from, target] of Object.entries(REMOVED)) {
-  if (!/^\/projects\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(from) ||
+  if (!/^\/(?:projects|blog)\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(from) ||
       !/^(?:https:\/\/[a-z0-9.-]+)?\/[a-z0-9/-]*$/.test(target) || target.startsWith('//')) {
-    throw new Error('Invalid project redirect for ' + from);
+    throw new Error('Invalid redirect for ' + from);
   }
 }
 

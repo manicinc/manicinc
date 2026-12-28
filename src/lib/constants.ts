@@ -81,7 +81,7 @@ export const blogFooterNavigationData: FooterSection[] = [
     title: 'Through the Mirror', // The specific title you wanted
     links: [
       { title: 'About Manic Agency', href: '/about' },
-      { title: 'Contribute', href: '/blog/tutorials/contribute' },
+      { title: 'Open Source', href: '/open-source' },
       { title: 'Agency Home', href: '/' }, // Link back to main site
     ],
   },
