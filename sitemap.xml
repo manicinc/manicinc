@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://manic.agency/tags</loc>
-    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/sitemap</loc>
@@ -66,11 +66,7 @@
   </url>
   <url>
     <loc>https://manic.agency/blog/research</loc>
-    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/synthetic</loc>
-    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
+    <lastmod>2025-07-28T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/blog/thinkpieces</loc>
@@ -78,7 +74,7 @@
   </url>
   <url>
     <loc>https://manic.agency/blog/tutorials</loc>
-    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
+    <lastmod>2025-10-15T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/projects/ai</loc>
@@ -89,36 +85,8 @@
     <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
   <url>
-    <loc>https://manic.agency/blog/tutorials/zero-cls-websocket-telemetry-interfaces</loc>
-    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
-  </url>
-  <url>
     <loc>https://manic.agency/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv</loc>
     <lastmod>2026-12-14T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/research/multi-provider-search-and-neural-reranking</loc>
-    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/tutorials/schema-validated-llm-json-with-zod</loc>
-    <lastmod>2026-12-07T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/tutorials/deterministic-ci-only-production-deploys</loc>
-    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/research/consent-scope-hashing-and-gpc-gating</loc>
-    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/tutorials/cross-engine-sql-migrations-sqlite-postgres</loc>
-    <lastmod>2026-11-18T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/research/domain-evaluation-landscape-2025</loc>
-    <lastmod>2026-01-06T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://manic.agency/blog/tutorials/building-magiclogger-and-magic</loc>
@@ -133,19 +101,7 @@
     <lastmod>2025-07-24T00:00:00.000Z</lastmod>
   </url>
   <url>
-    <loc>https://manic.agency/blog/synthetic/ai-sociopaths</loc>
-    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/synthetic/the-meat-interface</loc>
-    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
-  </url>
-  <url>
     <loc>https://manic.agency/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding</loc>
-    <lastmod>2025-04-20T00:00:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manic.agency/blog/tutorials/contribute</loc>
     <lastmod>2025-04-20T00:00:00.000Z</lastmod>
   </url>
   <url>

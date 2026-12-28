@@ -30,7 +30,7 @@
 
 - [Engineering Blog Index](https://manic.agency/blog)
 - [28 AI Hosts, 120 Callers, Zero Viewers](https://manic.agency/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv): Closed-form O(1) off-screen NPC shift simulation at `$0.00/hr` idle LLM spend and procedural Three.js character rigging.
-- [Multi-Provider Search Fusion and Neural Reranking](https://manic.agency/blog/research/multi-provider-search-and-neural-reranking): Parallel search fan-out, shingle deduplication, Reciprocal Rank Fusion, and cross-encoder reranking.
-- [Schema-Validated Structured LLM Outputs with Zod](https://manic.agency/blog/tutorials/schema-validated-llm-json-with-zod): Compiling Zod schemas into strict provider JSON Schema grammars with bounded diagnostic repair loops.
-- [Cross-Engine SQL Migrations Across SQLite and PostgreSQL](https://manic.agency/blog/tutorials/cross-engine-sql-migrations-sqlite-postgres): Parameterized SQL persistence across local SQLite and production Postgres without heavy ORM overhead.
-- [Consent Scope Hashing and Global Privacy Control Gating](https://manic.agency/blog/research/consent-scope-hashing-and-gpc-gating): Enforcing `Sec-GPC: 1` and deterministic consent scope invalidation before third-party scripts load.
+- [Building MagicLogger and the MAGIC Specification](https://manic.agency/blog/tutorials/building-magiclogger-and-magic): Designing a zero-dependency structured and styled logger with OpenTelemetry-aligned transports across Node.js and browsers.
+- [Reddit Consensus on LLM SEO](https://manic.agency/blog/research/reddit-consenus-on-llm-seo): Analysis of 1,000+ community threads and empirical evidence on how language models cite and surface web documentation.
+- [When AI Overthinks: The Inverse Scaling Problem](https://manic.agency/blog/research/when-ai-overthinks-the-inverse-scaling-problem): Breakdown of inverse scaling in test-time compute (`arXiv:2507.14417`) across nine frontier reasoning models.
+- [LogoMaker: An Experiment in Human-Computer Interaction & Vibe Coding](https://manic.agency/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding): Long-form engineering essay on building an offline vector logo playground and working with coding models.

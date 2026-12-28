@@ -4,34 +4,34 @@ d:I[54062,["4219","static/chunks/app/global-error-794d411a9adf2cb7.js"],"default
 :HL["/_next/static/media/cdec7fa3927eb560-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d9a2293b6b8212a5-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/css/0b92f72bdf65db1e.css","style"]
-:HL["/_next/static/css/f2bea6a5cc7b8e09.css","style"]
+:HL["/_next/static/css/9102aec9c5d80175.css","style"]
 :HL["/_next/static/css/bc4d13f36eb9f25b.css","style"]
 :HL["/_next/static/css/63eac199e467a00c.css","style"]
 :HL["/_next/static/css/cb877bbc3a1a2bfb.css","style"]
-:HL["/_next/static/css/e6313780d417fcd1.css","style"]
-:HL["/_next/static/css/15e8edfcc491f41b.css","style"]
+:HL["/_next/static/css/b74a13323930bed4.css","style"]
+:HL["/_next/static/css/d705edcae7c3a450.css","style"]
 2:Tcf0,
           /* Critical CSS - Inline in <head> for fast initial paint */
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043;--header-height:56px;--container-max:1200px;--content-max:900px;--font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-heading:var(--font-body);--transition-fast:150ms ease;--transition-base:250ms ease}@media (prefers-color-scheme:dark){:root{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584}}html.dark{--bg-primary:#22182b;--bg-primary-rgb:34,24,43;--text-primary:#f5f0e6;--text-primary-rgb:245,240,230;--accent-primary:#e4b584;--accent-highlight:#7de8c9}html.light{--bg-primary:#fbf6ef;--bg-primary-rgb:251,246,239;--text-primary:#2b231d;--text-primary-rgb:43,35,29;--accent-primary:#61431f;--accent-highlight:#155043}html{background-color:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{margin:0;min-height:100vh;background-color:var(--bg-primary)}nav{position:sticky;top:0;z-index:100;background:rgba(var(--bg-primary-rgb),0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:var(--header-height);border-bottom:1px solid rgba(var(--text-primary-rgb),0.1)}footer nav,.blog-sidebar nav{position:static;height:auto;border-bottom:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:auto}.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}.hero-section{padding:4rem 1rem;min-height:calc(100vh - var(--header-height));display:flex;align-items:center}h1{font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem}h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:600;line-height:1.2;margin-bottom:0.75rem}p{margin-bottom:1rem;line-height:1.6}a{color:var(--accent-primary);text-decoration:none;transition:color var(--transition-fast)}a:hover{color:var(--accent-highlight)}.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent-primary);color:var(--bg-primary);border:none;border-radius:0.5rem;font-weight:500;cursor:pointer;transition:all var(--transition-base)}.btn:hover{background:var(--accent-highlight);transform:translateY(-2px)}.skeleton{background:linear-gradient(90deg,rgba(var(--text-primary-rgb),0.1) 25%,rgba(var(--text-primary-rgb),0.2) 50%,rgba(var(--text-primary-rgb),0.1) 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;border-radius:0.25rem}@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}img{max-width:100%;height:auto;display:block}img[loading="lazy"]{background:rgba(var(--text-primary-rgb),0.1)}@media (max-width:768px){.hero-section{padding:2rem 1rem}h1{font-size:2rem}.hide-mobile{display:none}}@media (min-width:769px){.hide-desktop{display:none}}.will-change-transform{will-change:transform}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-        0:{"P":null,"b":"manic-agency-1798470376230","p":"","c":["","projects","ai","hackbase"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","ai","d"],{"children":[["slug","hackbase","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0b92f72bdf65db1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/f2bea6a5cc7b8e09.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/63eac199e467a00c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/cb877bbc3a1a2bfb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/e6313780d417fcd1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/15e8edfcc491f41b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","meta",null,{"name":"google-adsense-account","content":"ca-pub-2980736763694584"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["projects","$L8",{"children":[["category","ai","d"],"$L9",{"children":[["slug","hackbase","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
-11:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-13:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-14:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-15:I[41754,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"ThemeProvider"]
-16:I[71318,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-17:I[52788,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-18:I[18496,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-19:I[85283,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-1a:I[28515,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-1b:I[74966,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-1c:I[46850,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"Nav"]
+        0:{"P":null,"b":"manic-agency-1798485397928","p":"","c":["","projects","ai","hackbase"],"i":false,"f":[[["",{"children":["projects",{"children":[["category","ai","d"],{"children":[["slug","hackbase","d"],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0b92f72bdf65db1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/9102aec9c5d80175.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/bc4d13f36eb9f25b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/63eac199e467a00c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/cb877bbc3a1a2bfb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/b74a13323930bed4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","6",{"rel":"stylesheet","href":"/_next/static/css/d705edcae7c3a450.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"\n            __variable_7c7bf3\n            __variable_e2da05\n            __variable_a0ddcd\n        ","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","meta",null,{"name":"google-adsense-account","content":"ca-pub-2980736763694584"}],["$","noscript",null,{"dangerouslySetInnerHTML":{"__html":"<style>[style*=\"opacity:0\"],[style*=\"opacity: 0\"]{opacity:1!important;transform:none!important;filter:none!important}</style>"}}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],{"children":["projects","$L8",{"children":[["category","ai","d"],"$L9",{"children":[["slug","hackbase","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
+11:I[97663,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+13:I[2217,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+14:I[1671,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+15:I[41754,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"ThemeProvider"]
+16:I[71318,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+17:I[52788,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+18:I[18496,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+19:I[85283,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+1a:I[28515,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+1b:I[74966,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+1c:I[46850,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"Nav"]
 1d:I[9766,[],""]
 1e:I[50960,["8039","static/chunks/app/error-221bd36cc8c87371.js"],"default"]
 1f:I[98924,[],""]
 20:I[62400,["2619","static/chunks/2619-04bc32f026a0d946.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","4345","static/chunks/app/not-found-e3c650cb62f9fcf3.js"],"default"]
-21:I[55263,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-22:I[11891,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-23:I[38326,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
+21:I[55263,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+22:I[11891,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+23:I[38326,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
 27:I[24431,[],"OutletBoundary"]
 29:I[15278,[],"AsyncMetadataOutlet"]
 2b:I[24431,[],"ViewportBoundary"]
@@ -112,8 +112,8 @@ f:T15ca,(function(c){var w=window,d=document,n=navigator;function get(k){try{ret
 a:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1f",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 b:["$","$1","c",{"children":["$L26",null,["$","$L27",null,{"children":["$L28",["$","$L29",null,{"promise":"$@2a"}]]}]]}]
 c:["$","$1","h",{"children":[null,[["$","$L2b",null,{"children":"$L2c"}],["$","meta",null,{"name":"next-size-adjust","content":""}]],["$","$L2d",null,{"children":["$","div",null,{"hidden":true,"children":["$","$2e",null,{"fallback":null,"children":"$L2f"}]}]}]]}]
-30:I[70243,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
-31:I[14505,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-649206f42d920331.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-397f6d806307bee9.js"],"default"]
+30:I[70243,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
+31:I[14505,["2619","static/chunks/2619-04bc32f026a0d946.js","3067","static/chunks/3067-7075f56d90c9330d.js","5117","static/chunks/5117-302769ef4e26c334.js","7549","static/chunks/7549-69b54e16317ad67e.js","6342","static/chunks/6342-a5f249754b17a602.js","309","static/chunks/309-caecb706464fcf5b.js","6522","static/chunks/6522-b2c45492fdd98f1d.js","7177","static/chunks/app/layout-71fdeadd64f6ea22.js"],"default"]
 24:["$","$L30",null,{}]
 25:["$","$L31",null,{}]
 32:I[37837,["7330","static/chunks/d3ac728e-1bd30d711c4cf124.js","2619","static/chunks/2619-04bc32f026a0d946.js","1356","static/chunks/1356-eace4b7614bdb664.js","6087","static/chunks/6087-c6ee1fe21cc4a702.js","2452","static/chunks/2452-6d237fffca32d35c.js","9445","static/chunks/9445-57026869cf7a81d9.js","1438","static/chunks/app/projects/%5Bcategory%5D/%5Bslug%5D/page-84b4bc659683d0e4.js"],"default"]
@@ -817,272 +817,7 @@ You can poke all three corners of the installation live right now:
 - Dig into the shared engines behind it: **[The Wilds (`wilds.ai`)](https://wilds.ai/)** for 3D worlds and off-screen NPC simulation, **[AgentOS (`agentos.sh`)](https://agentos.sh/)** for the TypeScript GMI cognitive runtime, **[Paracosm (`paracosm.agentos.sh`)](https://paracosm.agentos.sh/)** for HEXACO digital twin memory, domain market data on sibling desk **[DomainHQ (`domainhq.ai`)](https://domainhq.ai/)**, and the [AIWars project archive](/projects/ai/aiwars) here on Manic Agency.
 
 I suppose if a meteor wipes out Channel 03 tonight and Postgres hydrates a fresh copy of Rex Rally tomorrow morning, the copy will remember hanging up on Caller `#047` too.
-3a:T34a0,
-# The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ
-
->>> The domain aftermarket is a billion-dollar industry where pricing remains remarkably opaque. Traditional appraisal tools miss the mark more often than they hit it. We set out to change that.
-
-:::banner{backgroundColor="var(--accent-primary)", textColor="white", size="large", icon="💰"}
-The aftermarket domain market reached **$680 million in 2025** and is projected to hit **$1.17 billion by 2033**—a 6.1% CAGR. Yet most investors still rely on gut instinct for valuations.
-:::
-
-## The State of Domain Valuation in 2025
-
-The domain industry has never been larger. With **368.4 million active registrations** as of early 2025, the market continues to expand. Premium sales regularly hit seven figures—voice.com for $30 million, chat.com purchased by OpenAI for $15.5 million, icon.com for $12 million in 2025.
-
-But here's the uncomfortable truth: **the tools we use to value these assets are fundamentally broken**.
-
-### The Fragmentation Problem
-
-Domain sales happen across 15+ distinct marketplaces:
-
-| Marketplace | Specialization | Data Access |
-|-------------|----------------|-------------|
-| GoDaddy Auctions | Expired domains, general inventory | Limited API |
-| Sedo | European market, broker network | Partial sales data |
-| NameJet | Premium auctions, backorders | Auction-only |
-| Afternic | BIN listings, premium names | Closed ecosystem |
-| NameBio | Historical sales database | Most comprehensive |
-| Dynadot | Direct sales, marketplace | Minimal reporting |
-| Dan.com | Modern landing pages, installments | Growing dataset |
-| Atom/NamesCon | Bulk auctions, industry events | Sporadic access |
-
-No single platform aggregates all this data. Investors manually check each marketplace, maintain spreadsheets, and still miss deals daily. The average Sedo sale price hovers around $2,345, but finding comparable sales for your specific domain requires hours of research.
-
-### Why Traditional Appraisals Fail
-
-The dominant appraisal tools—GoDaddy's GoValue, Estibot, and NameWorth—share fundamental limitations that make them unreliable for serious investors.
-
-:::warning
-Studies suggest automated appraisal tools achieve only **75-85% accuracy** compared to actual market prices. For high-value domains, the error rates are even worse.
-:::
-
-**GoDaddy GoValue** tends to:
-- Overvalue low-quality domains (giving false hope to sellers)
-- Undervalue premium inventory (missing true market potential)
-- Bias predictions systematically high or low
-- Ignore recent market trends and viral moments
-
-**Estibot** struggles because:
-- Algorithms haven't kept pace with market evolution
-- Over-reliance on historical patterns that no longer apply
-- Unable to assess brandability or semantic meaning
-- Community repeatedly reports misaligned valuations
-
-**The Core Issue**: These tools can't factor in context. They don't know when a domain suddenly becomes valuable due to a news event, viral trend, or industry shift. They can't recognize strategic fit between a domain and potential buyers. They treat "cloudbank.ai" as nine characters, not as two powerful keywords in a premium TLD.
-
-### The Comparable Sales Problem
-
-Professional real estate appraisals rely on comparable sales—what did similar properties sell for recently? Domain valuation desperately needs this, but finding comps is manual and inconsistent.
-
-Want to know what 6-letter .ai domains sold for in the last 12 months? You'll need to:
-
-1. Search NameBio (incomplete recent data)
-2. Cross-reference Sedo's public sales (European bias)
-3. Check DNJournal reports (only notable sales)
-4. Scan NamePros forum threads (anecdotal)
-5. Query GoDaddy auction history (limited access)
-
-This process takes hours per domain. Professional brokers have assistants do this manually. Individual investors skip it entirely and guess.
-
-## The AI Opportunity
-
-The limitations above aren't technical impossibilities—they're solvable problems. AI changes the equation in four fundamental ways.
-
-### 1. Pattern Recognition at Scale
-
-Human appraisers can't hold 100,000+ historical sales in working memory. They develop heuristics that work until they don't. AI can:
-
-- Identify pricing patterns across TLDs, lengths, and categories
-- Detect market momentum in real-time
-- Find genuine comparables using semantic similarity, not just string matching
-- Update continuously as new sales data arrives
-
-### 2. Semantic Understanding
-
-Traditional tools see "cryptobank.com" as a 14-character string. An AI model sees:
-- Two high-value keywords: "crypto" + "bank"
-- Financial services category signal
-- Compound word structure (brandable)
-- Historical premium in finance + crypto intersection
-
-This semantic layer dramatically improves valuation accuracy for premium names.
-
-### 3. Multi-Factor Integration
-
-AI can synthesize signals that tools previously handled in isolation:
-
-- **SEO Metrics**: Search volume, keyword difficulty, CPC data
-- **Traffic Estimation**: Direct navigation, branded search, organic
-- **Brand Sentiment**: Social mentions, news coverage, trademark clearance
-- **Market Timing**: TLD trends, industry momentum, auction seasonality
-
-### 4. Confidence Quantification
-
-Perhaps most importantly, AI can express uncertainty. A domain with 50 close comparables gets a tight valuation range. A domain with no meaningful comps gets a wide range and a low confidence score. This transparency—knowing when you don't know—is absent from traditional tools.
-
-## The DomainHQ Origin Story
-
-We didn't set out to build a domain platform. It happened by accident.
-
-### The Problem We Kept Hitting
-
-Like many tech teams, we accumulated domains. Some strategic ("we might build this"), some speculative ("AI is going to be big"), some just impulse purchases at 2 AM during expired auctions.
-
-Our spreadsheet grew. Our frustration with existing tools grew faster.
-
-**The breaking point**: We were considering acquiring a 5-letter .io for a new project. GoDaddy said $1,200. Estibot said $8,400. A broker quoted $25,000. The actual sale (which we passed on) closed at $4,200 three months later.
-
-A **7x spread** between tool estimates, none of which matched reality.
-
-### Building the Solution
-
-We're engineers. When tools don't work, we build better ones. The initial scope was simple:
-
-1. **Aggregate data sources** — Stop switching between 10 tabs
-2. **Find real comparables** — Semantic matching, not string matching
-3. **Track live auctions** — Stop missing deals because we weren't refreshing
-
-What started as an internal tool expanded as we realized the problems were universal. Every domain investor we talked to faced the same frustrations.
-
-### The Technical Journey
-
-Building DomainHQ required solving several non-obvious problems:
-
-**Data Acquisition**: Marketplaces don't want their data scraped. We built anti-detection infrastructure, proxy rotation, and browser automation to reliably collect pricing data without getting blocked.
-
-**Historical Normalization**: Sales from 2015 aren't directly comparable to 2025 sales. We implemented market adjustment factors that account for TLD maturity, inflation, and industry evolution.
-
-**AI Valuation Model**: Training required curating our own dataset of verified sales with full metadata. We extracted 50+ features per domain—pattern type, keyword analysis, TLD multipliers, category estimation, length scoring, and more.
-
-**Real-Time Infrastructure**: Live auction tracking demands low-latency systems. We process thousands of auction updates daily, scoring deals in real-time and pushing alerts to users.
-
-### Early Wins and Lessons
-
-Within three months of internal use:
-
-- Identified underpriced auctions that returned 3-4x on resale
-- Avoided overpaying for domains with poor comparable support
-- Built confidence in "fair price" negotiations with sellers
-
-The validation that mattered wasn't our own usage—it was showing the tool to broker friends who immediately asked for access.
-
-## Technical Deep Dive: How DomainHQ Evaluates Domains
-
-For those curious about the methodology, here's how our valuation engine works.
-
-### The Data Pipeline
-
-```
-15+ Marketplaces → Scrapers → Normalization → Deduplication → SQLite
-                                                                  ↓
-User Query → Feature Extraction → AI Model → Comparable Lookup → Valuation
-```
-
-We maintain a normalized database of **100,000+ historical sales** with:
-- Domain name and TLD
-- Sale price (converted to USD)
-- Sale venue and date
-- Domain age at sale time
-- Buyer/seller info (when available)
-
-### Feature Extraction (50+ Signals)
-
-Every domain gets analyzed across multiple dimensions:
-
-**Structural Features**:
-- Length (characters, syllables, words)
-- Hyphen presence and count
-- Number presence and position
-- TLD (with 30+ specific multipliers)
-
-**Semantic Features**:
-- Pattern type (dictionary word, brandable, acronym, keyword-combo, etc.)
-- Detected keywords and their commercial value
-- Category estimation (technology, finance, health, gaming, etc.)
-- Brandability scoring
-
-**Market Features**:
-- TLD-specific statistics and trends
-- Venue performance analysis
-- 30-day market momentum
-- Comparable sales density
-
-### The Valuation Model
-
-Our model outputs:
-- **Low/Mid/High estimates** with confidence intervals
-- **Methodology notes** explaining the logic
-- **Top 10 comparable sales** with similarity scores
-- **Category-specific insights** (e.g., ".ai domains in fintech sell at 1.4x average")
-
-### Dictionary of Premium Keywords
-
-We maintain a curated list of 300+ keywords that carry premium value:
-- Technology: AI, app, auto, cloud, code, crypto, data, dev, game, meta, tech
-- Finance: bank, capital, coin, credit, invest, pay, trade, wallet
-- Consumer: book, food, health, home, shop, travel
-- Brandable: best, pro, hub, lab, plus, go, my
-
-These keywords are weighted in valuations when detected.
-
-## The Future of Domain Investing (2025-2026)
-
-The domain industry is at an inflection point. Several trends will reshape how investors operate.
-
-### New gTLD Application Window (2026)
-
-ICANN is reopening the new gTLD application window, allowing organizations to create custom domain extensions. This represents both opportunity (new premium inventory) and risk (market fragmentation).
-
-### AI-Generated Domain Suggestions
-
-We're seeing early versions of this—tools that brainstorm brandable domains based on industry and style preferences. The next generation will integrate availability checking, trademark screening, and market pricing in real-time.
-
-### Portfolio Optimization
-
-Large domain portfolios are inefficiently managed. AI can identify which domains to renew vs. drop, suggest optimal pricing, and forecast liquidity timelines.
-
-### Decentralized Domain Systems
-
-ENS (Ethereum Name Service) and Unstoppable Domains represent a parallel market for blockchain-based naming. While still niche, these systems are gaining traction for crypto-native applications.
-
-### Regulatory Evolution
-
-ICANN's DNS abuse policies and regional regulations continue to evolve. Compliance and due diligence tools will become essential for professional portfolios.
-
-## Conclusion
-
-The domain valuation space has been stuck in 2015 for a decade. The tools that dominated—GoDaddy GoValue, Estibot, NameWorth—were built before transformer models, before semantic embeddings, before real-time data infrastructure became affordable.
-
-We're not claiming DomainHQ is perfect. Our accuracy improves with every sale we ingest, every feature we add, every edge case we encounter. But we believe **data-driven domain investing** is the future, and gut instinct is no longer acceptable for assets trading at five, six, or seven figures.
-
-The domain aftermarket is a billion-dollar industry. It deserves billion-dollar tooling.
-
----
-
-:::tip
-**Ready to try data-driven domain investing?**
-
-[Explore DomainHQ.ai →](/projects/ai/domainhq) — AI valuations, historical comparables, and deal scoring. Free tier available.
-:::
-
-## References and Further Reading
-
-### Industry Reports
-- [Domain Industry 2025: Current Landscape and Key Market Data](https://circleid.com/posts/domain-industry-2025-current-landscape-and-key-market-data) — CircleID
-- [Global Domain Report 2025](https://www.sidn.nl/en/news-and-blogs/global-domain-report-2025-trends-and-sales-in-domains) — SIDN
-- [The Pulse of the Domain Industry: 2025 Survey](https://circleid.com/posts/the-pulse-of-the-domain-industry-sentiment-trends-from-the-2025-survey) — CircleID
-
-### Market Analysis
-- [Global Domain Name Market 2025–2035](https://www.businessresearchinsights.com/market-reports/domain-name-market-121120) — Business Research Insights
-- [Aftermarket Domain Names Market Forecast 2025-2033](https://www.businessresearchinsights.com/market-reports/after-market-117360) — Business Research Insights
-- [25 Domain Name Statistics and Trends 2026](https://www.hostinger.com/tutorials/domain-name-statistics) — Hostinger
-
-### Appraisal Tool Comparisons
-- [GoDaddy Domain Appraisal vs Alternatives](https://domainvalueestimator.com/blog/godaddy-domain-appraisal-vs-alternatives-accuracy-reliability-review) — Domain Value Estimator
-- [How Accurate Are Domain Appraisal Tools?](https://smartbranding.com/how-accurate-are-domain-appraisal-tools/) — Smart Branding
-- [5 Best Domain Appraisal Tools](https://odys.global/resources/best-domain-appraisal-tools/) — ODYS Global
-3b:T36ff,
+3a:T36ff,
 # When AI Overthinks: The Inverse Scaling Problem
 *More reasoning tokens, less intelligence*
 
@@ -1277,7 +1012,235 @@ Hubinger, E., van Merwijk, C., Mikulik, V., Skalse, J., & Garrabrant, S. (2019).
 Kahneman, D. (2011). *Thinking, fast and slow*. Farrar, Straus and Giroux.
 Kaplan, J., McCandlish, S., Henighan, T., et al. (2020). Scaling laws for neural language models. *arXiv:2001.08361*.
 McKenzie, I., Lyzhov, A., Pieler, M., et al. (2023). Inverse scaling: When bigger isn't better. *arXiv:2306.09479*.
-Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.37:["$","div",null,{"style":{"maxWidth":"1200px","margin":"0 auto","padding":"0 1rem"},"children":["$","$L38",null,{"posts":[{"slug":"aiwars-living-worlds-existential-ai-tv","title":"28 AI Hosts, 120 Callers, Zero Viewers","date":"2026-12-14","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","ai","llms","simulation","consciousness","vibe-coding"],"excerpt":"How we put 28 Three.js hosts and 120 digital twin callers on 24/7 TV, gave them off-air jobs at $0/hr idle model cost, and watched them notice midnight.","image":"/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png","imageAlt":"Control room tally board reading 03:17 UTC and 0 WATCHING above 28 hosts, 120 digital twin callers, Shift #1,412, four 24/7 channels, and 139 off-air characters at $0.00/hr idle model cost","imageCaption":"$undefined","readingTime":12,"content":"$39","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"domain-evaluation-landscape-2025","title":"The Domain Evaluation Landscape in 2025-2026: Why We Built DomainHQ","date":"2026-01-06","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","domain-investing","domain-valuation","market-analysis","founder-story","domainhq","industry-research","sales-data","domain-appraisal","domain-aftermarket"],"excerpt":"A deep dive into the fragmented domain valuation industry, the limitations of existing appraisal tools, and how AI is reshaping domain investing. Plus, the founder story behind DomainHQ.ai.","image":"/assets/projects/domainhq/og-image.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3a","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3b","author":{"name":"Johnny Dunn"},"contributors":"$undefined"}],"title":"Related blog posts"}]}]
+Wu, Z., et al. (2025). Optimal chain-of-thought length for large language models. *ACL 2025*.3b:T3fd0,
+# What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization
+
+>>> After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing "LLM SEO" as repackaged nonsense. The data tells a more nuanced story.
+
+:::banner{backgroundColor="var(--accent-primary)", textColor="white", size="large", icon="🔍"}
+Traditional SEO metrics show *pathetic* correlation with AI visibility. Brand mentions hit 0.664 correlation while Domain Authority crawls at **0.326**.
+:::
+
+## The Core Conflict
+
+Traditional SEOs firms hold firm that "AI SEO = SEO." This view dominated __42%__ of analyzed comments. Google's Gary Illyes also recently confirmed it at [Search Central Live 2025](https://developers.google.com/search/blog/2025/04/search-central-live-deep-dive-2025): AI Overviews use identical ranking systems. Does this settle the matter for all? 
+
+![Confused anime character looking at a butterfly labeled "LLM Optimization," asking "Is this SEO?"|size=large|align=center|effect=shadow|border=gradient|caption=Is this SEO?](/assets/blog/research/reddit-consenus-on-llm-seo/is-this-seo-or-llm-optimization-butterfly-meme.png)
+
+Not really; practitioners tracking actual AI traffic report fundamentally different patterns. Traditional metrics show quite low correlation with AI visibility: Domain Authority (0.326), backlinks (0.218), organic traffic (0.274). Meanwhile, brand mentions hit 0.664 correlation. 
+
+Content depth delivers __10x__ more citations at 10,000+ words versus 3,900.
+
+![Bar chart showing AI visibility correlation factors with brand mentions leading at 0.664 followed by content depth at 0.582|size=large|align=center|effect=shadow|border=gradient|caption=What Actually Correlates with AI Visibility - Traditional SEO metrics fail while brand mentions dominate](/assets/blog/research/reddit-consenus-on-llm-seo/ai-visibility-correlation-factors-chart.png)
+
+The subreddits we researched comprised mostly of those specifically related to SEO, and content creation in regards to SEO, overlapping with some general entrepreneurial and startup subreddits. This creates a certain bias for industry experts by design while allowing for more holistic viewpoints / generalists to creep in.
+
+**These** are the subreddits that we chose to scrape select threads from: r/SEO, r/SEO_Digital_Marketing, r/startups, r/indiehackers, r/Entrepreneur, r/PPC, r/DigitalMarketing, r/Blogging, r/SEO_Experts, r/seogrowth, r/SEO_for_AI, r/SaaSMarketing. 
+
+One practitioner from our sources drops an automation confession that we've all suspected or have seen anecdotally or in practice:
+
+> *"We built an AI agent that handles reddit marketing on autopilot - tracks keywords, finds relevant discussions, engages naturally. Way cheaper than agencies and runs 24/7. The process is completely automated. It identifies threads, crafts responses that add value while mentioning our brand naturally, and even varies writing styles to avoid detection. We're seeing brand mentions in ChatGPT responses after about 3 weeks of consistent activity."*
+
+![Woman in bed thinking, “I bet he’s thinking about other women." Man, facing away, thinks: “If I create 10,000‑word articles and spam Reddit with sockpuppet accounts, will ChatGPT recommend my SaaS?"|size=large|align=center|effect=shadow|border=gradient|caption=She thinks it’s other women. It’s actually a plan to spam 10 different subreddits with the same AI slop.](/assets/blog/research/reddit-consenus-on-llm-seo/i-bet-hes-thinking-about-other-women-meme-spam-reddit-with-chatgpt.png)
+
+> :::warning
+> Reddit automation violates platform terms of service and risks permanent bans. The effectiveness reported here doesn't justify the ethical and legal risks.
+
+But there's a slew of these platforms coming aloong, many of which you can find being launched on Reddit themselves.
+
+## Real Traffic Reports
+
+A transcription platform owner dropped hard data:
+
+> *"AI assistants are sending more users than search engines. It started slowly - maybe 2-3% of traffic. Now it's 18% and climbing.*
+>
+> *The kicker? These visitors convert at 2.4x our Google organic rate. They arrive pre-qualified from their AI conversation.*
+>
+> *They've already decided they need our solution; they're just confirming we're the right choice. Our sales team loves these leads - they close themselves."*
+
+This one claims traffic parity:
+
+> *"One of my sites is getting equal traffic from Google and ChatGPT. Started tracking this in January when I noticed chatgpt.com in referrals. By March, it was 20% of organic. Now in October, it's dead even with Google. Sales are up 37% year-over-year with the same ad spend. ChatGPT sends fewer visitors but they buy more. Way more."*
+
+A damning data point from one source on AI writing:
+
+> *"Posted 100 AI-generated blogs over 12 months. All passed AI detectors, all 1,000-5,000 words, all optimized for keywords. Current traffic: 127 visitors per month. Total. Across all 100 posts. It's embarrassing. Pure AI content without human insight is digital pollution. Google knows it, users know it, and my analytics definitely know it."*
+
+A picture draws a thousand words:
+
+![Line chart showing AI traffic growth from January to October 2024 across four data series: Transcription Platform growing from 2% to 18%, Content Site achieving 100% parity with Google traffic, Industry Average reaching 10%, and WordPress Network showing 400% year-over-year growth indexed to 500.|size=large|align=center|effect=glow|border=gradient|caption=Real insights, real data, the Manic way](/assets/blog/research/reddit-consenus-on-llm-seo/ai-traffic-growth-analysis-ultra-hd.png)
+
+> :::alert
+> Pure AI-generated content consistently fails. The data shows -89% traffic performance compared to human-crafted content. Don't waste resources on AI content farms.
+
+## Changing the Content Strategy
+
+Content depth emerged as the most controversial finding. 
+
+Critics called it "more everything" strategy. Supporters showed receipts:
+
+> *"We split-tested this across 20 articles in the same niche. Ten comprehensive guides at 8,000-12,000 words. Ten 'normal' posts at 2,000-3,000 words.*
+>
+> *After three months: Long content averaged 72 ChatGPT citations per article. Short content averaged 3. Same domain, same author, same promotion. Only variable was depth. The AI seems to prefer exhaustive resources over concise answers."*
+
+The most sophisticated strategy came from a WordPress operator managing four blogs:
+
+> *"I update existing posts rather than creating new ones. Google sees less risk in updated URLs. My process: Feed articles to GPT o1, generate 5-8 update ideas with detailed reasoning. Pick 2-3, generate new sections with GPT-4 for generic topics or Perplexity for fact-sensitive content.*
+>
+> *Critical part: Schedule updates over 6 months. Creates impression of a 20-person team. In reality it's me, AI, and smart scheduling. Results visible in 1-2 weeks.*
+>
+> *Traffic up 400% year-over-year."*
+
+![Horizontal bar chart comparing content strategy performance showing content updates leading at 47% monthly traffic gain|size=large|align=center|effect=glow|border=gradient|caption=Content Strategy Performance by Approach - Updates outperform new content creation](/assets/blog/research/reddit-consenus-on-llm-seo/content-strategy-performance-comparison.png)
+
+## Crisis of Measurement
+
+:::banner{backgroundColor="var(--accent-highlight)", textColor="var(--color-dark-bg)", size="medium", icon="📊"}
+Nobody can properly track AI visibility. You can track clicks from LLMs, but you will have no idea what the conversation was that led them there.
+:::
+
+The fundamental problem:
+
+> *"You can track clicks from LLMs, but you will have no idea what the conversation was that led them there. With Google, I see 'best project management software' and know exactly what to optimize.*
+>
+> *With ChatGPT, I see a click but the user might have asked 'what's a good alternative to Asana that doesn't suck and works with European privacy laws?' Good luck reverse-engineering that."*
+
+The tracking landscape:
+- **Manual prompt checking**: Labor-intensive, catches maybe 5% of mentions
+- **Parse.io and Peec**: Mentioned repeatedly but nobody could provide working links
+- **UTM parameters**: ChatGPT started adding them, others haven't
+- **Custom solutions**: Expensive, complex, unreliable
+
+A genuine technical breakthrough?
+
+> *"The prompt in the AI is not the search query. User asks 'Show me the best SEO agencies in New York.' AI searches for 'top SEO company NYC 2024', 'SEO services Manhattan reviews', 'best search engine optimization firms New York'—completely different queries. That's why your traditional keyword tracking is worthless. You're optimizing for keywords nobody types anymore while AI creates its own query variations you can't predict."*
+
+> :::tip
+> Stop thinking in exact-match keywords. AI systems generate multiple query variations from a single prompt. Optimize for topic clusters and semantic relationships instead.
+
+### Enterprise Nightmare: When Leadership Demands "AI SEO"
+
+The most relatable thread started with a plea for help:
+
+> *"Boss wants to get an LLM SEO agency to boost LLM visibility. He read some LinkedIn article about 'GEO being the new SEO' and now wants to hire specialists. The consultants will probably hold some meetings, tell us stuff and put procedures in place, but they'll be out before we see any tangible results.*
+>
+> *I'm fine with trying things out, but you know how SEO works. It's either you're early or you're late to the party and we can't afford to waste months on something that might or might not work."*
+
+The responses revealed an industry-wide pattern:
+- Executives reading one article and demanding immediate "AI optimization"
+- Agencies selling unmeasurable services at premium prices
+- Teams caught between skepticism and fear of missing out
+- Zero reliable success metrics
+
+One veteran's advice:
+
+> *"Tell your boss to give you the agency budget for 3 months. Spend it on content depth, Reddit presence, and testing. You'll learn more than any 'GEO specialist' can teach because they're making it up as they go too. At least you'll own the learnings."*
+
+## PPC Dooming
+
+Paid search professionals face existential questions:
+
+> *"Google's AI Overviews now show on commercial searches above ads. Yesterday I saw it on 'buy running shoes'—that's supposed to be sacred ad territory. If AI answers everything, what are we even bidding on? Ghost clicks? The chance that someone ignores the AI answer? CPCs are already insane. Add 65% zero-click searches and the whole model breaks."*
+
+![Line graph showing the decline of traditional search clicks from 78% to projected 52% while AI-answered queries rise to 35%|size=large|align=center|effect=shadow|border=gradient|caption=AI Impact on Search Behavior - Traditional clicks plummet as AI-answered queries surge](/assets/blog/research/reddit-consenus-on-llm-seo/ai-search-behavior-impact-timeline.png)
+
+## Technical Implementation Wars
+
+### Schema Battling
+
+No topic generated more rage than schema markup:
+
+**The Believers:**
+
+> *"Put FAQ schema at the end of articles. Generate the code with ChatGPT. Implement in HTML blocks. We tested this across 50 pages—FAQ schema pages got into AI Overviews 3x more than regular pages. It's not about Google understanding your content better.*
+>
+> *It's about making it easier for AI to extract and cite specific answers."*
+
+**The Skeptics:**
+
+> *"LLMs are trained on Reddit where there's no schema. They parse human conversation, not structured data. You're optimizing for machines that turn sentences into mathematical tokens. Schema is WebDev cope for SEOs who can't write actual helpful content. Show me one LLM engineer who says schema matters. I'll wait."* - u/Weblinkr
+
+![Jesus figure labeled "WebLinkr" says, "LLMs are trained on Reddit content where there is no schema."" An angry crowd labeled "SEOs who just bought schema markup tools" yells "Shut up!"|size=large|align=center|effect=shadow|border=gradient|caption=Note: While the meme can be good, at Manic.agency we firmly believe in emergent patterns in both human and AI behavior, meaning there's nuance on both sides here.](/assets/blog/research/reddit-consenus-on-llm-seo/they-hated-jesus-cause-he-told-the-truth-meme-llms-are-trained-on-reddit-unstructured-schema.png)
+
+### LLMs.txt?
+
+A proposed standard similar to robots.txt for AI generated potentially useful results:
+
+> *"Created LLMS.txt for all my sites. Format is simple—list your pages with AI-friendly descriptions. Cost nothing, took 20 minutes. Can't measure impact directly but I'm seeing more brand mentions in ChatGPT after implementation. Correlation or causation? No idea. But when the cost is zero and potential upside is traffic, why not?"*
+
+Only 4% of discussions mentioned LLMS.txt, suggesting minimal adoption despite potential benefits.
+
+## A  Winning Playbook
+
+After 1,000+ comments, clear patterns emerge:
+
+### Immediate Actions:
+- Audit current AI visibility—search your brand across all major AI platforms
+- Check robots.txt isn't blocking AI crawlers (happens more than you'd think)
+- Start tracking referral traffic from AI domains
+
+### Content Evolution:
+- Transform top pages into comprehensive resources (5,000+ words minimum)
+- Add FAQ sections to every significant piece
+- Update existing content on 3-6 month cycles
+- Write conversationally—optimize for humans having AI conversations
+
+### Brand Building:
+- Establish authentic Reddit presence in niche communities
+- Generate brand mentions across diverse platforms
+- Focus on thought leadership over link building
+- Create content other sites naturally reference
+
+### Technical Optimizations:
+- Implement FAQ schema (can't hurt, might help)
+- Test LLMS.txt (zero cost experiment)
+- Ensure fast load times (AI crawlers are impatient)
+- Structure content for easy extraction
+
+## What Definitely Fails
+
+![Small brain: “Just do good SEO" → Medium brain: “Add FAQ schema for AI" → Large brain: “Create LLMS.txt files" → Galaxy brain: “Build Reddit bots to poison LLM training data with brand mentions".|size=medium|align=center|effect=shadow|border=gradient|caption=BBSEO = Big brain SEO](/assets/blog/research/reddit-consenus-on-llm-seo/the-evolution-of-seo-cope-big-brain-meme.png)
+
+> :::alert
+> Community consensus on guaranteed failures: Pure AI content, traditional link building for AI visibility, keyword density optimization, waiting for "official" guidelines, believing agency promises without proof, short thin content regardless of "optimization".
+
+## The Bottom Line
+
+Three camps emerged from the analysis:
+
+1. **Traditionalists (42%)**: "Just do good SEO"—they're not wrong, but missing opportunities
+2. **Experimenters (18%)**: "Test everything"—seeing real results but can't always explain why
+3. **Pragmatists (30%)**: "Adapt for conversational search"—probably the wisest approach
+
+The truth incorporates all three perspectives. Traditional SEO provides foundation. Experimentation reveals new patterns. Pragmatic adaptation yields results.
+
+>>> Final wisdom from the threads: "It's not about choosing between SEO and 'GEO'. It's about understanding how human search behavior evolves and adapting accordingly. The brands winning aren't waiting for best practices. They're creating them."
+
+---
+
+## References and Further Reading
+
+### Academic Research
+- Stanford AI Lab (2023). "Foundation Models and Web Content Distribution"
+- Cornell University (2023). "Large Language Models and Information Retrieval: Completeness Bias in RAG Systems"
+- MIT CSAIL (2024). "Correlation Pitfalls in LLM Analysis"
+- Northwestern Kellogg (2024). "AI-Mediated Consumer Behavior and Purchase Intent"
+
+### Industry Analysis
+- Microsoft Research (2023). "Generative AI and Future Search Ecosystems"
+- Gartner (2024). "Hype Cycle for Digital Marketing and AI Search Analytics"
+- Search Engine Land (2024). "The State of AI Traffic Attribution"
+
+### Community Resources
+- r/SEO LLM Discussion Megathread
+- r/bigseo AI Traffic Case Studies
+- r/TechSEO Query Fan-Out Analysis
+
+### Tools Mentioned
+- Parse.io (unverified)
+- Peec (unverified)
+- TaskAGI (Reddit automation)
+- LLMS.txt (llmstxt.org)37:["$","div",null,{"style":{"maxWidth":"1200px","margin":"0 auto","padding":"0 1rem"},"children":["$","$L38",null,{"posts":[{"slug":"aiwars-living-worlds-existential-ai-tv","title":"28 AI Hosts, 120 Callers, Zero Viewers","date":"2026-12-14","lastModified":"$undefined","draft":false,"category":"thinkpieces","tags":["featured","ai","llms","simulation","consciousness","vibe-coding"],"excerpt":"How we put 28 Three.js hosts and 120 digital twin callers on 24/7 TV, gave them off-air jobs at $0/hr idle model cost, and watched them notice midnight.","image":"/assets/blog/thinkpieces/aiwars-living-worlds/hero-manic-aiwars-living-worlds.png","imageAlt":"Control room tally board reading 03:17 UTC and 0 WATCHING above 28 hosts, 120 digital twin callers, Shift #1,412, four 24/7 channels, and 139 off-air characters at $0.00/hr idle model cost","imageCaption":"$undefined","readingTime":12,"content":"$39","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"when-ai-overthinks-the-inverse-scaling-problem","title":"When AI Overthinks: The Inverse Scaling Problem","date":"2025-07-24","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","inverse-scaling","ai-safety","test-time-compute","overthinking"],"excerpt":"New research from Anthropic and OpenAI reveals that giving LLMs more time to think makes them worse at simple tasks. We dissect the data, failures, and implications—from counting fruit to existential crises.","image":"/assets/blog/research/when-ai-overthinks-the-inverse/inverse-scaling_accuracy-vs-reasoning-tokens_gradient.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":10,"content":"$3a","author":{"name":"Johnny Dunn"},"contributors":"$undefined"},{"slug":"reddit-consenus-on-llm-seo","title":"What 1,000+ Industry Comments on Reddit Reveal About AI Search Optimization","date":"2025-07-28","lastModified":"$undefined","draft":false,"category":"research","tags":["ai","ai-search","reddit-analysis","seo-strategy","search-optimization","featured"],"excerpt":"After analyzing hundreds of comments across SEO subreddits, Manic.agency finds that the industry splits cleanly: early adopters racing to crack AI visibility versus skeptics dismissing 'LLM SEO' as repackaged nonsense. The data tells a more nuanced story.","image":"/assets/blog/research/reddit-consenus-on-llm-seo/hero-reddit-ai-search-analysis.png","imageAlt":"$undefined","imageCaption":"$undefined","readingTime":12,"content":"$3b","author":{"name":"Johnny Dunn"},"contributors":"$undefined"}],"title":"Related blog posts"}]}]
 2c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#FBF6EF"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#22182B"}]]
 28:null
 3c:I[80622,[],"IconMark"]
