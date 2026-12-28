@@ -16,6 +16,9 @@ interface CreatedIconProps extends Omit<React.SVGProps<SVGSVGElement>, 'size' | 
 interface AnimatedAsciiProps {
     chars?: string[];
     interval?: number;
+    randomize?: boolean;
+    minDelay?: number;
+    maxDelay?: number;
     className?: string;
 }
 interface IconCalendarProps extends Omit<React.SVGProps<SVGSVGElement>, 'children'> {
@@ -131,7 +134,82 @@ export const ServiceHoverAnimation = ({ className = "" }) => ( <svg className={`
 export const ProjectsHoverAnimation = ({ className = "" }) => ( <svg className={`hover-animation-svg projects-hover-anim ${className}`} viewBox="0 0 80 40" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="xMidYMid meet"><defs><pattern id="blueprintGrid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" strokeWidth="0.3"/></pattern></defs><rect width="80" height="40" fill="url(#blueprintGrid)" opacity="0.3" /><path d="M 10 20 Q 40 5 70 20 Q 40 35 10 20 Z" className="animated-stroke svg-eye-outline" style={{ '--stroke-length': 80 } as React.CSSProperties}></path><circle cx="40" cy="20" r="5" className="svg-pulse" fill="currentColor"/><path d="M 40 5 V -5 M 40 35 V 45 M 10 20 H 0 M 70 20 H 80" strokeDasharray="2 2" className="animated-stroke dashed" style={{ '--stroke-length': 10, animationDelay: '0.2s' } as React.CSSProperties}/></svg> );
 export const OpenSourceHoverAnimation = ({ className = "" }) => ( <svg className={`hover-animation-svg opensource-hover-anim ${className}`} viewBox="0 0 80 40" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="xMidYMid meet"><g className="icon-group-opensource"><path d="M 40 35 V 15" className="animated-stroke" style={{ '--stroke-length': 20 } as React.CSSProperties}></path><g className="branch-left" style={{ transformOrigin: '40px 15px' } as React.CSSProperties}><path className="animated-stroke" d="M 40 15 Q 30 15 25 10" style={{ '--stroke-length': 18, animationDelay: '0.1s' } as React.CSSProperties}></path><circle className="animated-fill svg-pulse" cx="25" cy="10" r="2.5" style={{ animationDelay: '0.3s' } as React.CSSProperties}></circle></g><g className="branch-right" style={{ transformOrigin: '40px 25px' } as React.CSSProperties}><path className="animated-stroke" d="M 40 25 Q 50 25 55 20" style={{ '--stroke-length': 18, animationDelay: '0.15s' } as React.CSSProperties}></path><circle className="animated-fill svg-pulse" cx="55" cy="20" r="2.5" style={{ animationDelay: '0.35s' } as React.CSSProperties}></circle></g><g style={{ transformOrigin: '55px 20px' } as React.CSSProperties}><path className="animated-stroke" d="M 55 20 Q 60 20 65 15" style={{ '--stroke-length': 12, animationDelay: '0.25s' } as React.CSSProperties}></path><circle className="animated-fill svg-pulse" cx="65" cy="15" r="2" style={{ animationDelay: '0.45s' } as React.CSSProperties}></circle></g></g></svg> );
 export const BlogHoverAnimation = ({ className = "" }) => ( <svg className={`hover-animation-svg blog-hover-anim ${className}`} viewBox="0 0 80 40" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="xMidYMid meet"><defs><filter id="inkBleed" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="2" result="warp" seed="20"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="bleed"/><feGaussianBlur in="bleed" stdDeviation="0.5" /></filter></defs><g filter="url(#inkBleed)"><path d="M 10 30 C 30 10, 50 35, 70 20" className="animated-stroke quill-feather" style={{ '--stroke-length': 80 } as React.CSSProperties} /><circle cx="10" cy="30" r="3" className="svg-quill-nib animated-fill" fill="currentColor" style={{ animationDelay: '0.1s' } as React.CSSProperties}/></g></svg> );
-export const AnimatedAscii = ({ chars = ['▸', '▹', '◆', '◇', '◈'], interval = 150, className = "" }: AnimatedAsciiProps) => { const [currentChar, setCurrentChar] = useState(chars[0]); const [index, setIndex] = useState(0); useEffect(() => { const intervalId = setInterval(() => { setIndex(prevIndex => (prevIndex + 1) % chars.length); }, interval); return () => clearInterval(intervalId); }, [chars, interval]); useEffect(() => { setCurrentChar(chars[index]); }, [index, chars]); return <span key={currentChar} className={`animated-ascii inline-block ${className}`}>{currentChar}</span>; };
+export const AnimatedAscii = ({
+    chars = ['▸', '▹', '◆', '◇', '◈'],
+    interval = 150,
+    randomize = false,
+    minDelay = 4500,
+    maxDelay = 14000,
+    className = "",
+}: AnimatedAsciiProps) => {
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        if (chars.length <= 1) return;
+        const mql = typeof window !== 'undefined' && window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+        let intervalId: ReturnType<typeof setInterval> | null = null;
+
+        const stop = () => {
+            if (timerId !== null) {
+                clearTimeout(timerId);
+                timerId = null;
+            }
+            if (intervalId !== null) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        };
+
+        const start = () => {
+            stop();
+            if (mql?.matches) return;
+            if (randomize) {
+                const scheduleNext = () => {
+                    const span = Math.max(0, maxDelay - minDelay);
+                    const delay = minDelay + Math.round(Math.random() * span);
+                    timerId = setTimeout(() => {
+                        setIndex((prev) => {
+                            if (chars.length <= 1) return 0;
+                            let next = prev;
+                            while (next === prev) {
+                                next = Math.floor(Math.random() * chars.length);
+                            }
+                            return next;
+                        });
+                        scheduleNext();
+                    }, delay);
+                };
+                scheduleNext();
+            } else {
+                intervalId = setInterval(() => {
+                    setIndex((prevIndex) => (prevIndex + 1) % chars.length);
+                }, interval);
+            }
+        };
+
+        start();
+        const handleMotionChange = () => start();
+        mql?.addEventListener?.('change', handleMotionChange);
+
+        return () => {
+            stop();
+            mql?.removeEventListener?.('change', handleMotionChange);
+        };
+    }, [chars, interval, randomize, minDelay, maxDelay]);
+
+    return (
+        <span
+            className={`animated-ascii inline-block text-center ${className}`}
+            style={{ minWidth: '1.15em' }}
+            aria-hidden="true"
+        >
+            {chars[index] ?? chars[0]}
+        </span>
+    );
+};
 export const HamburgerIcon = ({ className = "" }: IconPropsBase) => ( <svg className={`hamburger-svg ${className}`} width="26" height="20" viewBox="0 0 26 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path className="bar bar-1" d="M1 2H25" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path className="bar bar-2" d="M1 10H25" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path className="bar bar-3" d="M1 18H25" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg> );
 export const CloseXIcon = ({ className = "", size = 26 }: IconPropsBase) => ( <svg className={`close-x-svg ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line className="x-line x-line-1" x1="6" y1="6" x2="18" y2="18" opacity="0" /><line className="x-line x-line-2" x1="6" y1="18" x2="18" y2="6" opacity="0" /></svg> );
 export const OrnateDividerSVG = ({ className = "" }: { className?: string }) => ( <svg width="150" height="15" viewBox="0 0 150 15" className={`w-32 md:w-40 h-auto mx-auto my-8 md:my-12 ${className}`}><defs><filter id="wobblyLineDivider" x="-10%" y="-100%" width="120%" height="300%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.8" numOctaves="2" result="turbulence" seed={Math.random() * 10}/><feDisplacementMap in2="turbulence" in="SourceGraphic" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="dividerGradientUnique" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.1"/><stop offset="50%" stopColor="var(--accent-primary)" stopOpacity="0.8"/><stop offset="100%" stopColor="var(--accent-primary)" stopOpacity="0.1"/></linearGradient></defs><path d="M5,7 Q 75,10 145,7" stroke="url(#dividerGradientUnique)" strokeWidth="2" fill="none" strokeLinecap="round" filter="url(#wobblyLineDivider)" opacity="0.7"/><circle cx="75" cy="7.5" r="1.5" fill="var(--accent-highlight)" opacity="0.8"/></svg> );

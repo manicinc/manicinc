@@ -433,6 +433,15 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                 }}
             >
                 <div className="sidebar-header">
+                    <div className="toc-navigation sidebar-header-nav">
+                        <button onClick={() => navigateSection('prev')} aria-label="Previous Section" title="Previous Section">
+                            <IconPageTurnPrev />
+                        </button>
+                        <span className="toc-nav-label">Sections</span>
+                        <button onClick={() => navigateSection('next')} aria-label="Next Section" title="Next Section">
+                            <IconPageTurnNext />
+                        </button>
+                    </div>
                     <button
                         type="button"
                         className="sidebar-toggle-button"
@@ -453,15 +462,6 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     onScroll={handleSidebarScroll}
                     onTouchMove={markManualSidebarScroll}
                 >
-                    <div className="toc-navigation">
-                        <button onClick={() => navigateSection('prev')} aria-label="Previous Section" title="Previous Section">
-                            <IconPageTurnPrev />
-                        </button>
-                        <span className="toc-nav-label">Section</span>
-                        <button onClick={() => navigateSection('next')} aria-label="Next Section" title="Next Section">
-                            <IconPageTurnNext />
-                        </button>
-                    </div>
                     {tableOfContents.length > 0 ? (
                         <nav aria-label="Article Sections">{renderTocList(desktopTocListRef)}</nav>
                     ) : (
@@ -472,22 +472,23 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     )}
                 </div>
                 <div className="sidebar-footer">
-                    <button onClick={scrollToTop} className="sidebar-footer-link" title="Scroll to Top">
-                        <IconOrnateUpArrow width={16} height={16} aria-hidden="true" />
-                        <span>Scroll to Top</span>
+                    <button onClick={scrollToTop} className="sidebar-footer-link" title="Scroll to Top" aria-label="Scroll to Top">
+                        <IconOrnateUpArrow width={15} height={15} aria-hidden="true" />
+                        <span>Top</span>
                     </button>
                     <button
                         onClick={toggleNumbering}
                         className="sidebar-footer-link numbering-toggle-btn"
                         aria-pressed={showNumbering}
                         title={showNumbering ? 'Hide Section Numbers' : 'Show Section Numbers'}
+                        aria-label={showNumbering ? 'Hide Section Numbers' : 'Show Section Numbers'}
                     >
-                        <Hash size={16} aria-hidden="true" />
-                        <span>{showNumbering ? 'Hide Numbers' : 'Show Numbers'}</span>
+                        <Hash size={15} aria-hidden="true" />
+                        <span>{showNumbering ? 'No #' : 'Num'}</span>
                     </button>
-                    <Link href="/blog" className="sidebar-footer-link" title="Return to Blog Index">
-                        <IconOrnateList width={16} height={16} aria-hidden="true" />
-                        <span>All Entries</span>
+                    <Link href="/blog" className="sidebar-footer-link" title="All Entries" aria-label="All Entries">
+                        <IconOrnateList width={15} height={15} aria-hidden="true" />
+                        <span>All</span>
                     </Link>
                 </div>
             </aside>
@@ -505,6 +506,14 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                 </button>
             )}
 
+            {isMobileTocOpen && (
+                <div
+                    className="mobile-toc-backdrop"
+                    onClick={closeMobileToc}
+                    aria-hidden="true"
+                />
+            )}
+
             <div
                 ref={mobileOverlayRef}
                 id="mobile-toc-overlay"
@@ -518,8 +527,8 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                     <h2 id="mobile-toc-title" className="mobile-toc-title">
                         Sections
                     </h2>
-                    <button onClick={toggleMobileToc} className="mobile-toc-close" aria-label="Close Table of Contents">
-                        <X size={24} />
+                    <button onClick={closeMobileToc} className="mobile-toc-close" aria-label="Close Table of Contents">
+                        <X size={20} />
                     </button>
                 </div>
                 <div className="mobile-toc-content">
@@ -527,23 +536,31 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                         <button onClick={() => navigateSection('prev')} aria-label="Previous Section" title="Previous Section">
                             <IconPageTurnPrev />
                         </button>
-                        <span className="toc-nav-label">Section</span>
+                        <span className="toc-nav-label">Jump Section</span>
                         <button onClick={() => navigateSection('next')} aria-label="Next Section" title="Next Section">
                             <IconPageTurnNext />
                         </button>
                     </div>
                     <nav aria-label="Article Sections Mobile">{renderTocList(mobileTocListRef)}</nav>
-                    <div className="mobile-toc-footer">
-                        <button
-                            onClick={toggleNumbering}
-                            className="sidebar-footer-link numbering-toggle-btn"
-                            aria-pressed={showNumbering}
-                            title={showNumbering ? 'Hide Section Numbers' : 'Show Section Numbers'}
-                        >
-                            <Hash size={16} aria-hidden="true" />
-                            <span>{showNumbering ? 'Hide Numbers' : 'Show Numbers'}</span>
-                        </button>
-                    </div>
+                </div>
+                <div className="mobile-toc-footer">
+                    <button onClick={scrollToTop} className="sidebar-footer-link" title="Scroll to Top">
+                        <IconOrnateUpArrow width={15} height={15} aria-hidden="true" />
+                        <span>Top</span>
+                    </button>
+                    <button
+                        onClick={toggleNumbering}
+                        className="sidebar-footer-link numbering-toggle-btn"
+                        aria-pressed={showNumbering}
+                        title={showNumbering ? 'Hide Section Numbers' : 'Show Section Numbers'}
+                    >
+                        <Hash size={15} aria-hidden="true" />
+                        <span>{showNumbering ? 'Hide #' : 'Show #'}</span>
+                    </button>
+                    <Link href="/blog" className="sidebar-footer-link" onClick={closeMobileToc}>
+                        <IconOrnateList width={15} height={15} aria-hidden="true" />
+                        <span>All</span>
+                    </Link>
                 </div>
             </div>
 
