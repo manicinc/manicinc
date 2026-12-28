@@ -465,7 +465,7 @@ async function run() {
         const svgs = [...nav.querySelectorAll('svg')];
         const lgSvg = svgs.find((s) => /The Looking Glass/i.test(s.textContent || ''));
         const brandEl = nav.querySelector('[data-brand="looking-glass"]');
-        const brandText = brandEl ? (brandEl.innerText || '') : '';
+        const brandText = brandEl ? (brandEl.textContent || '') : '';
         const brandRect = brandEl ? brandEl.getBoundingClientRect() : null;
         return {
           hasVisibleLookingGlassInNav: Boolean(lgSvg && window.__qa.shown(lgSvg) && window.__qa.effOpacity(lgSvg) > 0.5),

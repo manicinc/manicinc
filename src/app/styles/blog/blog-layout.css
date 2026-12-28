@@ -14,13 +14,18 @@
 
 /* Main Content Area */
 .blog-main-content-area {
-  padding: clamp(1.5rem, 4vh, 2.5rem) clamp(1rem, 4vw, 2rem) 6rem;
+  padding: clamp(1.25rem, 3vh, 2rem) clamp(1rem, 4vw, 2rem) 6rem;
   position: relative;
   overflow: visible;
   z-index: 1;
   width: 100%;
   transition: margin-left 0.3s ease;
   flex-grow: 1;
+}
+
+/* Blog index already clears the fixed nav via body padding-top; avoid stacking triple top padding */
+.blog-main-content-area:has(.blog-list-main-container) {
+  padding-top: 0.75rem;
 }
 
 /* Post Container — solid paper surface (no 15,000px backdrop-filter blur during scroll) */
@@ -37,10 +42,10 @@
   border: 1px solid rgba(var(--accent-highlight-rgb), 0.2);
 }
 
-/* List Page Container */
+/* List Page Container (body already clears fixed header via padding-top) */
 .blog-list-main-container {
   --header-height: 68px;
-  padding-top: calc(var(--header-height, 68px) + 0.75rem);
+  padding-top: 1rem;
   position: relative;
   z-index: 1;
   max-width: 1300px;
