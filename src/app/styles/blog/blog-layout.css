@@ -12,13 +12,6 @@
   min-height: calc(100vh - var(--header-height, 68px));
 }
 
-@media (max-width: 768px) {
-  .blog-layout-container,
-  .blog-list-main-container {
-    --header-height: 58px;
-  }
-}
-
 /* Main Content Area */
 .blog-main-content-area {
   padding: clamp(1.5rem, 4vh, 2.5rem) clamp(1rem, 4vw, 2rem) 6rem;
@@ -56,6 +49,13 @@
   padding-left: clamp(1rem, 4vw, 2rem);
   padding-right: clamp(1rem, 4vw, 2rem);
   padding-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .blog-layout-container,
+  .blog-list-main-container {
+    --header-height: 58px;
+  }
 }
 
 /* ============================================
