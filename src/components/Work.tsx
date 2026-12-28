@@ -21,7 +21,7 @@ const projects: Project[] = [
   {
     id: 1,
     imageUrl: "/manic.gif",
-    link: 'https://manicinc.github.io/logomaker/',
+    link: 'https://logomaker.tools',
     title: "Logo Maker"
   },
   {
@@ -33,7 +33,7 @@ const projects: Project[] = [
   {
     id: 3,
     imageUrl: "/portapack.jpg",
-    link: "https://github.com/manicinc/portapack",
+    link: "https://portapack.app",
     title: "Portapack",
   }
 ];

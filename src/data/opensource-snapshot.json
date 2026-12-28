@@ -54,8 +54,8 @@
       "name": "logomaker",
       "full_name": "manicinc/logomaker",
       "html_url": "https://github.com/manicinc/logomaker",
-      "description": "Zero-dependency browser and desktop vector logo playground with lazy font-chunk loading and SVG/PNG export.",
-      "homepage": "https://manicinc.github.io/logomaker/",
+      "description": "Zero-dependency browser and desktop vector logo and icon playground with lazy font-chunk loading and SVG/PNG export (live at logomaker.tools and icons.tools).",
+      "homepage": "https://logomaker.tools",
       "stargazers_count": 15,
       "watchers_count": 15,
       "forks_count": 4,
@@ -125,7 +125,7 @@
       "full_name": "manicinc/portapack",
       "html_url": "https://github.com/manicinc/portapack",
       "description": "CLI and Node.js bundler that packs HTML, CSS, JavaScript, images, and fonts into one self-contained offline HTML file.",
-      "homepage": "https://github.com/manicinc/portapack#readme",
+      "homepage": "https://portapack.app",
       "stargazers_count": 2,
       "watchers_count": 2,
       "forks_count": 1,
@@ -339,6 +339,21 @@
         "postgresql",
         "typescript",
         "sql"
+      ]
+    },
+    {
+      "name": "GUARDS.md / guardrails.tools",
+      "ownerLabel": "Framers Lab (Upstream Contribution)",
+      "description": "Portable specification and runtime policy harness we contribute to for deterministic AI agent guardrails, streaming redaction, and premise verification.",
+      "language": "TypeScript",
+      "license": "Apache-2.0 / MIT",
+      "repoUrl": "https://github.com/framerslab/agentos",
+      "homepage": "https://guardrails.tools",
+      "topics": [
+        "guardrails",
+        "ai-safety",
+        "redaction",
+        "agents"
       ]
     }
   ]
