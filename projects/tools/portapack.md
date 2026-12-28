@@ -4,7 +4,7 @@ description: Why we built a fun bundler that squishes your entire site into a si
 date: 2025-04-20
 category: tools
 tags: [html, cli, bundler, offline, product, featured]
-link: https://manicinc.github.io/portapack/
+link: https://portapack.app
 github: https://github.com/manicinc/portapack
 image: /portapack.jpg
 featured: false

@@ -579,7 +579,7 @@ It's an `infinite jest`, an endless need to change and iterate and improve by or
 
 **What do you think about the source code, designs, and writings that these large language models did?**
 
--  [Live Demo: https://manicinc.github.io/logomaker](https://manicinc.github.io/logomaker)
+-  [Live Demo: https://logomaker.tools](https://logomaker.tools) (also live at [https://icons.tools](https://icons.tools))
 
 -  [GitHub Repo: https://github.com/manicinc/logomaker](https://github.com/manicinc/logomaker)
 
