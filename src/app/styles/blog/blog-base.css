@@ -3,11 +3,18 @@
    Core styles and theme overrides for blog pages
    ============================================ */
 
-/* Blog Body Theme: background only on body so <nav> and <footer> keep site-wide Mona Sans */
+/* Blog Body Theme: background + exact masthead height on body so fixed nav, sidebar, progress bar, and mobile TOC align */
 body.is-blog {
+  --header-height: 68px;
   color: var(--text-primary);
   background-color: var(--bg-blog-paper);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  body.is-blog {
+    --header-height: 58px;
+  }
 }
 
 /* Editorial typography scoped strictly inside the blog content wrapper */
