@@ -1491,17 +1491,18 @@
 }
 
 .blogLogoTaglineWrapper {
-    display: flex;
+    position: relative;
+    display: inline-flex;
     align-items: center;
     min-width: 0;
     height: 100%;
+    padding-right: 0.5rem;
 }
 
 .logoLinkBlog {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.15rem 0;
+    padding: 0;
     color: inherit;
     text-shadow: none;
 }
@@ -1511,81 +1512,41 @@
     transform: translateZ(0);
 }
 
-.blogBrandText {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    min-width: 0;
+.blogLogoTaglineWrapper .taglineBlog {
+    position: absolute;
+    left: 46px;
+    bottom: 6px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-meta-blog, 'EB Garamond', Georgia, serif);
+    font-style: italic;
+    font-size: 0.875rem; /* 14px minimum readability floor */
+    letter-spacing: 0.025em;
     line-height: 1.1;
+    color: var(--accent-secondary);
+    opacity: 0.94;
+    text-shadow: 0 0 8px rgba(var(--accent-secondary-rgb), 0.25);
+    pointer-events: none;
+    white-space: nowrap;
 }
 
-.blogBrandTitle {
-    font-family: var(--font-heading-blog, 'Playfair Display', Georgia, serif);
-    font-size: 1.28rem;
-    font-weight: 700;
-    letter-spacing: 0.015em;
-    line-height: 1.12;
-    white-space: nowrap;
-    background: linear-gradient(180deg, #f7e4b4 0%, #dfc07f 65%, #c79f59 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+:global(.light) .blogLogoTaglineWrapper .taglineBlog {
+    color: #284f44;
     text-shadow: none;
 }
 
-:global(.light) .blogBrandTitle {
-    background: linear-gradient(180deg, #1b5a4b 0%, #154338 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.blogBrandTagline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-    font-family: var(--font-meta-blog, 'EB Garamond', 'Playfair Display', Georgia, serif);
-    font-style: italic;
-    font-size: 0.875rem; /* 14px minimum readability floor */
-    font-weight: 400;
-    letter-spacing: 0.025em;
-    line-height: 1.15;
-    color: #9fd2c3;
-    white-space: nowrap;
-}
-
-:global(.light) .blogBrandTagline {
-    color: #2c5c4e;
-}
-
-.blogTaglineSpark {
-    color: #e6c88a;
-    font-style: normal;
-    font-size: 0.85em;
-    line-height: 1;
-}
-
-:global(.light) .blogTaglineSpark {
-    color: #8c6228;
-}
-
 @media (max-width: 768px) {
-    .logoLinkBlog {
-        gap: 0.5rem;
-    }
-
-    .blogBrandTitle {
-        font-size: 1.08rem;
-    }
-
-    .blogBrandTagline {
+    .blogLogoTaglineWrapper .taglineBlog {
+        left: 39px;
+        bottom: 4px;
         font-size: 0.875rem;
     }
 }
 
-@media (max-width: 360px) {
-    .blogBrandTagline {
+@media (max-width: 350px) {
+    .blogLogoTaglineWrapper .taglineBlog {
         display: none;
     }
 }

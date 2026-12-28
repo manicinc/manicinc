@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { AnimatedAscii, IconOrnateSearch } from '../Icons';
 import ManicAgencyLogo from './ManicAgencyLogo';
 import LookingGlassLogo from './LookingGlassLogo/LookingGlassLogo';
 import styles from './Nav.module.css';
@@ -13,6 +14,14 @@ interface NavLogoProps {
 }
 
 const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => {
+    const BlogTagline = () => (
+        <>
+            <IconOrnateSearch className={styles.taglineScopeIcon} aria-hidden="true" />
+            <AnimatedAscii chars={['+', '*', '~', '✧', '◈']} interval={180} />
+            <span>Read impossible things</span>
+        </>
+    );
+
     return (
         <div className={`${!isBlog ? 'flex items-center space-x-2 md:space-x-3' : ''} flex-shrink min-w-0 relative`}>
             {isBlog ? (
@@ -24,15 +33,12 @@ const NavLogo: React.FC<NavLogoProps> = ({ toggleMenu, isBlog }) => {
                         className={`${styles.logoLink} ${styles.logoLinkBlog} flex-shrink-0`}
                         onClick={toggleMenu}
                     >
-                        <LookingGlassLogo crestOnly />
-                        <span className={styles.blogBrandText}>
-                            <span className={styles.blogBrandTitle}>The Looking Glass</span>
-                            <span className={styles.blogBrandTagline}>
-                                <span className={styles.blogTaglineSpark} aria-hidden="true">✧</span>
-                                <span>Read impossible things</span>
-                            </span>
-                        </span>
+                        <LookingGlassLogo headerMode />
                     </Link>
+
+                    <div className={`${styles.tagline} ${styles.taglineBlog}`}>
+                        <BlogTagline />
+                    </div>
                 </div>
             ) : (
                 <>

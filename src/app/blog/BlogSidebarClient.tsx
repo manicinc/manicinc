@@ -118,7 +118,7 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
             !isDesktopOpenRef.current ||
             isPointerInSidebarRef.current ||
             (typeof performance !== 'undefined' && performance.now() - lastManualSidebarScrollRef.current < 2000) ||
-            (typeof window !== 'undefined' && window.innerWidth < 1024)
+            (typeof window !== 'undefined' && window.innerWidth < 1200)
         ) {
             return;
         }
@@ -530,14 +530,6 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                         <span className="toc-nav-label">Section</span>
                         <button onClick={() => navigateSection('next')} aria-label="Next Section" title="Next Section">
                             <IconPageTurnNext />
-                        </button>
-                        <button
-                            onClick={toggleMobileToc}
-                            className="mobile-toc-nav-collapse"
-                            aria-label="Close Table of Contents"
-                            title="Close TOC"
-                        >
-                            <X size={16} />
                         </button>
                     </div>
                     <nav aria-label="Article Sections Mobile">{renderTocList(mobileTocListRef)}</nav>

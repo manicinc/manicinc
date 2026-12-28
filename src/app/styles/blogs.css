@@ -54,8 +54,8 @@
   /* Blog-specific sizing */
   --blog-content-max-width: 900px;
   --blog-font-size-base: 20px;
-  --sidebar-width: 320px;
-  --sidebar-width-collapsed: 60px;
+  --sidebar-width: 272px;
+  --sidebar-width-collapsed: 56px;
   --reading-mode-max-width: 750px;
 
   /* Blog colors - will be overridden by theme */

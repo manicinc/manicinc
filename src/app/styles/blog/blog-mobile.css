@@ -4,11 +4,11 @@
    ============================================ */
 
 /* ============================================
-   TABLET STYLES (768px - 1023px)
+   TABLET & COMPACT LAPTOP STYLES (<= 1199px)
    ============================================ */
 
-@media (max-width: 1023px) {
-  /* Hide desktop sidebar on tablets */
+@media (max-width: 1199px) {
+  /* Hide desktop sidebar below 1200px so the article keeps a comfortable reading width */
   .blog-sidebar {
     display: none !important;
   }
@@ -252,9 +252,9 @@
     padding: 1rem !important;
   }
 
-  /* Mobile list page */
+  /* Mobile list page (body already offsets the fixed navbar) */
   .blog-list-main-container {
-    padding: calc(var(--header-height, 60px) + 0.5rem) 1rem 3rem !important;
+    padding: 0.85rem 1rem 3rem !important;
   }
 
   .blog-list-title {

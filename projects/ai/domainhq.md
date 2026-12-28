@@ -1,7 +1,7 @@
 ---
 title: DomainHQ.ai — AI-Powered Domain Sales Intelligence
 description: Make data-driven domain investment decisions with AI valuations, 320,000+ recorded sales, multi-source scraping, and real-time deal scoring. The definitive platform for domain investors.
-date: 2026-01-06
+date: 2025-12-15
 category: ai
 tags: [ai, domain-names, domain-investing, domain-valuation, sales-intelligence, deal-scoring, auction-tracking, domain-appraisal, saas]
 link: https://domainhq.ai
