@@ -13,11 +13,8 @@ const LookingGlassLogo: React.FC<LookingGlassLogoProps> = ({ scale = 1, headerMo
     const reactId = React.useId();
     const uniqueSuffix = reactId ? reactId.replace(/:/g, '') : Math.random().toString(36).substring(2, 9);
     const gradientId = `lg-grad-${uniqueSuffix}`;
-    const warpFilterId = `lg-warp-${uniqueSuffix}`; // Original warp filter
     const maskId = `lg-mask-${uniqueSuffix}`;
     const patternId = `lg-pattern-${uniqueSuffix}`;
-    const glowFilterId = `lg-glow-${uniqueSuffix}`;
-    const textGlitchFilterId = `lg-text-glitch-${uniqueSuffix}`; // New filter for text glitch
 
     // Apply scaling to the wrapper and SVG
     const wrapperStyle = !headerMode && scale !== 1
@@ -40,27 +37,7 @@ const LookingGlassLogo: React.FC<LookingGlassLogoProps> = ({ scale = 1, headerMo
             >
                 <title>The Looking Glass</title>
                 <defs>
-                    {/* Glow & warp filters only for static footer mark; headerMode uses GPU-free gradients so fixed-nav scroll stays 120fps */}
-                    {!headerMode && (
-                        <>
-                            <filter id={glowFilterId} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                            <filter id={warpFilterId} x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.06" numOctaves="2" seed="10" result="warp"/><feGaussianBlur in="warp" stdDeviation="0.7" result="blurWarp" /><feDisplacementMap in="SourceGraphic" in2="blurWarp" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="displaced"/><feSpecularLighting surfaceScale="2" specularConstant=".6" specularExponent="12" lightingColor="rgba(255, 255, 240, 0.8)" in="blurWarp" result="specular"><feDistantLight azimuth="230" elevation="50" /></feSpecularLighting><feComposite in="SourceGraphic" in2="specular" operator="arithmetic" k1="0" k2="0.6" k3="0.6" k4="0" result="lit"/><feComposite in="lit" in2="displaced" operator="in"/></filter>
-                            <filter id={textGlitchFilterId} x="-10%" y="-10%" width="120%" height="120%">
-                                <feTurbulence baseFrequency="0.8" numOctaves="1" result="turbulence" />
-                                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.5" />
-                                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.9 0" result="transparency"/>
-                                <feComponentTransfer in="transparency" result="adjustedColor">
-                                    <feFuncR type="linear" slope="0.9"/>
-                                    <feFuncG type="linear" slope="1.1"/>
-                                    <feFuncB type="linear" slope="1.0"/>
-                                </feComponentTransfer>
-                                <feMerge>
-                                    <feMergeNode in="adjustedColor"/>
-                                </feMerge>
-                            </filter>
-                        </>
-                    )}
-                    {/* Mirror Surface Gradient (Original reflective smoky glass) */}
+                    {/* Mirror Surface Gradient (GPU-friendly specular glass, zero live feTurbulence filters) */}
                     <radialGradient id={gradientId} cx="46%" cy="44%" r="65%" fx="36%" fy="36%">
                         <stop offset="0%" stopColor="rgba(var(--bg-tertiary-rgb, 255, 255, 255), 0.72)" stopOpacity="0.85" />
                         <stop offset="42%" stopColor="rgba(var(--bg-secondary-rgb, 240, 240, 240), 0.65)" stopOpacity="0.88" />
@@ -79,22 +56,19 @@ const LookingGlassLogo: React.FC<LookingGlassLogoProps> = ({ scale = 1, headerMo
                     <g transform="translate(0, 0)">
                         {/* Mirror background pattern */}
                         <path d="M50,2 A48,48 0 0 1 98,50 A48,48 0 0 1 50,98 A48,48 0 0 1 2,50 A48,48 0 0 1 50,2 Z" fill={`url(#${patternId})`} opacity="0.6" className={styles.patternBg}/>
-                        {/* Mirror surface ellipse (filter only outside fixed header to keep scroll 120fps) */}
+                        {/* Mirror surface ellipse + specular sheen (zero SVG filter rasterization overhead) */}
                         <ellipse
                             cx="50"
                             cy="50"
                             rx="37"
                             ry="43"
                             fill={`url(#${gradientId})`}
-                            filter={headerMode ? undefined : `url(#${warpFilterId})`}
                             className={styles.mirrorSurface}
                         />
-                        {headerMode && (
-                            <g mask={`url(#${maskId})`} opacity="0.22">
-                                <ellipse cx="36" cy="32" rx="18" ry="12" transform="rotate(-24 36 32)" fill="rgba(255, 250, 236, 0.55)" />
-                                <path d="M18,68 Q50,58 82,74 L82,94 L18,94 Z" fill="rgba(0, 0, 0, 0.22)" />
-                            </g>
-                        )}
+                        <g mask={`url(#${maskId})`} opacity="0.22">
+                            <ellipse cx="36" cy="32" rx="18" ry="12" transform="rotate(-24 36 32)" fill="rgba(255, 250, 236, 0.55)" />
+                            <path d="M18,68 Q50,58 82,74 L82,94 L18,94 Z" fill="rgba(0, 0, 0, 0.22)" />
+                        </g>
                         {/* Frame group */}
                         <g className={styles.frameGroup} stroke="currentColor" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round">
                             {/* Frame paths and ornaments */}
@@ -126,7 +100,6 @@ const LookingGlassLogo: React.FC<LookingGlassLogoProps> = ({ scale = 1, headerMo
                             fill="currentColor"
                             letterSpacing={headerMode ? '1.8' : '2'}
                             className={styles.logoText}
-                            filter={headerMode ? undefined : `url(#${glowFilterId})`}
                         >
                             <tspan>The Looking Glass</tspan>
                             <animate attributeName="opacity" from="1" to="0.85" dur="0.4s" begin="mouseenter" fill="freeze" />

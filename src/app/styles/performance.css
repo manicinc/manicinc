@@ -13,14 +13,14 @@
 
 /* Reduce complex animations on mobile devices */
 @media (max-width: 768px) {
-  /* Simplify backdrop blur - very expensive on mobile */
+  /* Disable backdrop blur on mobile fixed nav and cards for smooth scrolling */
   .holographic-card,
   .card-glass,
   .glass-effect,
   nav,
   .terminal-container {
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   
   /* Disable parallax and fixed backgrounds */

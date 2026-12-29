@@ -102,14 +102,11 @@ const Footer = ({ analyticsChoices = false }: { analyticsChoices?: boolean }) =>
                     background:
                         radial-gradient(140% 180% at 50% -20%, rgba(var(--bg-primary-rgb), 0.98), rgba(var(--bg-secondary-rgb), 0.9)),
                         linear-gradient(180deg, rgba(var(--bg-primary-rgb), 0.97) 0%, rgba(var(--bg-secondary-rgb), 0.92) 65%, rgba(var(--bg-tertiary-rgb), 0.88) 100%);
-                    background-color: rgba(var(--bg-primary-rgb), 0.97);
-                    background-blend-mode: soft-light;
+                    background-color: var(--bg-primary);
                     border-top: 1px solid rgba(var(--bg-tertiary-rgb), 0.18);
                     box-shadow:
                         inset 0 1px 0 rgba(255, 255, 255, 0.55),
                         0 -18px 32px rgba(var(--shadow-color-rgb), 0.08);
-                    backdrop-filter: blur(18px) saturate(120%);
-                    -webkit-backdrop-filter: blur(18px) saturate(120%);
                     transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
                 }
                 .site-footer--blog {
