@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Rabbit, ArrowUp, FileText, FolderGit2, RefreshCw } from 'lucide-react'; // Corrected Icons
 import AsciiArtPlaceholder from "../lib/asciiPlaceholders"; // Ensure path is correct
+import RabbitHoleWormhole from "./RabbitHoleWormhole";
 import { HeroFeedItem } from "@/types/common"; // Ensure path is correct
 
 
@@ -209,7 +210,10 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
     return (
         <div id="hero-section" className="hero-wrapper themed hero-bottom-fade">
             {/* Backgrounds */}
-            <div className="hero-bg-effects"> <div className="noise-overlay"></div> </div>
+            <div className="hero-bg-effects">
+                <RabbitHoleWormhole />
+                <div className="noise-overlay"></div>
+            </div>
             <div className="mesh-gradient-overlay"></div>
 
             <div className="hero-container">
@@ -295,17 +299,12 @@ export function HeroSection({ featuredItems = [] }: HeroSectionProps) {
                  .hero-wrapper.hero-bottom-fade::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, transparent, var(--bg-primary) 90%); pointer-events: none; z-index: 15; }
                  .hero-bg-effects {
                     position: absolute; inset: 0; z-index: 0; pointer-events: none;
-                    /* Promote to its own GPU layer so the SVG animation doesn't
+                    /* Promote to its own GPU layer so the wormhole SVG rotation doesn't
                        trigger repaints of the rest of the hero on every frame. */
                     transform: translateZ(0);
-                    will-change: transform;
-                    contain: paint style;
+                    contain: layout paint style;
                  }
-                 .hero-bg-effects > :global(*) { opacity: 0.12; }
-                 /* mix-blend-mode is removed: it forced full-stack repaints on
-                    every animation tick (terminal decrypt, glitch, scanlines)
-                    causing visible flashing on scroll and interaction. */
-                 .noise-overlay { position: absolute; inset: 0; background: var(--bg-noise-soft); opacity: 0.18; z-index: 1; pointer-events: none; }
+                 .noise-overlay { position: absolute; inset: 0; background: var(--bg-noise-soft); opacity: 0.14; z-index: 1; pointer-events: none; }
                  .mesh-gradient-overlay { position: absolute; inset: 0; z-index: -1; opacity: 0.25; pointer-events: none; }
                 /* Ensure the hero content is always centered, even during initial load */
                 .hero-wrapper,

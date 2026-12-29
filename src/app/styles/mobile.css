@@ -142,6 +142,25 @@ code {
         min-width: 44px;
         padding: 0.75rem 1rem;
     }
+
+    /* Compact inline tuning controls inside /blog filter panel */
+    .filter-panel-container button {
+        min-height: 34px;
+        min-width: 30px;
+        padding: 0.25rem 0.55rem;
+    }
+
+    .filter-panel-container .tag-rail-arrow {
+        min-height: 30px;
+        min-width: 30px;
+        padding: 0;
+    }
+
+    .filter-panel-container .blog-search-clear {
+        min-height: 28px;
+        min-width: 28px;
+        padding: 0.2rem;
+    }
     
     /* Mobile navigation improvements */
     .nav-link {
