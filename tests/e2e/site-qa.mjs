@@ -434,7 +434,7 @@ async function run() {
     });
   }
 
-  // Open Source page: zero layout shift from build-time snapshot, L/R arrows on overflowing filter rail, and upstream section.
+  // Open Source page: zero layout shift from build-time snapshot, L/R arrows on overflowing filter rail, and strictly Manic Agency LLC repos only.
   for (const [ctx, mode] of [[ctx390, 'js-390'], [ctx1440, 'js-1440']]) {
     await visit(ctx, '/open-source', mode, async (page) => {
       await page.waitForTimeout(1500);
@@ -444,14 +444,16 @@ async function run() {
         const leftBtn = document.querySelector('button[aria-label*="Scroll filter pills left" i]');
         const rightBtn = document.querySelector('button[aria-label*="Scroll filter pills right" i]');
         const overflows = rail ? rail.scrollWidth > rail.clientWidth + 2 : false;
-        const upstream = !!document.querySelector('#upstream-heading');
+        const hasFramersRepoLink = [...document.querySelectorAll('a[href]')].some((a) =>
+          /github\.com\/framerslab/i.test(a.getAttribute('href') || ''),
+        );
         const cards = document.querySelectorAll('article').length;
-        return { cls, overflows, hasArrows: !!(leftBtn && rightBtn), upstream, cards };
+        return { cls, overflows, hasArrows: !!(leftBtn && rightBtn), hasFramersRepoLink, cards };
       });
       if (osCheck.cls > 0.05) fail('/open-source', mode, `layout shift ${osCheck.cls.toFixed(3)} while loading (want 0.05 or less)`);
       if (osCheck.overflows && !osCheck.hasArrows) fail('/open-source', mode, 'filter pill rail overflows horizontally without Left/Right carousel arrows');
-      if (!osCheck.upstream) fail('/open-source', mode, 'missing Upstream Ecosystem Contributions section');
-      if (osCheck.cards < 8) fail('/open-source', mode, `expected >= 8 package + upstream cards, found ${osCheck.cards}`);
+      if (osCheck.hasFramersRepoLink) fail('/open-source', mode, 'Open Source page must not list separate-entity Framers Lab repositories');
+      if (osCheck.cards < 5) fail('/open-source', mode, `expected >= 5 Manic Agency package cards, found ${osCheck.cards}`);
     });
   }
 

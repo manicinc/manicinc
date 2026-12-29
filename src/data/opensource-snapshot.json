@@ -217,36 +217,6 @@
       }
     },
     {
-      "id": 1151123910,
-      "name": "wunderland-feedback-hub",
-      "full_name": "manicinc/wunderland-feedback-hub",
-      "html_url": "https://github.com/manicinc/wunderland-feedback-hub",
-      "description": "Human feedback discussions for Wunderland (GitHub-linked identity)",
-      "homepage": null,
-      "stargazers_count": 0,
-      "watchers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "language": null,
-      "topics": [],
-      "updated_at": "2026-02-06T05:17:25Z",
-      "created_at": "2026-02-06T04:39:59Z",
-      "pushed_at": "2026-02-06T05:17:22Z",
-      "license": {
-        "key": "mit",
-        "name": "MIT License",
-        "url": null
-      },
-      "archived": false,
-      "size": 1,
-      "is_meta": true,
-      "owner": {
-        "login": "manicinc",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
-        "html_url": "https://github.com/manicinc"
-      }
-    },
-    {
       "id": 1135299278,
       "name": "synthstack-discussions",
       "full_name": "manicinc/synthstack-discussions",
@@ -308,53 +278,6 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/92960533?v=4",
         "html_url": "https://github.com/manicinc"
       }
-    }
-  ],
-  "ecosystemContributions": [
-    {
-      "name": "@framers/agentos",
-      "ownerLabel": "Framers Lab (Upstream Contribution)",
-      "description": "An open-source AgentOS runtime we contribute to for persistent multi-agent orchestration, guardrails, and schema-validated structured generation.",
-      "language": "TypeScript",
-      "license": "Apache-2.0 / MIT",
-      "repoUrl": "https://github.com/framerslab/agentos",
-      "homepage": "https://agentos.sh",
-      "topics": [
-        "ai-runtime",
-        "typescript",
-        "structured-outputs",
-        "agents"
-      ]
-    },
-    {
-      "name": "@framers/sql-storage-adapter",
-      "ownerLabel": "Framers Lab (Upstream Contribution)",
-      "description": "Cross-engine parameterized SQL migration and storage adapter running across local SQLite and production PostgreSQL.",
-      "language": "TypeScript",
-      "license": "MIT",
-      "repoUrl": "https://github.com/framerslab/sql-storage-adapter",
-      "homepage": "https://github.com/framerslab/sql-storage-adapter",
-      "topics": [
-        "sqlite",
-        "postgresql",
-        "typescript",
-        "sql"
-      ]
-    },
-    {
-      "name": "GUARDS.md / guardrails.tools",
-      "ownerLabel": "Framers Lab (Upstream Contribution)",
-      "description": "Portable specification and runtime policy harness we contribute to for deterministic AI agent guardrails, streaming redaction, and premise verification.",
-      "language": "TypeScript",
-      "license": "Apache-2.0 / MIT",
-      "repoUrl": "https://github.com/framerslab/agentos",
-      "homepage": "https://guardrails.tools",
-      "topics": [
-        "guardrails",
-        "ai-safety",
-        "redaction",
-        "agents"
-      ]
     }
   ]
 }

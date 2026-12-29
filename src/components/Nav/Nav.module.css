@@ -1450,8 +1450,12 @@
 .navContainerBlog {
     min-height: 68px;
     height: 68px;
-    background-image: linear-gradient(180deg, rgba(31, 20, 44, 0.96) 0%, rgba(21, 13, 31, 0.98) 100%);
+    background-image: linear-gradient(180deg, #211530 0%, #160e21 100%);
     background-color: #180f23;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    contain: layout style;
+    transform: translateZ(0);
     border-bottom: 1px solid rgba(214, 179, 112, 0.44);
     border-image-source: none;
     box-shadow:
@@ -1461,7 +1465,7 @@
 }
 
 .navContainerBlog.navScrolled {
-    background-image: linear-gradient(180deg, rgba(28, 18, 40, 0.98) 0%, rgba(18, 11, 27, 0.99) 100%);
+    background-image: linear-gradient(180deg, #1d122b 0%, #130b1d 100%);
     border-bottom-color: rgba(214, 179, 112, 0.56);
     box-shadow:
         inset 0 1px 0 rgba(246, 225, 173, 0.12),
@@ -1469,8 +1473,10 @@
 }
 
 :global(.light) .navContainerBlog {
-    background: linear-gradient(180deg, rgba(252, 248, 240, 0.97) 0%, rgba(245, 237, 224, 0.98) 100%);
+    background: linear-gradient(180deg, #fcf8f0 0%, #f5ede0 100%);
     background-blend-mode: normal;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border-image-source: none;
     border-bottom: 1px solid rgba(140, 98, 40, 0.36);
     box-shadow:
@@ -1479,7 +1485,7 @@
 }
 
 :global(.light) .navContainerBlog.navScrolled {
-    background: linear-gradient(180deg, rgba(252, 248, 240, 0.99) 0%, rgba(243, 234, 219, 0.99) 100%);
+    background: linear-gradient(180deg, #fcf8f0 0%, #f3eadb 100%);
     border-bottom-color: rgba(140, 98, 40, 0.48);
 }
 

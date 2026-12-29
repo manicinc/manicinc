@@ -49,6 +49,8 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
     const lastManualSidebarScrollRef = useRef<number>(0);
     const programmaticSidebarScrollUntilRef = useRef<number>(0);
     const headingOffsetsRef = useRef<Array<{ id: string; top: number }>>([]);
+    const cachedHeaderOffsetRef = useRef<number>(92);
+    const cachedPageBottomRef = useRef<number>(0);
 
     // Hydrate saved preferences after mount so SSR and initial hydration always match
     useEffect(() => {
@@ -163,6 +165,8 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
         const measureHeadings = () => {
             const els = Array.from(contentArea.querySelectorAll<HTMLElement>('h2[id], h3[id], h4[id]'));
             const scrollY = window.scrollY;
+            cachedHeaderOffsetRef.current = getHeaderOffset();
+            cachedPageBottomRef.current = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             headingOffsetsRef.current = els
                 .filter((el) => Boolean(el.id))
                 .map((el) => ({
@@ -188,12 +192,12 @@ const BlogSidebarClient = React.memo(({ tableOfContents = [], postTitle }: Props
                 return;
             }
 
-            const pageBottom = document.documentElement.scrollHeight - window.innerHeight;
+            const pageBottom = cachedPageBottomRef.current;
             let nextId = TOP_LINK_ID;
             if (pageBottom > 0 && scrollY >= pageBottom - 12) {
                 nextId = offsets[offsets.length - 1].id;
             } else {
-                const cursor = scrollY + getHeaderOffset() + 48;
+                const cursor = scrollY + cachedHeaderOffsetRef.current + 48;
                 for (let i = 0; i < offsets.length; i++) {
                     if (offsets[i].top <= cursor) {
                         nextId = offsets[i].id;

@@ -18,7 +18,7 @@
 .filter-panel-container:not(.collapsed) {
   border-color: rgba(var(--text-secondary-rgb), 0.3);
   background-color: rgba(var(--bg-secondary-rgb), 0.4);
-  backdrop-filter: blur(5px);
+  background-color: var(--bg-secondary);
   box-shadow: 0 4px 15px -5px rgba(var(--shadow-color), 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.05);
   background-image: linear-gradient(to bottom,

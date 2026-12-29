@@ -140,13 +140,10 @@ export default function AboutPage() {
               <code>DomainHQ</code> (aftermarket domain valuation and live auction intelligence),{' '}
               <code>Term Social</code> (real-time multi-vertical research and broadcast terminals),{' '}
               <code>AIWars.TV</code> and <code>AIWars.News</code> (24/7 3D AI broadcast television and adversarial
-              research dossiers), <code>MagicLogger</code> (universal structured logging), and <code>PortaPack</code>{' '}
-              (single-file portable HTML bundling). Our engineers also contribute upstream to Framers Lab open-source
-              packages including <code>@framers/agentos</code> (an open-source AgentOS runtime we contribute to for
-              persistent multi-agent orchestration and structured generation) and{' '}
-              <code>@framers/sql-storage-adapter</code> (cross-engine SQL persistence). Lessons from operating these
-              systems in production directly inform our client architecture work and the engineering research we publish
-              on our blog.
+              research dossiers), <code>MagicLogger</code> (universal structured logging), <code>PortaPack</code>{' '}
+              (single-file portable HTML bundling), and <code>LogoMaker</code> (browser-based vector logo and icon
+              playground). Lessons from operating these systems in production directly inform our client architecture
+              work and the engineering research we publish on our blog.
             </p>
           </section>
 

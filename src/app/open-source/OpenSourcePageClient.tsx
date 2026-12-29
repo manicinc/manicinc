@@ -36,17 +36,6 @@ export interface SnapshotRepository {
   };
 }
 
-export interface EcosystemContribution {
-  name: string;
-  ownerLabel: string;
-  description: string;
-  language: string;
-  license: string;
-  repoUrl: string;
-  homepage: string | null;
-  topics: string[];
-}
-
 export interface SnapshotOrg {
   login: string;
   avatar_url: string;
@@ -66,7 +55,6 @@ export interface OpenSourceSnapshot {
   snapshotDate: string;
   org: SnapshotOrg;
   repositories: SnapshotRepository[];
-  ecosystemContributions: EcosystemContribution[];
 }
 
 interface OpenSourcePageClientProps {
@@ -190,7 +178,7 @@ function liveActionLabel(repo: SnapshotRepository): string {
 }
 
 export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePageClientProps) {
-  const { org, snapshotDate, repositories: allRepos, ecosystemContributions } = initialSnapshot;
+  const { org, snapshotDate, repositories: allRepos } = initialSnapshot;
 
   const [activeFilterKey, setActiveFilterKey] = useState<string>('all');
   const [includeMeta, setIncludeMeta] = useState<boolean>(false);
@@ -408,7 +396,7 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
             <div className={styles.headerCopy}>
               <h1 className={styles.pageTitle}>Open Source Software &amp; Developer Tools</h1>
               <p className={styles.pageLead}>
-                We publish standalone CLI bundlers, vector design tools, structured loggers, and starter kits under Manic Agency LLC, and contribute upstream to open-source TypeScript infrastructure.
+                Standalone CLI bundlers, vector design tools, structured loggers, and starter kits published and maintained by Manic Agency LLC.
               </p>
             </div>
 
@@ -837,9 +825,9 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
                   <span className={styles.kpiSub}>MIT open licensing</span>
                 </div>
                 <div className={styles.kpiCard}>
-                  <span className={styles.kpiLabel}>Upstream Runtimes</span>
-                  <strong className={styles.kpiValue}>{ecosystemContributions.length}</strong>
-                  <span className={styles.kpiSub}>Framers Lab ecosystem</span>
+                  <span className={styles.kpiLabel}>Languages</span>
+                  <strong className={styles.kpiValue}>{languagesSummary.length}</strong>
+                  <span className={styles.kpiSub}>Active across public repos</span>
                 </div>
               </div>
 
@@ -896,88 +884,6 @@ export default function OpenSourcePageClient({ initialSnapshot }: OpenSourcePage
                 </div>
               </div>
             </div>
-          )}
-
-          {/* Upstream Ecosystem Contributions */}
-          {ecosystemContributions.length > 0 && (
-            <section className={styles.upstreamSection} aria-labelledby="upstream-heading">
-              <div className={styles.upstreamHeader}>
-                <div>
-                  <h2 id="upstream-heading" className={styles.upstreamTitle}>
-                    Upstream Ecosystem Contributions
-                  </h2>
-                  <p className={styles.upstreamLead}>
-                    Core TypeScript runtimes and database adapters maintained by Framers Lab that we contribute to and run across our production systems.
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.upstreamGrid}>
-                {ecosystemContributions.map((item) => (
-                  <article key={item.name} className={styles.repoCard}>
-                    <div className={styles.cardTopRow}>
-                      <span className={styles.upstreamBadge}>
-                        {item.ownerLabel} · {item.license}
-                      </span>
-                      <span className={styles.langTag}>
-                        <span
-                          className={styles.langDot}
-                          style={{ backgroundColor: getLanguageColor(item.language) }}
-                          aria-hidden="true"
-                        />
-                        <span>{item.language}</span>
-                      </span>
-                    </div>
-
-                    <h3 className={styles.cardTitle}>
-                      <a
-                        href={item.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.cardTitleLink}
-                      >
-                        <Icons.Code className={styles.titleIcon} />
-                        <span>{item.name}</span>
-                      </a>
-                    </h3>
-
-                    <p className={styles.cardDescription}>{item.description}</p>
-
-                    <div className={styles.metaChipRow}>
-                      {item.topics.map((topic) => (
-                        <span key={topic} className={styles.topicTag}>
-                          {topic}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className={styles.cardActions}>
-                      <a
-                        href={item.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.cardLinkPrimary}
-                      >
-                        <Icons.GitHub />
-                        <span>Upstream Repo</span>
-                        <Icons.ExternalLink />
-                      </a>
-                      {item.homepage && item.homepage !== item.repoUrl && (
-                        <a
-                          href={item.homepage}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.cardLinkSecondary}
-                        >
-                          <span>Documentation</span>
-                          <Icons.ExternalLink />
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           )}
         </div>
       </section>

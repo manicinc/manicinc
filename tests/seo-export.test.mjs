@@ -300,11 +300,15 @@ test('llms.txt is exported and AgentOS references state contributor attribution 
       bad.push(`${route}: ${issue}`);
     }
   }
-  for (const mustHave of ['/about', '/open-source', '/projects/ai/aiwars', '/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv']) {
+  for (const mustHave of ['/about', '/projects/ai/aiwars', '/blog/thinkpieces/aiwars-living-worlds-existential-ai-tv']) {
     const visible = byRoute.get(mustHave) || '';
     if (!/an open-source AgentOS runtime we contribute to/i.test(visible)) {
       bad.push(`${mustHave}: missing "an open-source AgentOS runtime we contribute to"`);
     }
+  }
+  const openSourceHtml = all.find((p) => p.route === '/open-source')?.html || '';
+  if (/github\.com\/framerslab|Framers Lab/i.test(openSourceHtml)) {
+    bad.push('/open-source: must keep Manic Agency LLC separate from Framers Lab repositories');
   }
   assert.deepEqual(bad, []);
 });
