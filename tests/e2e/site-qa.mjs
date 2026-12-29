@@ -492,27 +492,46 @@ async function run() {
       if (!blogBrand.hasTagline) fail('/blog', mode, 'top nav is missing "Read impossible things" tagline on /blog');
       if (blogBrand.clipped) fail('/blog', mode, 'Looking Glass masthead overflows below the nav bottom border');
 
-      const tuningCollapsedHeight = await page.evaluate(() => {
+      const tuningCollapsed = await page.evaluate(() => {
         const panel = document.querySelector('.filter-panel-container');
-        return panel ? panel.getBoundingClientRect().height : 0;
+        const toggle = document.querySelector('.filter-panel-toggle');
+        return {
+          hasPanel: Boolean(panel),
+          hasToggle: Boolean(toggle && window.__qa.shown(toggle)),
+          height: panel ? panel.getBoundingClientRect().height : 0,
+        };
       });
-      if (tuningCollapsedHeight > 68) fail('/blog', mode, `collapsed Tuning bar is too tall (${Math.round(tuningCollapsedHeight)}px, want <= 68px)`);
+      if (!tuningCollapsed.hasPanel) fail('/blog', mode, 'blog Tuning panel (.filter-panel-container) is missing');
+      if (!tuningCollapsed.hasToggle) fail('/blog', mode, 'blog Tuning toggle (.filter-panel-toggle) is missing or hidden');
+      if (tuningCollapsed.height > 68) fail('/blog', mode, `collapsed Tuning bar is too tall (${Math.round(tuningCollapsed.height)}px, want <= 68px)`);
 
-      const toggleBtn = page.locator('.filter-panel-toggle').first();
-      if (await toggleBtn.isVisible().catch(() => false)) {
+      if (tuningCollapsed.hasPanel && tuningCollapsed.hasToggle) {
+        const toggleBtn = page.locator('.filter-panel-toggle').first();
         await toggleBtn.click();
         await page.waitForTimeout(350);
         const tuningExpanded = await page.evaluate(() => {
           const panel = document.querySelector('.filter-panel-container');
+          const toggle = document.querySelector('.filter-panel-toggle');
+          const content = document.getElementById('filter-panel-content');
           const rail = document.querySelector('.tag-rail-scroll');
           const arrows = document.querySelectorAll('.tag-rail-arrow').length;
+          const contentVisible = Boolean(
+            content &&
+            window.__qa.shown(content) &&
+            getComputedStyle(content).visibility !== 'hidden' &&
+            content.getBoundingClientRect().height > 20,
+          );
           return {
+            expandedAttr: toggle ? toggle.getAttribute('aria-expanded') : null,
+            contentVisible,
             height: panel ? panel.getBoundingClientRect().height : 0,
             hasRail: Boolean(rail),
             arrows,
           };
         });
         const maxExpanded = mode === 'js-1440' ? 210 : 320;
+        if (tuningExpanded.expandedAttr !== 'true') fail('/blog', mode, `Tuning toggle aria-expanded did not become "true" (got ${tuningExpanded.expandedAttr})`);
+        if (!tuningExpanded.contentVisible) fail('/blog', mode, 'Tuning controls (#filter-panel-content) did not become visible after clicking toggle');
         if (tuningExpanded.height > maxExpanded) fail('/blog', mode, `expanded Tuning panel is too tall (${Math.round(tuningExpanded.height)}px, want <= ${maxExpanded}px)`);
         if (tuningExpanded.hasRail && tuningExpanded.arrows < 2) fail('/blog', mode, 'blog Terms rail is missing Left/Right scroll arrows');
       }
