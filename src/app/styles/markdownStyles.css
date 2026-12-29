@@ -203,9 +203,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.65rem 1rem;
-  background: rgba(var(--bg-secondary-rgb), 0.65);
+  background: rgba(var(--bg-secondary-rgb), 0.92);
   border-bottom: 1px solid rgba(var(--accent-highlight-rgb), 0.25);
-  backdrop-filter: blur(6px);
 }
 
 .dark .code-block-header {

@@ -161,6 +161,20 @@
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+    contain: layout paint;
+    transform: translateZ(0);
+}
+
+.lookingGlassHeaderWrapper .frameGroup {
+    filter: none;
+}
+
+.lookingGlassHeaderWrapper .logoText {
+    text-shadow: 0 0 10px rgba(var(--lg-logo-color-rgb, 244, 200, 146), 0.35);
+}
+
+:global(html:not(.dark)) .lookingGlassHeaderWrapper .logoText {
+    text-shadow: none;
 }
 
 .lookingGlassHeaderSvg {

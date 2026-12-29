@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/open-source',
   title: 'Open Source Software & Developer Tools',
   description:
-    'We publish and maintain open-source TypeScript, JavaScript, and developer tools under Manic Agency LLC, and contribute upstream to open-source AI runtimes.',
+    'Open-source TypeScript, JavaScript, and developer tools published and maintained by Manic Agency LLC under github.com/manicinc.',
 });
 
 export default function OpenSourcePage() {
