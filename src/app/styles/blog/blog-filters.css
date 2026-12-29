@@ -508,12 +508,51 @@ html:not(.dark) .blog-tag-filter.active {
 }
 
 @media (max-width: 768px) {
+  .blog-filters {
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .filter-panel-container:not(.collapsed) .filter-panel-header {
+    padding: 0.3rem 0.65rem;
+  }
+
+  .tuning-row-primary {
+    gap: 0.45rem;
+  }
+
   .search-filter-group {
     flex: 1 1 100%;
     max-width: none;
   }
 
-  .filter-group {
-    flex-wrap: wrap;
+  .sort-filter-group,
+  .category-filter-group {
+    flex: 1 1 100%;
+  }
+
+  .sort-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.15rem;
+  }
+
+  .sort-button {
+    padding: 0.22rem 0.25rem;
+    text-align: center;
+  }
+
+  .filter-options {
+    gap: 0.28rem;
+  }
+
+  .tuning-row-tags {
+    padding-top: 0.4rem;
+    gap: 0.35rem;
+  }
+
+  .filter-inline-label {
+    display: none;
   }
 }

@@ -244,11 +244,11 @@
 
   /* Mobile filter panel (keep compact without forcing phantom padding when collapsed) */
   .filter-panel-container:not(.collapsed) {
-    margin: 0 0 1rem !important;
+    margin: 0 0 0.85rem !important;
   }
 
   .filter-panel-container:not(.collapsed) .blog-filters {
-    padding: 0.65rem 0.75rem !important;
+    padding: 0.5rem 0.65rem !important;
   }
 
   /* Mobile list page (body already offsets the fixed navbar) */
@@ -403,7 +403,7 @@
 
   .sort-button {
     font-size: 0.875rem !important;
-    padding: 0.25rem 0.55rem !important;
+    padding: 0.22rem 0.25rem !important;
   }
 
   .blog-category-filter,
