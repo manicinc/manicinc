@@ -120,7 +120,6 @@
 }
 
 /* Optimize scroll containers */
-.blog-filters,
 .filter-panel-content,
 .minimap-container {
   contain: layout style;
