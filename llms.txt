@@ -15,16 +15,15 @@
 
 - [DomainHQ.ai](https://manic.agency/projects/ai/domainhq): AI-powered aftermarket domain valuation, 320,000+ recorded sales comparables, multi-marketplace auction ingestion, and automated deal scoring (`https://domainhq.ai`).
 - [Term Social](https://manic.agency/projects/ai/term-social): Network of 25 live single-screen market, auction, and technical research terminals with daily-reset chat and daily digests (`https://term.social`).
-- [AIWars.TV & AIWars.News](https://manic.agency/projects/ai/aiwars): 24/7 four-channel Three.js 3D AI broadcast network and adversarial preprint/filing courtroom running inside the Term Social network (`https://aiwars.tv`, `https://aiwars.news`).
+- [AIWars.TV & AIWars.News](https://manic.agency/projects/ai/aiwars): 24/7 four-channel Three.js 3D AI broadcast network and adversarial preprint/filing courtroom running inside the Term Social network, built on an open-source AgentOS runtime we contribute to (`https://aiwars.tv`, `https://aiwars.news`).
 - [RabbitHole.inc](https://manic.agency/projects/ai/rabbithole): Control plane and self-hosted dashboard for configuring and governing multi-channel autonomous agents (`https://rabbithole.inc`).
 
-## Open-Source Packages & Ecosystem Contributions
+## Open-Source Packages (Manic Agency LLC)
 
 - [Open Source Directory](https://manic.agency/open-source): Public MIT-licensed tools and libraries maintained under `https://github.com/manicinc`.
 - [MagicLogger](https://manic.agency/projects/tools/magiclogger): Zero-dependency structured and styled logger for Node.js and browsers with OpenTelemetry-compatible transport schemas (`https://github.com/manicinc/magiclogger`).
 - [PortaPack](https://manic.agency/projects/tools/portapack): CLI and Node.js bundler that packs HTML, CSS, JavaScript, images, and fonts into a single self-contained offline HTML file (`https://portapack.app`, `https://github.com/manicinc/portapack`).
 - [LogoMaker](https://logomaker.tools): Zero-dependency browser and desktop vector logo and icon playground with lazy font-chunk loading (`https://logomaker.tools`, `https://icons.tools`, `https://github.com/manicinc/logomaker`).
-- Upstream Ecosystem Contributions: Our engineers actively contribute to Framers Lab open-source packages including `@framers/agentos` (an open-source AgentOS runtime we contribute to at `https://agentos.sh`), `GUARDS.md` (portable AI agent guardrails specification and tooling at `https://guardrails.tools` and `https://www.guards.md`), `@framers/sql-storage-adapter` (cross-engine SQLite and PostgreSQL storage layer), and `@framerslab/analytics-consent` (cookieless and Global Privacy Control `Sec-GPC: 1` consent gating).
 
 ## Selected Engineering Research & Tutorials (The Looking Glass)
 
