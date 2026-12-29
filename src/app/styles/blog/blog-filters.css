@@ -545,12 +545,13 @@ html:not(.dark) .blog-tag-filter.active {
   }
 
   .filter-options {
-    gap: 0.22rem;
-    flex-wrap: nowrap;
+    width: 100%;
+    gap: 0.28rem;
+    flex-wrap: wrap;
   }
 
   .blog-category-filter {
-    padding: 0.22rem 0.45rem;
+    padding: 0.22rem 0.42rem;
   }
 
   .tuning-row-tags {

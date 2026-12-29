@@ -147,7 +147,11 @@ code {
     .filter-panel-container button {
         min-height: 34px;
         min-width: 30px;
-        padding: 0.25rem 0.55rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .filter-panel-container .blog-category-filter {
+        padding: 0.22rem 0.42rem;
     }
 
     .filter-panel-container .tag-rail-arrow {

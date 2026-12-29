@@ -138,7 +138,7 @@ export default function RabbitHoleWormhole() {
           inset: 0;
           overflow: hidden;
           pointer-events: none;
-          opacity: 0.18;
+          opacity: 0.22;
           contain: layout paint style;
           -webkit-mask-image: radial-gradient(
             ellipse 76% 68% at 50% 42%,
@@ -163,7 +163,7 @@ export default function RabbitHoleWormhole() {
           --wormhole-core: rgba(125, 232, 201, 0.26);
           --wormhole-mid: rgba(232, 90, 136, 0.18);
           --wormhole-outer: rgba(34, 24, 43, 0);
-          opacity: 0.24;
+          opacity: 0.3;
         }
 
         .wormhole-svg {
