@@ -11,23 +11,21 @@ const FooterBranding = () => {
   const pathname = usePathname();
   const isBlog = typeof pathname === 'string' && pathname.startsWith('/blog');
 
-  const BrandLogo = isBlog ? () => (
-    <div className="looking-glass-wrapper mb-1">
-      <LookingGlassLogo scale={0.85} />
-    </div>
-  ) : () => (
-    <Link href="/" aria-label="Manic Agency Home" className="inline-block footer-logo">
-      <ManicAgencyLogo />
-    </Link>
-  );
-
   const brandName = isBlog ? 'Looking Glass' : 'Manic Agency';
   const tagline = isBlog ? 'Curiouser and curiouser...' : 'Metaverses intersect here';
 
   return (
     <div className="footer-branding text-center">
       <div className="mb-3">
-        <BrandLogo />
+        {isBlog ? (
+          <div className="looking-glass-wrapper mb-1">
+            <LookingGlassLogo scale={0.85} />
+          </div>
+        ) : (
+          <Link href="/" aria-label="Manic Agency Home" className="inline-block footer-logo">
+            <ManicAgencyLogo />
+          </Link>
+        )}
       </div>
 
       {isBlog && (

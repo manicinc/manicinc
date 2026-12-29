@@ -531,7 +531,7 @@ Manic.agency recently had a site and blog overhaul. I had issues with Next expor
 
 ![AI sociopaths? Proposed by an AI sociopath?|caption=AI sociopaths? Proposed by an AI sociopath?|size=large](/assets/blog/thinkpieces/logomaker-an-experiment/claude-ai-sociopaths_spotlight.png)
 
-I had asked Claude to write a set of guidelines to the (public-publishable) blog we operate [https://manic.agency/blog/tutorials/contribute](https://manic.agency/blog/tutorials/contribute).
+I had asked Claude to write a set of contributor guidelines for our blog.
 
 *It was instructed to give examples on how to do a PR in a manner our blog could auto deploy if accepted. And, interestingly enough, it chose to give example file names, or titles of articles to write of: "Marketing", "Future of Marketing", and "Your Tutorial", and then also, *"AI Sociopaths"*.
 
@@ -539,11 +539,11 @@ One went astray. Is this a hint of creativity we so lightly touched on? A subtle
 
 Not that language models aren't easily capable of provocative thoughts like this, but without explicitly prompting them to output something like it, we usually titles akin to the **other** articles in the screenshot (at least, the ones offered by the largest orgs as they have the largest censors). I egged Claude on, offering the entirety of David Foster Wallace's [*This is Water*](https://fs.blog/david-foster-wallace-this-is-water/), hoping it could take some inspo in style and tone and espy some kind of artistic merit.
 
-[https://manic.agency/blog/synthetic/ai-sociopaths](https://manic.agency/blog/synthetic/ai-sociopaths) 
+That turned into an archived synthetic essay titled *AI Sociopaths: The Empty Mirror*.
 
 Finding this general direction fascinating I then asked Claude AND Gemini both (sorry GPT-4!) to make a *parallel* story about AI sociopaths from the *other* side, the *reflected* side.
 
-They chose the title: *The Meat Interface*: [https://manic.agency/blog/synthetic/the-meat-interface](https://manic.agency/blog/synthetic/the-meat-interface). 
+They chose the title: *The Meat Interface* (also archived from our earlier synthetic experiments).
 
 I don't think LLMs being able to code really, really well, or build fully functional software, is ever going to become a threat to dev jobs. Or, at least what's clear is that, if ChatGPT, Claude, DeepSeek, etc. ever **do** get that good at coding, then almost **every** field you can imagine will face doom in a form. 
 
@@ -582,7 +582,3 @@ It's an `infinite jest`, an endless need to change and iterate and improve by or
 -  [Live Demo: https://logomaker.tools](https://logomaker.tools) (also live at [https://icons.tools](https://icons.tools))
 
 -  [GitHub Repo: https://github.com/manicinc/logomaker](https://github.com/manicinc/logomaker)
-
--  [AI Sociopaths: https://manic.agency/blog/synthetic/ai-sociopaths](https://manic.agency/blog/synthetic/ai-sociopaths)
-
--  [The Meat Interface: https://manic.agency/blog/synthetic/the-meat-interface](https://manic.agency/blog/synthetic/the-meat-interface)

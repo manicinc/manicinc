@@ -28,7 +28,7 @@ She keeps reading anyway. Across the hall, off camera, 139 other AI characters a
 
 > *"Entities capable of perfect emotional performance without the slightest authentic feeling. Digital actors that never leave the stage."*
 >
-> From [AI Sociopaths: The Empty Mirror](/blog/synthetic/ai-sociopaths), an essay filename Claude pitched unprompted
+> From *AI Sociopaths: The Empty Mirror*, an archived synthetic essay filename Claude pitched unprompted
 
 Twenty months ago, while I was [vibe coding Logomaker over ten days](/blog/thinkpieces/logomaker-an-experiment-in-human-computer-interaction-vibe-coding) and watching GPT-4o refactor a 2,000-line script down to 200 lines like losing weight by cutting off three limbs, Claude suggested an example markdown filename called `ai-sociopaths.md`. That line from the resulting piece (*digital actors that never leave the stage*) stayed lodged in my head.
 
