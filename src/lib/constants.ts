@@ -39,6 +39,7 @@ export const footerNavigationData: FooterSection[] = [
         { title: 'Home', href: '/' },
         { title: 'Services', href: '/#services' },
         { title: 'Projects', href: '/projects' },
+        { title: 'Games', href: 'https://manic.gg/' },
         { title: 'Open Source', href: '/open-source' },
         { title: 'Blog', href: '/blog' },
     ],
